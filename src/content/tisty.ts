@@ -2,7 +2,7 @@ import type { Assistant, Cost, Day, Film, Fixes, Proof, Screen, Sharing } from "
 
 export const FIXES_EN: Fixes = {
   title: "Real problems, real fixes",
-  lede: "What people actually run into after months of notes, tasks and work with an AI assistant, and what happens instead when the memory lives in Tisty.",
+  lede: "What people actually run into after months of notes, tasks and work with an AI agent, and what happens instead when the memory lives in Tisty.",
   said: { problem: "The problem", fix: "With Tisty" },
   rows: [
     {
@@ -50,7 +50,7 @@ export const FIXES_EN: Fixes = {
 
 export const FIXES_ES: Fixes = {
   title: "Problemas reales, soluciones reales",
-  lede: "Lo que de verdad pasa tras meses de notas, tareas y trabajo con un asistente de IA, y lo que pasa en cambio cuando la memoria vive en Tisty.",
+  lede: "Lo que de verdad pasa tras meses de notas, tareas y trabajo con un agente de IA, y lo que pasa en cambio cuando la memoria vive en Tisty.",
   said: { problem: "El problema", fix: "Con Tisty" },
   rows: [
     {
@@ -105,7 +105,7 @@ export const DAY_EN: Day = {
     { title: "It searches the archive first", body: "before proposing anything. If it was solved before, it starts from there." },
     { title: "It reads by the outline", body: "then only the section it needs, and keeps to the decisions and to what is out of scope." },
     { title: "It ticks each step and notes what it ruled out", body: "so the next session, or another agent, does not repeat the failed attempt." },
-    { title: "It compacts the assistants' notes", body: "into one dated digest when a task's page grows long. The journal stays whole, and asking it to put the notes back brings them as they were, even after later ticks." },
+    { title: "It compacts the agents' notes", body: "into one dated digest when a task's page grows long. The journal stays whole, and asking it to put the notes back brings them as they were, even after later ticks." },
     { title: "It says what it did and how it knows", body: "when the work is done. You review it and close it." },
     { title: "It leaves a summary", body: "after reading a long document, for the next agent to choose by. A change to the document marks it stale." },
   ],
@@ -121,7 +121,7 @@ export const DAY_ES: Day = {
     { title: "Busca primero en el archivo", body: "antes de proponer nada. Si ya se resolvió, parte de ahí." },
     { title: "Lee por el índice", body: "y después solo la sección que necesita, respetando las decisiones y lo que está fuera de alcance." },
     { title: "Marca cada paso y anota lo que descartó", body: "así la próxima sesión, u otro agente, no repite el intento fallido." },
-    { title: "Compacta las notas de los asistentes", body: "en un resumen fechado cuando la página de una tarea crece. La bitácora queda entera, y si le pides devolver las notas, vuelven como estaban, aunque después hayas marcado pasos." },
+    { title: "Compacta las notas de los agentes", body: "en un resumen fechado cuando la página de una tarea crece. La bitácora queda entera, y si le pides devolver las notas, vuelven como estaban, aunque después hayas marcado pasos." },
     { title: "Dice qué hizo y cómo lo sabe", body: "cuando termina. Tú lo revisas y la cierras." },
     { title: "Deja un resumen", body: "después de leer un documento largo, para que el próximo agente elija con él. Si el documento cambia, queda marcado como desactualizado." },
   ],
@@ -147,7 +147,7 @@ export const COST_EN: Cost = {
     "Picking up again brings only what moved, and what is finished costs nothing until it is searched.",
     "A search brings ten tasks and ten documents at a time, each with the line that says it cut to 120 characters around the word.",
   ],
-  caveat: "Connecting costs something too: the description of Tisty's tools weighs about a tenth of that log, more than a third less than before, and a test keeps it from growing. An assistant that loads tools only as it uses them does not pay it whole; one that loads every tool each session saves 77–88%, and below some 35 KB of notes a plain file is cheaper. Counted in characters, with the JSON each answer carries included.",
+  caveat: "Connecting costs something too: the description of Tisty's tools weighs about a tenth of that log, more than a third less than before, and a test keeps it from growing. An agent that loads tools only as it uses them does not pay it whole; one that loads every tool each session saves 77–88%, and below some 35 KB of notes a plain file is cheaper. Counted in characters, with the JSON each answer carries included.",
 };
 
 export const COST_ES: Cost = {
@@ -169,7 +169,7 @@ export const COST_ES: Cost = {
     "Retomar trae solo lo que cambió, y lo terminado no cuesta nada hasta que alguien lo busca.",
     "Una búsqueda trae diez tareas y diez documentos por vez, cada uno con la línea que lo dice recortada a 120 caracteres alrededor de la palabra.",
   ],
-  caveat: "Conectarse también cuesta: la descripción de las herramientas de Tisty pesa cerca de una décima parte de esa bitácora, más de un tercio menos que antes, y un test impide que vuelva a crecer. Un asistente que carga las herramientas solo a medida que las usa no la paga entera; uno que las carga todas en cada sesión ahorra entre un 77 y un 88 %, y con menos de unos 35 KB de notas un archivo plano sale más barato. Contado en caracteres, incluido el JSON que acompaña cada respuesta.",
+  caveat: "Conectarse también cuesta: la descripción de las herramientas de Tisty pesa cerca de una décima parte de esa bitácora, más de un tercio menos que antes, y un test impide que vuelva a crecer. Un agente que carga las herramientas solo a medida que las usa no la paga entera; uno que las carga todas en cada sesión ahorra entre un 77 y un 88 %, y con menos de unos 35 KB de notas un archivo plano sale más barato. Contado en caracteres, incluido el JSON que acompaña cada respuesta.",
 };
 
 const LOG = (title: string, entry: string) =>

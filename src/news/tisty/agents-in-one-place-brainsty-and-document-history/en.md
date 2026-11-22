@@ -78,7 +78,7 @@ Tisty keeps a version when someone writes after a quiet half hour, or when the o
 
 ## Also in this version
 
-- **Your agent does not forget to write things down.** If you add the reminders in Settings › Assistants, every session starts with the tasks your agent left open, and a turn that changed files without noting anything in Tisty is handed back once.
+- **Your agent does not forget to write things down.** If you add the reminders in Settings › Agents, every session starts with the tasks your agent left open, and a turn that changed files without noting anything in Tisty is handed back once.
 - **What you put away stays away.** A task you hid or dropped, and your diary, are not in the network and do not reach your agent.
 - **Settings, in order.** Eleven pages in four groups, an Overview that puts first what needs something from you, and a search for any setting.
 - **Ideas, with a light bulb.** Brainstorm is now called Ideas.
