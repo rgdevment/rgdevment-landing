@@ -257,7 +257,7 @@ export const PRODUCTS: Product[] = [
       language: {
         url: "https://markdown.tisty.app/",
         title: "Tisty Markdown",
-        line: "Every word a Tisty document understands, one page each: CommonMark and GitHub's additions, plus the few of Tisty's own. For writing by hand, from a script or from an assistant.",
+        line: "Every word a Tisty document understands, one page each: CommonMark and GitHub's additions, plus the few of Tisty's own. For writing by hand, from a script or from an agent.",
       },
       kinds: {
         title: "A task or a document?",
@@ -384,7 +384,7 @@ export const PRODUCTS: Product[] = [
         },
         {
           q: "Does it replace CLAUDE.md, AGENTS.md or a memory-bank folder?",
-          a: "For what moves, yes. Instructions that rarely move, such as how to build and the conventions, stay in the files your repository hands the assistant. Progress, decisions, what was ruled out and what is left go in Tisty, dated, searchable and read a section at a time. And the files in your home folder, like ~/.claude/CLAUDE.md or ~/.codex/AGENTS.md, the Agents folder brings into Tisty as documents and, if you sync it, keeps up to date with a backup first.",
+          a: "For what moves, yes. Instructions that rarely move, such as how to build and the conventions, stay in the files your repository hands the agent. Progress, decisions, what was ruled out and what is left go in Tisty, dated, searchable and read a section at a time. And the files in your home folder, like ~/.claude/CLAUDE.md or ~/.codex/AGENTS.md, the Agents folder brings into Tisty as documents and, if you sync it, keeps up to date with a backup first.",
         },
         {
           q: "Can I draw diagrams?",
@@ -436,7 +436,7 @@ export const PRODUCTS: Product[] = [
       language: {
         url: "https://markdown.tisty.app/es/",
         title: "Markdown de Tisty",
-        line: "Cada palabra que entiende un documento de Tisty, una página por cada una: CommonMark y lo que agrega GitHub, más las pocas propias de Tisty. Para escribir a mano, desde un script o desde un asistente.",
+        line: "Cada palabra que entiende un documento de Tisty, una página por cada una: CommonMark y lo que agrega GitHub, más las pocas propias de Tisty. Para escribir a mano, desde un script o desde un agente.",
       },
       kinds: {
         title: "¿Tarea o documento?",
@@ -563,7 +563,7 @@ export const PRODUCTS: Product[] = [
         },
         {
           q: "¿Reemplaza a CLAUDE.md, AGENTS.md o una carpeta memory-bank?",
-          a: "Para lo que se mueve, sí. Las instrucciones que casi no se mueven, como compilar y las convenciones, siguen en los archivos que tu repositorio le entrega al asistente. El avance, las decisiones, lo descartado y lo que falta van en Tisty, con fecha, buscables y leídos una sección a la vez. Y los archivos de tu carpeta personal, como ~/.claude/CLAUDE.md o ~/.codex/AGENTS.md, la carpeta Agentes los trae a Tisty como documentos y, si la sincronizas, los mantiene al día con un respaldo antes.",
+          a: "Para lo que se mueve, sí. Las instrucciones que casi no se mueven, como compilar y las convenciones, siguen en los archivos que tu repositorio le entrega al agente. El avance, las decisiones, lo descartado y lo que falta van en Tisty, con fecha, buscables y leídos una sección a la vez. Y los archivos de tu carpeta personal, como ~/.claude/CLAUDE.md o ~/.codex/AGENTS.md, la carpeta Agentes los trae a Tisty como documentos y, si la sincronizas, los mantiene al día con un respaldo antes.",
         },
         {
           q: "¿Puedo dibujar diagramas?",

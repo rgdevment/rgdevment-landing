@@ -79,7 +79,7 @@ Tisty guarda una versión cuando alguien escribe después de media hora sin camb
 
 ## También en esta versión
 
-- **Tu agente no se olvida de anotar.** Si agregas los recordatorios en Configuración › Asistentes, cada sesión empieza con las tareas que tu agente dejó abiertas, y un turno que cambió archivos sin anotar nada en Tisty se le devuelve una vez.
+- **Tu agente no se olvida de anotar.** Si agregas los recordatorios en Configuración › Agentes, cada sesión empieza con las tareas que tu agente dejó abiertas, y un turno que cambió archivos sin anotar nada en Tisty se le devuelve una vez.
 - **Lo que apartas queda aparte.** Una tarea que ocultaste o descartaste, y tu diario, no están en la red ni le llegan a tu agente.
 - **Configuración, en orden.** Once páginas en cuatro grupos, un Resumen que pone primero lo que pide algo de ti y un buscador para cualquier ajuste.
 - **Ideas, con su ampolleta.** La Lluvia de ideas ahora se llama Ideas.

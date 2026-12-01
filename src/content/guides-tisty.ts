@@ -236,7 +236,7 @@ export const TISTY_GUIDES: Guide[] = [
           a: "It sits beside the ones in your repository: instructions that rarely move stay there; progress, decisions, what was ruled out and what is left go in Tisty. The ones in your home folder, like ~/.claude/CLAUDE.md, the Agents folder brings into Tisty as documents and, if you sync it, keeps up to date for every agent.",
         },
         {
-          q: "Which assistants can use it?",
+          q: "Which agents can use it?",
           a: "Any that speaks MCP: GitHub Copilot in VS Code, Claude Code, Codex, Cursor and Gemini CLI connect with one line, and Settings › Agents in Tisty connects the ones it finds on your computer.",
         },
       ],
@@ -281,7 +281,7 @@ export const TISTY_GUIDES: Guide[] = [
           a: "Va al lado de los de tu repositorio: las instrucciones que casi no se mueven siguen ahí; el avance, las decisiones, lo descartado y lo que falta van en Tisty. Los de tu carpeta personal, como ~/.claude/CLAUDE.md, la carpeta Agentes los trae a Tisty como documentos y, si la sincronizas, los mantiene al día para cada agente.",
         },
         {
-          q: "¿Qué asistentes pueden usarlo?",
+          q: "¿Qué agentes pueden usarlo?",
           a: "Cualquiera que hable MCP: GitHub Copilot en VS Code, Claude Code, Codex, Cursor y Gemini CLI se conectan con una línea, y Configuración › Agentes en Tisty conecta los que encuentra en tu equipo.",
         },
       ],
