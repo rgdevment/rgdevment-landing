@@ -7,7 +7,7 @@ export const GET: APIRoute = async () =>
     "What's new in rgdevment's apps",
     `${DOMAIN}/`,
     `${DOMAIN}/${FEED}`,
-    "Every new version of Tisty, LinkUnbound and CoPanda, newest first, from their release notes.",
+    "Every new version of Tisty, TaBear and CoPanda, newest first, from their release notes.",
     (await everyNote()).slice(0, 30),
   );
 

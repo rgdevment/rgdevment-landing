@@ -1,14 +1,14 @@
 import type { Locale } from "../site";
 import type { Comparison, Words } from "./comparisons/marks";
 import { COPANDA } from "./comparisons/copanda";
-import { LINKUNBOUND } from "./comparisons/linkunbound";
+import { TABEAR } from "./comparisons/tabear";
 import { TISTY } from "./comparisons/tisty";
 
 export type { Cell, Comparison, Mark, Words } from "./comparisons/marks";
 
 export const COMPARE_PATH: Record<Locale, string> = { en: "compare", es: "comparar" };
 
-const COMPARISONS: Record<string, Comparison> = { tisty: TISTY, linkunbound: LINKUNBOUND, copanda: COPANDA };
+const COMPARISONS: Record<string, Comparison> = { tisty: TISTY, tabear: TABEAR, copanda: COPANDA };
 
 export function comparisonOf(product: string | null): Comparison | null {
   return (product && COMPARISONS[product]) || null;

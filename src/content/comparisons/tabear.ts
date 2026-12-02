@@ -1,7 +1,7 @@
 import { type Comparison, type Words, no, part, yes } from "./marks";
 
 const RIVALS = [
-  { name: "LinkUnbound", url: "https://github.com/rgdevment/LinkUnbound" },
+  { name: "TaBear", url: "https://github.com/rgdevment/LinkUnbound" },
   { name: "Switchbar", url: "https://webcatalog.io/en/switchbar" },
   { name: "Browser Tamer", url: "https://github.com/aloneguid/bt" },
   { name: "BrowserPicker", url: "https://github.com/mortenn/BrowserPicker" },
@@ -83,9 +83,9 @@ const SOURCES: [string, string[]][] = [
 ];
 
 const EN: Words = {
-  title: "LinkUnbound vs Browserosaurus, OpenWith, Finicky & Velja",
-  heading: "How LinkUnbound differs from Browserosaurus, OpenWith, Switchbar, Browser Tamer, BrowserPicker, Finicky, Velja and Choosy",
-  short: "How LinkUnbound differs",
+  title: "TaBear vs Browserosaurus, OpenWith, Finicky & Velja",
+  heading: "How TaBear differs from Browserosaurus, OpenWith, Switchbar, Browser Tamer, BrowserPicker, Finicky, Velja and Choosy",
+  short: "How TaBear differs",
   meta: "Free, open source browser picker for Windows and macOS, compared with Browserosaurus, OpenWith, Finicky, Velja, Choosy, Switchbar, Browser Tamer and BrowserPicker.",
   lede: "One app for Windows and macOS that asks which browser and profile should open each link, or remembers it for you. A rule matches the site, the profile or the app the link came from, and you set it from the settings, with no file to write. Free, open source, with no account and no telemetry. Here is what it does that other browser pickers do not, and where they are stronger.",
   only: "Yes in {own} of these {total}; the closest of the others, in {best}",
@@ -224,7 +224,7 @@ const EN: Words = {
   ],
   stronger: {
     title: "Where the others are stronger",
-    lede: "Each of them does something better than LinkUnbound, and it is worth saying which.",
+    lede: "Each of them does something better than TaBear, and it is worth saying which.",
     groups: [
       {
         items: [
@@ -236,19 +236,19 @@ const EN: Words = {
           { name: "Finicky", text: "Rules and address rewrites written in JavaScript or TypeScript, as far as you want to take them, down to the title of the window the link came from." },
           { name: "Velja", text: "Removes more than 200 tracking parameters, transforms addresses in JavaScript, has Shortcuts actions, and opens Zoom, Teams, Meet and Figma links straight in their apps." },
           { name: "Choosy", text: "Rules that also match modifier keys, how many browsers are running, the kind of link, AirDrop and Handoff, plus browser extensions and an address API." },
-          { name: "LinkUnbound", text: "No Linux build, no scripting beyond what the settings offer, Firefox profiles added by hand, and rules copied by hand to another computer." },
+          { name: "TaBear", text: "No Linux build, no scripting beyond what the settings offer, Firefox profiles added by hand, and rules copied by hand to another computer." },
         ],
       },
     ],
   },
   sources: "Sources",
-  back: "Download LinkUnbound",
+  back: "Download TaBear",
 };
 
 const ES: Words = {
-  title: "LinkUnbound vs Browserosaurus, OpenWith, Finicky y Velja",
-  heading: "En qué se diferencia LinkUnbound de Browserosaurus, OpenWith, Switchbar, Browser Tamer, BrowserPicker, Finicky, Velja y Choosy",
-  short: "En qué se diferencia LinkUnbound",
+  title: "TaBear vs Browserosaurus, OpenWith, Finicky y Velja",
+  heading: "En qué se diferencia TaBear de Browserosaurus, OpenWith, Switchbar, Browser Tamer, BrowserPicker, Finicky, Velja y Choosy",
+  short: "En qué se diferencia TaBear",
   meta: "Selector de navegador gratis y libre para Windows y macOS, comparado con Browserosaurus, OpenWith, Finicky, Velja, Choosy, Switchbar, Browser Tamer y BrowserPicker.",
   lede: "Una sola app para Windows y macOS que te pregunta qué navegador y qué perfil abren cada enlace, o lo recuerda por ti. Una regla se fija en el sitio, en el perfil o en la app de la que vino el enlace, y la armas desde la configuración, sin escribir ningún archivo. Gratis, de código abierto, sin cuenta y sin telemetría. Aquí está lo que hace y que otros selectores de navegador no, y dónde ellos son más fuertes.",
   only: "Sí en {own} de estas {total}; el más cercano de los otros, en {best}",
@@ -387,7 +387,7 @@ const ES: Words = {
   ],
   stronger: {
     title: "Dónde los otros son más fuertes",
-    lede: "Cada uno hace algo mejor que LinkUnbound, y vale la pena decir qué.",
+    lede: "Cada uno hace algo mejor que TaBear, y vale la pena decir qué.",
     groups: [
       {
         items: [
@@ -399,13 +399,13 @@ const ES: Words = {
           { name: "Finicky", text: "Reglas y reescrituras de direcciones escritas en JavaScript o TypeScript, tan lejos como quieras llevarlas, hasta el título de la ventana de la que vino el enlace." },
           { name: "Velja", text: "Quita más de 200 parámetros de rastreo, transforma direcciones con JavaScript, tiene acciones para Atajos y abre los enlaces de Zoom, Teams, Meet y Figma directo en sus apps." },
           { name: "Choosy", text: "Reglas que también miran las teclas modificadoras, cuántos navegadores están abiertos, el tipo de enlace, AirDrop y Handoff, además de extensiones para el navegador y una API de direcciones." },
-          { name: "LinkUnbound", text: "No tiene versión para Linux ni scripts más allá de lo que ofrece la configuración, los perfiles de Firefox se agregan a mano y las reglas se copian a mano a otro computador." },
+          { name: "TaBear", text: "No tiene versión para Linux ni scripts más allá de lo que ofrece la configuración, los perfiles de Firefox se agregan a mano y las reglas se copian a mano a otro computador." },
         ],
       },
     ],
   },
   sources: "Fuentes",
-  back: "Descargar LinkUnbound",
+  back: "Descargar TaBear",
 };
 
-export const LINKUNBOUND: Comparison = { rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
+export const TABEAR: Comparison = { rivals: RIVALS, sources: SOURCES, en: EN, es: ES };

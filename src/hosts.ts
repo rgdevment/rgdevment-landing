@@ -3,12 +3,12 @@ export const MAIN = "https://rgdevment.dev";
 /// A product that owns a domain is its home page there, and everything else lives on the main site.
 export const HOMES: Record<string, string> = {
   "https://www.tisty.app": "tisty",
-  "https://www.linkunbound.app": "linkunbound",
+  "https://www.tabear.app": "tabear",
   "https://www.copanda.app": "copanda",
 };
 
 /// A product that changed its name keeps its old address pointing at the new one.
-const FORMER: Record<string, string> = { copypaste: "copanda" };
+const FORMER: Record<string, string> = { copypaste: "copanda", linkunbound: "tabear" };
 
 /// Pages a product's own site keeps for itself, showing only that product.
 const OWN = ["pricing", "precios", "compare", "comparar", "changelog", "novedades", "news", "noticias"];

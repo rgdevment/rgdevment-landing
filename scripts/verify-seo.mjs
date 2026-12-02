@@ -5,7 +5,7 @@ const ROOT = process.cwd();
 const SITES = [
   { name: "rgdevment", dir: "dist", domain: "https://rgdevment.dev", allowDocsAssets: false },
   { name: "tisty", dir: "dist-tisty", domain: "https://www.tisty.app", allowDocsAssets: true },
-  { name: "linkunbound", dir: "dist-linkunbound", domain: "https://www.linkunbound.app", allowDocsAssets: true },
+  { name: "tabear", dir: "dist-tabear", domain: "https://www.tabear.app", allowDocsAssets: true },
   { name: "copanda", dir: "dist-copanda", domain: "https://www.copanda.app", allowDocsAssets: true },
 ];
 
@@ -190,7 +190,7 @@ for (const site of SITES) {
       }
     }
 
-    const badHttp = html.match(/http:\/\/(?:www\.)?(?:tisty|linkunbound|copanda)\.app|http:\/\/rgdevment\.dev/gi);
+    const badHttp = html.match(/http:\/\/(?:www\.)?(?:tisty|tabear|copanda)\.app|http:\/\/rgdevment\.dev/gi);
     if (badHttp) {
       failures.push(`[${site.name}] ${route}: insecure own-domain link ${badHttp[0]}`);
     }
