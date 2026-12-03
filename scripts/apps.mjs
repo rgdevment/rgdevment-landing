@@ -13,13 +13,13 @@ export const APPS = [
     },
   },
   {
-    product: "linkunbound",
+    product: "tabear",
     repo: "LinkUnbound",
     assets: {
-      "linkunbound-social.png": "resources/assets/store/screenshots/en/01-picker.png",
-      "linkunbound-social-es.png": "resources/assets/store/screenshots/es/01-selector.png",
-      "linkunbound-head.svg": "resources/mascot/linkunbound-head.svg",
-      "icons/linkunbound.ico": "app/src-tauri/icons/icon.ico",
+      "tabear-social.png": "resources/assets/store/screenshots/en/01-picker.png",
+      "tabear-social-es.png": "resources/assets/store/screenshots/es/01-selector.png",
+      "tabear-head.svg": "resources/mascot/linkunbound-head.svg",
+      "icons/tabear.ico": "app/src-tauri/icons/icon.ico",
     },
   },
   {

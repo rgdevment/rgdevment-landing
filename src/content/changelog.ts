@@ -10,7 +10,7 @@ export const FEED = "changelog.xml";
 const SHOWN = 30;
 
 /// Before these versions the notes were written for whoever built the app, not for whoever uses it.
-const SINCE: Record<string, number> = { tisty: 1, linkunbound: 2, copanda: 3 };
+const SINCE: Record<string, number> = { tisty: 1, tabear: 2, copanda: 3 };
 
 export type Note = { product: Product; version: string; date: string; url: string; headline?: string; html: string };
 
@@ -97,7 +97,8 @@ function escaped(text: string): string {
 function split(product: Product, version: string, body: string): { headline?: string; text: string } {
   const people = body.replace(/\r/g, "").split(/^## What's Changed|^\*\*Full Changelog\*\*/m)[0].trim();
   const [first = "", ...rest] = people.split("\n");
-  const title = first.match(new RegExp(`^(?:${escaped(product.name)}\\s+)?v?${escaped(version)}\\s*(?:[-—–]\\s*(.+))?$`));
+  const names = [product.name, product.formerName].filter(Boolean).map((one) => escaped(one!)).join("|");
+  const title = first.match(new RegExp(`^(?:(?:${names})\\s+)?v?${escaped(version)}\\s*(?:[-—–]\\s*(.+))?$`));
   if (!title) return { text: people };
   const text = rest.join("\n").trim();
   if (title[1]) return { headline: title[1].trim(), text };
@@ -109,7 +110,7 @@ function split(product: Product, version: string, body: string): { headline?: st
 async function note(product: Product, release: Published, version: string): Promise<Note> {
   const { headline, text } = split(product, version, release.body);
   const { code } = await (await processor).render(text);
-  const httpsHtml = code.replace(/http:\/\/((?:www\.)?(?:tisty|linkunbound|copanda)\.app|rgdevment\.dev)/gi, "https://$1");
+  const httpsHtml = code.replace(/http:\/\/((?:www\.)?(?:tisty|tabear|copanda)\.app|rgdevment\.dev)/gi, "https://$1");
   return { product, version, date: release.date, url: release.url, headline, html: httpsHtml };
 }
 

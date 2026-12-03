@@ -10,7 +10,7 @@
     "check": "astro check",
     "build": "astro build",
     "build:tisty": "astro build --config astro.tisty.config.mjs && pagefind --site dist-tisty",
-    "build:linkunbound": "astro build --config astro.linkunbound.config.mjs && pagefind --site dist-linkunbound",
+    "build:tabear": "astro build --config astro.tabear.config.mjs && pagefind --site dist-tabear",
     "build:copanda": "astro build --config astro.copanda.config.mjs && pagefind --site dist-copanda",
     "verify:seo": "node scripts/verify-seo.mjs",
     "preview": "astro preview",
