@@ -107,13 +107,13 @@ export const VERSUS: Versus[] = [
     slug: "velja",
     rivalName: "Velja",
     en: {
-      title: "TaBear vs Velja: browser picker for Windows and macOS",
-      heading: "TaBear vs Velja",
-      short: "TaBear vs Velja",
-      meta: "Side-by-side comparison of TaBear and Velja: Windows and macOS support, open source GPL-3.0 licence, source-app rules, SafeLinks unwrapping and Chromium profiles.",
-      lede: "Both apps intercept clicks so you can choose a browser or apply automatic routing rules by website and source app. The biggest split is platform and openness: Velja is a polished macOS-only closed-source app (requiring macOS 26+), whereas TaBear runs on both Windows 10/11 and macOS 13+, is free and open source under GPL-3.0, and requires no account or telemetry.",
+      title: "tabear vs Velja: browser picker for Windows and macOS",
+      heading: "tabear vs Velja",
+      short: "tabear vs Velja",
+      meta: "Side-by-side comparison of tabear and Velja: Windows and macOS support, open source GPL-3.0 licence, source-app rules, SafeLinks unwrapping and Chromium profiles.",
+      lede: "Both apps intercept clicks so you can choose a browser or apply automatic routing rules by website and source app. The biggest split is platform and openness: Velja is a polished macOS-only closed-source app (requiring macOS 26+), whereas tabear runs on both Windows 10/11 and macOS 13+, is free and open source under GPL-3.0, and requires no account or telemetry.",
       chooseOwn: {
-        title: "Choose TaBear if…",
+        title: "Choose tabear if…",
         points: [
           "You work on Windows 10/11, or switch between a Windows PC and a Mac and want the same browser picker and rules on both.",
           "You run macOS 13, 14 or 15 and cannot install macOS 26 required by recent Velja releases.",
@@ -132,26 +132,26 @@ export const VERSUS: Versus[] = [
       faq: [
         {
           q: "Is Velja available for Windows?",
-          a: "No. Velja is macOS-only and currently requires macOS 26 or later. TaBear works on both Windows 10/11 and macOS 13 or later.",
+          a: "No. Velja is macOS-only and currently requires macOS 26 or later. tabear works on both Windows 10/11 and macOS 13 or later.",
         },
         {
-          q: "Do both TaBear and Velja route links by the app they came from?",
+          q: "Do both tabear and Velja route links by the app they came from?",
           a: "Yes. Both let you match the source application (such as Slack, Teams or Outlook) as well as the website address and browser profile.",
         },
         {
-          q: "Does TaBear unwrap Microsoft SafeLinks automatically?",
-          a: "Yes. TaBear extracts the real destination URL from Microsoft SafeLinks before evaluating your rules or showing the picker, all locally on your machine.",
+          q: "Does tabear unwrap Microsoft SafeLinks automatically?",
+          a: "Yes. tabear extracts the real destination URL from Microsoft SafeLinks before evaluating your rules or showing the picker, all locally on your machine.",
         },
       ],
     },
     es: {
-      title: "TaBear vs Velja: selector de navegador Windows y macOS",
-      heading: "TaBear frente a Velja",
-      short: "TaBear vs Velja",
-      meta: "Comparativa directa entre TaBear y Velja: soporte para Windows y macOS, código abierto GPL-3.0, reglas por app origen, SafeLinks y perfiles de navegador.",
-      lede: "Ambas apps interceptan los enlaces para elegir navegador o aplicar reglas automáticas según el sitio y la app de origen. La mayor diferencia está en plataforma y apertura: Velja es solo para macOS (versión 26+) y de código cerrado, mientras que TaBear funciona en Windows 10/11 y macOS 13+, es gratis y de código abierto bajo GPL-3.0, sin cuenta ni telemetría.",
+      title: "tabear vs Velja: selector de navegador Windows y macOS",
+      heading: "tabear frente a Velja",
+      short: "tabear vs Velja",
+      meta: "Comparativa directa entre tabear y Velja: soporte para Windows y macOS, código abierto GPL-3.0, reglas por app origen, SafeLinks y perfiles de navegador.",
+      lede: "Ambas apps interceptan los enlaces para elegir navegador o aplicar reglas automáticas según el sitio y la app de origen. La mayor diferencia está en plataforma y apertura: Velja es solo para macOS (versión 26+) y de código cerrado, mientras que tabear funciona en Windows 10/11 y macOS 13+, es gratis y de código abierto bajo GPL-3.0, sin cuenta ni telemetría.",
       chooseOwn: {
-        title: "Elige TaBear si…",
+        title: "Elige tabear si…",
         points: [
           "Trabajas en Windows 10/11 o alternas entre Windows y Mac y quieres el mismo selector y reglas en ambos equipos.",
           "Usas macOS 13, 14 o 15 y no puedes instalar macOS 26 como piden las versiones recientes de Velja.",
@@ -170,14 +170,14 @@ export const VERSUS: Versus[] = [
       faq: [
         {
           q: "¿Existe Velja para Windows?",
-          a: "No. Velja es exclusivo de macOS (actualmente requiere macOS 26 o posterior). TaBear funciona en Windows 10/11 y macOS 13 o posterior.",
+          a: "No. Velja es exclusivo de macOS (actualmente requiere macOS 26 o posterior). tabear funciona en Windows 10/11 y macOS 13 o posterior.",
         },
         {
           q: "¿Ambas permiten crear reglas según la app donde hiciste clic?",
-          a: "Sí. Tanto TaBear como Velja pueden enrutar enlaces según la aplicación de origen (por ejemplo Teams, Slack u Outlook), el dominio y el perfil de navegador.",
+          a: "Sí. Tanto tabear como Velja pueden enrutar enlaces según la aplicación de origen (por ejemplo Teams, Slack u Outlook), el dominio y el perfil de navegador.",
         },
         {
-          q: "¿TaBear limpia los enlaces SafeLinks de Microsoft 365?",
+          q: "¿tabear limpia los enlaces SafeLinks de Microsoft 365?",
           a: "Sí. Extrae la URL real de SafeLinks en tu propio equipo antes de aplicar tus reglas o mostrar el selector.",
         },
       ],

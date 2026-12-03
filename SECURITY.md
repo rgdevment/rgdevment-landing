@@ -16,4 +16,4 @@ reproduce, and the page or commit. Good-faith security research will never be
 met with legal threats.
 
 A vulnerability in one of the apps belongs to that app's repository: Tisty,
-TaBear or CoPanda.
+tabear or CoPanda.

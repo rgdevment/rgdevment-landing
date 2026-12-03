@@ -39,7 +39,7 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       toolTitle: "Choosing per link instead",
       tool: [
-        "TaBear makes itself the default browser and then asks you, or applies a rule you set earlier.",
+        "tabear makes itself the default browser and then asks you, or applies a rule you set earlier.",
         "A rule can match the application a link came from, so everything Teams opens goes to one browser while the rest of your links go to another.",
         "SafeLinks are unwrapped before any rule is matched, so the rule sees the real destination and so do you.",
         "It is free and open source, for Windows and macOS, with no account and no telemetry.",
@@ -88,7 +88,7 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       toolTitle: "Elegir enlace a enlace",
       tool: [
-        "TaBear se pone como navegador predeterminado y entonces te pregunta, o aplica la regla que dejaste puesta.",
+        "tabear se pone como navegador predeterminado y entonces te pregunta, o aplica la regla que dejaste puesta.",
         "Una regla puede ir por la aplicación de la que viene el enlace, así que todo lo que abre Teams va a un navegador mientras el resto va a otro.",
         "Los SafeLinks se desenvuelven antes de comparar ninguna regla, así que la regla ve la dirección real, y tú también.",
         "Es gratuito y de código abierto, para Windows y macOS, sin cuenta y sin telemetría.",
@@ -143,7 +143,7 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       toolTitle: "Deciding per link",
       tool: [
-        "TaBear can ask every time, or route by the site, by the profile, or by the application the link came from.",
+        "tabear can ask every time, or route by the site, by the profile, or by the application the link came from.",
         "A rule can point at a particular Chrome or Edge profile, not just at the browser.",
         "Free and open source, Windows and macOS, no account and no telemetry.",
       ],
@@ -187,7 +187,7 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       toolTitle: "Decidir enlace a enlace",
       tool: [
-        "TaBear puede preguntar cada vez, o decidir por el sitio, por el perfil, o por la aplicación de la que viene el enlace.",
+        "tabear puede preguntar cada vez, o decidir por el sitio, por el perfil, o por la aplicación de la que viene el enlace.",
         "Una regla puede apuntar a un perfil concreto de Chrome o de Edge, no solo al navegador.",
         "Gratuito y de código abierto, Windows y macOS, sin cuenta y sin telemetría.",
       ],
@@ -232,7 +232,7 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       toolTitle: "Routing by profile",
       tool: [
-        "TaBear detects the Chromium profiles installed on the machine, so a rule can name one.",
+        "tabear detects the Chromium profiles installed on the machine, so a rule can name one.",
         "The rule can match the site, so your company's domains always land in the work profile.",
         "Or it can match the source application, so everything Slack opens goes to the work profile regardless of the address.",
         "Free and open source, Windows and macOS.",
@@ -272,7 +272,7 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       toolTitle: "Decidir por perfil",
       tool: [
-        "TaBear detecta los perfiles de Chromium instalados en el equipo, así que una regla puede nombrar uno.",
+        "tabear detecta los perfiles de Chromium instalados en el equipo, así que una regla puede nombrar uno.",
         "La regla puede ir por el sitio, para que los dominios de tu empresa caigan siempre en el perfil del trabajo.",
         "O puede ir por la aplicación de origen, para que todo lo que abre Slack vaya al perfil del trabajo sea cual sea la dirección.",
         "Gratuito y de código abierto, Windows y macOS.",
@@ -316,12 +316,12 @@ const TABEAR_GUIDES: Guide[] = [
         "Finicky, macOS only, MIT. Configured by writing a file rather than by clicking.",
         "Velja, macOS only, free but closed source.",
         "Choosy, macOS only, paid.",
-        "TaBear, Windows and macOS, GPL-3.0.",
+        "tabear, Windows and macOS, GPL-3.0.",
       ],
       toolTitle: "If you also use Windows",
       tool: [
         "Most pickers exist for one platform only, which means learning two tools and keeping two sets of rules.",
-        "TaBear is one application for both, with the same rules and the same window.",
+        "tabear is one application for both, with the same rules and the same window.",
         "It matches on the site, on the browser profile, or on the application a link came from, and unwraps Microsoft SafeLinks.",
         "Free and open source, no account and no telemetry.",
       ],
@@ -332,7 +332,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "Which browser picker works on Windows and macOS?",
-          a: "Most are built for one platform. Browserino, Finicky, Velja and Choosy are macOS only; BrowserPicker and Browser Tamer are Windows. TaBear and Switchbar cover both, and of those only TaBear is open source.",
+          a: "Most are built for one platform. Browserino, Finicky, Velja and Choosy are macOS only; BrowserPicker and Browser Tamer are Windows. tabear and Switchbar cover both, and of those only tabear is open source.",
         },
       ],
     },
@@ -359,12 +359,12 @@ const TABEAR_GUIDES: Guide[] = [
         "Finicky, solo macOS, MIT. Se configura escribiendo un archivo en vez de pulsando.",
         "Velja, solo macOS, gratuito pero de código cerrado.",
         "Choosy, solo macOS, de pago.",
-        "TaBear, Windows y macOS, GPL-3.0.",
+        "tabear, Windows y macOS, GPL-3.0.",
       ],
       toolTitle: "Si además usas Windows",
       tool: [
         "Casi todos los selectores existen para una sola plataforma, lo que obliga a aprender dos herramientas y mantener dos juegos de reglas.",
-        "TaBear es una sola aplicación para las dos, con las mismas reglas y la misma ventana.",
+        "tabear es una sola aplicación para las dos, con las mismas reglas y la misma ventana.",
         "Decide por el sitio, por el perfil del navegador o por la aplicación de la que viene el enlace, y desenvuelve los SafeLinks de Microsoft.",
         "Gratuito y de código abierto, sin cuenta y sin telemetría.",
       ],
@@ -375,7 +375,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "¿Qué selector de navegador funciona en Windows y en macOS?",
-          a: "Casi todos están hechos para una sola plataforma. Browserino, Finicky, Velja y Choosy son solo de macOS; BrowserPicker y Browser Tamer son de Windows. TaBear y Switchbar cubren las dos, y de esos solo TaBear es de código abierto.",
+          a: "Casi todos están hechos para una sola plataforma. Browserino, Finicky, Velja y Choosy son solo de macOS; BrowserPicker y Browser Tamer son de Windows. tabear y Switchbar cubren las dos, y de esos solo tabear es de código abierto.",
         },
       ],
     },
@@ -409,7 +409,7 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       toolTitle: "Unwrapping before any rule runs",
       tool: [
-        "TaBear sits between Outlook or Teams and your browsers, unwrapping Microsoft SafeLinks locally on your machine before matching any rule.",
+        "tabear sits between Outlook or Teams and your browsers, unwrapping Microsoft SafeLinks locally on your machine before matching any rule.",
         "Both the rule engine and the picker beside your cursor see the real destination address immediately.",
         "Your work Jira, GitHub and Figma links land in the exact Chrome, Edge or Firefox profile they belong to.",
         "Free and open source under GPL-3.0 for Windows and macOS, with no account and no telemetry.",
@@ -417,7 +417,7 @@ const TABEAR_GUIDES: Guide[] = [
       faq: [
         {
           q: "Does unwrapping SafeLinks send my URLs to a third-party server?",
-          a: "Not in TaBear. The real URL is already embedded inside the SafeLink query string, so TaBear extracts it locally on your machine with zero network requests.",
+          a: "Not in tabear. The real URL is already embedded inside the SafeLink query string, so tabear extracts it locally on your machine with zero network requests.",
         },
         {
           q: "Why do browser-picker rules fail on Outlook and Teams links?",
@@ -450,7 +450,7 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       toolTitle: "Desenvolver antes de evaluar ninguna regla",
       tool: [
-        "TaBear se sitúa entre Outlook o Teams y tus navegadores, desenvolviendo los SafeLinks de Microsoft localmente antes de evaluar cualquier regla.",
+        "tabear se sitúa entre Outlook o Teams y tus navegadores, desenvolviendo los SafeLinks de Microsoft localmente antes de evaluar cualquier regla.",
         "Tanto el motor de reglas como el selector junto al cursor ven la dirección real al instante.",
         "Tus enlaces de Jira, GitHub o Figma aterrizan en el perfil exacto de Chrome, Edge o Firefox que corresponde.",
         "Gratuito y de código abierto bajo GPL-3.0 para Windows y macOS, sin cuenta y sin telemetría.",
@@ -458,7 +458,7 @@ const TABEAR_GUIDES: Guide[] = [
       faq: [
         {
           q: "¿Desenvolver SafeLinks envía mis enlaces a algún servidor externo?",
-          a: "No en TaBear. La dirección real ya viene dentro de la cadena de consulta del SafeLink, así que TaBear la extrae en tu equipo sin hacer peticiones de red.",
+          a: "No en tabear. La dirección real ya viene dentro de la cadena de consulta del SafeLink, así que tabear la extrae en tu equipo sin hacer peticiones de red.",
         },
         {
           q: "¿Por qué fallan las reglas por sitio en enlaces de Outlook y Teams?",
@@ -469,5 +469,5 @@ const TABEAR_GUIDES: Guide[] = [
   },
 ];
 
-/// Named in the order the products are named everywhere else: Tisty, TaBear, CoPanda.
+/// Named in the order the products are named everywhere else: Tisty, tabear, CoPanda.
 export const GUIDES: Guide[] = [...TISTY_GUIDES, ...TABEAR_GUIDES, ...COPANDA_GUIDES];

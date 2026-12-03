@@ -593,7 +593,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "tabear",
-    name: "TaBear",
+    name: "tabear",
     subCategory: "Browser Picker & Link Router",
     formerName: "LinkUnbound",
     repo: "https://github.com/rgdevment/LinkUnbound",
@@ -603,15 +603,15 @@ export const PRODUCTS: Product[] = [
     signals: {
       alternativeto: "https://alternativeto.net/software/linkunbound/about/",
     },
-    winget: "rgdevment.TaBear",
+    winget: "rgdevment.LinkUnbound",
     cask: "tabear",
     shot: {
       src: "/tabear-social.png",
       srcEs: "/tabear-social-es.png",
       width: 1920,
       height: 1080,
-      en: "TaBear: the picker beside a link, listing the installed browsers with the profile each one opens",
-      es: "TaBear: el selector junto a un enlace, con los navegadores instalados y el perfil en que abre cada uno",
+      en: "tabear: the picker beside a link, listing the installed browsers with the profile each one opens",
+      es: "tabear: el selector junto a un enlace, con los navegadores instalados y el perfil en que abre cada uno",
     },
     accent: "#2F62D8",
     accentDark: "#5D85E1",
@@ -620,12 +620,12 @@ export const PRODUCTS: Product[] = [
     en: {
       category: "Browser picker for Windows and macOS",
       shortKind: "Browser picker & link router",
-      title: "TaBear: browser picker for Windows and macOS",
+      title: "tabear: browser picker for Windows and macOS",
       tagline: "Choose which browser opens every link.",
       formerly: "Formerly LinkUnbound. The same app and the same rules, with a name of its own.",
       mascot: {
         title: "A bear that looks after your links.",
-        body: "Steady and calm, TaBear stands between the link and the browser, so every link opens where you decide.",
+        body: "Steady and calm, tabear stands between the link and the browser, so every link opens where you decide.",
       },
       meta: "Free, open source browser picker for Windows and macOS (formerly LinkUnbound): pick the browser or profile for every link, with source-app rules.",
       problem:
@@ -633,7 +633,7 @@ export const PRODUCTS: Product[] = [
       start: {
         title: "How a link lands where you want",
         steps: [
-          { title: "Set TaBear as default", body: "Install on Windows or macOS. Every link clicked in Slack, Teams, Outlook or a PDF passes through it." },
+          { title: "Set tabear as default", body: "Install on Windows or macOS. Every link clicked in Slack, Teams, Outlook or a PDF passes through it." },
           { title: "Pick with keys 1 to 9", body: "A compact picker opens beside your cursor showing every installed browser and Chromium profile." },
           { title: "Turn repeats into rules", body: "Route by site, source app or profile, with Microsoft SafeLinks unwrapped before rules run." },
         ],
@@ -657,12 +657,12 @@ export const PRODUCTS: Product[] = [
       },
       faq: [
         {
-          q: "Is TaBear the same as LinkUnbound?",
-          a: "Yes. LinkUnbound is now called TaBear: the same app, the same rules and the same settings. Updating keeps everything where it was.",
+          q: "Is tabear the same as LinkUnbound?",
+          a: "Yes. LinkUnbound is now called tabear: the same app, the same rules and the same settings. Updating keeps everything where it was.",
         },
         {
           q: "Why do Teams and Outlook still open Edge?",
-          a: "Both carry a setting of their own that hands links to your default browser, and that is the first thing to change: in Teams under Settings, Files and links; in classic Outlook under File, Options, Advanced. After that their links reach TaBear like anybody else's. What is left is a channel of Microsoft's own that hands some links straight to Edge, which Windows 11 does not let another application stand in the middle of.",
+          a: "Both carry a setting of their own that hands links to your default browser, and that is the first thing to change: in Teams under Settings, Files and links; in classic Outlook under File, Options, Advanced. After that their links reach tabear like anybody else's. What is left is a channel of Microsoft's own that hands some links straight to Edge, which Windows 11 does not let another application stand in the middle of.",
         },
         {
           q: "Does it work with browser profiles?",
@@ -682,12 +682,12 @@ export const PRODUCTS: Product[] = [
     es: {
       category: "Selector de navegador para Windows y macOS",
       shortKind: "Selector de navegador",
-      title: "TaBear: selector de navegador para Windows y macOS",
+      title: "tabear: selector de navegador para Windows y macOS",
       tagline: "Elige con qué navegador se abre cada enlace.",
       formerly: "Antes se llamaba LinkUnbound. La misma aplicación y las mismas reglas, con un nombre propio.",
       mascot: {
         title: "Un oso que cuida tus enlaces.",
-        body: "Firme y tranquilo, TaBear se para entre el enlace y el navegador, para que cada enlace se abra donde tú decides.",
+        body: "Firme y tranquilo, tabear se para entre el enlace y el navegador, para que cada enlace se abra donde tú decides.",
       },
       meta: "Selector de navegador gratis y libre para Windows y macOS (antes LinkUnbound): elige el navegador o perfil para cada enlace, con reglas automáticas.",
       problem:
@@ -695,7 +695,7 @@ export const PRODUCTS: Product[] = [
       start: {
         title: "Cómo llega cada enlace donde corresponde",
         steps: [
-          { title: "Pon TaBear como predeterminado", body: "Instálalo en Windows o macOS. Todo enlace que pulses en Slack, Teams, Outlook o un PDF pasa por él." },
+          { title: "Pon tabear como predeterminado", body: "Instálalo en Windows o macOS. Todo enlace que pulses en Slack, Teams, Outlook o un PDF pasa por él." },
           { title: "Elige con las teclas 1 a 9", body: "Aparece un selector discreto junto al cursor con tus navegadores instalados y perfiles de Chromium." },
           { title: "Convierte lo repetido en reglas", body: "Enruta por sitio, app de origen o perfil, desenvolviendo SafeLinks de Microsoft antes de aplicar cada regla." },
         ],
@@ -719,12 +719,12 @@ export const PRODUCTS: Product[] = [
       },
       faq: [
         {
-          q: "¿TaBear es lo mismo que LinkUnbound?",
-          a: "Sí. LinkUnbound ahora se llama TaBear: la misma aplicación, las mismas reglas y los mismos ajustes. Al actualizar, todo sigue donde estaba.",
+          q: "¿tabear es lo mismo que LinkUnbound?",
+          a: "Sí. LinkUnbound ahora se llama tabear: la misma aplicación, las mismas reglas y los mismos ajustes. Al actualizar, todo sigue donde estaba.",
         },
         {
           q: "¿Por qué Teams y Outlook siguen abriendo Edge?",
-          a: "Los dos tienen un ajuste propio que entrega los enlaces a tu navegador predeterminado, y es lo primero que conviene cambiar: en Teams, en Configuración, Archivos y enlaces; en el Outlook clásico, en Archivo, Opciones, Avanzado. Con eso hecho, sus enlaces llegan a TaBear como los de cualquier otra aplicación. Lo que queda es un canal propio de Microsoft que entrega algunos enlaces directamente a Edge, y Windows 11 no deja que otra aplicación se ponga en medio.",
+          a: "Los dos tienen un ajuste propio que entrega los enlaces a tu navegador predeterminado, y es lo primero que conviene cambiar: en Teams, en Configuración, Archivos y enlaces; en el Outlook clásico, en Archivo, Opciones, Avanzado. Con eso hecho, sus enlaces llegan a tabear como los de cualquier otra aplicación. Lo que queda es un canal propio de Microsoft que entrega algunos enlaces directamente a Edge, y Windows 11 no deja que otra aplicación se ponga en medio.",
         },
         {
           q: "¿Funciona con los perfiles del navegador?",
