@@ -96,7 +96,7 @@ const schema = [
         <img src={product.icon} alt={iconAlt(product, locale)} width="18" height="18" class="h-[18px] w-[18px] rounded-[5px]" />
         {product.name}
       </a>
-      <h1 class="mt-6 text-4xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-5xl">{t.title}</h1>
+      <h1 class="mt-6 text-4xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-5xl sm:leading-none">{t.title}</h1>
       <p class="mt-6 text-xl leading-relaxed text-body">{t.lede}</p>
       <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line pb-8 text-sm text-muted">
         <span>{say.by} <a class="text-fg underline decoration-muted underline-offset-4 hover:decoration-fg" href={AUTHOR.github} rel="author noopener">{AUTHOR.name}</a></span>

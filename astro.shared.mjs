@@ -1,8 +1,8 @@
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rehypeHeadingIds } from '@astrojs/markdown-remark';
-import tailwind from '@astrojs/tailwind';
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
+import tailwindcss from '@tailwindcss/vite';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeKatex from 'rehype-katex';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
@@ -77,6 +77,21 @@ function rehypeFigures() {
     });
   };
   return walk;
+}
+
+// Astro 6 stopped trimming the hyphen a heading id ends in (a heading ending in «@» gave `…-con`, now `…-con-`); links into the wikis expect the old ids.
+function rehypeHeadingIdsTrimmed() {
+  return (tree, file) => {
+    const trim = (id) => (typeof id === 'string' && id.endsWith('-') ? id.slice(0, -1) : id);
+    const walk = (node) => {
+      if (/^h[1-6]$/.test(node.tagName ?? '') && node.properties) node.properties.id = trim(node.properties.id);
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+    file.data.astro?.headings?.forEach((heading) => {
+      heading.slug = trim(heading.slug);
+    });
+  };
 }
 
 // A screenshot with its size reserved does not push the text down when it arrives; the first may be what people see.
@@ -173,29 +188,36 @@ function vendored() {
 export function shared({ product = null } = {}) {
   return {
     trailingSlash: 'always',
-    integrations: [tailwind({ applyBaseStyles: false })],
+    // Astro 7 defaults to 'jsx', which drops the space between inline elements; the pages are written for the old collapsing.
+    compressHTML: true,
+    integrations: [],
+    vite: { plugins: [tailwindcss()] },
     image: { layout: 'constrained' },
     markdown: {
       syntaxHighlight: { type: 'shiki', excludeLangs: ['math', 'mermaid'] },
-      remarkPlugins: [[remarkMath, { singleDollarTextMath: false }]],
-      rehypePlugins: [
-        [rehypeSanitize, wikiSafe],
-        rehypeCallouts,
-        rehypeFigures,
-        rehypeKatex,
-        rehypeRelocate(product),
-        rehypeImages,
-        rehypeHeadingIds,
-        [
-          rehypeAutolinkHeadings,
-          {
-            behavior: 'append',
-            test: ['h2', 'h3', 'h4'],
-            properties: { className: ['heading-anchor'], ariaHidden: 'true', tabIndex: -1 },
-            content: { type: 'text', value: '#' },
-          },
+      // Astro 7 renders Markdown with Sätteri by default; these remark and rehype plugins need the unified pipeline.
+      processor: unified({
+        remarkPlugins: [[remarkMath, { singleDollarTextMath: false }]],
+        rehypePlugins: [
+          [rehypeSanitize, wikiSafe],
+          rehypeCallouts,
+          rehypeFigures,
+          rehypeKatex,
+          rehypeRelocate(product),
+          rehypeImages,
+          rehypeHeadingIds,
+          rehypeHeadingIdsTrimmed,
+          [
+            rehypeAutolinkHeadings,
+            {
+              behavior: 'append',
+              test: ['h2', 'h3', 'h4'],
+              properties: { className: ['heading-anchor'], ariaHidden: 'true', tabIndex: -1 },
+              content: { type: 'text', value: '#' },
+            },
+          ],
         ],
-      ],
+      }),
     },
   };
 }

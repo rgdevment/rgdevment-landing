@@ -1,5 +1,6 @@
 import { glob } from "astro/loaders";
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 
 const docs = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./.wikis/out" }),
@@ -13,14 +14,14 @@ const docs = defineCollection({
     section: z.string(),
     order: z.number(),
     updated: z.string(),
-    source: z.string().url(),
+    source: z.url(),
   }),
 });
 
 const policy = z.object({
   title: z.string(),
   product: z.string(),
-  source: z.string().url(),
+  source: z.url(),
 });
 
 const privacy = defineCollection({
