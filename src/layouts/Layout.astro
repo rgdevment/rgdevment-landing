@@ -44,6 +44,8 @@ const there: Locale = es ? "en" : "es";
 const at = (one: Locale) => paths?.[one] ?? path;
 const url = textIn ? canonical(textIn, at(textIn)) : canonical(locale, at(locale));
 const paired = !noindex && !textIn;
+// Cloudflare Web Analytics token (public) for tabear.app; the other sites get the beacon from Pages.
+const BEACON = { tabear: JSON.stringify({ token: "b97cf09f9793441e980b2fb7baa1124d" }) };
 const owner = PRODUCTS.find((one) => one.slug === HOME_PRODUCT);
 const told = owner ? await hasNews(owner.slug) : false;
 const brand = owner?.name ?? "rgdevment";
@@ -306,5 +308,6 @@ const say = es
       </div>
     </footer>
     <p class="sr-only" role="status" data-announce></p>
+    {owner?.slug === "tabear" && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={BEACON.tabear}></script>}
   </body>
 </html>

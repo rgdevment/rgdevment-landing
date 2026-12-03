@@ -14,6 +14,7 @@ jobs:
     name: Check CLA signature
     permissions:
       actions: write
+      contents: read
       pull-requests: write
     uses: rgdevment/cla-signatures/.github/workflows/cla.yml@2ad85e0103728b4c3137824761e2df67b997e182 # v1.1.0
     with:
