@@ -140,7 +140,7 @@ const say = es
     {paired && <link rel="alternate" hreflang="x-default" href={canonical("en", at("en"))} />}
 
     <meta property="og:type" content={published || modified ? "article" : "website"} />
-    <meta property="og:site_name" content={brand} />
+    <meta property="og:site_name" content={owner?.slug === "tabear" ? cap(brand) : brand} />
     {!noindex && <meta property="og:url" content={url} />}
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />

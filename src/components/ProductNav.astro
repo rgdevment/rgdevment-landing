@@ -4,7 +4,7 @@ import { COMPARE_PATH, compares } from "../content/compare";
 import { docPath } from "../content/docs";
 import { NEWS_PATH, hasNews } from "../content/news";
 import type { Product } from "../content/products";
-import { iconAlt } from "../content/products";
+import { cap, iconAlt } from "../content/products";
 import { href, type Locale } from "../site";
 import ThemeSwitch from "./ThemeSwitch.astro";
 
@@ -38,7 +38,7 @@ const items: Item[] = [
   <nav aria-label={es ? "Principal" : "Main"} class="shell flex h-16 items-center gap-6">
     <a class="flex shrink-0 items-center gap-3" href={href(locale)} aria-label={es ? `${product.name}, inicio` : `${product.name}, home`}>
       <img src={product.icon} alt={iconAlt(product, locale)} width="28" height="28" class="h-7 w-7 rounded-lg" />
-      <span class="text-lg font-semibold text-fg">{product.name}</span>
+      <span class="text-lg font-semibold text-fg">{product.slug === "tabear" ? cap(product.name) : product.name}</span>
     </a>
 
     <ul class="ml-auto hidden items-center gap-1 text-[15px] lg:flex">
