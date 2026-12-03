@@ -5,7 +5,7 @@ import DocNav from "./DocNav.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { bySection, type Doc, docPath, docsOf } from "../content/docs";
-import { PRODUCTS, cardOf, inkOf, iconAlt } from "../content/products";
+import { PRODUCTS, cap, cardOf, inkOf, iconAlt } from "../content/products";
 import { AUTHOR, DOMAIN, HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
 
 interface Props {
@@ -30,7 +30,7 @@ const sections = bySection(siblings);
 const say = {
   docs: es ? "Ayuda" : "Docs",
   overview: es ? "Inicio" : "Overview",
-  title: es ? `Ayuda de ${product.name}` : `${product.name} documentation`,
+  title: es ? `Ayuda de ${product.name}` : `${cap(product.name)} documentation`,
   toc: es ? "En esta página" : "On this page",
   edit: es ? "Editar en GitHub" : "Edit on GitHub",
   prev: es ? "Anterior" : "Previous",
@@ -48,10 +48,10 @@ const path = docPath(locale, product.slug, data.page);
 const other: Locale = es ? "en" : "es";
 const paths = { [locale]: path, [other]: docPath(other, product.slug, data.twin ?? "") };
 const heading = data.page ? data.title : say.title;
-const baseTitle = data.page ? `${data.title} · ${es ? `Ayuda de ${product.name}` : `${product.name} docs`}` : es ? `Ayuda de ${product.name}: guías y referencia` : `${product.name} documentation: guides and reference`;
+const baseTitle = data.page ? `${data.title} · ${es ? `Ayuda de ${product.name}` : `${product.name} docs`}` : es ? `Ayuda de ${product.name}: guías y referencia` : `${cap(product.name)} documentation: guides and reference`;
 const title = baseTitle.length < 28 ? `${data.title} · ${es ? `Documentación de ${product.name}` : `${product.name} documentation`}` : baseTitle;
 const trail: [string, string][] = [
-  [product.name, product.slug],
+  [cap(product.name), product.slug],
   [say.docs, index],
   ...(data.page ? [[data.title, path] as [string, string]] : []),
 ];

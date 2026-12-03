@@ -17,7 +17,7 @@ import { COMPARE_PATH, comparisonOf } from "../content/compare";
 import { bySection, docPath, docsOf } from "../content/docs";
 import { privacyPath } from "../content/privacy";
 import { GUIDES, written } from "../content/guides";
-import { PRODUCTS, type Product, brewSteps, cardOf, inkOf, releasesUrl, shotSrc, storeUrl, words, iconAlt } from "../content/products";
+import { PRODUCTS, type Product, brewSteps, cap, cardOf, inkOf, releasesUrl, shotSrc, storeUrl, words, iconAlt } from "../content/products";
 import { installers, latestRelease, megabytes, releaseDate, stars } from "../content/releases";
 import { variantsOf } from "../screens";
 import { DOMAIN, HOME_PRODUCT, PERSON_ID, appId, canonical, crumbs, href, type Locale } from "../site";
@@ -118,7 +118,7 @@ const schema = [
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": appId(product.slug),
-    name: product.name,
+    name: cap(product.name),
     ...(product.formerName ? { alternateName: product.formerName } : {}),
     description: t.meta,
     ...(t.keywords ? { keywords: t.keywords.join(", ") } : {}),
@@ -158,12 +158,12 @@ const schema = [
       acceptedAnswer: { "@type": "Answer", text: one.a },
     })),
   },
-  ...(HOME_PRODUCT ? [] : [crumbs(locale, [[product.name, path]])]),
+  ...(HOME_PRODUCT ? [] : [crumbs(locale, [[cap(product.name), path]])]),
 ];
 ---
 
 <Layout
-  title={t.title ?? `${product.name} - ${t.tagline}`}
+  title={t.title ?? `${cap(product.name)} - ${t.tagline}`}
   description={t.meta}
   image={social}
   locale={locale}
@@ -180,7 +180,7 @@ const schema = [
     <div class="dotgrid absolute inset-0 -z-10" aria-hidden="true"></div>
 
     <div class="shell pt-6 sm:pt-14">
-      <Crumbs locale={locale} trail={[[product.name, path]]} />
+      <Crumbs locale={locale} trail={[[cap(product.name), path]]} />
 
       <header class="mx-auto mt-8 max-w-5xl text-center sm:mt-12">
         {
@@ -197,7 +197,7 @@ const schema = [
           )
         }
         <h1 class="mt-7 text-5xl font-semibold tracking-[-0.03em] sm:text-6xl">
-          {product.name}<span class="sr-only">: </span>
+          {cap(product.name)}<span class="sr-only">: </span>
           <span class="mt-3 block text-base font-medium tracking-normal text-muted sm:text-lg">{t.category}</span>
         </h1>
         <p class="mt-4 text-xl text-fg sm:text-2xl">{t.tagline}</p>

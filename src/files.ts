@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { DOMAIN, HOME_PRODUCT, LOCALES, type Locale } from "./site";
-import { PRODUCTS, type Product, shotSrc } from "./content/products";
+import { PRODUCTS, type Product, cap, shotSrc } from "./content/products";
 
 export function robots(): Response {
   return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${DOMAIN}/sitemap.xml\n`, {
@@ -22,7 +22,7 @@ function app() {
   const product = PRODUCTS.find((one) => one.slug === HOME_PRODUCT);
   if (!product) return STUDIO;
   return {
-    name: product.name,
+    name: cap(product.name),
     description: product.en.meta,
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

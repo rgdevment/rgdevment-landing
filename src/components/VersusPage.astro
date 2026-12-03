@@ -6,7 +6,7 @@ import Verdict from "./Verdict.astro";
 import Layout from "../layouts/Layout.astro";
 import { COMPARE_PATH, comparisonOf } from "../content/compare";
 import { GUIDES, written } from "../content/guides";
-import { PRODUCTS, inkOf } from "../content/products";
+import { PRODUCTS, cap, inkOf } from "../content/products";
 import { versusEntry, versusPath, versusRows } from "../content/versus";
 import { HOME_PRODUCT, appRef, canonical, crumbs, href, type Locale } from "../site";
 
@@ -28,7 +28,7 @@ const paths: Record<Locale, string> = {
   es: versusPath("es", entry.slug),
 };
 const trail: [string, string][] = [
-  [product.name, ""],
+  [cap(product.name), ""],
   [compared[locale].short, COMPARE_PATH[locale]],
   [t.short, path],
 ];

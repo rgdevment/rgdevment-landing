@@ -7,7 +7,7 @@ import GetIt from "./GetIt.astro";
 import Layout from "../layouts/Layout.astro";
 import { versioned } from "../versioned";
 import { NEWS_PATH, homeProduct, newsWords, storiesOf, storyPath } from "../content/news";
-import { cardOf } from "../content/products";
+import { cap, cardOf } from "../content/products";
 import { DOMAIN, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, longDate, type Locale } from "../site";
 
 interface Props {
@@ -27,7 +27,7 @@ const { title, description, cover, video, shows } = article.data;
 const { Content, headings } = await render(article);
 const toc = headings.filter((one) => one.depth === 2);
 const paths = { en: storyPath("en", story.page.en), es: storyPath("es", story.page.es) };
-const trail: [string, string][] = [[product.name, ""], [t.short, NEWS_PATH[locale]], [title, paths[locale]]];
+const trail: [string, string][] = [[cap(product.name), ""], [t.short, NEWS_PATH[locale]], [title, paths[locale]]];
 const shared = cover && (await getImage({ src: cover, width: 1200, height: 630, fit: "cover", position: "top", format: "jpg" }));
 const image = shared ? { src: shared.src, width: 1200, height: 630 } : undefined;
 const poster = video && versioned(`${video}-poster.webp`);

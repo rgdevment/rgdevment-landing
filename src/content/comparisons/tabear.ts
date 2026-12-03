@@ -1,7 +1,7 @@
 import { type Comparison, type Words, no, part, yes } from "./marks";
 
 const RIVALS = [
-  { name: "tabear", url: "https://github.com/rgdevment/LinkUnbound" },
+  { name: "Tabear", url: "https://github.com/rgdevment/LinkUnbound" },
   { name: "Switchbar", url: "https://webcatalog.io/en/switchbar" },
   { name: "Browser Tamer", url: "https://github.com/aloneguid/bt" },
   { name: "BrowserPicker", url: "https://github.com/mortenn/BrowserPicker" },
@@ -83,9 +83,9 @@ const SOURCES: [string, string[]][] = [
 ];
 
 const EN: Words = {
-  title: "tabear vs Browserosaurus, OpenWith, Finicky & Velja",
-  heading: "How tabear differs from Browserosaurus, OpenWith, Switchbar, Browser Tamer, BrowserPicker, Finicky, Velja and Choosy",
-  short: "How tabear differs",
+  title: "Tabear vs Browserosaurus, OpenWith, Finicky & Velja",
+  heading: "How Tabear differs from Browserosaurus, OpenWith, Switchbar, Browser Tamer, BrowserPicker, Finicky, Velja and Choosy",
+  short: "How Tabear differs",
   meta: "Free, open source browser picker for Windows and macOS, compared with Browserosaurus, OpenWith, Finicky, Velja, Choosy, Switchbar, Browser Tamer and BrowserPicker.",
   lede: "One app for Windows and macOS that asks which browser and profile should open each link, or remembers it for you. A rule matches the site, the profile or the app the link came from, and you set it from the settings, with no file to write. Free, open source, with no account and no telemetry. Here is what it does that other browser pickers do not, and where they are stronger.",
   only: "Yes in {own} of these {total}; the closest of the others, in {best}",
@@ -236,7 +236,7 @@ const EN: Words = {
           { name: "Finicky", text: "Rules and address rewrites written in JavaScript or TypeScript, as far as you want to take them, down to the title of the window the link came from." },
           { name: "Velja", text: "Removes more than 200 tracking parameters, transforms addresses in JavaScript, has Shortcuts actions, and opens Zoom, Teams, Meet and Figma links straight in their apps." },
           { name: "Choosy", text: "Rules that also match modifier keys, how many browsers are running, the kind of link, AirDrop and Handoff, plus browser extensions and an address API." },
-          { name: "tabear", text: "No Linux build, no scripting beyond what the settings offer, Firefox profiles added by hand, and rules copied by hand to another computer." },
+          { name: "Tabear", text: "No Linux build, no scripting beyond what the settings offer, Firefox profiles added by hand, and rules copied by hand to another computer." },
         ],
       },
     ],
@@ -246,7 +246,7 @@ const EN: Words = {
 };
 
 const ES: Words = {
-  title: "tabear vs Browserosaurus, OpenWith, Finicky y Velja",
+  title: "Tabear vs Browserosaurus, OpenWith, Finicky y Velja",
   heading: "En qué se diferencia tabear de Browserosaurus, OpenWith, Switchbar, Browser Tamer, BrowserPicker, Finicky, Velja y Choosy",
   short: "En qué se diferencia tabear",
   meta: "Selector de navegador gratis y libre para Windows y macOS, comparado con Browserosaurus, OpenWith, Finicky, Velja, Choosy, Switchbar, Browser Tamer y BrowserPicker.",
@@ -399,7 +399,7 @@ const ES: Words = {
           { name: "Finicky", text: "Reglas y reescrituras de direcciones escritas en JavaScript o TypeScript, tan lejos como quieras llevarlas, hasta el título de la ventana de la que vino el enlace." },
           { name: "Velja", text: "Quita más de 200 parámetros de rastreo, transforma direcciones con JavaScript, tiene acciones para Atajos y abre los enlaces de Zoom, Teams, Meet y Figma directo en sus apps." },
           { name: "Choosy", text: "Reglas que también miran las teclas modificadoras, cuántos navegadores están abiertos, el tipo de enlace, AirDrop y Handoff, además de extensiones para el navegador y una API de direcciones." },
-          { name: "tabear", text: "No tiene versión para Linux ni scripts más allá de lo que ofrece la configuración, los perfiles de Firefox se agregan a mano y las reglas se copian a mano a otro computador." },
+          { name: "Tabear", text: "No tiene versión para Linux ni scripts más allá de lo que ofrece la configuración, los perfiles de Firefox se agregan a mano y las reglas se copian a mano a otro computador." },
         ],
       },
     ],

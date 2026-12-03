@@ -6,7 +6,7 @@ import Icon from "../components/Icon.astro";
 import Logo from "../components/Logo.astro";
 import Nav from "../components/Nav.astro";
 import ProductNav from "../components/ProductNav.astro";
-import { PRODUCTS, cardOf, iconAlt, words } from "../content/products";
+import { PRODUCTS, cap, cardOf, iconAlt, words } from "../content/products";
 import { CHANGELOG_PATH, FEED, hasChangelog } from "../content/changelog";
 import { COMPARE_PATH, comparisonOf } from "../content/compare";
 import { NEWS_FEED, NEWS_PATH, hasNews } from "../content/news";
@@ -47,7 +47,7 @@ const paired = !noindex && !textIn;
 const owner = PRODUCTS.find((one) => one.slug === HOME_PRODUCT);
 const told = owner ? await hasNews(owner.slug) : false;
 const brand = owner?.name ?? "rgdevment";
-const full = title.includes(brand) || title.length > 44 ? title : `${title} · ${brand}`;
+const full = title.toLowerCase().includes(brand.toLowerCase()) || title.length > 44 ? title : `${title} · ${brand}`;
 const ownCard = owner && cardOf(owner, locale);
 // An app's own site points at its policies from the foot, where people look for them.
 const terms = owner && (await getCollection("terms")).find((one) => one.id === owner.slug);
@@ -65,7 +65,7 @@ const site = [
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": WEBSITE_ID,
-    name: brand,
+    name: cap(brand),
     url: `${DOMAIN}/`,
     inLanguage: ["en", "es"],
     publisher: { "@id": PERSON_ID },
@@ -192,7 +192,7 @@ const say = es
     }
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    {told && <link rel="alternate" type="application/rss+xml" title={es ? `Noticias de ${brand}` : `${brand} news`} href={`/${NEWS_FEED[locale]}`} />}
+    {told && <link rel="alternate" type="application/rss+xml" title={es ? `Noticias de ${brand}` : `${cap(brand)} news`} href={`/${NEWS_FEED[locale]}`} />}
     {(!owner || hasChangelog(owner.slug)) && <link rel="alternate" type="application/rss+xml" title={es ? `Novedades de ${brand}` : `What's new in ${brand}`} href={`/${FEED}`} />}
     <meta name="generator" content={Astro.generator} />
 

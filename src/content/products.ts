@@ -620,7 +620,7 @@ export const PRODUCTS: Product[] = [
     en: {
       category: "Browser picker for Windows and macOS",
       shortKind: "Browser picker & link router",
-      title: "tabear: browser picker for Windows and macOS",
+      title: "Tabear: browser picker for Windows and macOS",
       tagline: "Choose which browser opens every link.",
       formerly: "Formerly LinkUnbound. The same app and the same rules, with a name of its own.",
       mascot: {
@@ -682,7 +682,7 @@ export const PRODUCTS: Product[] = [
     es: {
       category: "Selector de navegador para Windows y macOS",
       shortKind: "Selector de navegador",
-      title: "tabear: selector de navegador para Windows y macOS",
+      title: "Tabear: selector de navegador para Windows y macOS",
       tagline: "Elige con qué navegador se abre cada enlace.",
       formerly: "Antes se llamaba LinkUnbound. La misma aplicación y las mismas reglas, con un nombre propio.",
       mascot: {
@@ -719,7 +719,7 @@ export const PRODUCTS: Product[] = [
       },
       faq: [
         {
-          q: "¿tabear es lo mismo que LinkUnbound?",
+          q: "¿Tabear es lo mismo que LinkUnbound?",
           a: "Sí. LinkUnbound ahora se llama tabear: la misma aplicación, las mismas reglas y los mismos ajustes. Al actualizar, todo sigue donde estaba.",
         },
         {
@@ -885,6 +885,11 @@ export const PRODUCTS: Product[] = [
     },
   },
 ];
+
+/// Product names are lower-case in running text; at the start of a title or heading they take a capital.
+export function cap(name: string): string {
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
 
 export function iconAlt(product: Product, locale: Locale): string {
   return locale === "es" ? `Ícono de ${product.name}` : `${product.name} icon`;

@@ -6,7 +6,7 @@ import Verdict from "./Verdict.astro";
 import Layout from "../layouts/Layout.astro";
 import { COMPARE_PATH, comparisonOf, tally } from "../content/compare";
 import { GUIDES, written } from "../content/guides";
-import { PRODUCTS, inkOf } from "../content/products";
+import { PRODUCTS, cap, inkOf } from "../content/products";
 import { versusOf, versusPath } from "../content/versus";
 import { HOME_PRODUCT, appRef, canonical, crumbs, href, type Locale } from "../site";
 
@@ -20,7 +20,7 @@ const compared = comparisonOf(HOME_PRODUCT)!;
 const t = compared[locale];
 const path = COMPARE_PATH[locale];
 const product = PRODUCTS.find((one) => one.slug === HOME_PRODUCT)!;
-const trail: [string, string][] = [[product.name, ""], [t.short, path]];
+const trail: [string, string][] = [[cap(product.name), ""], [t.short, path]];
 const ink = inkOf(product);
 const only = tally(t);
 const tint = "bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]";

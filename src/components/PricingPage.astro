@@ -3,7 +3,7 @@ import Crumbs from "./Crumbs.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { privacyPath } from "../content/privacy";
-import { PRODUCTS, type Product, words, iconAlt } from "../content/products";
+import { PRODUCTS, type Product, cap, words, iconAlt } from "../content/products";
 import { crumbs, href, type Locale } from "../site";
 
 interface Props {
@@ -23,14 +23,14 @@ const data = home && words(home, locale).data;
 const named = home
   ? es
     ? {
-        seo: `¿${home.name} es gratis? Sí, sin versión de pago`,
+        seo: `¿${cap(home.name)} es gratis? Sí, sin versión de pago`,
         description: `${home.name} es gratis por completo: sin versión de pago, sin prueba limitada, sin funciones bloqueadas y sin cuenta. Qué significa y por qué.`,
-        hero: `${home.name} es gratis, sin letra pequeña.`,
+        hero: `${cap(home.name)} es gratis, sin letra pequeña.`,
       }
     : {
         seo: `Is ${home.name} free? Yes, with no paid tier`,
         description: `${home.name} is free in full: no paid tier, no trial, no feature behind a wall and no account. What that means exactly, and why there is no catch.`,
-        hero: `${home.name} is free, with no small print.`,
+        hero: `${cap(home.name)} is free, with no small print.`,
       }
   : null;
 
@@ -148,7 +148,7 @@ const say = es
       home: "Home",
     };
 
-const trail: [string, string][] = home ? [[home.name, ""], [say.title, paths[locale]]] : [[say.title, paths[locale]]];
+const trail: [string, string][] = home ? [[cap(home.name), ""], [say.title, paths[locale]]] : [[say.title, paths[locale]]];
 const schema = [
   {
     "@context": "https://schema.org",
@@ -200,7 +200,7 @@ const schema = [
             />
             <div class="relative flex items-center gap-3">
               <img src={product.icon} alt={iconAlt(product, locale)} width="44" height="44" class="h-11 w-11 rounded-xl" loading="lazy" />
-              <h2 class="text-2xl font-semibold">{product.name}</h2>
+              <h2 class="text-2xl font-semibold">{cap(product.name)}</h2>
             </div>
             <p class="relative mt-3 text-[15px] leading-snug text-muted">{words(product, locale).tagline}</p>
 

@@ -4,7 +4,7 @@ import { render } from "astro:content";
 import Crumbs from "./Crumbs.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
-import { PRODUCTS } from "../content/products";
+import { PRODUCTS, cap } from "../content/products";
 import { privacyPath } from "../content/privacy";
 import { termsPath } from "../content/terms";
 import { crumbs, type Locale } from "../site";
@@ -23,8 +23,8 @@ const { Content } = await render(policy);
 const say =
   kind === "terms"
     ? {
-        title: es ? `Términos de uso de ${product.name}` : `${product.name} terms of use`,
-        seo: es ? `Términos de uso de ${product.name} — licencia y condiciones` : `${product.name} terms of use and open source licence`,
+        title: es ? `Términos de uso de ${product.name}` : `${cap(product.name)} terms of use`,
+        seo: es ? `Términos de uso de ${product.name} — licencia y condiciones` : `${cap(product.name)} terms of use and open source licence`,
         crumb: es ? "Términos" : "Terms",
         lede: es
           ? `Las condiciones para usar ${product.name}, sacadas tal cual de su repositorio en GitHub. Se publican en inglés, que es la versión que rige.`
@@ -32,8 +32,8 @@ const say =
         source: es ? "Ver en GitHub" : "View on GitHub",
       }
     : {
-        title: es ? `Política de privacidad de ${product.name}` : `${product.name} privacy policy`,
-        seo: es ? `Política de privacidad de ${product.name} — local y sin telemetría` : `${product.name} privacy policy: local-first, no telemetry`,
+        title: es ? `Política de privacidad de ${product.name}` : `${cap(product.name)} privacy policy`,
+        seo: es ? `Política de privacidad de ${product.name} — local y sin telemetría` : `${cap(product.name)} privacy policy: local-first, no telemetry`,
         crumb: es ? "Privacidad" : "Privacy",
         lede: es
           ? `Qué hace ${product.name} con tus datos, sacado tal cual del repositorio. Se publica en inglés, que es la versión que rige.`
@@ -45,7 +45,7 @@ const pathOf = kind === "terms" ? termsPath : privacyPath;
 const path = pathOf(locale, product.slug);
 const paths = { en: pathOf("en", product.slug), es: pathOf("es", product.slug) };
 const trail: [string, string][] = [
-  [product.name, product.slug],
+  [cap(product.name), product.slug],
   [say.crumb, path],
 ];
 ---
