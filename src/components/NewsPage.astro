@@ -1,11 +1,13 @@
 ---
+import { Image } from "astro:assets";
 import Crumbs from "./Crumbs.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { CHANGELOG_PATH } from "../content/changelog";
-import { NEWS_FEED, NEWS_PATH, homeProduct, newsWords, storiesOf, storyPath } from "../content/news";
+import { NEWS_FEED, NEWS_PATH, homeProduct, newsWords, readingStats, readingTimeLabel, storiesOf, storyPath } from "../content/news";
 import { cap } from "../content/products";
-import { crumbs, href, longDate, type Locale } from "../site";
+import { PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, longDate, type Locale } from "../site";
+import { versioned } from "../versioned";
 
 interface Props {
   locale: Locale;
@@ -16,9 +18,27 @@ const product = homeProduct()!;
 const t = newsWords(product, locale);
 const trail: [string, string][] = [[cap(product.name), ""], [t.short, NEWS_PATH[locale]]];
 const stories = await storiesOf(product);
+const blog = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: t.title,
+  description: t.meta,
+  url: canonical(locale, NEWS_PATH[locale]),
+  inLanguage: locale,
+  isPartOf: { "@id": WEBSITE_ID },
+  publisher: { "@id": PERSON_ID },
+  about: appRef(product),
+  blogPost: stories.map((one) => ({
+    "@type": "BlogPosting",
+    headline: one.article[locale].data.title,
+    description: one.article[locale].data.description,
+    datePublished: one.date,
+    url: canonical(locale, storyPath(locale, one.page[locale])),
+  })),
+};
 ---
 
-<Layout title={t.seo} description={t.meta} locale={locale} paths={NEWS_PATH} schema={crumbs(locale, trail)}>
+<Layout title={t.seo} description={t.meta} locale={locale} paths={NEWS_PATH} schema={[crumbs(locale, trail), blog]}>
   <section class="shell pt-10 sm:pt-14" style={`--accent: ${product.accent}`}>
     <Crumbs locale={locale} trail={trail} />
     <header class="mt-10">
@@ -33,19 +53,56 @@ const stories = await storiesOf(product);
       </p>
     </header>
 
-    <ol class="mt-12 max-w-3xl divide-y divide-line">
+    <ol class="mt-12 max-w-4xl divide-y divide-line">
       {
-        stories.map((one) => (
-          <li class="py-10 first:pt-0">
-            <p class="text-sm text-muted">
-              <time datetime={one.date}>{longDate(one.date, locale)}</time>
-            </p>
-            <h2 class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-fg">
-              <a class="hover:underline" href={href(locale, storyPath(locale, one.page[locale]))}>{one.article[locale].data.title}</a>
-            </h2>
-            <p class="mt-4 text-body">{one.article[locale].data.description}</p>
-          </li>
-        ))
+        stories.map((one) => {
+          const item = one.article[locale];
+          const { title, description, cover, video } = item.data;
+          const readTime = readingTimeLabel(readingStats(item.body).minutes, locale);
+          const link = href(locale, storyPath(locale, one.page[locale]));
+          const poster = video && versioned(`${video}-poster.webp`);
+          return (
+            <li class="py-10 first:pt-0">
+              <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-center">
+                <div>
+                  <p class="text-sm text-muted">
+                    <time datetime={one.date}>{longDate(one.date, locale)}</time>
+                    <span aria-hidden="true"> · </span>
+                    <span>{readTime}</span>
+                  </p>
+                  <h2 class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-fg">
+                    <a class="hover:underline" href={link}>{title}</a>
+                  </h2>
+                  <p class="mt-4 text-body">{description}</p>
+                </div>
+                {cover ? (
+                  <a href={link} tabindex="-1" aria-hidden="true" class="block overflow-hidden rounded-2xl border border-line">
+                    <Image
+                      src={cover}
+                      alt=""
+                      widths={[320, 480]}
+                      sizes="13rem"
+                      loading="lazy"
+                      class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+                    />
+                  </a>
+                ) : (
+                  poster && (
+                    <a href={link} tabindex="-1" aria-hidden="true" class="block overflow-hidden rounded-2xl border border-line">
+                      <img
+                        src={poster}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+                      />
+                    </a>
+                  )
+                )}
+              </div>
+            </li>
+          );
+        })
       }
     </ol>
 

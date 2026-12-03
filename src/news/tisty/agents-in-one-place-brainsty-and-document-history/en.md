@@ -59,7 +59,7 @@ Brainsty brings them together with an amber curve, apart from every line someone
 
 ### Your agent walks the same network
 
-The network you see is the one your agent reads over the Tisty MCP server, and what it writes is joined in it just like what you write.
+The network you see is the one your agent reads over the [Tisty MCP server](/docs/agents-and-mcp/), and what it writes is joined in it just like what you write.
 
 Mario asks an agent how the site certificate was renewed last year. The agent finds it with a single search, the Archive included, and sees how it connects without opening anything. From a document it reads the card first, with its sections and who cites it, and then only the part it needs. What Tisty thinks is alike reaches it apart, so it never takes it for a link someone wrote.
 
@@ -74,7 +74,7 @@ Lucas asks an agent to tidy «Saturday walks», and the document comes back with
 
 It works the same without an agent: a paragraph Lucas deleted by hand last week is still in an earlier version.
 
-Tisty keeps a version when someone writes after a quiet half hour, or when the one writing changes. The versions stay on that computer, 30 days unless Lucas chooses fewer, and **Empty the history** takes away a text deleted on purpose.
+Tisty keeps a version when someone writes after a quiet half hour, or when the one writing changes (see [Documents](/docs/documents/)). The versions stay on that computer, 30 days unless Lucas chooses fewer, and **Empty the history** takes away a text deleted on purpose.
 
 ## Also in this version
 
@@ -87,6 +87,6 @@ Tisty keeps a version when someone writes after a quiet half hour, or when the o
 
 ## Try it
 
-Tisty is free and will stay free, under the AGPL-3.0 licence, for Windows and macOS, and it updates itself. If you already use it, it tells you what is new when it opens. If you are new, the welcome guide has a page that lets you try Brainsty on the guide itself.
+Tisty is free and will stay free, under the AGPL-3.0 licence, for Windows and macOS — [install it here](/#install). If you already use it, it tells you what is new when it opens. If you are new, the welcome guide has a page that lets you try Brainsty on the guide itself.
 
-Thank you to everyone who uses it every day and tells me what is missing. Brainsty is what I promised last time, and it is here.
+Thank you to everyone who uses it every day and tells me what is missing. Brainsty is what I promised [last time](/news/shared-working-memory-for-you-and-your-agent/), and it is here.

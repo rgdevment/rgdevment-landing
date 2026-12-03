@@ -60,7 +60,7 @@ Brainsty las junta con una curva ámbar, aparte de toda línea que alguien escri
 
 ### Tu agente recorre la misma red
 
-La red que tú ves es la que lee tu agente por el servidor MCP de Tisty, y lo que él escribe queda unido en ella igual que lo tuyo.
+La red que tú ves es la que lee tu agente por el [servidor MCP de Tisty](/es/ayuda/agentes-y-mcp/), y lo que él escribe queda unido en ella igual que lo tuyo.
 
 Mario le pregunta a su agente cómo renovó el certificado del sitio el año pasado. El agente lo encuentra con una sola búsqueda, el Archivo incluido, y ve cómo se conecta sin abrir nada. De un documento lee primero su ficha, con sus secciones y quién lo cita, y después solo la parte que necesita. Lo que Tisty cree que se parece le llega aparte, así que nunca lo confunde con un enlace que alguien escribió.
 
@@ -75,7 +75,7 @@ Lucas le pide a su agente que ordene «Paseos del sábado», y el documento qued
 
 Sirve igual sin agente: si fue Lucas quien borró un párrafo la semana pasada, ese párrafo sigue en una versión de antes.
 
-Tisty guarda una versión cuando alguien escribe después de media hora sin cambios, o cuando cambia quien escribe. Las versiones quedan en ese equipo, 30 días salvo que elija menos, y **Vaciar el historial** se lleva un texto que borró a propósito.
+Tisty guarda una versión cuando alguien escribe después de media hora sin cambios, o cuando cambia quien escribe (ver [Documentos](/es/ayuda/documentos/)). Las versiones quedan en ese equipo, 30 días salvo que elija menos, y **Vaciar el historial** se lleva un texto que borró a propósito.
 
 ## También en esta versión
 
@@ -88,6 +88,6 @@ Tisty guarda una versión cuando alguien escribe después de media hora sin camb
 
 ## Pruébalo
 
-Tisty es gratis y lo seguirá siendo, bajo la licencia AGPL-3.0, para Windows y macOS, y se actualiza solo. Si ya lo usas, al abrirlo te cuenta lo nuevo. Si llegas recién, la guía de bienvenida tiene una página que te deja probar Brainsty sobre la propia guía.
+Tisty es gratis y lo seguirá siendo, bajo la licencia AGPL-3.0, para Windows y macOS — [instálalo aquí](/es/#install). Si ya lo usas, al abrirlo te cuenta lo nuevo. Si llegas recién, la guía de bienvenida tiene una página que te deja probar Brainsty sobre la propia guía.
 
-Gracias a quienes lo usan cada día y me cuentan lo que falta. Brainsty es lo que prometí la vez anterior, y ya está aquí.
+Gracias a quienes lo usan cada día y me cuentan lo que falta. Brainsty es lo que prometí [la vez anterior](/es/noticias/tisty-memoria-de-trabajo-compartida-con-tu-agente/), y ya está aquí.
