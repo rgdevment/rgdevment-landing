@@ -11,6 +11,7 @@ import More from "./More.astro";
 import Screens from "./Screens.astro";
 import Shot from "./Shot.astro";
 import WritingMark from "./WritingMark.astro";
+import BranchingMark from "./BranchingMark.astro";
 import Layout from "../layouts/Layout.astro";
 import { changelogUrl, hasChangelog } from "../content/changelog";
 import { COMPARE_PATH, comparisonOf } from "../content/compare";
@@ -186,6 +187,8 @@ const schema = [
         {
           product.writes ? (
             <WritingMark class="mx-auto h-20 w-20 sm:h-32 sm:w-32" />
+          ) : product.branches ? (
+            <BranchingMark class="mx-auto h-20 w-20 rounded-[1.4rem] shadow-[0_18px_40px_-16px_rgb(0_0_0/0.5)] sm:h-24 sm:w-24" />
           ) : (
             <img
               src={product.icon}

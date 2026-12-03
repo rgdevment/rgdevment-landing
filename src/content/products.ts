@@ -182,6 +182,7 @@ export type Product = {
   accentDark: string;
   icon: string;
   writes?: boolean;
+  branches?: boolean;
   mascot?: string;
   en: Words;
   es: Words;
@@ -616,6 +617,7 @@ export const PRODUCTS: Product[] = [
     accent: "#2F62D8",
     accentDark: "#5D85E1",
     icon: "/icons/tabear.png",
+    branches: true,
     mascot: "/tabear-head.svg",
     en: {
       category: "Browser picker for Windows and macOS",
