@@ -1,0 +1,209 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: klass } = Astro.props;
+---
+
+<svg viewBox="0 0 512 512" class:list={["branching-mark", klass]} aria-hidden="true">
+  <defs>
+    <linearGradient id="branching-mark-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3D7BFF"></stop>
+      <stop offset="1" stop-color="#1E55E6"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#branching-mark-tile)"></rect>
+  <circle class="origin" cx="256" cy="368" r="39"></circle>
+  <path class="line stem" pathLength="1" d="M256 318V144"></path>
+  <path class="line arm" pathLength="1" d="M256 144H128"></path>
+  <path class="line arm" pathLength="1" d="M256 144H384"></path>
+  <path class="joint" d="M206 160H240V194H234A28 28 0 0 0 206 166ZM306 160H272V194H278A28 28 0 0 1 306 166Z"></path>
+  <circle class="node" cx="128" cy="144" r="50"></circle>
+  <circle class="node" cx="384" cy="144" r="50"></circle>
+  <circle class="ear" cx="128" cy="144" r="20"></circle>
+  <circle class="ear" cx="384" cy="144" r="20"></circle>
+</svg>
+
+<style>
+  .branching-mark {
+    display: block;
+  }
+
+  .origin {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 22;
+  }
+
+  .line {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 44;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    animation: branch-stem 7s ease-in-out 2;
+  }
+
+  .arm {
+    animation-name: branch-arm;
+  }
+
+  .joint,
+  .node {
+    fill: #ffffff;
+  }
+
+  .joint {
+    animation: branch-joint 7s ease-in-out 2;
+  }
+
+  .ear {
+    fill: #a9c8ff;
+  }
+
+  .origin,
+  .node,
+  .ear {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .origin {
+    animation: branch-origin 7s ease-in-out 2;
+  }
+
+  .node {
+    animation: branch-node 7s ease-in-out 2;
+  }
+
+  .ear {
+    animation: branch-ear 7s ease-in-out 2;
+  }
+
+  @keyframes branch-origin {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    6% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    9%,
+    90% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+
+  @keyframes branch-stem {
+    0%,
+    6% {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    20%,
+    90% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes branch-arm {
+    0%,
+    20% {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    21% {
+      opacity: 1;
+    }
+    31%,
+    90% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes branch-joint {
+    0%,
+    21% {
+      opacity: 0;
+    }
+    27%,
+    90% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes branch-node {
+    0%,
+    29% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    35% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    38%,
+    90% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+
+  @keyframes branch-ear {
+    0%,
+    39% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    45% {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+    48%,
+    90% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .origin,
+    .line,
+    .joint,
+    .node,
+    .ear {
+      animation: none;
+    }
+  }
+</style>
