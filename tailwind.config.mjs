@@ -1,30 +1,8 @@
-import typography from '@tailwindcss/typography';
-
-const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
-
+// Tailwind 4 takes the theme from src/styles/global.css; only the prose styling of @tailwindcss/typography stays here, since it has no CSS form.
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}', './astro.shared.mjs'],
-  darkMode: 'media',
   theme: {
     extend: {
-      colors: {
-        canvas: token('canvas'),
-        surface: token('surface'),
-        sunken: token('sunken'),
-        fg: token('fg'),
-        body: token('body'),
-        muted: token('muted'),
-        line: token('line'),
-        night: { DEFAULT: '#12110f', soft: '#1d1b18', line: '#2e2b27' },
-        // The brand orange is a graphic colour: it misses contrast as text, so `ink` carries the words.
-        flame: { DEFAULT: '#f97c3d', ink: token('flame-ink'), tint: token('flame-tint') },
-      },
-      fontFamily: {
-        sans: ['"Inter Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
-      },
-      maxWidth: { shell: '72rem' },
       typography: {
         DEFAULT: {
           css: {
@@ -75,5 +53,4 @@ export default {
       },
     },
   },
-  plugins: [typography],
 };

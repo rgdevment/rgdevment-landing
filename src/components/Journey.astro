@@ -47,7 +47,7 @@ const { steps, accent } = Astro.props;
                   </svg>
                 )}
                 {mark === "found" && <span class="mt-[5px] h-2 w-2 shrink-0 rounded-full" style={`background: ${accent}`} aria-hidden="true" />}
-                <span class:list={["min-w-0", { "rounded bg-surface px-1.5": mark === "search" }]}>{text}</span>
+                <span class:list={["min-w-0", { "rounded-sm bg-surface px-1.5": mark === "search" }]}>{text}</span>
               </li>
             ))}
           </ul>

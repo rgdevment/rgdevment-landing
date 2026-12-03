@@ -11,15 +11,6 @@ updates:
       # @astrojs/check only accepts typescript ^5 || ^6; skip major bumps until it supports 7
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
-      # @astrojs/tailwind only accepts astro ^3 || ^4 || ^5; skip major bumps until it supports 7
-      - dependency-name: astro
-        update-types: ['version-update:semver-major']
-      # @astrojs/markdown-remark 7 drops createShikiHighlighter, which astro 5 still needs; @astrojs/tailwind and @astrojs/check follow astro and typescript
-      - dependency-name: '@astrojs/*'
-        update-types: ['version-update:semver-major']
-      # @astrojs/tailwind needs tailwindcss ^3 and the styles still use the Tailwind 3 directives
-      - dependency-name: tailwindcss
-        update-types: ['version-update:semver-major']
     commit-message:
       prefix: build
 
