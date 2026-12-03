@@ -18,7 +18,8 @@ export const APPS = [
     assets: {
       "tabear-social.png": "resources/assets/store/screenshots/en/01-picker.png",
       "tabear-social-es.png": "resources/assets/store/screenshots/es/01-selector.png",
-      "tabear-head.svg": "resources/mascot/linkunbound-head.svg",
+      "tabear-head.svg": "resources/mascot/tabear-head.svg",
+      "icons/tabear.png": "app/src-tauri/icons/icon.png",
       "icons/tabear.ico": "app/src-tauri/icons/icon.ico",
     },
   },
