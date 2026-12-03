@@ -3,7 +3,7 @@ import Crumbs from "./Crumbs.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { CHANGELOG_PATH, FEED, changelogWords, notesOf } from "../content/changelog";
-import { PRODUCTS, releasesUrl } from "../content/products";
+import { PRODUCTS, cap, releasesUrl } from "../content/products";
 import { HOME_PRODUCT, crumbs, longDate, type Locale } from "../site";
 
 interface Props {
@@ -14,7 +14,7 @@ const { locale } = Astro.props;
 const product = PRODUCTS.find((one) => one.slug === HOME_PRODUCT)!;
 const t = changelogWords(product, locale);
 const path = CHANGELOG_PATH[locale];
-const trail: [string, string][] = [[product.name, ""], [t.short, path]];
+const trail: [string, string][] = [[cap(product.name), ""], [t.short, path]];
 const notes = await notesOf(product);
 const written = locale === "en" ? undefined : "en";
 const day = (date: string) => longDate(date, locale);

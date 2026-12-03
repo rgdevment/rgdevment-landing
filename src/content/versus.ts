@@ -107,9 +107,9 @@ export const VERSUS: Versus[] = [
     slug: "velja",
     rivalName: "Velja",
     en: {
-      title: "tabear vs Velja: browser picker for Windows and macOS",
-      heading: "tabear vs Velja",
-      short: "tabear vs Velja",
+      title: "Tabear vs Velja: browser picker for Windows and macOS",
+      heading: "Tabear vs Velja",
+      short: "Tabear vs Velja",
       meta: "Side-by-side comparison of tabear and Velja: Windows and macOS support, open source GPL-3.0 licence, source-app rules, SafeLinks unwrapping and Chromium profiles.",
       lede: "Both apps intercept clicks so you can choose a browser or apply automatic routing rules by website and source app. The biggest split is platform and openness: Velja is a polished macOS-only closed-source app (requiring macOS 26+), whereas tabear runs on both Windows 10/11 and macOS 13+, is free and open source under GPL-3.0, and requires no account or telemetry.",
       chooseOwn: {
@@ -145,9 +145,9 @@ export const VERSUS: Versus[] = [
       ],
     },
     es: {
-      title: "tabear vs Velja: selector de navegador Windows y macOS",
-      heading: "tabear frente a Velja",
-      short: "tabear vs Velja",
+      title: "Tabear vs Velja: selector de navegador Windows y macOS",
+      heading: "Tabear frente a Velja",
+      short: "Tabear vs Velja",
       meta: "Comparativa directa entre tabear y Velja: soporte para Windows y macOS, código abierto GPL-3.0, reglas por app origen, SafeLinks y perfiles de navegador.",
       lede: "Ambas apps interceptan los enlaces para elegir navegador o aplicar reglas automáticas según el sitio y la app de origen. La mayor diferencia está en plataforma y apertura: Velja es solo para macOS (versión 26+) y de código cerrado, mientras que tabear funciona en Windows 10/11 y macOS 13+, es gratis y de código abierto bajo GPL-3.0, sin cuenta ni telemetría.",
       chooseOwn: {
@@ -177,7 +177,7 @@ export const VERSUS: Versus[] = [
           a: "Sí. Tanto tabear como Velja pueden enrutar enlaces según la aplicación de origen (por ejemplo Teams, Slack u Outlook), el dominio y el perfil de navegador.",
         },
         {
-          q: "¿tabear limpia los enlaces SafeLinks de Microsoft 365?",
+          q: "¿Tabear limpia los enlaces SafeLinks de Microsoft 365?",
           a: "Sí. Extrae la URL real de SafeLinks en tu propio equipo antes de aplicar tus reglas o mostrar el selector.",
         },
       ],

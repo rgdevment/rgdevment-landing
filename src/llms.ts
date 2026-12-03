@@ -2,7 +2,7 @@ import text from "./llms.txt?raw";
 import { docPath, docsOf } from "./content/docs";
 import { lastChanged, type Guide } from "./content/guide";
 import { GUIDES, written } from "./content/guides";
-import { PRODUCTS, type Product, brewSteps, releasesUrl, storeUrl } from "./content/products";
+import { PRODUCTS, type Product, brewSteps, cap, releasesUrl, storeUrl } from "./content/products";
 import { privacyPath } from "./content/privacy";
 import { CHANGELOG_PATH, FEED, hasChangelog } from "./content/changelog";
 import { COMPARE_PATH, comparisonOf, namesOthers } from "./content/compare";
@@ -232,7 +232,7 @@ export async function appLlms(): Promise<Response> {
       ]
     : [];
   const lines = [
-    `# ${product.name}`,
+    `# ${cap(product.name)}`,
     "",
     `> ${t.meta}`,
     "",
@@ -305,7 +305,7 @@ export async function appLlmsFull(): Promise<Response> {
       absolute((one.body ?? "").trim()),
     ].join("\n"),
   );
-  const head = `# ${product.name} documentation\n\n> ${product.en.meta}\n\nEvery page of the ${product.name} docs, in English. The same pages in Spanish live at ${canonical("es", docPath("es", product.slug))}.`;
+  const head = `# ${cap(product.name)} documentation\n\n> ${product.en.meta}\n\nEvery page of the ${product.name} docs, in English. The same pages in Spanish live at ${canonical("es", docPath("es", product.slug))}.`;
   const pitch = memory(product);
   const extra = compared(product);
   const all = [head, ...(pitch.length ? [pitch.join("\n").trim()] : []), ...pages, ...(extra.length ? [extra.join("\n")] : [])];
@@ -333,7 +333,7 @@ export function mainLlms(): string {
   });
   const changelogs = PRODUCTS.filter((product) => hasChangelog(product.slug)).map((product) => {
     const home = homeOf(product.slug);
-    return `- [${product.name}](${home}/${CHANGELOG_PATH.en}/) ([RSS](${home}/${FEED}), [español](${home}/es/${CHANGELOG_PATH.es}/))`;
+    return `- [${cap(product.name)}](${home}/${CHANGELOG_PATH.en}/) ([RSS](${home}/${FEED}), [español](${home}/es/${CHANGELOG_PATH.es}/))`;
   });
   const generated = [
     "## Comparisons",

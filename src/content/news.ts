@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import { PRODUCTS, type Product } from "./products";
+import { PRODUCTS, type Product, cap } from "./products";
 import { everyRelease } from "./releases";
 import { escaped, rss } from "../rss";
 import { DOMAIN, HOME_PRODUCT, LOCALES, canonical, type Locale } from "../site";
@@ -33,8 +33,8 @@ type Words = {
 
 const WORDS: Record<Locale, (name: string) => Words> = {
   en: (name) => ({
-    title: `${name} news`,
-    seo: `${name} news and releases for Windows and macOS`,
+    title: `${cap(name)} news`,
+    seo: `${cap(name)} news and releases for Windows and macOS`,
     short: "News",
     meta: `What is new in ${name}, told for the people who use it, newest first.`,
     lede: `What is new in ${name}, told for the people who use it.`,

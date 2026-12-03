@@ -1,4 +1,5 @@
 import { HOMES, MAIN, relocate } from "./hosts";
+import { cap } from "./content/products";
 
 export const DOMAIN = (import.meta.env.SITE ?? MAIN).replace(/\/$/, "");
 export const HOME_PRODUCT: string | null = HOMES[DOMAIN] ?? null;
@@ -49,7 +50,7 @@ export function appRef(product: { slug: string; name: string; subCategory?: stri
   return {
     "@id": appId(product.slug),
     "@type": "SoftwareApplication",
-    name: product.name,
+    name: cap(product.name),
     applicationCategory: "UtilitiesApplication",
     ...(product.subCategory ? { applicationSubCategory: product.subCategory } : {}),
     url: canonical("en", product.slug),

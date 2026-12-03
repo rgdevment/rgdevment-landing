@@ -4,6 +4,7 @@ import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { CHANGELOG_PATH } from "../content/changelog";
 import { NEWS_FEED, NEWS_PATH, homeProduct, newsWords, storiesOf, storyPath } from "../content/news";
+import { cap } from "../content/products";
 import { crumbs, href, longDate, type Locale } from "../site";
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 const { locale } = Astro.props;
 const product = homeProduct()!;
 const t = newsWords(product, locale);
-const trail: [string, string][] = [[product.name, ""], [t.short, NEWS_PATH[locale]]];
+const trail: [string, string][] = [[cap(product.name), ""], [t.short, NEWS_PATH[locale]]];
 const stories = await storiesOf(product);
 ---
 
