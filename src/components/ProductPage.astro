@@ -12,6 +12,7 @@ import Screens from "./Screens.astro";
 import Shot from "./Shot.astro";
 import WritingMark from "./WritingMark.astro";
 import BranchingMark from "./BranchingMark.astro";
+import TabearWordmark from "./TabearWordmark.astro";
 import Layout from "../layouts/Layout.astro";
 import { changelogUrl, hasChangelog } from "../content/changelog";
 import { COMPARE_PATH, comparisonOf } from "../content/compare";
@@ -200,7 +201,19 @@ const schema = [
           )
         }
         <h1 class="mt-7 text-5xl font-semibold tracking-[-0.03em] sm:text-6xl">
-          {cap(product.name)}<span class="sr-only">: </span>
+          {
+            product.branches ? (
+              <>
+                <TabearWordmark class="mx-auto h-[0.85em] w-auto" />
+                <span class="sr-only">{cap(product.name)}: </span>
+              </>
+            ) : (
+              <>
+                {cap(product.name)}
+                <span class="sr-only">: </span>
+              </>
+            )
+          }
           <span class="mt-3 block text-base font-medium tracking-normal text-muted sm:text-lg">{t.category}</span>
         </h1>
         <p class="mt-4 text-xl text-fg sm:text-2xl">{t.tagline}</p>
