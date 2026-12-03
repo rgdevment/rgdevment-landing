@@ -28,6 +28,7 @@ interface Props {
   path?: string;
   paths?: Partial<Record<Locale, string>>;
   image?: { src: string; width: number; height: number };
+  imageAlt?: string;
   published?: string;
   modified?: string;
   here?: string;
@@ -35,7 +36,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, locale, contentLang = locale, textIn, path = "", paths, image, published, modified, here, schema, noindex } = Astro.props;
+const { title, description, locale, contentLang = locale, textIn, path = "", paths, image, imageAlt, published, modified, here, schema, noindex } = Astro.props;
 const es = locale === "es";
 const there: Locale = es ? "en" : "es";
 
@@ -58,6 +59,7 @@ const ogLocale = ogLang === "es" ? "es_CL" : "en_US";
 const ogAlternate = ogLang === "es" ? "en_US" : "es_CL";
 const compared = comparisonOf(owner?.slug ?? null);
 const card = image ?? ownCard ?? { src: es ? "/social-es.png" : "/social.png", width: 1200, height: 630 };
+const socialAlt = imageAlt ?? title;
 const cardExtension = new URL(card.src, DOMAIN).pathname.split(".").pop()!.toLowerCase();
 const cardType = ({ jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp" } as Record<string, string>)[cardExtension] ?? "image/png";
 const social = new URL(card.src, DOMAIN).toString();
@@ -150,7 +152,7 @@ const say = es
     <meta property="og:image:type" content={cardType} />
     <meta property="og:image:width" content={String(card.width)} />
     <meta property="og:image:height" content={String(card.height)} />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={socialAlt} />
     <meta property="og:locale" content={ogLocale} />
     {paired && <meta property="og:locale:alternate" content={ogAlternate} />}
     {published && <meta property="article:published_time" content={published} />}
@@ -162,7 +164,7 @@ const say = es
     <meta name="twitter:title" content={full} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={social} />
-    <meta name="twitter:image:alt" content={title} />
+    <meta name="twitter:image:alt" content={socialAlt} />
 
     <script is:inline>
       const root = document.documentElement;

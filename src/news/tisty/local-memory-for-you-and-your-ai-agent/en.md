@@ -44,7 +44,7 @@ You reorder them by dragging, and when an idea's moment comes, it becomes a task
 
 ## What you know, drawn and in your language
 
-A diagram is drawn with the mouse, no code needed: freeform diagrams with every Mermaid shape, mind maps, database schemas and class diagrams. They open in a window of their own, the drawing beside its text, and are saved as the same Mermaid that GitHub, Notion, Obsidian and your agent read. Arrows go round what is in their way, and their words never cover each other.
+A [diagram](/docs/diagrams/) is drawn with the mouse, no code needed: freeform diagrams with every Mermaid shape, mind maps, database schemas and class diagrams. They open in a window of their own, the drawing beside its text, and are saved as the same Mermaid that GitHub, Notion, Obsidian and your agent read. Arrows go round what is in their way, and their words never cover each other.
 
 ![The diagram editor in Tisty: a flowchart on the canvas, the shapes on the left and the Mermaid it writes on the right](./diagrams.webp)
 
@@ -52,7 +52,7 @@ Tables are edited on the page, with number, money, date or option columns, and w
 
 ## Private, encrypted and signed
 
-What Tisty keeps in your Google Drive, your OneDrive or your WebDAV server can be encrypted with a 24-word phrase only you know: neither your provider nor anyone at Tisty can read it. Your other computers get the key on their own, and a new one joins with a code.
+What Tisty keeps in your Google Drive, your OneDrive or your WebDAV server can be [encrypted](/docs/sync-and-backup/) with a 24-word phrase only you know: neither your provider nor anyone at Tisty can read it. Your other computers get the key on their own, and a new one joins with a code.
 
 And when it is time to share, like a handover from a PM to their PO or from development to QA, it does not go pasted into a chat. Folio hands it over with a link encrypted on your computer before it leaves, in the languages you choose, signed by your identity: a key that lives only on your computers, with no account and no email. Whoever gets it knows it comes from you and sees who edited it, each with their own signature.
 
@@ -62,6 +62,6 @@ Tisty sends your data nowhere. What your agent reads goes wherever that agent go
 
 ## Try it
 
-Tisty is free and open source, for Windows and macOS, and updates itself. If you already use it, 1.47 tells you what is new when it opens. If you are new, the welcome guide walks you through it and shows you how to connect your agent. Every version, with all its changes, is in the changelog.
+Tisty is free and open source, for Windows and macOS — [install it here](/#install) — and updates itself. If you already use it, 1.47 tells you what is new when it opens. If you are new, the welcome guide walks you through it and shows you how to connect your agent. Every version, with all its changes, is in the [changelog](/changelog/).
 
 Thank you to everyone who uses it every day. Tisty is made so that what you learn, you and your agent, is not lost from one day to the next.

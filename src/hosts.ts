@@ -11,7 +11,7 @@ export const HOMES: Record<string, string> = {
 const FORMER: Record<string, string> = { copypaste: "copanda", linkunbound: "tabear" };
 
 /// Pages a product's own site keeps for itself, showing only that product.
-const OWN = ["pricing", "precios", "compare", "comparar", "changelog", "novedades", "news", "noticias"];
+const OWN = ["pricing", "precios", "compare", "comparar", "changelog", "novedades", "news", "noticias", "docs", "ayuda", "privacy", "privacidad", "terms", "terminos"];
 
 export function homeOf(product: string): string | undefined {
   return Object.keys(HOMES).find((domain) => HOMES[domain] === product);
@@ -22,7 +22,7 @@ export function relocate(url: string, product: string | null): string {
   if (url.startsWith(`${MAIN}/`)) return relocate(url.slice(MAIN.length), product);
   if (!url.startsWith("/") || url.startsWith("//")) return url;
   const [, prefix = "", rest = ""] = url.match(/^(\/es(?=\/|$))?\/?(.*)$/) ?? [];
-  const [page, tail = ""] = rest.split(/(?=[?#])/, 2);
+  const [, page = "", tail = ""] = rest.match(/^([^?#]*)(.*)$/) ?? [];
   if (OWN.includes(page.split("/")[0])) return url;
   if (page === "" || page === `${product}/` || page === product) return `${prefix}/${tail}`;
   if (page.startsWith(`${product}/`)) return `${prefix}/${page.slice(product.length + 1)}${tail}`;

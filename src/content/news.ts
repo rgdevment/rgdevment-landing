@@ -70,6 +70,24 @@ export function storyPath(locale: Locale, page: string): string {
   return `${NEWS_PATH[locale]}/${page}`;
 }
 
+export function readingStats(body?: string): { words: number; minutes: number } {
+  const plain = (body ?? "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[`*_>#~|]/g, " ");
+  const words = plain
+    .trim()
+    .split(/\s+/)
+    .filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
+  return { words, minutes: Math.max(1, Math.round(words / 220)) };
+}
+
+export function readingTimeLabel(minutes: number, locale: Locale): string {
+  return locale === "es" ? `${minutes} min de lectura` : `${minutes} min read`;
+}
+
 async function shipped(product: Product): Promise<Map<string, string>> {
   return new Map(
     (await everyRelease(product)).flatMap((one) => {

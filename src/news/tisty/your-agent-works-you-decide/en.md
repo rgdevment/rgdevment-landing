@@ -2,6 +2,7 @@
 title: "Tisty 1.51: your agent does the work, you decide in one pass"
 description: "What your agent says it finished waits in one place for your word, your rules and hooks reach every agent, and your own half, writing, never waits."
 release: "1.51.0"
+cover: ./brainsty-en.webp
 video: "/tisty-brainsty-network"
 shows: "Brainsty in Tisty: the whole network of documents, tasks and tags glows in colour as it turns, then comes close to the tag agent and opens the card of a task with what joins it"
 ---
@@ -20,7 +21,7 @@ It all stays on your computer, in Markdown and with no account, and it works the
 
 Mario works with an agent on each of three projects. Over the week they said three tasks were done and that one should not be done at all. Nothing closes without Mario, so on Friday all four were waiting, each in its own list.
 
-In Tasks, after All, a chip **◆ To confirm** now says how many wait, and it shows only while something does. Each row says what the agent said and offers both answers right there: **Complete**, or **Not doing it** when the agent said it should not be done, and **Still to do**, which takes the mark off and leaves the task open. Narrow the view to one list and it counts only that list. Mario answers the four in a minute. Steps an agent calls done still wait on their task's page, counted apart until Mario ticks them.
+In [Tasks](/docs/tasks/), after All, a chip **◆ To confirm** now says how many wait, and it shows only while something does. Each row says what the agent said and offers both answers right there: **Complete**, or **Not doing it** when the agent said it should not be done, and **Still to do**, which takes the mark off and leaves the task open. Narrow the view to one list and it counts only that list. Mario answers the four in a minute. Steps an agent calls done still wait on their task's page, counted apart until Mario ticks them.
 
 It works the other way too: when Mario drops a task, the agent now reads it as one Mario decided not to do.
 
@@ -32,7 +33,7 @@ In **Agents › Global › Hooks**, the **+** button asks for a name, the kind o
 
 The line between both halves stays where it was: a hook runs code on your computer, so if the script changes it waits for a new yes, and no agent can create or change one. And when two documents in Agents would write the same file, Tisty asks Marisol which one rules on that computer, and writes neither until then.
 
-Global also puts your own rules, skills and hooks first, and Tisty's apart. Tisty's own skills, which teach your agent to pick up where it left off and leave the work ready for the next one, and its hooks, which hand your agent its open tasks when a session starts, now share one row with a dot that says whether both are on. Its card, **Tisty in your agents**, says in two lines what they do, and **Turn on both** lists the files it will write before writing them. Each skill keeps a single copy for all your agents, with a button to refresh it.
+Global also puts your own rules, skills and hooks first, and Tisty's apart. Tisty's own skills, which teach your agent to pick up where it left off and leave the work ready for the next one, and its hooks, which hand your agent its open tasks when a session starts, now share one row with a dot that says whether both are on. Its card, **Tisty in your agents**, says in two lines what they do, and **Turn on both** lists the files it will write before writing them. Each skill keeps a single copy for all your agents, with a button to refresh it (see the [hooks and skills guide](/docs/hooks-and-skills/)).
 
 ### Your agents in WSL work with your rules too
 
@@ -71,6 +72,6 @@ Tidying up is lighter too. Pick several documents, with **Select** in a document
 
 ## Try it
 
-Tisty is free and will stay free, under the AGPL-3.0 licence, for Windows and macOS. If you already use it, this is a good version to turn on automatic updates: the next ones will arrive on their own. If you are new, the welcome guide starts with you and your agent, and it lets you walk Brainsty, the network at the top of this page, on the guide itself.
+Tisty is free and will stay free, under the AGPL-3.0 licence, for Windows and macOS — [download it here](/#install). If you already use it, this is a good version to turn on automatic updates: the next ones will arrive on their own. If you are new, the welcome guide starts with you and your agent, and it lets you walk [Brainsty](/news/agents-in-one-place-brainsty-and-document-history/), the network at the top of this page, on the guide itself.
 
 Thank you to everyone who uses it every day, with an agent or on their own, and tells me where it gets in the way. Keep telling me: that is how the next version starts.

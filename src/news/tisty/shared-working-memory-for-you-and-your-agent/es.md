@@ -31,13 +31,13 @@ Nada se cierra sin ti. Cuando tu agente dice que una tarea está lista, espera e
 
 El especialista no necesita ver la obra entera cada mañana. Necesita saber dónde quedó y qué le toca. Por eso lo suyo en Tisty es específico.
 
-Tu agente entra por MCP, desde un programa que corre en tu equipo. Pregunta qué cambió desde la última vez, abre la tarea en la que estaba y lee lo que anotó: lo que probó y lo que ya descartó, para no repetirlo. De un documento largo lee primero el índice y después solo la sección que necesita, una fracción de lo que costaría leerlo entero.
+Tu agente entra por [MCP](/es/ayuda/agentes-y-mcp/), desde un programa que corre en tu equipo. Pregunta qué cambió desde la última vez, abre la tarea en la que estaba y lee lo que anotó: lo que probó y lo que ya descartó, para no repetirlo. De un documento largo lee primero el índice y después solo la sección que necesita, una fracción de lo que costaría leerlo entero.
 
 Y cuando escribe, escribe para ti: Tisty le pide que lo haga visual, ordenado y fácil de leer, en el mismo lenguaje que usas tú, y todo lo que escribe va firmado con su nombre. Funciona con Claude Code, GitHub Copilot, Codex, Cursor y cualquier asistente que hable MCP.
 
 ## La memoria es de los dos
 
-Jaime lleva tres proyectos y un agente en cada uno. El lunes no le explica nada a nadie: abre Tisty y ve en qué va cada proyecto, y cada agente parte de lo que cambió y de la tarea en la que estaba. Cuando algo vuelve meses después, cualquiera de los dos pregunta cómo se resolvió, y el Archivo responde con la tarea tal como quedó.
+Jaime lleva tres proyectos y un agente en cada uno. El lunes no le explica nada a nadie: abre Tisty y ve en qué va cada proyecto, y cada agente parte de lo que cambió y de la tarea en la que estaba. Cuando algo vuelve meses después, cualquiera de los dos pregunta cómo se resolvió, y el [Archivo](/es/ayuda/el-archivo/) responde con la tarea tal como quedó.
 
 ![El Archivo de Tisty: cada tarea terminada se guarda con sus pasos y su bitácora, para que tú o tu agente puedan preguntar cómo se resolvió la otra vez](./archivo.webp)
 
@@ -51,6 +51,6 @@ Estoy trabajando en Brainsty, el cerebro de Tisty: todo lo que guardas, con lo q
 
 ## Pruébalo
 
-Tisty es gratis y lo seguirá siendo, bajo la licencia AGPL-3.0, para Windows y macOS, y se actualiza solo. Si ya lo usas, 1.48 te cuenta lo nuevo al abrirse. Si es tu primera vez, la guía de bienvenida empieza contigo y tu agente, y te muestra cómo conectarlo.
+Tisty es gratis y lo seguirá siendo, bajo la licencia AGPL-3.0, para Windows y macOS — [instálalo aquí](/es/#install). Si ya lo usas, 1.48 te cuenta lo nuevo al abrirse. Si es tu primera vez, la guía de bienvenida empieza contigo y tu agente, y te muestra cómo conectarlo (también puedes leer cómo empezó esta historia en [Tisty 1.47](/es/noticias/tisty-memoria-local-para-ti-y-tu-agente-de-ia/)).
 
 Gracias a quienes lo usan cada día. Tisty existe para que ni tú ni tu agente empiecen de cero.

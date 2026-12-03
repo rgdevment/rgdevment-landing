@@ -45,7 +45,7 @@ Las ordenas arrastrándolas, y cuando llega su momento, una se vuelve tarea o va
 
 ## Lo que sabes, dibujado y en tu idioma
 
-Un diagrama se dibuja con el mouse, sin escribir código: diagramas libres con todas las formas de Mermaid, mapas mentales, esquemas de bases de datos y diagramas de clases. Se abren en una ventana propia, con el dibujo al lado de su texto, y se guardan como el mismo Mermaid que leen GitHub, Notion, Obsidian y tu agente. Las flechas rodean lo que tienen en el camino, y sus palabras no se tapan.
+Un [diagrama](/es/ayuda/diagramas/) se dibuja con el mouse, sin escribir código: diagramas libres con todas las formas de Mermaid, mapas mentales, esquemas de bases de datos y diagramas de clases. Se abren en una ventana propia, con el dibujo al lado de su texto, y se guardan como el mismo Mermaid que leen GitHub, Notion, Obsidian y tu agente. Las flechas rodean lo que tienen en el camino, y sus palabras no se tapan.
 
 ![El editor de diagramas de Tisty: un diagrama de flujo en el lienzo, las formas a la izquierda y el Mermaid que escribe a la derecha](./diagramas.webp)
 
@@ -53,7 +53,7 @@ Las tablas se editan en la página, con columnas de número, dinero, fecha u opc
 
 ## Privado, cifrado y firmado
 
-Lo que Tisty guarda en tu Google Drive, tu OneDrive o tu servidor WebDAV se puede cifrar con una frase de 24 palabras que solo tú conoces: ni tu proveedor ni nadie de Tisty puede leerlo. Tus otros equipos reciben la llave solos, y uno nuevo entra con un código.
+Lo que Tisty guarda en tu Google Drive, tu OneDrive o tu servidor WebDAV se puede [cifrar](/es/ayuda/sincronizar-y-respaldar/) con una frase de 24 palabras que solo tú conoces: ni tu proveedor ni nadie de Tisty puede leerlo. Tus otros equipos reciben la llave solos, y uno nuevo entra con un código.
 
 Y cuando sí toca compartir, como el traspaso de una PM a su PO o de desarrollo a QA, no va pegado en un chat. Folio lo entrega con un link cifrado en tu equipo antes de salir, en los idiomas que elijas, firmado por tu identidad: una llave que vive solo en tus equipos, sin cuenta ni correo. Quien lo recibe sabe que viene de ti y ve quién lo editó, cada quien con su propia firma.
 
@@ -63,6 +63,6 @@ Tisty no envía tus datos a ninguna parte. Lo que lee tu agente va adonde va ese
 
 ## Pruébalo
 
-Tisty es gratis y de código abierto, para Windows y macOS, y se actualiza solo. Si ya lo usas, al abrir 1.47 te cuenta las novedades. Si recién llegas, la guía de bienvenida te acompaña paso a paso y te enseña a conectar a tu agente. Cada versión, con todos sus cambios, está en el registro de cambios.
+Tisty es gratis y de código abierto, para Windows y macOS — [instálalo aquí](/es/#install) — y se actualiza solo. Si ya lo usas, al abrir 1.47 te cuenta las novedades. Si recién llegas, la guía de bienvenida te acompaña paso a paso y te enseña a conectar a tu agente. Cada versión, con todos sus cambios, está en el [registro de cambios](/es/novedades/).
 
 Gracias a quienes lo usan todos los días. Tisty se hace para que lo que aprendes, tú y tu agente, no se pierda de un día para otro.

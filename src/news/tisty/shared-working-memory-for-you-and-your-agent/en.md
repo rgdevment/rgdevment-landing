@@ -30,13 +30,13 @@ Nothing closes without you. When your agent says a task is done, it waits in **T
 
 A specialist does not need to see the whole building every morning. It needs to know where it left off and what is next. That is why its side of Tisty is specific.
 
-Your agent comes in over MCP, through a program that runs on your computer. It asks what moved since last time, opens the task it was on and reads what it noted: what it tried and what it already ruled out, so it does not repeat it. Of a long document it reads the outline first and then only the section it needs, a fraction of what reading it whole would cost.
+Your agent comes in over [MCP](/docs/agents-and-mcp/), through a program that runs on your computer. It asks what moved since last time, opens the task it was on and reads what it noted: what it tried and what it already ruled out, so it does not repeat it. Of a long document it reads the outline first and then only the section it needs, a fraction of what reading it whole would cost.
 
 And when it writes, it writes for you: Tisty asks it to keep things visual, ordered and easy to read, in the same language you use, and everything it writes is signed with its name. It works with Claude Code, GitHub Copilot, Codex, Cursor and any assistant that speaks MCP.
 
 ## The memory belongs to both
 
-Jaime runs three projects with an agent on each. On Monday Jaime explains nothing to anyone: Tisty shows where each project stands, and each agent starts from what moved and from the task it was on. When something comes back months later, either of them asks how it was solved, and the Archive answers with the task as it was left.
+Jaime runs three projects with an agent on each. On Monday Jaime explains nothing to anyone: Tisty shows where each project stands, and each agent starts from what moved and from the task it was on. When something comes back months later, either of them asks how it was solved, and the [Archive](/docs/archive/) answers with the task as it was left.
 
 ![The Archive in Tisty: every finished task kept with its steps and its journal, so you or your agent can ask how it was solved last time](./archive.webp)
 
@@ -50,6 +50,6 @@ I am working on Brainsty, the brain of Tisty: everything you keep, with what joi
 
 ## Try it
 
-Tisty is free and will stay free, under the AGPL-3.0 licence, for Windows and macOS, and it updates itself. If you already use it, 1.48 tells you what is new when it opens. If you are new, the welcome guide starts with you and your agent and shows you how to connect it.
+Tisty is free and will stay free, under the AGPL-3.0 licence, for Windows and macOS — [install it here](/#install). If you already use it, 1.48 tells you what is new when it opens. If you are new, the welcome guide starts with you and your agent and shows you how to connect it (or read how [Tisty 1.47](/news/local-memory-for-you-and-your-ai-agent/) started this story).
 
 Thank you to everyone who uses it every day. Tisty is made so that neither you nor your agent starts from zero.

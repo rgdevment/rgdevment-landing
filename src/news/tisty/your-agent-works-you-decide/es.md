@@ -3,6 +3,7 @@ title: "Tisty 1.51: tu agente hace el trabajo, tú decides de una pasada"
 description: "Lo que tu agente dice que terminó espera tu palabra en un solo lugar, tus reglas y hooks llegan a cada agente, y tu mitad, escribir, ya no espera."
 release: "1.51.0"
 page: tisty-1-51-tu-agente-trabaja-tu-decides
+cover: ./brainsty-es.webp
 video: "/tisty-brainsty-network"
 shows: "Brainsty en Tisty: la red entera de documentos, tareas y etiquetas brilla en colores mientras gira, luego se acerca a la etiqueta agent y abre la ficha de una tarea con lo que se une a ella"
 ---
@@ -21,7 +22,7 @@ Todo queda en tu equipo, en Markdown y sin cuenta, y funciona igual si trabajas 
 
 Mario trabaja con un agente en cada uno de tres proyectos. Durante la semana dijeron que tres tareas estaban listas y que una mejor no se hacía. Nada se cierra sin Mario, así que el viernes las cuatro esperaban, cada una en su lista.
 
-En Tareas, después de Todas, un chip **◆ Por confirmar** dice ahora cuántas esperan, y aparece solo mientras alguna espera. Cada fila dice lo que dijo el agente y ofrece las dos respuestas ahí mismo: **Completar**, o **No lo haré** cuando el agente dijo que no se haga, y **Sigue pendiente**, que le quita la marca y deja la tarea abierta. Si acotas la vista a una lista, cuenta solo esa lista. Mario responde las cuatro en un minuto. Los pasos que un agente da por hechos siguen esperando en la página de su tarea, contados aparte hasta que Mario los marque.
+En [Tareas](/es/ayuda/tareas/), después de Todas, un chip **◆ Por confirmar** dice ahora cuántas esperan, y aparece solo mientras alguna espera. Cada fila dice lo que dijo el agente y ofrece las dos respuestas ahí mismo: **Completar**, o **No lo haré** cuando el agente dijo que no se haga, y **Sigue pendiente**, que le quita la marca y deja la tarea abierta. Si acotas la vista a una lista, cuenta solo esa lista. Mario responde las cuatro en un minuto. Los pasos que un agente da por hechos siguen esperando en la página de su tarea, contados aparte hasta que Mario los marque.
 
 También funciona al revés: cuando Mario descarta una tarea, el agente ahora la lee como una que Mario decidió no hacer.
 
@@ -33,7 +34,7 @@ En **Agentes › Global › Hooks**, el botón **+** pide un nombre, el tipo de 
 
 La línea entre las dos mitades sigue donde estaba: un hook corre código en tu equipo, así que si el script cambia espera un sí nuevo, y ningún agente puede crear ni cambiar uno. Y cuando dos documentos de Agentes escribirían el mismo archivo, Tisty le pregunta a Marisol cuál manda en ese equipo, y no escribe ninguno hasta entonces.
 
-Global además pone primero tus propias reglas, skills y hooks, y los de Tisty aparte. Las skills de Tisty, que le enseñan a tu agente a retomar donde quedó y a dejar el trabajo listo para el siguiente, y sus hooks, que le entregan sus tareas abiertas al empezar una sesión, comparten ahora una fila con un punto que dice si los dos están encendidos. Su ficha, **Tisty en tus agentes**, cuenta en dos líneas qué hacen, y **Encender los dos** lista los archivos que va a escribir antes de escribirlos. Cada skill guarda una sola copia para todos tus agentes, con un botón para actualizarla.
+Global además pone primero tus propias reglas, skills y hooks, y los de Tisty aparte. Las skills de Tisty, que le enseñan a tu agente a retomar donde quedó y a dejar el trabajo listo para el siguiente, y sus hooks, que le entregan sus tareas abiertas al empezar una sesión, comparten ahora una fila con un punto que dice si los dos están encendidos. Su ficha, **Tisty en tus agentes**, cuenta en dos líneas qué hacen, y **Encender los dos** lista los archivos que va a escribir antes de escribirlos. Cada skill guarda una sola copia para todos tus agentes, con un botón para actualizarla (ver la [guía de hooks y skills](/es/ayuda/hooks-y-skills/)).
 
 ### Tus agentes en WSL también trabajan con tus reglas
 
@@ -72,6 +73,6 @@ Ordenar también es más liviano. Eliges varios documentos, con **Elegir** en el
 
 ## Pruébalo
 
-Tisty es gratis y lo seguirá siendo, bajo la licencia AGPL-3.0, para Windows y macOS. Si ya lo usas, esta es una buena versión para encender las actualizaciones automáticas: las siguientes te llegarán solas. Si recién llegas, la guía de bienvenida empieza contigo y tu agente, y te deja recorrer Brainsty, la red al comienzo de esta página, sobre la misma guía.
+Tisty es gratis y lo seguirá siendo, bajo la licencia AGPL-3.0, para Windows y macOS — [descárgalo aquí](/es/#install). Si ya lo usas, esta es una buena versión para encender las actualizaciones automáticas: las siguientes te llegarán solas. Si recién llegas, la guía de bienvenida empieza contigo y tu agente, y te deja recorrer [Brainsty](/es/noticias/tisty-1-49-agentes-brainsty-e-historial/), la red al comienzo de esta página, sobre la misma guía.
 
 Gracias a quienes lo usan todos los días, con un agente o por su cuenta, y me cuentan dónde les estorba. Sigan contándome: así empieza la próxima versión.

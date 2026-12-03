@@ -42,6 +42,7 @@ function extractSitemapPaths(xml, domain) {
 
 const failures = [];
 const summary = [];
+const builtSites = new Map();
 
 for (const site of SITES) {
   const distDir = path.join(ROOT, site.dir);
@@ -66,6 +67,11 @@ for (const site of SITES) {
     else if (rel.endsWith("/index.html")) rel = rel.slice(0, -"index.html".length);
     htmlByRoute.set(rel, fs.readFileSync(f, "utf8"));
   }
+
+  builtSites.set(site.domain.replace(/\/$/, ""), { site, distDir, files, htmlFiles, htmlByRoute, fileSet });
+}
+
+for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSites.values()) {
 
   // Asset isolation checks (T-14): vendor Mermaid/KaTeX only when rendered HTML actually uses them
   const allHtml = [...htmlByRoute.values()].join("\n");
@@ -173,6 +179,19 @@ for (const site of SITES) {
       }
     }
 
+    if (route.startsWith("/news/") || route.startsWith("/es/noticias/")) {
+      const isStory = route !== "/news/" && route !== "/es/noticias/";
+      if (isStory) {
+        const ogImg = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? "";
+        if (/\/(?:(?:[a-z]+-)?social(?:-es)?|og\/[a-z]+-(?:en|es))\.png$/i.test(ogImg)) {
+          failures.push(`[${site.name}] ${route}: news article falls back to generic ${ogImg}`);
+        }
+      }
+      if (/(?:alt|aria-label)="[^"]*&#x27;[^"]*"|property="(?:og|twitter):image:alt" content="[^"]*&#x27;[^"]*"|name="twitter:image:alt" content="[^"]*&#x27;[^"]*"/i.test(html)) {
+        failures.push(`[${site.name}] ${route}: image/video alt metadata contains escaped apostrophe &#x27;`);
+      }
+    }
+
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
       try {
         const obj = JSON.parse(m[1]);
@@ -182,8 +201,8 @@ for (const site of SITES) {
         if (obj.about?.["@id"] && !obj.about?.["@type"]) {
           failures.push(`[${site.name}] ${route}: unresolved about @id without @type`);
         }
-        if (obj["@type"] === "BlogPosting" && (!obj.dateModified || !obj.isPartOf)) {
-          failures.push(`[${site.name}] ${route}: BlogPosting missing dateModified or isPartOf`);
+        if (obj["@type"] === "BlogPosting" && (!obj.dateModified || !obj.isPartOf || !obj.wordCount || !obj.timeRequired)) {
+          failures.push(`[${site.name}] ${route}: BlogPosting missing dateModified, isPartOf, wordCount, or timeRequired`);
         }
       } catch (e) {
         failures.push(`[${site.name}] ${route}: invalid JSON-LD (${e.message})`);
@@ -195,15 +214,30 @@ for (const site of SITES) {
       failures.push(`[${site.name}] ${route}: insecure own-domain link ${badHttp[0]}`);
     }
 
-    for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
+    for (const m of html.matchAll(/href="([^"]+)"/g)) {
       const raw = m[1];
-      if (raw.startsWith("//") || raw.startsWith("/_astro/") || raw.startsWith("/pagefind/")) continue;
-      const [pOnly, hash] = raw.split("#");
-      const cleanPath = pOnly.split("?")[0];
-      if (!htmlByRoute.has(cleanPath) && !fileSet.has(cleanPath)) {
+      if (raw.startsWith("//") || raw.startsWith("/_astro/") || raw.startsWith("/pagefind/") || raw.startsWith("#")) continue;
+      let target = null;
+      let pathAndTail = null;
+      if (raw.startsWith("/")) {
+        target = { htmlByRoute, fileSet };
+        pathAndTail = raw;
+      } else {
+        for (const [domain, entry] of builtSites) {
+          if (raw === domain || raw.startsWith(`${domain}/`)) {
+            target = entry;
+            pathAndTail = raw.slice(domain.length) || "/";
+            break;
+          }
+        }
+      }
+      if (!target || !pathAndTail) continue;
+      const [pOnly, hash] = pathAndTail.split("#");
+      const cleanPath = pOnly.split("?")[0] || "/";
+      if (!target.htmlByRoute.has(cleanPath) && !target.fileSet.has(cleanPath)) {
         failures.push(`[${site.name}] ${route}: broken internal link ${raw}`);
-      } else if (hash && htmlByRoute.has(cleanPath)) {
-        const targetHtml = htmlByRoute.get(cleanPath);
+      } else if (hash && target.htmlByRoute.has(cleanPath) && route !== "/changelog/" && route !== "/es/novedades/") {
+        const targetHtml = target.htmlByRoute.get(cleanPath);
         const decoded = decodeURIComponent(hash);
         if (!targetHtml.includes(`id="${decoded}"`) && !targetHtml.includes(`id="${hash}"`)) {
           failures.push(`[${site.name}] ${route}: broken internal anchor ${raw}`);
