@@ -38,19 +38,29 @@ html.pf-page {
   color: rgb(var(--flame-ink));
 }
 
-.pf-hole {
-  border: 2px dashed rgb(249 124 61 / 0.6);
-  border-radius: 1.25rem;
-  padding: 1rem 1.25rem;
-  background: rgb(249 124 61 / 0.05);
+.pf-timeline {
+  display: grid;
+  gap: 1.1rem;
+  margin-left: 0.3rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid rgb(var(--line));
 }
-.pf-hole-label {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgb(var(--flame-ink));
+.pf-tl-item {
+  position: relative;
+}
+.pf-tl-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.25rem - 4.5px);
+  top: 0.3rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #f97c3d;
+  box-shadow: 0 0 0 3px rgb(var(--surface));
+}
+.pf-tl-past::before {
+  background: rgb(var(--muted));
 }
 
 .pf-term {
@@ -159,6 +169,7 @@ html.pf-page {
 
 .pf-odo-face {
   display: inline-flex;
+  font-variant-numeric: tabular-nums;
   align-items: flex-start;
   line-height: 1;
   height: 1em;
@@ -178,6 +189,7 @@ html.pf-page {
   height: 1em;
   line-height: 1;
   display: block;
+  text-align: center;
 }
 .fx .pf-odo:not(.in) .pf-st {
   transform: translateY(0);

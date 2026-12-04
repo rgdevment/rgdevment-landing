@@ -91,6 +91,8 @@ const monthLabels = monthStarts.filter((start, at) => (monthStarts[at + 1]?.week
 const from = day(gh.days[0].date);
 const to = day(gh.days.at(-1)!.date);
 
+const today = new Date();
+const experienceYears = today.getUTCFullYear() - 2008 - (today.getUTCMonth() < 5 ? 1 : 0);
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 const terminalWidth = Math.max(...apps.map((one) => (one.version ?? "").length));
 
@@ -139,7 +141,14 @@ const schema = {
         }
 
         <div class="mt-9 flex items-center gap-4">
-          <img src="/avatar-mario.webp" alt={AUTHOR.name} width="160" height="160" class="h-16 w-16 rounded-2xl border border-line object-cover" />
+          <img
+            src="/avatar-mario.webp"
+            srcset="/avatar-mario.webp 160w, /avatar-mario-400.webp 400w, /avatar-mario-800.webp 800w"
+            sizes="64px"
+            alt={AUTHOR.name}
+            width="160"
+            height="160"
+            class="h-16 w-16 rounded-2xl border border-line object-cover" />
           <div class="leading-tight">
             <p class="font-semibold text-fg">{AUTHOR.name} <span class="font-normal text-muted">· @{AUTHOR.handle}</span></p>
             <p class="text-sm text-muted">{say.role} · {say.place}</p>
@@ -201,16 +210,32 @@ const schema = {
       <div>
         <p class="pf-glow text-[1.7rem] font-semibold leading-[1.28] tracking-[-0.02em] sm:text-[2.35rem]" data-glow set:html={glow} />
 
-        <div class="mt-10 grid gap-3 sm:grid-cols-2">
-          <div class="card p-5">
-            <p class="eyebrow">{say.study.eyebrow}</p>
+        <div class="mt-10 grid gap-3">
+          <div class="card p-5 sm:p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="eyebrow">{say.trajectory.title}</h3>
+              <p class="text-sm text-muted">{say.trajectory.experience(experienceYears)}</p>
+            </div>
+            <ol class="pf-timeline mt-5">
+              {
+                say.trajectory.jobs.map((job) => (
+                  <li class="pf-tl-item">
+                    <p class="text-xs font-medium tracking-wide text-flame-ink">{job.years}</p>
+                    <p class="mt-1 font-semibold leading-snug text-fg">{job.role}</p>
+                    <p class="text-sm text-muted">{job.company}{job.note && ` · ${job.note}`}</p>
+                  </li>
+                ))
+              }
+              <li class="pf-tl-item pf-tl-past">
+                <p class="text-xs font-medium tracking-wide text-muted">{say.trajectory.earlierLabel}</p>
+                <p class="mt-1 text-sm text-body">{say.trajectory.earlier}</p>
+              </li>
+            </ol>
+          </div>
+          <div class="card p-5 sm:p-6">
+            <h3 class="eyebrow">{say.study.eyebrow}</h3>
             <p class="mt-2 font-semibold leading-snug text-fg">{say.study.degree}</p>
             <p class="mt-2 text-sm text-muted">{say.study.school}</p>
-          </div>
-          <div class="pf-hole">
-            <p class="pf-hole-label">{say.trajectory.label}</p>
-            <p class="mt-2 font-semibold text-fg">{say.trajectory.title}</p>
-            <p class="mt-1 text-sm text-muted">{say.trajectory.text}</p>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { Locale } from "../site";
 
 type Pick = { repo: string; language: string; text: string };
+type Job = { years: string; role: string; company: string; note?: string };
 
 export type PortfolioWords = {
   title: string;
@@ -22,7 +23,7 @@ export type PortfolioWords = {
   about: string;
   hot: string[];
   study: { eyebrow: string; degree: string; school: string };
-  trajectory: { label: string; title: string; text: string };
+  trajectory: { title: string; experience: (years: number) => string; jobs: Job[]; earlierLabel: string; earlier: string };
   figures: { contributions: string; releases: string; streak: string; years: string };
   projects: { eyebrow: string; title: string; lede: string; code: string; others: string; all: (n: number) => string; archived: string; shotAlt: Record<string, string> };
   picks: Pick[];
@@ -112,9 +113,15 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       school: "La Salle · Universitat Ramon Llull, Barcelona · 2018",
     },
     trajectory: {
-      label: "Hueco · por llenar",
       title: "Trayectoria",
-      text: "Empresas, roles y años. No está en el sitio ni en GitHub, así que este bloque espera tus datos.",
+      experience: (years) => `Más de ${years} años de experiencia, desde 2008`,
+      jobs: [
+        { years: "2024 – hoy", role: "Senior Back End Software Engineer", company: "Falabella" },
+        { years: "2019 – 2024", role: "De Software Development Engineer a Tech Leader · Payment and Checkout", company: "Linio", note: "Pagos con PCI DSS" },
+        { years: "2015 – 2019", role: "Desarrollador web y móvil", company: "Grupo FCAB" },
+      ],
+      earlierLabel: "Antes",
+      earlier: "CELSA Group (2018) · Biblioteca Regional de Antofagasta (2013–2019) · Ivmabe (2011–2013) · Wall Street Institute (2008–2011)",
     },
     figures: {
       contributions: "contribuciones en GitHub el último año",
@@ -224,9 +231,15 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       school: "La Salle, Ramon Llull University, Barcelona · 2018",
     },
     trajectory: {
-      label: "Gap · to fill in",
       title: "Experience",
-      text: "Companies, roles and years. It isn't on the site or on GitHub, so this block is waiting for your details.",
+      experience: (years) => `More than ${years} years of experience, since 2008`,
+      jobs: [
+        { years: "2024 – present", role: "Senior Back End Software Engineer", company: "Falabella" },
+        { years: "2019 – 2024", role: "From Software Development Engineer to Tech Leader · Payment and Checkout", company: "Linio", note: "Payments under PCI DSS" },
+        { years: "2015 – 2019", role: "Web and mobile developer", company: "Grupo FCAB" },
+      ],
+      earlierLabel: "Earlier",
+      earlier: "CELSA Group (2018) · Biblioteca Regional de Antofagasta (2013–2019) · Ivmabe (2011–2013) · Wall Street Institute (2008–2011)",
     },
     figures: {
       contributions: "GitHub contributions in the last year",
