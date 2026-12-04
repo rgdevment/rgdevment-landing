@@ -113,7 +113,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       title: "Trayectoria",
       jobs: [
         { years: "2024 – hoy", role: "Senior Back End Software Engineer", company: "Falabella" },
-        { years: "2019 – 2024", role: "De Software Development Engineer a Tech Leader · Payment and Checkout", company: "Linio", note: "Pagos con PCI DSS" },
+        { years: "2019 – 2024", role: "Tech Leader · Payment and Checkout", company: "Linio", note: "entré como Software Development Engineer · pagos con PCI DSS" },
         { years: "2015 – 2019", role: "Desarrollador web y móvil", company: "Grupo FCAB" },
       ],
       earlierLabel: "Antes",
@@ -227,7 +227,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       title: "Experience",
       jobs: [
         { years: "2024 – present", role: "Senior Back End Software Engineer", company: "Falabella" },
-        { years: "2019 – 2024", role: "From Software Development Engineer to Tech Leader · Payment and Checkout", company: "Linio", note: "Payments under PCI DSS" },
+        { years: "2019 – 2024", role: "Tech Leader · Payment and Checkout", company: "Linio", note: "joined as Software Development Engineer · payments under PCI DSS" },
         { years: "2015 – 2019", role: "Web and mobile developer", company: "Grupo FCAB" },
       ],
       earlierLabel: "Earlier",
