@@ -1,0 +1,470 @@
+---
+import "../styles/portfolio.css";
+import Icon from "./Icon.astro";
+import PortfolioNav from "./PortfolioNav.astro";
+import Layout from "../layouts/Layout.astro";
+import { APPS, github, level, ownLanguages, type App } from "../content/github";
+import { IN_TODAYS_APPS, LANGUAGES_ALSO, LANGUAGES_I_WORK_IN, PORTFOLIO } from "../content/portfolio";
+import { PRODUCTS, cap, iconAlt, words } from "../content/products";
+import { homeOf } from "../hosts";
+import { AUTHOR, PERSON_ID, canonical, href, type Locale } from "../site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const es = locale === "es";
+const say = PORTFOLIO[locale];
+const gh = await github();
+
+const ids = es
+  ? { home: "inicio", about: "sobre-mi", projects: "proyectos", stack: "stack", activity: "github", contact: "contacto" }
+  : { home: "home", about: "about", projects: "projects", stack: "stack", activity: "github", contact: "contact" };
+const sections: [string, string][] = [
+  [ids.about, say.nav.about],
+  [ids.projects, say.nav.projects],
+  [ids.stack, say.nav.stack],
+  [ids.activity, say.nav.activity],
+];
+
+const MONTHS = es
+  ? ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+  : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const grouped = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, es ? "." : ",");
+const day = (iso: string) => {
+  const [year, month, date] = iso.slice(0, 10).split("-").map(Number);
+  return es ? `${date} ${MONTHS[month - 1]} ${year}` : `${MONTHS[month - 1]} ${date}, ${year}`;
+};
+const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const glow = say.about
+  .split(/\s+/)
+  .map((word) => `<span class="pf-w${say.hot.includes(word) ? " pf-hot" : ""}">${escape(word)}</span>`)
+  .join(" ");
+
+function odometer(value: number) {
+  const text = grouped(value);
+  let place = 0;
+  return [...text].map((char) => (/\d/.test(char) ? { digit: Number(char), place: place++ } : { sep: char }));
+}
+
+const releases = APPS.reduce((sum, app) => sum + gh.releases[app].count, 0);
+const figures: [number, string][] = [
+  [gh.total, say.figures.contributions],
+  [releases, say.figures.releases],
+  [gh.streak, say.figures.streak],
+  [gh.years, say.figures.years],
+];
+
+const repoNamed = (name: string) => gh.repos.find((repo) => repo.name.toLowerCase() === name.toLowerCase());
+const apps = APPS.map((app: App) => {
+  const product = PRODUCTS.find((one) => one.slug === app)!;
+  const repoName = product.repo.split("/").pop()!;
+  const site = `${homeOf(app)}${es ? "/es/" : "/"}`;
+  return {
+    app,
+    product,
+    site,
+    host: new URL(site).host.replace(/^www\./, ""),
+    stars: repoNamed(repoName)?.stargazerCount,
+    version: gh.releases[app].tag,
+    date: gh.releases[app].date,
+    shot: `/${app}-social${es ? "-es" : ""}-1280.webp`,
+    words: words(product, locale),
+  };
+});
+const picks = say.picks.flatMap((pick) => {
+  const repo = repoNamed(pick.repo);
+  return repo ? [{ ...pick, repo }] : [];
+});
+const languages = ownLanguages(gh);
+const busiest = languages[0]?.[1] ?? 1;
+
+const firstWeekday = gh.weeks[0]?.[0]?.weekday ?? 0;
+const monthStarts: { week: number; month: number }[] = [];
+gh.weeks.forEach((week, at) => {
+  const month = Number(week[0].date.slice(5, 7));
+  if (monthStarts.at(-1)?.month !== month) monthStarts.push({ week: at, month });
+});
+const monthLabels = monthStarts.filter((start, at) => (monthStarts[at + 1]?.week ?? gh.weeks.length) - start.week >= 3);
+const from = day(gh.days[0].date);
+const to = day(gh.days.at(-1)!.date);
+
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+const terminalWidth = Math.max(...apps.map((one) => (one.version ?? "").length));
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: say.title,
+  description: say.description,
+  url: canonical(locale),
+  inLanguage: locale,
+  mainEntity: { "@id": PERSON_ID },
+};
+---
+
+<Layout title={say.title} description={say.description} locale={locale} schema={schema} promise={say.footNote} docked>
+  <script is:inline slot="head">
+    (function () {
+      var root = document.documentElement;
+      var still = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still\b/.test(location.search);
+      if (still) return;
+      root.classList.add("fx");
+      setTimeout(function () {
+        if (!window.__fxReady) root.classList.remove("fx");
+      }, 3000);
+    })();
+  </script>
+  {turnstileKey && <script is:inline slot="head" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+  <PortfolioNav slot="header" locale={locale} sections={sections} contact={ids.contact} />
+
+  <section id={ids.home} class="relative isolate overflow-hidden" data-spy>
+    <div class="pf-halo absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="dotgrid absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="shell grid grid-cols-[minmax(0,1fr)] items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12 lg:pt-24 lg:pb-28">
+      <div>
+        {
+          gh.hireable && (
+            <p class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pr-4 pl-3 text-sm text-body backdrop-blur">
+              <span class="relative grid h-2.5 w-2.5 place-items-center" aria-hidden="true">
+                <span class="pf-pulse absolute inset-0 rounded-full bg-emerald-500/60" />
+                <span class="h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              {say.open}
+            </p>
+          )
+        }
+
+        <div class="mt-9 flex items-center gap-4">
+          <img src="/avatar-mario.webp" alt={AUTHOR.name} width="160" height="160" class="h-16 w-16 rounded-2xl border border-line object-cover" />
+          <div class="leading-tight">
+            <p class="font-semibold text-fg">{AUTHOR.name} <span class="font-normal text-muted">· @{AUTHOR.handle}</span></p>
+            <p class="text-sm text-muted">{say.role} · {say.place}</p>
+          </div>
+        </div>
+
+        <h1 class="mt-7 text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.035em] text-fg sm:text-6xl lg:text-[3.9rem]">
+          <span class="block">{say.hello}</span>
+          <span class="block text-muted">{say.motto}</span>
+        </h1>
+
+        <p class="mt-6 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          <span class="sr-only">{say.roles.join(", ")}.</span>
+          <span aria-hidden="true"><span class="text-flame-ink" data-type={JSON.stringify(say.roles)}>{say.roles[0]}</span><span class="pf-caret"></span></span>
+        </p>
+
+        <p class="mt-4 max-w-xl text-lg text-body">{say.lede}</p>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn-primary hover:-translate-y-px" href={`#${ids.contact}`}>
+            {say.hire}
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+          <a class="btn-ghost" href={`#${ids.projects}`}>{say.seeProjects}</a>
+        </div>
+
+        <ul class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+          <li>
+            <a class="inline-flex items-center gap-2 transition-colors hover:text-fg" href={AUTHOR.github} rel="noopener"><Icon name="github" class="h-4 w-4" />GitHub</a>
+          </li>
+          <li><a class="transition-colors hover:text-fg" href={AUTHOR.linkedin} rel="noopener">LinkedIn</a></li>
+          <li><a class="transition-colors hover:text-fg" href={AUTHOR.x} rel="noopener">X</a></li>
+        </ul>
+      </div>
+
+      <figure class="pf-term" aria-label={say.terminal.label}>
+        <div class="pf-term-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ml-3 text-xs text-stone-400">mario@rgment: ~</span></div>
+        <pre class="overflow-x-auto px-5 py-4 whitespace-pre"><span class="pf-prompt">$</span> whoami
+<span class="text-white">{AUTHOR.name}</span> <span class="pf-dim">· @{AUTHOR.handle}</span>
+
+<span class="pf-prompt">$</span> cat {say.terminal.profile}
+<span class="pf-key">{say.terminal.role}</span>{say.role}
+<span class="pf-key">{say.terminal.from}</span>{say.place}
+<span class="pf-key">{say.terminal.now}</span>{say.terminal.nowValue}
+<span class="pf-key">stack</span>Rust · Java · Node · Go · C++ · Kotlin
+<span class="pf-key">{say.terminal.repos}</span>{say.terminal.reposValue(gh.reposTotal)}
+
+<span class="pf-dim"># {say.terminal.latest}</span>
+{apps.filter((one) => one.version).map((one) => (<Fragment><span class="text-white">{one.version!.padEnd(terminalWidth)}</span>  {cap(one.product.name).padEnd(8)} <span class="pf-dim">{one.date && day(one.date)}</span>{"\n"}</Fragment>))}
+<span class="pf-prompt">$</span> <span class="pf-cursor" aria-hidden="true"></span></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section id={ids.about} class="shell scroll-mt-24 py-20 sm:py-28" data-spy>
+    <p class="eyebrow">{say.aboutEyebrow}</p>
+    <h2 class="sr-only">{say.aboutTitle}</h2>
+    <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <p class="pf-glow text-[1.7rem] font-semibold leading-[1.28] tracking-[-0.02em] sm:text-[2.35rem]" data-glow set:html={glow} />
+
+        <div class="mt-10 grid gap-3 sm:grid-cols-2">
+          <div class="card p-5">
+            <p class="eyebrow">{say.study.eyebrow}</p>
+            <p class="mt-2 font-semibold leading-snug text-fg">{say.study.degree}</p>
+            <p class="mt-2 text-sm text-muted">{say.study.school}</p>
+          </div>
+          <div class="pf-hole">
+            <p class="pf-hole-label">{say.trajectory.label}</p>
+            <p class="mt-2 font-semibold text-fg">{say.trajectory.title}</p>
+            <p class="mt-1 text-sm text-muted">{say.trajectory.text}</p>
+          </div>
+        </div>
+      </div>
+
+      <dl class="grid grid-cols-2 gap-3 self-end">
+        {
+          figures.map(([value, label], at) => (
+            <div class:list={["card pf-rise-soft flex flex-col gap-3 p-5 sm:p-6", at % 2 === 1 && "lg:translate-y-8"]} style={`--d:${at * 120}ms`}>
+              <dt class="text-sm text-muted">{label}</dt>
+              <dd class="order-first text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+                <span class="pf-odo"><span class="sr-only">{grouped(value)}</span><span class="pf-odo-face" aria-hidden="true">{odometer(value).map((part) =>
+                  "sep" in part ? (
+                    <span>{part.sep}</span>
+                  ) : (
+                    <span class="pf-dg" style={`--n:${10 + part.digit};--i:${part.place}`}><span class="pf-st">{Array.from({ length: 20 }, (_, k) => <span>{k % 10}</span>)}</span></span>
+                  ),
+                )}</span></span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section id={ids.projects} class="shell scroll-mt-24" data-spy>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">{say.projects.eyebrow}</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-5xl">{say.projects.title}</h2>
+      </div>
+      <p class="max-w-sm text-muted">{say.projects.lede}</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+      {
+        apps.map((one, at) => (
+          <article class="pf-proj card pf-rise-soft group flex flex-col overflow-hidden" style={`--accent:${one.product.accentDark};--d:${at * 100}ms`}>
+            <a href={one.site} tabindex="-1" aria-hidden="true" class="block overflow-hidden border-b border-line bg-night p-3">
+              <img class="pf-shot w-full rounded-xl" src={one.shot} width="1280" height="720" loading="lazy" decoding="async" alt={say.projects.shotAlt[one.app]} />
+            </a>
+            <div class="flex flex-1 flex-col p-6">
+              <span class="pf-tag self-start">{one.words.shortKind}</span>
+              <div class="mt-4 flex items-center gap-3">
+                <img src={one.product.icon} alt={iconAlt(one.product, locale)} width="40" height="40" loading="lazy" class="h-10 w-10 rounded-xl" />
+                <h3 class="text-2xl font-semibold tracking-tight text-fg">{cap(one.product.name)}</h3>
+              </div>
+              <p class="mt-3 flex-1 text-body">{one.words.tagline}</p>
+              <p class="mt-4 flex flex-wrap gap-x-3 text-xs text-muted">
+                <span>Rust</span>
+                <span>{one.product.licence.replace(/-only$/, "")}</span>
+                {one.version && <span>{one.version}</span>}
+                {one.stars !== undefined && <span>★ {one.stars}</span>}
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <a class="btn-primary !py-2 text-sm" href={one.site}>{one.host} ↗</a>
+                <a class="btn-ghost !py-2 text-sm" href={one.product.repo} rel="noopener">{say.projects.code}</a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-16 flex flex-wrap items-end justify-between gap-3">
+      <h3 class="text-xl font-semibold text-fg">{say.projects.others}</h3>
+      <a class="text-sm font-medium text-fg hover:underline" href={`${AUTHOR.github}?tab=repositories`} rel="noopener">{say.projects.all(gh.reposTotal)} ↗</a>
+    </div>
+    <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        picks.map((pick) => (
+          <li>
+            <a class="pf-repo card flex h-full flex-col p-5" href={pick.repo.url} rel="noopener">
+              <span class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[15px] font-semibold text-fg">{pick.repo.name}</span>
+                {pick.repo.isArchived && <span class="rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">{say.projects.archived}</span>}
+              </span>
+              <span class="mt-2 flex-1 text-sm text-body">{pick.text}</span>
+              <span class="mt-4 flex items-center gap-4 text-xs text-muted">
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-flame" />{pick.language}</span>
+                <span>★ {pick.repo.stargazerCount}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id={ids.stack} class="shell scroll-mt-24 pt-24 sm:pt-32" data-spy>
+    <p class="eyebrow">{say.stack.eyebrow}</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-5xl">{say.stack.title}</h2>
+    <div class="mt-10 grid gap-5 lg:grid-cols-2">
+      <div class="card pf-rise-soft p-7">
+        <h3 class="font-semibold text-fg">{say.stack.languages}</h3>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {LANGUAGES_I_WORK_IN.map((name) => <li class="pf-pill pf-pill-hot">{name}</li>)}
+          {LANGUAGES_ALSO.map((name) => <li class="pf-pill">{name}</li>)}
+        </ul>
+        <h3 class="mt-8 font-semibold text-fg">{say.stack.apps}</h3>
+        <ul class="mt-4 flex flex-wrap gap-2">{IN_TODAYS_APPS.map((name) => <li class="pf-pill">{name}</li>)}</ul>
+        <h3 class="mt-8 font-semibold text-fg">{say.stack.backend}</h3>
+        <ul class="mt-4 flex flex-wrap gap-2">{say.stack.backendItems.map((name) => <li class="pf-pill">{name}</li>)}</ul>
+      </div>
+      <div class="card pf-rise-soft p-7" style="--d:120ms">
+        <h3 class="font-semibold text-fg">{say.stack.repoLanguages}</h3>
+        <p class="mt-1 text-sm text-muted">{say.stack.repoLanguagesNote}</p>
+        <ul class="mt-6 space-y-3">
+          {
+            languages.map(([name, count], at) => (
+              <li class="grid grid-cols-[6.5rem_1fr_2rem] items-center gap-3 text-sm">
+                <span class="text-fg">{name}</span>
+                <span class="pf-bar-track"><span class="pf-bar-fill" style={`--w:${Math.round((100 * count) / busiest)}%;--d:${at * 90}ms`} /></span>
+                <span class="text-right text-muted">{count}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id={ids.activity} class="shell scroll-mt-24 pt-24 sm:pt-32" data-spy>
+    <div class="card pf-rise relative overflow-hidden p-6 sm:p-9">
+      <div class="pointer-events-none absolute -top-40 -right-24 h-80 w-80 rounded-full bg-flame/15 blur-3xl" aria-hidden="true"></div>
+      <div class="relative flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p class="eyebrow inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-flame" aria-hidden="true" />{say.activity.eyebrow}</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{say.activity.title}</h2>
+          <p class="mt-2 max-w-lg text-muted">{say.activity.lede}</p>
+        </div>
+        <a class="chip transition-colors hover:border-fg/30 hover:text-fg" href={AUTHOR.github} rel="noopener">github.com/{AUTHOR.handle} ↗</a>
+      </div>
+
+      <div class="pf-cal-scroll relative mt-8 pb-2" data-cal>
+        <div class="pf-cal" role="img" aria-label={say.activity.summary(grouped(gh.total), from, to)} style={`--weeks:${gh.weeks.length}`}>
+          <div class="pf-cal-months" aria-hidden="true">
+            {monthLabels.map((start) => <span style={`grid-column:${start.week + 1}/span 3`}>{MONTHS[start.month - 1]}</span>)}
+          </div>
+          <div class="pf-cal-days" aria-hidden="true">
+            <span></span><span>{say.activity.days[0]}</span><span></span><span>{say.activity.days[1]}</span><span></span><span>{say.activity.days[2]}</span><span></span>
+          </div>
+          <div class="pf-cal-grid" aria-hidden="true">
+            {Array.from({ length: firstWeekday }, () => <i class="pf-c x"></i>)}
+            {gh.days.map((one) => <i class={`pf-c l${level(gh, one.contributionCount)}`} title={`${one.contributionCount} ${say.activity.contribution(one.contributionCount)} · ${day(one.date)}`}></i>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="relative mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 text-sm">
+        <p class="text-muted">
+          {say.activity.summary(grouped(gh.total), from, to)} · <span class="text-fg">{grouped(gh.commits)}</span> {say.activity.commits} ·
+          <span class="text-fg">{grouped(gh.pullRequests)}</span> {say.activity.pullRequests} · <span class="text-fg">{grouped(gh.active)}</span> {say.activity.active}
+        </p>
+        <p class="pf-legend inline-flex items-center gap-1.5 text-xs text-muted" aria-hidden="true">
+          {say.activity.less} <i class="pf-c"></i><i class="pf-c l1"></i><i class="pf-c l2"></i><i class="pf-c l3"></i><i class="pf-c l4"></i> {say.activity.more}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id={ids.contact} class="shell scroll-mt-24 pt-24 sm:pt-32" data-spy>
+    <div class="pf-rise relative overflow-hidden rounded-[2rem] bg-night px-7 py-12 text-stone-300 sm:px-12 sm:py-16">
+      <div class="pointer-events-none absolute -right-24 -bottom-32 h-96 w-96 rounded-full bg-flame/25 blur-3xl" aria-hidden="true"></div>
+      <div class="relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+        <div>
+          <p class="eyebrow !text-flame">{say.contact.eyebrow}</p>
+          <h2 class="mt-4 text-4xl font-semibold tracking-tight !text-white sm:text-5xl">{say.contact.title}</h2>
+          <p class="mt-4 max-w-lg text-lg text-stone-400">{say.contact.lede}</p>
+
+          <form
+            class="mt-8 grid max-w-lg gap-3"
+            action="/api/contact"
+            method="post"
+            data-contact
+            data-sent={say.contact.sent}
+            data-failed={say.contact.failed}
+            data-invalid={say.contact.invalid}
+            data-challenge={say.contact.challenge}
+            data-unavailable={say.contact.unavailable}
+            data-sending={say.contact.sending}
+          >
+            <div class="grid gap-3 sm:grid-cols-2">
+              <label>
+                <span class="sr-only">{say.contact.name}</span>
+                <input class="pf-field" name="name" required maxlength="120" autocomplete="name" placeholder={say.contact.name} />
+              </label>
+              <label>
+                <span class="sr-only">{say.contact.email}</span>
+                <input class="pf-field" name="email" type="email" required maxlength="254" autocomplete="email" placeholder={say.contact.email} />
+              </label>
+            </div>
+            <label>
+              <span class="sr-only">{say.contact.message}</span>
+              <textarea class="pf-field min-h-32" name="message" required minlength="10" maxlength="5000" rows="5" placeholder={say.contact.message}></textarea>
+            </label>
+            <input class="hidden" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="dark" data-language={locale} data-size="flexible"></div>}
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="submit" class="btn pf-btn-flame disabled:cursor-not-allowed disabled:opacity-60" disabled={!turnstileKey}>{say.contact.send}</button>
+              <a class="btn border border-night-line !text-white transition-colors hover:border-stone-600" href={AUTHOR.linkedin} rel="noopener">{say.contact.linkedin}</a>
+            </div>
+            <p class="min-h-6 text-sm text-stone-300" role="status" data-contact-status>{!turnstileKey && say.contact.unavailable}</p>
+          </form>
+        </div>
+        <ul class="space-y-2.5">
+          <li>
+            <a class="flex items-center gap-3 rounded-2xl border border-night-line bg-night-soft px-4 py-3.5 transition-colors hover:border-stone-600" href={AUTHOR.github} rel="noopener">
+              <span class="flex-1 text-white">GitHub</span><span class="text-sm text-stone-400">@{AUTHOR.handle}</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-center gap-3 rounded-2xl border border-night-line bg-night-soft px-4 py-3.5 transition-colors hover:border-stone-600" href={AUTHOR.linkedin} rel="noopener">
+              <span class="flex-1 text-white">LinkedIn</span><span class="text-sm text-stone-400">in/{AUTHOR.handle}</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-center gap-3 rounded-2xl border border-night-line bg-night-soft px-4 py-3.5 transition-colors hover:border-stone-600" href={AUTHOR.x} rel="noopener">
+              <span class="flex-1 text-white">X</span><span class="text-sm text-stone-400">@{AUTHOR.handle}</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-center gap-3 rounded-2xl border border-night-line bg-night-soft px-4 py-3.5 transition-colors hover:border-stone-600" href={href(locale, es ? "colaborar" : "support")}>
+              <span class="flex-1 text-white">{say.contact.helped}</span><span class="text-sm text-stone-400">{say.contact.support} →</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pf-sidenav away" aria-label={say.nav.onPage} data-sidenav>
+    <a href={`#${ids.home}`} data-to={ids.home} aria-label={say.nav.home}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"></path></svg><span class="pf-tip">{say.nav.home}</span>
+    </a>
+    <a href={`#${ids.about}`} data-to={ids.about} aria-label={say.nav.about}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg><span class="pf-tip">{say.nav.about}</span>
+    </a>
+    <a href={`#${ids.projects}`} data-to={ids.projects} aria-label={say.nav.projects}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 9h18"></path></svg><span class="pf-tip">{say.nav.projects}</span>
+    </a>
+    <a href={`#${ids.stack}`} data-to={ids.stack} aria-label={say.nav.stack}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"></path></svg><span class="pf-tip">{say.nav.stack}</span>
+    </a>
+    <a href={`#${ids.activity}`} data-to={ids.activity} aria-label={say.nav.activity}>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1.2"></rect><rect x="9.5" y="3" width="5" height="5" rx="1.2" opacity=".45"></rect><rect x="16" y="3" width="5" height="5" rx="1.2"></rect><rect x="3" y="9.5" width="5" height="5" rx="1.2" opacity=".45"></rect><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"></rect><rect x="16" y="9.5" width="5" height="5" rx="1.2" opacity=".45"></rect><rect x="3" y="16" width="5" height="5" rx="1.2"></rect><rect x="9.5" y="16" width="5" height="5" rx="1.2" opacity=".45"></rect><rect x="16" y="16" width="5" height="5" rx="1.2"></rect></svg><span class="pf-tip">{say.nav.activity}</span>
+    </a>
+    <a href={`#${ids.contact}`} data-to={ids.contact} aria-label={say.nav.contact}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg><span class="pf-tip">{say.nav.contact}</span>
+    </a>
+  </nav>
+</Layout>
+
+<script>
+  import "../scripts/portfolio-effects";
+  import "../scripts/portfolio-contact";
+</script>

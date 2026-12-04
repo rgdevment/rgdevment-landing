@@ -1,0 +1,91 @@
+---
+import Logo from "./Logo.astro";
+import ThemeSwitch from "./ThemeSwitch.astro";
+import { PORTFOLIO } from "../content/portfolio";
+import { href, type Locale } from "../site";
+
+interface Props {
+  locale: Locale;
+  sections: [string, string][];
+  contact: string;
+}
+
+const { locale, sections, contact } = Astro.props;
+const say = PORTFOLIO[locale];
+const es = locale === "es";
+const there: Locale = es ? "en" : "es";
+---
+
+<header class="sticky top-0 z-40 border-b border-line/70 bg-canvas/80 backdrop-blur-xl backdrop-saturate-150">
+  <nav aria-label={es ? "Principal" : "Main"} class="shell flex h-16 items-center gap-2.5 sm:gap-6">
+    <a class="flex shrink-0 items-center" href={href(locale)} aria-label={es ? "rgment, inicio" : "rgment, home"}>
+      <Logo class="h-[19px] w-auto sm:h-6" />
+    </a>
+
+    <ul class="ml-auto hidden items-center gap-1 text-[15px] lg:flex">
+      {
+        sections.map(([id, label]) => (
+          <li>
+            <a class="rounded-full px-3 py-1.5 text-muted transition-colors hover:text-fg" href={`#${id}`}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="ml-2">
+        <a
+          class="rounded-full border border-line px-3 py-1 text-xs text-muted transition-colors hover:border-fg/30 hover:text-fg"
+          href={href(there)}
+          lang={there}
+          hreflang={there}
+          title={es ? "Read in English" : "Leer en español"}
+        >
+          {es ? "EN" : "ES"}
+        </a>
+      </li>
+    </ul>
+
+    <ThemeSwitch locale={locale} class="ml-auto lg:ml-1" />
+
+    <details class="group lg:hidden">
+      <summary
+        class="grid h-9 w-9 cursor-pointer list-none place-items-center rounded-full border border-line text-fg [&::-webkit-details-marker]:hidden"
+        aria-label={say.nav.menu}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5 group-open:hidden" aria-hidden="true">
+          <path d="M4 8h16M4 16h16" />
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden h-5 w-5 group-open:block" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </summary>
+      <div class="absolute inset-x-0 top-16 border-b border-line bg-canvas/95 shadow-xl backdrop-blur-xl">
+        <ul class="shell grid gap-1 py-4 text-lg">
+          {
+            sections.map(([id, label]) => (
+              <li>
+                <a class="block rounded-2xl px-3 py-2.5 text-body" href={`#${id}`} data-close-menu>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+          <li class="my-2 h-px bg-line" aria-hidden="true"></li>
+          <li>
+            <a class="block rounded-2xl px-3 py-2.5 text-muted" href={href(there)} lang={there} hreflang={there}>
+              {es ? "English" : "Español"}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <a class="btn pf-btn-flame shrink-0 !px-3 !py-1.5 !text-[13px] hover:-translate-y-px sm:!px-4 sm:!py-2 sm:!text-sm" href={`#${contact}`}>{say.hire}</a>
+  </nav>
+</header>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-close-menu]")) {
+    link.addEventListener("click", () => link.closest("details")?.removeAttribute("open"));
+  }
+</script>

@@ -182,7 +182,7 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
     if (glow !== undefined && glow.replace(/<[^>]+>/g, "").trim().split(/\s+/).length < 10) {
       failures.push(`[${site.name}] ${route}: the paragraph that lights up has no text in the HTML`);
     }
-    for (const odo of html.match(/<span class="pf-odo">[\s\S]*?<\/span><\/span><\/span>/gi) ?? []) {
+    for (const odo of html.match(/<span class="pf-odo">[\s\S]*?<\/dd>/gi) ?? []) {
       const said = odo.match(/<span class="sr-only">([^<]*)<\/span>/)?.[1]?.replace(/\D/g, "") ?? "";
       const rolled = [...odo.matchAll(/--n:(\d+)/g)].map((m) => Number(m[1]) - 10).join("");
       if (!said || said !== rolled) failures.push(`[${site.name}] ${route}: odometer reads ${rolled} but says ${said || "nothing"}`);

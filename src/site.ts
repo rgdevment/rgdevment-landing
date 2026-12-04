@@ -16,9 +16,10 @@ export const AUTHOR = {
   linkedin: "https://www.linkedin.com/in/rgdevment/",
   coffee: "https://buymeacoffee.com/rgdevment",
   avatar: "https://rgment.dev/avatar-mario.webp",
-  role: "Independent software developer",
-  about: "Independent software developer in Chile building free, open source desktop apps for Windows and macOS with no accounts and no telemetry: Tisty, tabear and CoPanda.",
-  knows: ["Desktop applications", "Windows", "macOS", "Rust", "Model Context Protocol", "Privacy by design"],
+  role: "Full-stack developer",
+  about: "Full-stack developer in Chile working across backend, web and desktop, and building Tisty, tabear and CoPanda, free and open source desktop apps for Windows and macOS.",
+  knows: ["Full-stack development", "Software architecture", "Rust", "Java", "Node.js", "Go", "C++", "Kotlin", "Desktop applications", "Model Context Protocol"],
+  alumniOf: "La Salle, Universitat Ramon Llull",
 };
 
 /// The English pages live at the root and Spanish under /es/, so a path is built once here
