@@ -157,7 +157,12 @@ async function localiseImages(text, product) {
       text = text.replaceAll(url, `/docs-assets/${name}`);
     } catch {
       rmSync(file, { force: true });
-      console.warn(`wikis: kept remote image, download failed: ${url}`);
+      // A picture that cannot be fetched is broken for readers too, and has no size to reserve: leave it out.
+      const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      text = text
+        .replace(new RegExp(`!\\[[^\\]]*\\]\\(${escaped}[^)]*\\)`, "g"), "")
+        .replace(new RegExp(`<img\\b[^>]*src=["']${escaped}["'][^>]*>`, "gi"), "");
+      console.warn(`wikis: left out a remote image that failed to download: ${url}`);
       continue;
     }
     if (shot || (isWebp && !animated)) await addSmaller(file);

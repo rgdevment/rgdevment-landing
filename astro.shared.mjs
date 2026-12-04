@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
@@ -10,6 +10,7 @@ import remarkMath from 'remark-math';
 import sharp from 'sharp';
 import { PRODUCTS as CATALOG } from './src/content/products.ts';
 import { HOMES, MAIN, homeOf, redirects, relocate, renamed } from './src/hosts.ts';
+import { contentSecurityPolicy } from './scripts/csp.mjs';
 
 const PRODUCTS = Object.values(HOMES);
 
@@ -308,6 +309,7 @@ export function ownFiles(product = null) {
         const at = (path) => new URL(path, dir);
         if (!product) {
           writeFileSync(at('_redirects'), redirects() + renamed({ '/en/': '/' }));
+          appendFileSync(at('_headers'), `\n/*\n  Content-Security-Policy: ${contentSecurityPolicy(dir)}\n`);
           rmSync(at('docs-assets/'), { recursive: true, force: true });
           const appOnly = (name) =>
             PRODUCTS.some((one) => name.startsWith(`${one}-`)) && !name.includes('-social');
