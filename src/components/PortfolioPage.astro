@@ -49,9 +49,11 @@ function odometer(value: number) {
   return [...text].map((char) => (/\d/.test(char) ? { digit: Number(char), place: place++ } : { sep: char }));
 }
 
+const today = new Date();
+const experienceYears = today.getUTCFullYear() - 2008 - (today.getUTCMonth() < 5 ? 1 : 0);
 const releases = APPS.reduce((sum, app) => sum + gh.releases[app].count, 0);
 const figures: [number, string][] = [
-  [gh.total, say.figures.contributions],
+  [experienceYears, say.figures.experience],
   [releases, say.figures.releases],
   [gh.streak, say.figures.streak],
   [gh.years, say.figures.years],
@@ -91,8 +93,6 @@ const monthLabels = monthStarts.filter((start, at) => (monthStarts[at + 1]?.week
 const from = day(gh.days[0].date);
 const to = day(gh.days.at(-1)!.date);
 
-const today = new Date();
-const experienceYears = today.getUTCFullYear() - 2008 - (today.getUTCMonth() < 5 ? 1 : 0);
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 const terminalWidth = Math.max(...apps.map((one) => (one.version ?? "").length));
 
@@ -143,7 +143,7 @@ const schema = {
         <div class="mt-9 flex items-center gap-4">
           <img
             src="/avatar-mario.webp"
-            srcset="/avatar-mario.webp 160w, /avatar-mario-400.webp 400w, /avatar-mario-800.webp 800w"
+            srcset="/avatar-mario.webp 160w, /avatar-mario-400.webp 400w"
             sizes="64px"
             alt={AUTHOR.name}
             width="160"
@@ -175,13 +175,6 @@ const schema = {
           <a class="btn-ghost" href={`#${ids.projects}`}>{say.seeProjects}</a>
         </div>
 
-        <ul class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-          <li>
-            <a class="inline-flex items-center gap-2 transition-colors hover:text-fg" href={AUTHOR.github} rel="noopener"><Icon name="github" class="h-4 w-4" />GitHub</a>
-          </li>
-          <li><a class="transition-colors hover:text-fg" href={AUTHOR.linkedin} rel="noopener">LinkedIn</a></li>
-          <li><a class="transition-colors hover:text-fg" href={AUTHOR.x} rel="noopener">X</a></li>
-        </ul>
       </div>
 
       <figure class="pf-term" aria-label={say.terminal.label}>
@@ -190,10 +183,7 @@ const schema = {
 <span class="text-white">{AUTHOR.name}</span> <span class="pf-dim">· @{AUTHOR.handle}</span>
 
 <span class="pf-prompt">$</span> cat {say.terminal.profile}
-<span class="pf-key">{say.terminal.role}</span>{say.role}
-<span class="pf-key">{say.terminal.from}</span>{say.place}
 <span class="pf-key">{say.terminal.now}</span>{say.terminal.nowValue}
-<span class="pf-key">stack</span>Rust · Java · Node · Go · C++ · Kotlin
 <span class="pf-key">{say.terminal.repos}</span>{say.terminal.reposValue(gh.reposTotal)}
 
 <span class="pf-dim"># {say.terminal.latest}</span>
@@ -212,10 +202,7 @@ const schema = {
 
         <div class="mt-10 grid gap-3">
           <div class="card p-5 sm:p-6">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 class="eyebrow">{say.trajectory.title}</h3>
-              <p class="text-sm text-muted">{say.trajectory.experience(experienceYears)}</p>
-            </div>
+            <h3 class="eyebrow">{say.trajectory.title}</h3>
             <ol class="pf-timeline mt-5">
               {
                 say.trajectory.jobs.map((job) => (
@@ -436,7 +423,6 @@ const schema = {
             {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="dark" data-language={locale} data-size="flexible"></div>}
             <div class="flex flex-wrap items-center gap-3">
               <button type="submit" class="btn pf-btn-flame disabled:cursor-not-allowed disabled:opacity-60" disabled={!turnstileKey}>{say.contact.send}</button>
-              <a class="btn border border-night-line !text-white transition-colors hover:border-stone-600" href={AUTHOR.linkedin} rel="noopener">{say.contact.linkedin}</a>
             </div>
             <p class="min-h-6 text-sm text-stone-300" role="status" data-contact-status>{!turnstileKey && say.contact.unavailable}</p>
           </form>

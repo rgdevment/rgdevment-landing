@@ -17,14 +17,14 @@ export type PortfolioWords = {
   roles: string[];
   lede: string;
   seeProjects: string;
-  terminal: { label: string; profile: string; role: string; from: string; now: string; nowValue: string; repos: string; reposValue: (n: number) => string; latest: string };
+  terminal: { label: string; profile: string; now: string; nowValue: string; repos: string; reposValue: (n: number) => string; latest: string };
   aboutEyebrow: string;
   aboutTitle: string;
   about: string;
   hot: string[];
   study: { eyebrow: string; degree: string; school: string };
-  trajectory: { title: string; experience: (years: number) => string; jobs: Job[]; earlierLabel: string; earlier: string };
-  figures: { contributions: string; releases: string; streak: string; years: string };
+  trajectory: { title: string; jobs: Job[]; earlierLabel: string; earlier: string };
+  figures: { experience: string; releases: string; streak: string; years: string };
   projects: { eyebrow: string; title: string; lede: string; code: string; others: string; all: (n: number) => string; archived: string; shotAlt: Record<string, string> };
   picks: Pick[];
   stack: {
@@ -64,7 +64,6 @@ export type PortfolioWords = {
     invalid: string;
     challenge: string;
     unavailable: string;
-    linkedin: string;
     helped: string;
     support: string;
   };
@@ -89,15 +88,13 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     hello: "Hola, soy Mario.",
     motto: "Hago software por convicción, no por suscripción.",
     roles: ["Desarrollador Full Stack Senior", "Arquitecto de Software Cloud", "Desarrollador OpenSource Independiente", "Desarrollador Fullstack", "Arquitecto de software"],
-    lede: "Desarrollador Fullstack en Chile. Hoy construyo apps de escritorio gratis y de código abierto para Windows y macOS, y trabajo en backend, web y escritorio con Rust, Java, Node, Go, C++ y Kotlin.",
+    lede: "Del backend de comercio electrónico y pagos a las apps de escritorio gratis y de código abierto que hoy construyo para Windows y macOS.",
     seeProjects: "Ver proyectos",
     terminal: {
       label: "Perfil en una terminal",
       profile: "perfil",
-      role: "rol",
-      from: "desde",
-      now: "hoy",
-      nowValue: "Apps de escritorio en Rust",
+      now: "ahora",
+      nowValue: "Back End en Falabella",
       repos: "repos",
       reposValue: (n) => `${n} públicos en GitHub`,
       latest: "últimas versiones",
@@ -105,7 +102,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     aboutEyebrow: "Quién soy",
     aboutTitle: "Sobre mí",
     about:
-      "Soy desarrollador Fullstack en Chile. Construyo herramientas en los ratos que me deja el día a día, casi siempre porque primero las necesité yo. Me gusta el software que no pide cuenta ni sube tus datos a una nube ajena, y que se puede leer entero: oficio, código abierto y archivos que siguen siendo tuyos.",
+      "Construyo herramientas en los ratos que me deja el día a día, casi siempre porque primero las necesité yo. Me gusta el software que no pide cuenta ni sube tus datos a una nube ajena, y que se puede leer entero: oficio, código abierto y archivos que siguen siendo tuyos.",
     hot: ["oficio,", "código", "abierto", "tuyos."],
     study: {
       eyebrow: "Formación",
@@ -114,7 +111,6 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     },
     trajectory: {
       title: "Trayectoria",
-      experience: (years) => `Más de ${years} años de experiencia, desde 2008`,
       jobs: [
         { years: "2024 – hoy", role: "Senior Back End Software Engineer", company: "Falabella" },
         { years: "2019 – 2024", role: "De Software Development Engineer a Tech Leader · Payment and Checkout", company: "Linio", note: "Pagos con PCI DSS" },
@@ -124,7 +120,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       earlier: "CELSA Group (2018) · Biblioteca Regional de Antofagasta (2013–2019) · Ivmabe (2011–2013) · Wall Street Institute (2008–2011)",
     },
     figures: {
-      contributions: "contribuciones en GitHub el último año",
+      experience: "años de experiencia, desde 2008",
       releases: "versiones publicadas de las tres apps",
       streak: "días seguidos, la racha más larga del año",
       years: "años en GitHub",
@@ -132,7 +128,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     projects: {
       eyebrow: "Proyectos",
       title: "Lo que estoy construyendo",
-      lede: "Tres apps propias, cada una con su sitio. Cada una nació de un fastidio propio.",
+      lede: "Tres apps, cada una con su sitio y nacida de un fastidio mío.",
       code: "Código",
       others: "Otros repos públicos",
       all: (n) => `Los ${n} repos en GitHub`,
@@ -188,7 +184,6 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       invalid: "Revisa los campos: nombre, un correo válido y un mensaje de al menos 10 caracteres.",
       challenge: "No se pudo comprobar que no eres un robot. Recarga la página y prueba otra vez.",
       unavailable: "El formulario todavía no está disponible. Mientras tanto, escríbeme por LinkedIn.",
-      linkedin: "LinkedIn",
       helped: "¿Te sirvió una app?",
       support: "Cómo colaborar",
     },
@@ -207,15 +202,13 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     hello: "Hi, I'm Mario.",
     motto: "I make software out of conviction, not subscription.",
     roles: ["Senior Full Stack Developer", "Cloud Software Architect", "Independent Open Source Developer", "Full-stack Developer", "Software Architect"],
-    lede: "Full-stack developer in Chile. Today I build free, open source desktop apps for Windows and macOS, and I work across backend, web and desktop with Rust, Java, Node, Go, C++ and Kotlin.",
+    lede: "From e-commerce and payments backends to the free, open source desktop apps I build today for Windows and macOS.",
     seeProjects: "See projects",
     terminal: {
       label: "Profile in a terminal",
       profile: "profile",
-      role: "role",
-      from: "from",
       now: "now",
-      nowValue: "Desktop apps in Rust",
+      nowValue: "Back end at Falabella",
       repos: "repos",
       reposValue: (n) => `${n} public on GitHub`,
       latest: "latest releases",
@@ -223,7 +216,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     aboutEyebrow: "Who I am",
     aboutTitle: "About me",
     about:
-      "I'm a full-stack developer in Chile. I build tools in the time my day-to-day leaves me, almost always because I needed them first. I like software that asks for no account and doesn't upload your data to someone else's cloud, and that can be read end to end: craft, open source and files that stay yours.",
+      "I build tools in the time my day-to-day leaves me, almost always because I needed them first. I like software that asks for no account and doesn't upload your data to someone else's cloud, and that can be read end to end: craft, open source and files that stay yours.",
     hot: ["craft,", "open", "source", "yours."],
     study: {
       eyebrow: "Education",
@@ -232,7 +225,6 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     },
     trajectory: {
       title: "Experience",
-      experience: (years) => `More than ${years} years of experience, since 2008`,
       jobs: [
         { years: "2024 – present", role: "Senior Back End Software Engineer", company: "Falabella" },
         { years: "2019 – 2024", role: "From Software Development Engineer to Tech Leader · Payment and Checkout", company: "Linio", note: "Payments under PCI DSS" },
@@ -242,7 +234,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       earlier: "CELSA Group (2018) · Biblioteca Regional de Antofagasta (2013–2019) · Ivmabe (2011–2013) · Wall Street Institute (2008–2011)",
     },
     figures: {
-      contributions: "GitHub contributions in the last year",
+      experience: "years of experience, since 2008",
       releases: "releases shipped across the three apps",
       streak: "days in a row, the year's longest streak",
       years: "years on GitHub",
@@ -250,7 +242,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     projects: {
       eyebrow: "Projects",
       title: "What I'm building",
-      lede: "Three apps of my own, each with its own site. Each one grew out of an annoyance of my own.",
+      lede: "Three apps, each with its own site and each born of an annoyance of mine.",
       code: "Code",
       others: "Other public repos",
       all: (n) => `All ${n} repos on GitHub`,
@@ -306,7 +298,6 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       invalid: "Check the fields: a name, a valid email and a message of at least 10 characters.",
       challenge: "We couldn't check that you're not a robot. Reload the page and try again.",
       unavailable: "The form isn't available yet. In the meantime, write to me on LinkedIn.",
-      linkedin: "LinkedIn",
       helped: "Found an app useful?",
       support: "How to support",
     },
