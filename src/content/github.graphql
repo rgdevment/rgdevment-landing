@@ -1,0 +1,61 @@
+# Everything the portfolio shows from GitHub, asked once per build.
+query Portfolio {
+  user(login: "rgdevment") {
+    createdAt
+    isHireable
+    repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, orderBy: { field: PUSHED_AT, direction: DESC }) {
+      totalCount
+      nodes {
+        name
+        url
+        isFork
+        isArchived
+        stargazerCount
+        primaryLanguage {
+          name
+        }
+      }
+    }
+    contributionsCollection {
+      totalCommitContributions
+      totalPullRequestContributions
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            weekday
+            contributionCount
+          }
+        }
+      }
+    }
+  }
+  tisty: repository(owner: "rgdevment", name: "Tisty") {
+    releases {
+      totalCount
+    }
+    latestRelease {
+      tagName
+      publishedAt
+    }
+  }
+  tabear: repository(owner: "rgdevment", name: "LinkUnbound") {
+    releases {
+      totalCount
+    }
+    latestRelease {
+      tagName
+      publishedAt
+    }
+  }
+  copanda: repository(owner: "rgdevment", name: "CopyPaste") {
+    releases {
+      totalCount
+    }
+    latestRelease {
+      tagName
+      publishedAt
+    }
+  }
+}
