@@ -131,9 +131,67 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
     }
   }
 
+  // A page written in one language only is the canonical target of its twin, and announces no pair.
+  const canonicalOf = (html) => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? null;
+  const pointedAt = new Set();
+  for (const [other, html] of htmlByRoute) {
+    const target = canonicalOf(html);
+    if (target && target !== `${site.domain}${other}`) pointedAt.add(target);
+  }
+
   // Per-page HTML checks
   for (const [route, html] of htmlByRoute) {
     const is404 = route === "/404.html";
+
+    for (const tag of html.match(/<img\s[^>]*>/gi) ?? []) {
+      // A bare `alt` is an empty one, which the HTML spec reads as a decorative picture.
+      const missing = [
+        /\salt(?:=|(?=[\s/>]))/i.test(tag) ? null : "alt",
+        /\swidth="\d/i.test(tag) ? null : "width",
+        /\sheight="\d/i.test(tag) ? null : "height",
+      ].filter(Boolean);
+      if (missing.length) failures.push(`[${site.name}] ${route}: <img> without ${missing.join(", ")}: ${tag.slice(0, 120)}`);
+    }
+
+    const noindex = /<meta name="robots" content="[^"]*noindex/i.test(html);
+    if (!is404) {
+      const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1]?.trim() ?? "";
+      if (!description) failures.push(`[${site.name}] ${route}: missing meta description`);
+    }
+    if (!is404 && !noindex) {
+      const canonical = canonicalOf(html);
+      const self = `${site.domain}${route}`;
+      if (!canonical) {
+        failures.push(`[${site.name}] ${route}: missing canonical`);
+      } else if (canonical === self && !pointedAt.has(self)) {
+        const spanish = route === "/es/" || route.startsWith("/es/");
+        const other = spanish ? "en" : "es";
+        for (const lang of [spanish ? "es" : "en", other]) {
+          if (!new RegExp(`<link rel="alternate" hreflang="${lang}" href="https://`).test(html)) {
+            failures.push(`[${site.name}] ${route}: missing hreflang="${lang}"`);
+          }
+        }
+      }
+    }
+
+    // Text that effects reveal must already be in the built page, never written by a script.
+    if (/<html[^>]*\sclass="[^"]*\bfx\b/i.test(html)) {
+      failures.push(`[${site.name}] ${route}: <html> ships with the fx class, which hides text until a script runs`);
+    }
+    const glow = html.match(/<p[^>]*data-glow[^>]*>([\s\S]*?)<\/p>/i)?.[1];
+    if (glow !== undefined && glow.replace(/<[^>]+>/g, "").trim().split(/\s+/).length < 10) {
+      failures.push(`[${site.name}] ${route}: the paragraph that lights up has no text in the HTML`);
+    }
+    for (const odo of html.match(/<span class="pf-odo">[\s\S]*?<\/span><\/span><\/span>/gi) ?? []) {
+      const said = odo.match(/<span class="sr-only">([^<]*)<\/span>/)?.[1]?.replace(/\D/g, "") ?? "";
+      const rolled = [...odo.matchAll(/--n:(\d+)/g)].map((m) => Number(m[1]) - 10).join("");
+      if (!said || said !== rolled) failures.push(`[${site.name}] ${route}: odometer reads ${rolled} but says ${said || "nothing"}`);
+    }
+    const typed = html.match(/data-type="([^"]*)"[^>]*>([^<]*)</);
+    if (typed) {
+      const roles = JSON.parse(typed[1].replace(/&quot;/g, '"').replace(/&#34;/g, '"').replace(/&amp;/g, "&"));
+      if (typed[2].trim() !== roles[0]) failures.push(`[${site.name}] ${route}: typed role starts as "${typed[2]}", not "${roles[0]}"`);
+    }
 
     if (html.includes("location.replace(")) {
       failures.push(`[${site.name}] ${route}: contains forced location.replace()`);
