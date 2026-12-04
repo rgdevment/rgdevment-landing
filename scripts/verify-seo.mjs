@@ -189,8 +189,14 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
     }
     const typed = html.match(/data-type="([^"]*)"[^>]*>([^<]*)</);
     if (typed) {
-      const roles = JSON.parse(typed[1].replace(/&quot;/g, '"').replace(/&#34;/g, '"').replace(/&amp;/g, "&"));
-      if (typed[2].trim() !== roles[0]) failures.push(`[${site.name}] ${route}: typed role starts as "${typed[2]}", not "${roles[0]}"`);
+      const decoded = typed[1].replace(/&(?:quot|#34);/g, '"').replace(/&(?:#39|#x27|apos);/g, "'").replace(/&amp;/g, "&");
+      let roles = null;
+      try {
+        roles = JSON.parse(decoded);
+      } catch {
+        failures.push(`[${site.name}] ${route}: data-type is not a JSON list of roles: ${typed[1].slice(0, 80)}`);
+      }
+      if (roles && typed[2].trim() !== roles[0]) failures.push(`[${site.name}] ${route}: typed role starts as "${typed[2]}", not "${roles[0]}"`);
     }
 
     if (html.includes("location.replace(")) {

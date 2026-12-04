@@ -197,7 +197,7 @@ const schema = {
 <span class="pf-key">{say.terminal.repos}</span>{say.terminal.reposValue(gh.reposTotal)}
 
 <span class="pf-dim"># {say.terminal.latest}</span>
-{apps.filter((one) => one.version).map((one) => (<Fragment><span class="text-white">{one.version!.padEnd(terminalWidth)}</span>  {cap(one.product.name).padEnd(8)} <span class="pf-dim">{one.date && day(one.date)}</span>{"\n"}</Fragment>))}
+{apps.filter((one) => one.version).map((one) => (<Fragment><span class="text-white">{one.version!.padEnd(terminalWidth)}</span>  {one.product.name.padEnd(8)} <span class="pf-dim">{one.date && day(one.date)}</span>{"\n"}</Fragment>))}
 <span class="pf-prompt">$</span> <span class="pf-cursor" aria-hidden="true"></span></pre>
       </figure>
     </div>
@@ -432,7 +432,7 @@ const schema = {
               <span class="sr-only">{say.contact.message}</span>
               <textarea class="pf-field min-h-32" name="message" required minlength="10" maxlength="5000" rows="5" placeholder={say.contact.message}></textarea>
             </label>
-            <input class="hidden" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input class="hidden" name="leave_empty" tabindex="-1" autocomplete="off" aria-hidden="true" />
             {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="dark" data-language={locale} data-size="flexible"></div>}
             <div class="flex flex-wrap items-center gap-3">
               <button type="submit" class="btn pf-btn-flame disabled:cursor-not-allowed disabled:opacity-60" disabled={!turnstileKey}>{say.contact.send}</button>

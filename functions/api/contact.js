@@ -13,7 +13,7 @@ export function readContact(form) {
     name: oneLine(form.get("name"), LIMITS.name + 1),
     email: oneLine(form.get("email"), LIMITS.email + 1),
     message: String(form.get("message") ?? "").replace(/\r\n?/g, "\n").trim(),
-    trap: String(form.get("company") ?? "").trim(),
+    trap: String(form.get("leave_empty") ?? "").trim(),
     token: String(form.get("cf-turnstile-response") ?? ""),
   };
 }
