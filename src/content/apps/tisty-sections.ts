@@ -1,4 +1,4 @@
-import type { Assistant, Cost, Day, Film, Fixes, Proof, Screen, Sharing } from "./products";
+import type { Assistant, Cost, Day, Film, Fixes, Proof, Screen, Sharing } from "./types";
 
 export const FIXES_EN: Fixes = {
   title: "Real problems, real fixes",

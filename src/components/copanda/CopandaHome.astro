@@ -1,0 +1,35 @@
+---
+import AppPage from "../app/AppPage.astro";
+import Docs from "../app/Docs.astro";
+import Faq from "../app/Faq.astro";
+import Features from "../app/Features.astro";
+import Guides from "../app/Guides.astro";
+import Hero from "../app/Hero.astro";
+import Install from "../app/Install.astro";
+import Mascot from "../app/Mascot.astro";
+import Others from "../app/Others.astro";
+import Privacy from "../app/Privacy.astro";
+import Start from "../app/Start.astro";
+import { appContext } from "../app/context";
+import { COPANDA } from "../../content/apps/copanda";
+import type { Locale } from "../../site";
+
+interface Props {
+  locale: Locale;
+}
+
+const app = await appContext(COPANDA, Astro.props.locale);
+---
+
+<AppPage app={app}>
+  <Hero app={app} />
+  <Start app={app} />
+  <Features app={app} />
+  <Mascot app={app} />
+  <Privacy app={app} />
+  <Install app={app} />
+  <Docs app={app} />
+  <Faq app={app} />
+  <Guides app={app} />
+  <Others app={app} />
+</AppPage>

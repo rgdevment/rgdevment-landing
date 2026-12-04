@@ -1,0 +1,60 @@
+---
+// Own components import before ../app/AppPage so Astro links their scoped CSS ahead of Layout.css, as before the split.
+import Assistant from "./Assistant.astro";
+import Cost from "./Cost.astro";
+import Day from "./Day.astro";
+import Film from "./Film.astro";
+import Fixes from "./Fixes.astro";
+import Kinds from "./Kinds.astro";
+import OnDisk from "./OnDisk.astro";
+import Paths from "./Paths.astro";
+import Screens from "./Screens.astro";
+import Sharing from "./Sharing.astro";
+import WritingMark from "./WritingMark.astro";
+import AppPage from "../app/AppPage.astro";
+import Docs from "../app/Docs.astro";
+import Faq from "../app/Faq.astro";
+import Features from "../app/Features.astro";
+import Guides from "../app/Guides.astro";
+import Hero from "../app/Hero.astro";
+import Install from "../app/Install.astro";
+import Mascot from "../app/Mascot.astro";
+import Others from "../app/Others.astro";
+import Privacy from "../app/Privacy.astro";
+import Start from "../app/Start.astro";
+import { appContext } from "../app/context";
+import { TISTY } from "../../content/apps/tisty";
+import type { Locale } from "../../site";
+
+interface Props {
+  locale: Locale;
+}
+
+const app = await appContext(TISTY, Astro.props.locale);
+const { locale, t } = app;
+---
+
+<AppPage app={app}>
+  <Hero app={app}>
+    <WritingMark slot="mark" class="mx-auto h-20 w-20 sm:h-32 sm:w-32" />
+    {t.screens && <Screens slot="showcase" name={TISTY.name} screens={t.screens} locale={locale} />}
+  </Hero>
+  <Paths app={app} />
+  <Start app={app} />
+  {t.film && <Film film={t.film} />}
+  <Fixes app={app} />
+  <Features app={app} />
+  <Cost app={app} />
+  <Kinds app={app} />
+  <Day app={app} />
+  {t.proof && <OnDisk proof={t.proof} />}
+  <Mascot app={app} />
+  {t.assistant && TISTY.mcp && <Assistant product={TISTY} words={t.assistant} locale={locale} />}
+  {t.sharing && <Sharing product={TISTY} words={t.sharing} locale={locale} />}
+  <Privacy app={app} />
+  <Install app={app} />
+  <Docs app={app} />
+  <Faq app={app} />
+  <Guides app={app} />
+  <Others app={app} />
+</AppPage>

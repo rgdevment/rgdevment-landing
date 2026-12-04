@@ -1,0 +1,41 @@
+---
+import Icon from "../Icon.astro";
+import { GUIDES, written } from "../../content/guides";
+import { href } from "../../site";
+import type { App } from "./context";
+import { SECTION } from "./tokens";
+
+interface Props {
+  app: App;
+}
+
+const { product, locale, es } = Astro.props.app;
+const guides = GUIDES.filter((one) => one.product === product.slug);
+
+const say = {
+  guides: es ? "Guías" : "Guides",
+  guidesLede: es ? "Para sacarle partido, o para resolver el problema sin instalar nada." : "To get more out of it, or to solve the problem without installing anything.",
+};
+---
+
+{
+  guides.length > 0 && (
+    <section class={SECTION}>
+      <h2 class="section-title">{say.guides}</h2>
+      <p class="mt-3 text-muted">{say.guidesLede}</p>
+      <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {guides.map((one) => (
+          <li>
+            <a class="card-link group block h-full p-6" href={href(locale, written(one, locale).slug)}>
+              <span class="flex items-start justify-between gap-4">
+                <span class="text-lg font-semibold leading-snug text-fg">{written(one, locale).title}</span>
+                <Icon name="arrow" class="mt-1 h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
+              </span>
+              <span class="mt-2 block text-sm text-muted">{written(one, locale).description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

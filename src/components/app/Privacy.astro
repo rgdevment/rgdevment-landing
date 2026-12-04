@@ -1,0 +1,33 @@
+---
+import Icon from "../Icon.astro";
+import { privacyPath } from "../../content/privacy";
+import { href } from "../../site";
+import type { App } from "./context";
+import { SECTION_NEAR } from "./tokens";
+
+interface Props {
+  app: App;
+}
+
+const { product, locale, es, t } = Astro.props.app;
+
+const say = {
+  privacy: es ? "Privacidad" : "Privacy",
+  policy: es ? "Leer la política de privacidad" : "Read the privacy policy",
+};
+---
+
+<section class={SECTION_NEAR}>
+  <div class="flex flex-col gap-5 rounded-3xl border border-flame/25 bg-flame-tint p-7 sm:flex-row sm:items-center sm:p-9">
+    <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-surface text-flame-ink">
+      <Icon name="shield" class="h-6 w-6" />
+    </span>
+    <div>
+      <h2 class="text-xl font-semibold">{say.privacy}</h2>
+      <p class="mt-1.5 text-body">{t.privacy}</p>
+      <a class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-flame-ink hover:underline" href={href(locale, privacyPath(locale, product.slug))}>
+        {say.policy}
+      </a>
+    </div>
+  </div>
+</section>

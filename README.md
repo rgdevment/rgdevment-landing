@@ -17,7 +17,8 @@ npm run check   # types, also run by the deploy
 
 ## Where the content lives
 
-- `src/content/products.ts` and `src/content/guides*.ts`: product pages and guides, in English and Spanish.
+- `src/content/apps/<app>.ts` and `src/content/guides*.ts`: what each app's site says, and the guides, in English and Spanish. `src/content/products.ts` only lists the apps and shares the helpers.
+- Each app's home page is `src/components/<app>/<App>Home.astro`, built from the shared sections and tokens in `src/components/app/`. A redesign of one app touches only its own folder and its content file.
 - The docs under `/<app>/docs/` and `/es/<app>/ayuda/` come from each project: Tisty's from `docs/help/` in its latest release, which the app also carries offline (its wiki until a release carries it), and the others' from their GitHub wiki. Edit them there, not in this repo: `scripts/wikis.mjs` pairs the languages by their order in `_Sidebar.md`, and the deploy rebuilds every six hours, which also picks up each new app release.
 - Each app's hero, mascot and `.ico` are copied from its repo on every deploy, by the paths in `scripts/apps.mjs`. A file that moved keeps the last copy and leaves a warning in the Actions run.
 - Link previews use a 1200×630 crop of each hero, built under `/og/`. Each app's site has its own `llms.txt` and `llms-full.txt`, built from its data and docs.

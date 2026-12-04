@@ -1,0 +1,59 @@
+---
+import Icon from "../Icon.astro";
+import type { App } from "../app/context";
+
+interface Props {
+  app: App;
+}
+
+const { es, t, ink } = Astro.props.app;
+
+const say = {
+  pathsEyebrow: es ? "Dos formas de usarlo" : "Two ways to use it",
+  pathPersonalTitle: es ? "Lo quiero para mis notas y tareas" : "I want it for my notes and tasks",
+  pathPersonalBody: es
+    ? "Sin IA ni configuración: captura rápida en lenguaje natural, Hoy, Ideas, documentos vivos en Markdown y archivo local."
+    : "No AI or setup needed: natural-language capture, Today, Ideas, living Markdown documents and a local archive.",
+  pathPersonalCta: es ? "Ver uso personal" : "See personal workflow",
+  pathAgentsTitle: es ? "Trabajo con un agente de IA" : "I work with an AI coding agent",
+  pathAgentsBody: es
+    ? "Conecta Claude Code, GitHub Copilot, Codex o Cursor por MCP local: misma memoria compartida y hasta 99 % menos lectura repetida."
+    : "Connect Claude Code, GitHub Copilot, Codex or Cursor over local MCP: one shared memory and up to 99% less repeated context.",
+  pathAgentsCta: es ? "Ver flujo con agentes y MCP" : "See agent & MCP workflow",
+  storyBy: "— Mario (rgdevment)",
+};
+---
+
+{
+  t.cost && (
+    <section class="shell mt-16 sm:mt-20">
+      {t.story && (
+        <figure class="mx-auto mb-8 max-w-3xl rounded-3xl border border-line bg-surface px-6 py-5 text-center sm:px-8">
+          <blockquote>
+            <p class="text-base leading-relaxed text-fg sm:text-lg sm:leading-7">“{t.story}”</p>
+          </blockquote>
+          <figcaption class="mt-2 text-xs font-medium text-muted">{say.storyBy}</figcaption>
+        </figure>
+      )}
+      <p class="eyebrow text-center">{say.pathsEyebrow}</p>
+      <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <a href="#personal" class="card-link group flex flex-col p-6 sm:p-7">
+          <h2 class="text-xl font-semibold text-fg">{say.pathPersonalTitle}</h2>
+          <p class="mt-2 flex-1 text-body">{say.pathPersonalBody}</p>
+          <span class="accent-ink mt-5 inline-flex items-center gap-1.5 text-sm font-medium group-hover:underline" style={ink}>
+            {say.pathPersonalCta}
+            <Icon name="arrow" class="h-4 w-4" />
+          </span>
+        </a>
+        <a href="#agents" class="card-link group flex flex-col p-6 sm:p-7">
+          <h2 class="text-xl font-semibold text-fg">{say.pathAgentsTitle}</h2>
+          <p class="mt-2 flex-1 text-body">{say.pathAgentsBody}</p>
+          <span class="accent-ink mt-5 inline-flex items-center gap-1.5 text-sm font-medium group-hover:underline" style={ink}>
+            {say.pathAgentsCta}
+            <Icon name="arrow" class="h-4 w-4" />
+          </span>
+        </a>
+      </div>
+    </section>
+  )
+}

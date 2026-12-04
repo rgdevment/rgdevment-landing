@@ -1,0 +1,137 @@
+---
+import Icon from "../Icon.astro";
+import { brewSteps } from "../../content/products";
+import { href } from "../../site";
+import type { App } from "./context";
+import { GO, GO_ARROW, SECTION, TILE } from "./tokens";
+
+interface Props {
+  app: App;
+}
+
+const { product, locale, es, t, store, releases, docIndex } = Astro.props.app;
+const brew = brewSteps(product);
+
+const say = {
+  install: es ? "Cómo se instala" : "How to install it",
+  installLede: es ? "Elige el camino que prefieras. Ninguno pide cuenta." : "Pick whichever route you prefer. None of them asks for an account.",
+  direct: es ? "Descarga directa" : "Direct download",
+  copy: es ? "Copiar" : "Copy",
+  copied: es ? "Copiado" : "Copied",
+};
+---
+
+<section id="install" class={`${SECTION} scroll-mt-24`}>
+  <h2 class="section-title">{say.install}</h2>
+  <p class="mt-3 text-muted">{say.installLede}</p>
+
+  <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    {
+      store && (
+        <a class="card-link group flex items-center gap-4 p-5" href={store} rel="noopener">
+          <span class={TILE}>
+            <Icon name="windows" class="h-5 w-5" />
+          </span>
+          <span class="min-w-0">
+            <span class="block font-semibold text-fg">Microsoft Store</span>
+            <span class="mt-0.5 block text-sm text-muted">Windows</span>
+          </span>
+          <Icon name="arrow" class={GO_ARROW} />
+        </a>
+      )
+    }
+
+    {
+      product.cask && (
+        <div class="card p-5">
+          <div class="flex items-center gap-4">
+            <span class={TILE}>
+              <Icon name="apple" class="h-5 w-5" />
+            </span>
+            <span>
+              <span class="block font-semibold text-fg">Homebrew</span>
+              <span class="mt-0.5 block text-sm text-muted">macOS</span>
+            </span>
+          </div>
+          <div class="mt-4 flex items-start gap-2 rounded-2xl bg-night py-3 pr-2 pl-4">
+            <code class="flex-1 overflow-x-auto font-mono text-[13px] text-stone-100">
+              {brew.map((line, at) => (
+                <span class:list={["block whitespace-nowrap", { "mt-1": at > 0 }]}>
+                  <span class="select-none text-stone-400">$ </span>{line}
+                </span>
+              ))}
+            </code>
+            <button
+              type="button"
+              class="copy shrink-0 rounded-lg p-1.5 text-stone-400 transition hover:bg-night-soft hover:text-white"
+              data-copy={brew.join("\n")}
+              aria-label={say.copy}
+              data-done={say.copied}
+            >
+              <Icon name="copy" class="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      product.winget && (
+        <div class="card p-5">
+          <div class="flex items-center gap-4">
+            <span class={TILE}>
+              <Icon name="windows" class="h-5 w-5" />
+            </span>
+            <span>
+              <span class="block font-semibold text-fg">winget</span>
+              <span class="mt-0.5 block text-sm text-muted">Windows</span>
+            </span>
+          </div>
+          <div class="mt-4 flex items-center gap-2 rounded-2xl bg-night py-2.5 pr-2 pl-4">
+            <code class="flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px] text-stone-100">
+              <span class="select-none text-stone-400">$ </span>winget install {product.winget}
+            </code>
+            <button
+              type="button"
+              class="copy shrink-0 rounded-lg p-1.5 text-stone-400 transition hover:bg-night-soft hover:text-white"
+              data-copy={`winget install ${product.winget}`}
+              aria-label={say.copy}
+              data-done={say.copied}
+            >
+              <Icon name="copy" class="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )
+    }
+
+    <a class="card-link group flex items-center gap-4 p-5" href={releases} rel="noopener">
+      <span class={TILE}>
+        <Icon name="download" class="h-5 w-5" />
+      </span>
+      <span class="min-w-0">
+        <span class="block font-semibold text-fg">GitHub Releases</span>
+        <span class="mt-0.5 block text-sm text-muted">{say.direct}</span>
+      </span>
+      <Icon name="arrow" class={GO_ARROW} />
+    </a>
+  </div>
+
+  {
+    t.firstRun && (
+      <div class="mt-4 flex flex-col gap-4 rounded-3xl border border-dashed border-line p-6 sm:flex-row sm:items-start sm:p-7">
+        <span class={TILE}>
+          <Icon name="book" class="h-5 w-5" />
+        </span>
+        <div>
+          <h3 class="text-lg font-semibold text-fg">{t.firstRun.title}</h3>
+          <p class="mt-1.5 text-body">{t.firstRun.body}</p>
+          <a class={`mt-3 ${GO}`} href={`${href(locale, docIndex)}#${t.firstRun.anchor}`}>
+            {t.firstRun.link}
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    )
+  }
+</section>

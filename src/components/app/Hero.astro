@@ -1,0 +1,238 @@
+---
+import Crumbs from "../Crumbs.astro";
+import Icon from "../Icon.astro";
+import ProductHunt from "../ProductHunt.astro";
+import Shot from "../Shot.astro";
+import { changelogUrl, hasChangelog } from "../../content/changelog";
+import { cap, iconAlt } from "../../content/products";
+import { megabytes, releaseDate } from "../../content/releases";
+import { href } from "../../site";
+import type { App } from "./context";
+import { ICON_SHADOW, QUIET, UNDERLINED, glow } from "./tokens";
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const { product, locale, t, es, path, ink, compare, store, licence, release, kit, starCount, docs, docIndex } = app;
+const macDirect = product.requires ? kit.macArm : undefined;
+
+const say = {
+  ways: es ? "Todas las formas de instalarlo" : "Every way to install it",
+  getWin: es ? "Descargar para Windows" : "Download for Windows",
+  getMac: es ? "Descargar para macOS" : "Download for macOS",
+  onGithub: es ? "Código fuente en GitHub" : "Source code on GitHub",
+  onProductHunt: es ? `${product.name} en Product Hunt` : `${product.name} on Product Hunt`,
+  stars: es ? "Estrellas en GitHub" : "Stars on GitHub",
+  orLater: es ? "o posterior" : "or later",
+  differs: es ? `¿Qué diferencia a ${product.name} de otros?` : `What sets ${product.name} apart from others?`,
+  or: es ? "o el" : "or the",
+  installer: es ? "instalador" : "installer",
+  notes: es ? "Notas de la versión" : "Release notes",
+  docs: es ? "Ayuda" : "Documentation",
+  free: es ? "Gratis y de código abierto" : "Free and open source",
+  noAccount: es ? `Sin cuenta de ${product.name}` : `No ${product.name} account`,
+  noTelemetry: es ? "Sin telemetría" : "No telemetry",
+};
+---
+
+<section class="relative isolate overflow-hidden" style={glow(product.accent)}>
+  <div
+    class="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full opacity-[0.16] blur-3xl"
+    style="background: radial-gradient(closest-side, var(--accent), transparent)"
+    aria-hidden="true"
+  ></div>
+  <div class="dotgrid absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="shell pt-6 sm:pt-14">
+    <Crumbs locale={locale} trail={[[cap(product.name), path]]} />
+
+    <header class="mx-auto mt-8 max-w-5xl text-center sm:mt-12">
+      <slot name="mark">
+        <img
+          src={product.icon}
+          alt={iconAlt(product, locale)}
+          width="96"
+          height="96"
+          class={`mx-auto h-20 w-20 ${ICON_SHADOW} sm:h-24 sm:w-24`}
+        />
+      </slot>
+      <h1 class="mt-7 text-5xl font-semibold tracking-[-0.03em] sm:text-6xl">
+        <slot name="name">
+          {cap(product.name)}
+          <span class="sr-only">: </span>
+        </slot>
+        <span class="mt-3 block text-base font-medium tracking-normal text-muted sm:text-lg">{t.category}</span>
+      </h1>
+      <p class="mt-4 text-xl text-fg sm:text-2xl">{t.tagline}</p>
+      {t.formerly && <p class="mt-3 text-sm text-muted">{t.formerly}</p>}
+      {
+        t.plain ? (
+          t.plain.map((one) => <p class="mx-auto mt-4 max-w-3xl text-lg text-body first-of-type:mt-5">{one}</p>)
+        ) : (
+          <p class="mx-auto mt-5 max-w-4xl text-lg text-body">{t.problem}</p>
+        )
+      }
+
+      {
+        release && (
+          <p class="mt-6">
+            <a
+              class="chip text-xs transition hover:border-fg/25"
+              href={hasChangelog(product.slug) ? changelogUrl(product, locale, release.version) : release.url}
+              title={say.notes}
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-flame" aria-hidden="true" />
+              v{release.version} · {releaseDate(release, locale)}
+            </a>
+          </p>
+        )
+      }
+
+      <div class="flex flex-col">
+
+      <!-- Both links ship in the HTML; the script only decides which one is dressed as the main one,
+           so a reader without scripts, and any crawler, still sees every platform. -->
+      <div id="download" class="group mt-10">
+        <div class="flex flex-wrap items-start justify-center gap-3 sm:gap-6">
+          {
+            store && (
+              <div class="flex max-w-[18rem] flex-col items-center gap-2.5">
+                <a
+                  class="btn-primary px-6 py-3.5 group-data-[os=mac]:border group-data-[os=mac]:border-line group-data-[os=mac]:bg-surface group-data-[os=mac]:text-fg group-data-[os=mac]:hover:border-fg/25 group-data-[os=mac]:hover:bg-surface"
+                  href={store}
+                  rel="noopener"
+                >
+                  <Icon name="windows" class="h-4 w-4" />
+                  {say.getWin}
+                </a>
+                {product.requires && (
+                  <p class="space-y-1 text-xs leading-relaxed text-muted">
+                    <span class="block whitespace-nowrap">{product.requires.windows} {say.orLater}</span>
+                    <span class="block whitespace-nowrap">
+                      Microsoft Store
+                      {product.winget && (
+                        <>
+                          {" "}· <a class={QUIET} href="#install">winget</a>
+                        </>
+                      )}
+                    </span>
+                    {kit.win && (
+                      <span class="block whitespace-nowrap">
+                        {say.or} <a class="inline-block py-1 font-medium text-fg underline decoration-muted underline-offset-4 transition hover:decoration-fg" href={kit.win.url}>{say.installer} .exe · {megabytes(kit.win, locale)}</a>
+                      </span>
+                    )}
+                  </p>
+                )}
+              </div>
+            )
+          }
+          {
+            product.cask && (
+              <div class="flex max-w-[18rem] flex-col items-center gap-2.5">
+                <a
+                  class="btn-ghost px-6 py-3.5 group-data-[os=mac]:border-transparent group-data-[os=mac]:bg-fg group-data-[os=mac]:text-canvas group-data-[os=mac]:hover:bg-fg/85"
+                  href={macDirect?.url ?? "#install"}
+                >
+                  <Icon name="apple" class="h-4 w-4" />
+                  {say.getMac}
+                </a>
+                {macDirect && (
+                  <p class="space-y-1 text-xs leading-relaxed text-muted">
+                    <span class="block whitespace-nowrap">{product.requires!.macos} {say.orLater}</span>
+                    <span class="block whitespace-nowrap">Apple Silicon · .dmg · {megabytes(macDirect, locale)}</span>
+                    <span class="block whitespace-nowrap">
+                      {kit.macIntel && (
+                        <>
+                          Intel: <a class={QUIET} href={kit.macIntel.url}>.dmg · {megabytes(kit.macIntel, locale)}</a> ·{" "}
+                        </>
+                      )}
+                      <a class={QUIET} href="#install">Homebrew</a>
+                    </span>
+                  </p>
+                )}
+              </div>
+            )
+          }
+        </div>
+        <p class="mt-4 text-sm text-muted">
+          <a class={UNDERLINED} href="#install">{say.ways}</a>
+          {docs.length > 0 && (
+            <>
+              <span class="px-2" aria-hidden="true">·</span>
+              <a class={UNDERLINED} href={href(locale, docIndex)}>{say.docs}</a>
+            </>
+          )}
+        </p>
+        {
+          compare && (
+            <p class="mt-5">
+              <a class="accent-ink inline-flex items-center gap-1.5 font-medium hover:underline" style={ink} href={href(locale, compare.path)}>
+                {say.differs}
+                <Icon name="arrow" class="h-4 w-4" />
+              </a>
+            </p>
+          )
+        }
+        {
+          product.signals?.producthunt?.badge && (
+            <p class="mt-6">
+              <ProductHunt url={product.signals.producthunt.url} post={product.signals.producthunt.post} label={say.onProductHunt} />
+            </p>
+          )
+        }
+      </div>
+      <ul class="mt-7 flex flex-wrap justify-center gap-2 sm:order-first">
+        {
+          product.platforms.map((one) => (
+            <li class="chip">
+              <Icon name={one === "Windows" ? "windows" : "apple"} class="h-3.5 w-3.5" />
+              {one}
+            </li>
+          ))
+        }
+        <li class="chip"><Icon name="lock" class="h-3.5 w-3.5" />{say.noAccount}</li>
+        <li class="chip"><Icon name="eye" class="h-3.5 w-3.5" />{say.noTelemetry}</li>
+        <li>
+          <a class="chip transition hover:border-fg/25 hover:text-fg" href={licence} rel="noopener">
+            <Icon name="licence" class="h-3.5 w-3.5" />{product.licence}
+          </a>
+        </li>
+        <li class="chip border-flame/30 bg-flame-tint font-medium text-flame-ink">
+          <Icon name="free" class="h-3.5 w-3.5" />{say.free}
+        </li>
+        <li>
+          <a class="chip transition hover:border-fg/25 hover:text-fg" href={product.repo} rel="noopener">
+            <Icon name="github" class="h-3.5 w-3.5" />
+            {say.onGithub}
+            {starCount !== null && (
+              <span class="inline-flex items-center gap-1 border-l border-line pl-2 text-xs" title={say.stars}>
+                <Icon name="star" class="h-3 w-3" />
+                {starCount}
+              </span>
+            )}
+          </a>
+        </li>
+      </ul>
+      </div>
+    </header>
+
+    <slot name="showcase">
+      {
+        product.shot && (
+          <div class="relative mx-auto mt-16 max-w-5xl">
+            <div
+              class="absolute inset-x-10 -bottom-6 top-10 -z-10 rounded-[2rem] opacity-30 blur-3xl"
+              style="background: var(--accent)"
+              aria-hidden="true"
+            />
+            <div class="rounded-[1.75rem] border border-line bg-night p-2 shadow-2xl sm:p-3">
+              <Shot product={product} locale={locale} eager class="w-full rounded-[1.25rem]" />
+            </div>
+          </div>
+        )
+      }
+    </slot>
+  </div>
+</section>

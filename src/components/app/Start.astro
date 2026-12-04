@@ -1,0 +1,26 @@
+---
+import type { App } from "./context";
+
+interface Props {
+  app: App;
+}
+
+const { t, ink } = Astro.props.app;
+---
+
+{
+  t.start && (
+    <section class="shell mt-20 sm:mt-24">
+      <h2 class="section-title">{t.start.title}</h2>
+      <ol class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {t.start.steps.map((one, index) => (
+          <li class="card p-6 sm:p-7">
+            <p class="accent-ink text-sm font-semibold" style={ink}>{index + 1}</p>
+            <h3 class="mt-2 text-lg font-semibold">{one.title}</h3>
+            <p class="mt-2 text-body">{one.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
