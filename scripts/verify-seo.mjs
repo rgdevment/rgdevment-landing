@@ -193,7 +193,9 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
       let roles = null;
       try {
         roles = JSON.parse(decoded);
+        if (!Array.isArray(roles) || typeof roles[0] !== "string") throw new Error("not a list");
       } catch {
+        roles = null;
         failures.push(`[${site.name}] ${route}: data-type is not a JSON list of roles: ${typed[1].slice(0, 80)}`);
       }
       if (roles && typed[2].trim() !== roles[0]) failures.push(`[${site.name}] ${route}: typed role starts as "${typed[2]}", not "${roles[0]}"`);
