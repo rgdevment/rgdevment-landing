@@ -41,6 +41,9 @@ jobs:
       - name: Check types
         run: npm run check
 
+      - name: Test the contact form against malicious input
+        run: npm test
+
       - name: Build
         run: npm run build
         env:
@@ -57,6 +60,11 @@ jobs:
 
       - name: Verify SEO, links and headers across all built sites
         run: npm run verify:seo
+
+      - name: Verify security headers, the CSP and that no secret reached a build
+        run: npm run verify:security
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Keep the build for Cloudflare
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -13,6 +13,8 @@
     "build:tabear": "astro build --config astro.tabear.config.mjs && pagefind --site dist-tabear",
     "build:copanda": "astro build --config astro.copanda.config.mjs && pagefind --site dist-copanda",
     "verify:seo": "node scripts/verify-seo.mjs",
+    "verify:security": "node scripts/verify-security.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
     "preview": "astro preview",
     "astro": "astro"
   },
