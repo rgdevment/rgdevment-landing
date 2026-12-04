@@ -110,7 +110,7 @@ function split(product: Product, version: string, body: string): { headline?: st
 async function note(product: Product, release: Published, version: string): Promise<Note> {
   const { headline, text } = split(product, version, release.body);
   const { code } = await (await processor).render(text);
-  const httpsHtml = code.replace(/http:\/\/((?:www\.)?(?:tisty|tabear|copanda)\.app|rgdevment\.dev)/gi, "https://$1");
+  const httpsHtml = code.replace(/http:\/\/((?:www\.)?(?:tisty|tabear|copanda)\.app|rgment\.dev)/gi, "https://$1");
   return { product, version, date: release.date, url: release.url, headline, html: httpsHtml };
 }
 
