@@ -91,7 +91,7 @@ describe("contact function", () => {
 
   it("refuses a malformed Content-Length", async () => {
     const result = await call(post(GOOD, { headers: { "Content-Length": "12abc" } }));
-    assert.equal(result.status, 413);
+    assert.equal(result.status, 400);
   });
 
   it("refuses a body that is not a form", async () => {

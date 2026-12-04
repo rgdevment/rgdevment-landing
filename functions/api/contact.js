@@ -51,18 +51,43 @@ async function passesTurnstile(token, secret, request, fetcher) {
   }
 }
 
+async function readCapped(stream, limit) {
+  if (!stream) return new Uint8Array();
+  const reader = stream.getReader();
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const body = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return body;
+}
+
 export async function handle(request, env, fetcher = fetch) {
   if (request.method !== "POST") return reply(405, { ok: false, error: "method" });
   if (!sameOrigin(request)) return reply(403, { ok: false, error: "origin" });
   if (!FORM_TYPES.test(request.headers.get("Content-Type") ?? "")) return reply(415, { ok: false, error: "invalid" });
   const declared = request.headers.get("Content-Length");
-  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > MAX_BODY_BYTES)) return reply(413, { ok: false, error: "too-large" });
+  if (declared !== null && !/^\d+$/.test(declared)) return reply(400, { ok: false, error: "invalid" });
+  if (declared !== null && Number(declared) > MAX_BODY_BYTES) return reply(413, { ok: false, error: "too-large" });
   if (!env.TURNSTILE_SECRET || !env.MAILER) return reply(503, { ok: false, error: "not-configured" });
 
   let form;
   try {
-    const raw = await request.arrayBuffer();
-    if (raw.byteLength > MAX_BODY_BYTES) return reply(413, { ok: false, error: "too-large" });
+    const raw = await readCapped(request.body, MAX_BODY_BYTES);
+    if (!raw) return reply(413, { ok: false, error: "too-large" });
     form = await new Response(raw, { headers: { "Content-Type": request.headers.get("Content-Type") } }).formData();
   } catch {
     return reply(400, { ok: false, error: "invalid" });
