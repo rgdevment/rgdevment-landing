@@ -1,0 +1,57 @@
+---
+import Icon from "../Icon.astro";
+import { href } from "../../site";
+import type { App } from "./context";
+import { GO, SECTION } from "./tokens";
+
+interface Props {
+  app: App;
+}
+
+const { product, locale, es, t, ink, accent, compare } = Astro.props.app;
+---
+
+<section id="personal" class={`${SECTION} scroll-mt-24`}>
+  <h2 class="section-title">{es ? `Qué hace ${product.name}` : `What ${product.name} does`}</h2>
+  {
+    t.groups && (
+      <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {t.groups.map((group) => (
+          <div class="card p-6 sm:p-8">
+            <h3 class="accent-ink text-xl font-semibold" style={ink}>{group.title}</h3>
+            <ul class="mt-4 space-y-3">
+              {group.points.map((one) => (
+                <li class="flex gap-2.5 text-body">
+                  <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full" style={`background: ${accent}`} aria-hidden="true" />
+                  <span>{one}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  {
+    compare && (
+      <a class={`mt-6 ${GO}`} href={href(locale, compare.path)}>
+        {compare.label}
+        <Icon name="arrow" class="h-4 w-4" />
+      </a>
+    )
+  }
+  {
+    t.what && (
+      <ol class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {t.what.map((one, at) => (
+          <li class="card relative p-6 sm:p-7">
+            <span class="accent-ink text-sm font-medium" style={ink}>
+              {String(at + 1).padStart(2, "0")}
+            </span>
+            <p class="mt-3 text-body">{one}</p>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</section>

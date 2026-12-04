@@ -1,0 +1,54 @@
+---
+import More from "../More.astro";
+import type { App } from "../app/context";
+import { SECTION } from "../app/tokens";
+
+interface Props {
+  app: App;
+}
+
+const { es, t, ink, accent } = Astro.props.app;
+const fixes = t.fixes;
+// How many cards a first reader sees before asking for more.
+const FIRST = 4;
+const moreCases = (left: number) => (es ? `Ver ${left} casos más` : `See ${left} more cases`);
+---
+
+{
+  fixes && (
+    <section class={SECTION}>
+      <h2 class="section-title">{fixes.title}</h2>
+      <p class="mt-3 text-muted">{fixes.lede}</p>
+      <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {fixes.rows.slice(0, FIRST).map((one) => (
+          <div class="card p-6 sm:p-7">
+            <p class="accent-ink text-xs font-medium uppercase tracking-[0.12em]" style={ink}>{one.who}</p>
+            <p class="eyebrow mt-4">{fixes.said.problem}</p>
+            <h3 class="mt-1.5 text-lg font-semibold">{one.problem}</h3>
+            <div class="mt-5 border-l-2 pl-4" style={`border-color: ${accent}`}>
+              <p class="accent-ink text-xs font-medium uppercase tracking-[0.12em]" style={ink}>{fixes.said.fix}</p>
+              <p class="mt-1.5 text-body">{one.fix}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      {fixes.rows.length > FIRST && (
+        <More label={moreCases(fixes.rows.length - FIRST)}>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {fixes.rows.slice(FIRST).map((one) => (
+              <div class="card p-6 sm:p-7">
+                <p class="accent-ink text-xs font-medium uppercase tracking-[0.12em]" style={ink}>{one.who}</p>
+                <p class="eyebrow mt-4">{fixes.said.problem}</p>
+                <h3 class="mt-1.5 text-lg font-semibold">{one.problem}</h3>
+                <div class="mt-5 border-l-2 pl-4" style={`border-color: ${accent}`}>
+                  <p class="accent-ink text-xs font-medium uppercase tracking-[0.12em]" style={ink}>{fixes.said.fix}</p>
+                  <p class="mt-1.5 text-body">{one.fix}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </More>
+      )}
+    </section>
+  )
+}

@@ -1,0 +1,17 @@
+---
+// The homes import in catalogue order, which also keeps each page's CSS links in their former order.
+import TistyHome from "../tisty/TistyHome.astro";
+import TabearHome from "../tabear/TabearHome.astro";
+import CopandaHome from "../copanda/CopandaHome.astro";
+import { HOME_PRODUCT, type Locale } from "../../site";
+
+interface Props {
+  locale: Locale;
+}
+
+const HOMES = { tisty: TistyHome, tabear: TabearHome, copanda: CopandaHome };
+const Home = HOMES[HOME_PRODUCT as keyof typeof HOMES];
+if (!Home) throw new Error(`No home page for ${HOME_PRODUCT}: add it to src/components/app/AppHome.astro`);
+---
+
+<Home locale={Astro.props.locale} />
