@@ -45,6 +45,7 @@ jobs:
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
 
       - name: Build each app's own site
         run: |
@@ -89,6 +90,7 @@ jobs:
           sparse-checkout: |
             scripts/indexnow.sh
             scripts/purge-cache.sh
+            /functions/
           sparse-checkout-cone-mode: false
 
       - name: The build
