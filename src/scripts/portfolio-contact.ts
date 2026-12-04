@@ -8,7 +8,7 @@ const form = document.querySelector<HTMLFormElement>("[data-contact]");
 const status = form?.querySelector<HTMLElement>("[data-contact-status]");
 const button = form?.querySelector<HTMLButtonElement>("button[type=submit]");
 
-const REASONS: Record<string, string> = { invalid: "invalid", challenge: "challenge", "not-configured": "unavailable" };
+const REASONS: Record<string, string> = { invalid: "invalid", "too-large": "invalid", challenge: "challenge", "not-configured": "unavailable" };
 
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
