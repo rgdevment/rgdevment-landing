@@ -61,6 +61,8 @@ If you installed Firefox from the Microsoft Store, tabear used to miss it. Getti
 
 Now browsers installed from the Store appear among the detected ones, with their own icon and their private window. If you had already added one by hand, it does not show up twice: tabear recognises it and keeps your entry.
 
+![tabear settings, Browsers page, listing the installed browsers Google Chrome, Mozilla Firefox and Vivaldi with their profiles and private windows, above the form to add a browser by hand](./browsers.webp "Settings › Browsers: every installed browser detected, with its profiles and private window")
+
 ## One list of browsers, in the order the picker shows them
 
 The same question had a second half. Settings used to split browsers into the ones tabear found and the ones you added, so a browser of yours could never go above the detected ones.

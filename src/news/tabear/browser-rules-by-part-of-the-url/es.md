@@ -62,6 +62,8 @@ Si instalaste Firefox desde la Microsoft Store, tabear no lo veía. Para tenerlo
 
 Ahora los navegadores instalados desde la Store aparecen entre los detectados, con su propio ícono y su ventana privada. Si ya habías agregado uno a mano, no sale dos veces: tabear lo reconoce y conserva tu entrada.
 
+![Ajustes de tabear, página Navegadores, con los navegadores instalados Google Chrome, Mozilla Firefox y Vivaldi, sus perfiles y su ventana privada, sobre el formulario para agregar un navegador a mano](./navegadores.webp "Ajustes › Navegadores: cada navegador instalado se detecta solo, con sus perfiles y su ventana privada")
+
 ## Una sola lista de navegadores, en el orden del selector
 
 La misma pregunta tenía una segunda mitad. Los ajustes separaban los navegadores que encontraba tabear de los que agregabas tú, así que uno tuyo nunca podía quedar por encima de los detectados.
