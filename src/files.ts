@@ -9,7 +9,7 @@ export function robots(): Response {
 }
 
 const STUDIO = {
-  name: "rgdevment",
+  name: "rgment",
   description: "Free, open source desktop programs for Windows and macOS.",
   icons: [
     { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

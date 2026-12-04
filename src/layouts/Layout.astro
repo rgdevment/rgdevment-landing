@@ -49,7 +49,7 @@ const paired = !noindex && !textIn;
 const BEACON = { tabear: JSON.stringify({ token: "b97cf09f9793441e980b2fb7baa1124d" }) };
 const owner = PRODUCTS.find((one) => one.slug === HOME_PRODUCT);
 const told = owner ? await hasNews(owner.slug) : false;
-const brand = owner?.name ?? "rgdevment";
+const brand = owner?.name ?? "rgment";
 const full = title.toLowerCase().includes(brand.toLowerCase()) || title.length > 44 ? title : `${title} · ${brand}`;
 const ownCard = owner && cardOf(owner, locale);
 // An app's own site points at its policies from the foot, where people look for them.

@@ -1,9 +1,9 @@
-# rgdevment.dev
+# rgment.dev
 
 > [!NOTE]
 > Work in progress: the sites are live, but this repository is still being tidied up.
 
-The site for Tisty, tabear (formerly LinkUnbound) and CoPanda (formerly CopyPaste): free, open source desktop apps for Windows and macOS. Built with Astro and Tailwind, published to Cloudflare Pages. Each app gets its own site on www.tisty.app, www.tabear.app and www.copanda.app, built from `src/sites/app` with `npm run build:<app>`; rgdevment.dev sends their old pages there.
+The site for Tisty, tabear (formerly LinkUnbound) and CoPanda (formerly CopyPaste): free, open source desktop apps for Windows and macOS. Built with Astro and Tailwind, published to Cloudflare Pages. Each app gets its own site on www.tisty.app, www.tabear.app and www.copanda.app, built from `src/sites/app` with `npm run build:<app>`; rgment.dev sends their old pages there.
 
 ## Run it
 

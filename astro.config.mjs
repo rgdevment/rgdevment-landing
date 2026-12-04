@@ -6,5 +6,5 @@ const base = shared();
 export default defineConfig({
   ...base,
   integrations: [...base.integrations, ownFiles(null)],
-  site: 'https://rgdevment.dev',
+  site: 'https://rgment.dev',
 });

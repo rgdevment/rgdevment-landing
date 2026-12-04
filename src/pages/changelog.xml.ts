@@ -4,7 +4,7 @@ import { DOMAIN } from "../site";
 
 export const GET: APIRoute = async () =>
   feed(
-    "What's new in rgdevment's apps",
+    "What's new in rgment's apps",
     `${DOMAIN}/`,
     `${DOMAIN}/${FEED}`,
     "Every new version of Tisty, tabear and CoPanda, newest first, from their release notes.",

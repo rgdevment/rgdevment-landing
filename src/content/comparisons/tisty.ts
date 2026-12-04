@@ -275,7 +275,7 @@ const EN: Words = {
       "It can list a document's earlier versions, kept on your computer, and go back to one. And the Agents folder keeps its rules, skills and memory as documents you read and arrange, synced to its own files if you want: the agent proposes a change, and it reaches those files only once you approve it.",
       "What it learns stays written down for next time, on your disk, where you can follow and audit it, and closing a task is always yours.",
     ],
-    link: { label: "Give your AI coding agent memory that lasts between sessions", url: "https://rgdevment.dev/guides/ai-agent-memory-between-sessions/" },
+    link: { label: "Give your AI coding agent memory that lasts between sessions", url: "https://rgment.dev/guides/ai-agent-memory-between-sessions/" },
   },
   faq: {
     title: "Questions about Tisty and AI agents",
@@ -458,7 +458,7 @@ const ES: Words = {
       "Puede listar las versiones anteriores de un documento, guardadas en tu equipo, y volver a una. Y la carpeta Agentes guarda sus reglas, skills y memoria como documentos que lees y ordenas, sincronizados con sus propios archivos si quieres: el agente propone un cambio, y llega a esos archivos solo cuando tú lo apruebas.",
       "Lo que aprende queda escrito para la próxima vez, en tu disco, donde puedes seguirlo y revisarlo, y cerrar una tarea siempre es tuyo.",
     ],
-    link: { label: "Dale a tu agente de IA una memoria que dure entre sesiones", url: "https://rgdevment.dev/es/guias/memoria-para-tu-agente-de-ia-entre-sesiones/" },
+    link: { label: "Dale a tu agente de IA una memoria que dure entre sesiones", url: "https://rgment.dev/es/guias/memoria-para-tu-agente-de-ia-entre-sesiones/" },
   },
   faq: {
     title: "Preguntas sobre Tisty y los agentes de IA",

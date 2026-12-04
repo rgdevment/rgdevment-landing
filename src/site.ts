@@ -15,7 +15,7 @@ export const AUTHOR = {
   x: "https://x.com/rgdevment",
   linkedin: "https://www.linkedin.com/in/rgdevment/",
   coffee: "https://buymeacoffee.com/rgdevment",
-  avatar: "https://rgdevment.dev/avatar-mario.webp",
+  avatar: "https://rgment.dev/avatar-mario.webp",
   role: "Independent software developer",
   about: "Independent software developer in Chile building free, open source desktop apps for Windows and macOS with no accounts and no telemetry: Tisty, tabear and CoPanda.",
   knows: ["Desktop applications", "Windows", "macOS", "Rust", "Model Context Protocol", "Privacy by design"],

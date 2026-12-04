@@ -1,4 +1,4 @@
-# rgdevment
+# rgment
 
 > Free, open source desktop programs for Windows and macOS, built by Mario Hidalgo (rgdevment). No account, no telemetry, no server, no paid tier. Everything each one keeps stays on the user's own disk.
 
@@ -23,21 +23,21 @@ Built from each project's own help pages, in English and Spanish.
 
 ## Pricing and support
 
-- [Pricing](https://rgdevment.dev/pricing/): Every program is free in full. No paid tier, no trial, no feature behind a wall, no account. Why there is no catch: no company, no investors, no payroll.
-- [Support](https://rgdevment.dev/support/): Ways to help that cost nothing (a star, a Store rating, naming it where somebody asks, reporting what breaks) and, after those, sponsoring.
+- [Pricing](https://rgment.dev/pricing/): Every program is free in full. No paid tier, no trial, no feature behind a wall, no account. Why there is no catch: no company, no investors, no payroll.
+- [Support](https://rgment.dev/support/): Ways to help that cost nothing (a star, a Store rating, naming it where somebody asks, reporting what breaks) and, after those, sponsoring.
 
 ## Spanish
 
-- [Inicio](https://rgdevment.dev/es/)
+- [Inicio](https://rgment.dev/es/)
 - [Tisty](https://www.tisty.app/es/)
 - [Tabear](https://www.tabear.app/es/)
 - [CoPanda](https://www.copanda.app/es/)
-- [Guías](https://rgdevment.dev/es/guias/)
+- [Guías](https://rgment.dev/es/guias/)
 - [Ayuda de Tisty](https://www.tisty.app/es/ayuda/)
 - [Ayuda de tabear](https://www.tabear.app/es/ayuda/)
 - [Ayuda de CoPanda](https://www.copanda.app/es/ayuda/)
-- [Precios](https://rgdevment.dev/es/precios/)
-- [Colaborar](https://rgdevment.dev/es/colaborar/)
+- [Precios](https://rgment.dev/es/precios/)
+- [Colaborar](https://rgment.dev/es/colaborar/)
 
 ## Source
 
