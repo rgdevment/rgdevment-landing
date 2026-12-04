@@ -1,60 +1,96 @@
 ---
 // Own components import before ../app/AppPage so Astro links their scoped CSS ahead of Layout.css, as before the split.
-import Assistant from "./Assistant.astro";
-import Cost from "./Cost.astro";
-import Day from "./Day.astro";
+import Band from "./Band.astro";
+import Bento from "./Bento.astro";
+import Closing from "./Closing.astro";
+import Data from "./Data.astro";
+import Essence from "./Essence.astro";
 import Film from "./Film.astro";
 import Fixes from "./Fixes.astro";
-import Kinds from "./Kinds.astro";
-import OnDisk from "./OnDisk.astro";
+import Get from "./Get.astro";
+import Manual from "./Manual.astro";
 import Paths from "./Paths.astro";
 import Screens from "./Screens.astro";
-import Sharing from "./Sharing.astro";
-import WritingMark from "./WritingMark.astro";
+import Stage from "./Stage.astro";
 import AppPage from "../app/AppPage.astro";
-import Docs from "../app/Docs.astro";
 import Faq from "../app/Faq.astro";
-import Features from "../app/Features.astro";
-import Guides from "../app/Guides.astro";
-import Hero from "../app/Hero.astro";
-import Install from "../app/Install.astro";
-import Mascot from "../app/Mascot.astro";
-import Others from "../app/Others.astro";
-import Privacy from "../app/Privacy.astro";
-import Start from "../app/Start.astro";
 import { appContext } from "../app/context";
 import { TISTY } from "../../content/apps/tisty";
-import type { Locale } from "../../site";
+import { HOME_EN, HOME_ES } from "../../content/apps/tisty-home";
+import { docPath } from "../../content/docs";
+import { href, type Locale } from "../../site";
 
 interface Props {
   locale: Locale;
 }
 
 const app = await appContext(TISTY, Astro.props.locale);
-const { locale, t } = app;
+const home = app.es ? HOME_ES : HOME_EN;
+const { t, locale } = app;
+const copy = { label: home.start.copy, done: home.start.copied };
+const idea = t.kinds && app.docs.length > 0
+  ? { label: t.kinds.more, to: `${href(locale, docPath(locale, TISTY.slug, t.kinds.page))}#${t.kinds.anchor}` }
+  : undefined;
 ---
 
 <AppPage app={app}>
-  <Hero app={app}>
-    <WritingMark slot="mark" class="mx-auto h-20 w-20 sm:h-32 sm:w-32" />
-    {t.screens && <Screens slot="showcase" name={TISTY.name} screens={t.screens} locale={locale} />}
-  </Hero>
-  <Paths app={app} />
-  <Start app={app} />
-  {t.film && <Film film={t.film} />}
-  <Fixes app={app} />
-  <Features app={app} />
-  <Cost app={app} />
-  <Kinds app={app} />
-  <Day app={app} />
-  {t.proof && <OnDisk proof={t.proof} />}
-  <Mascot app={app} />
-  {t.assistant && TISTY.mcp && <Assistant product={TISTY} words={t.assistant} locale={locale} />}
-  {t.sharing && <Sharing product={TISTY} words={t.sharing} locale={locale} />}
-  <Privacy app={app} />
-  <Install app={app} />
-  <Docs app={app} />
-  <Faq app={app} />
-  <Guides app={app} />
-  <Others app={app} />
+  <div class="home">
+    <Stage app={app} home={home} />
+    {t.film && <Film film={t.film} words={home.film} />}
+    <Paths words={home.paths} />
+    <Bento words={home.does} typed={home.capture} idea={idea} />
+    {t.screens && <Screens name={TISTY.name} screens={t.screens} locale={locale} words={home.screens} />}
+    <Band app={app} words={home.band} copy={copy} />
+    {t.fixes && <Fixes fixes={t.fixes} words={home.fixes} />}
+    <Essence app={app} words={home.essence} />
+    <Data app={app} words={home.data} />
+    <Get app={app} home={home} />
+    <Manual app={app} home={home} />
+    <Faq app={app} />
+    <Closing app={app} home={home} />
+  </div>
 </AppPage>
+
+<style>
+  .home {
+    --lift: #86601a;
+    --tint: 251 241 219;
+    --lift-shadow: 0 30px 60px -30px rgb(60 40 10 / 0.35), 0 8px 20px -12px rgb(0 0 0 / 0.12);
+  }
+
+  :global(:root[data-theme="dark"]) .home {
+    --lift: #e4b559;
+    --tint: 52 40 18;
+    --lift-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8), 0 10px 24px -12px rgb(0 0 0 / 0.6);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .home {
+      --lift: #e4b559;
+      --tint: 52 40 18;
+      --lift-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8), 0 10px 24px -12px rgb(0 0 0 / 0.6);
+    }
+  }
+
+  .home :global([data-shade="dark"]) {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .home :global([data-shade="dark"]) {
+    display: contents;
+  }
+
+  :global(:root[data-theme="dark"]) .home :global([data-shade="light"]) {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .home :global([data-shade="dark"]) {
+      display: contents;
+    }
+
+    :global(:root:not([data-theme="light"])) .home :global([data-shade="light"]) {
+      display: none;
+    }
+  }
+</style>

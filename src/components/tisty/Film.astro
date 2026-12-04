@@ -1,39 +1,49 @@
 ---
 import sharp from "sharp";
+import Title from "./Title.astro";
+import Window from "./Window.astro";
 import type { Film } from "../../content/products";
+import type { TistyHome } from "../../content/apps/tisty-home";
 import { versioned } from "../../versioned";
+import { LEDE } from "./home";
 
 interface Props {
   film: Film;
+  words: TistyHome["film"];
 }
 
-const { film } = Astro.props;
+const { film, words } = Astro.props;
 const poster = `${film.video}-poster.webp`;
 const { width, height } = await sharp(`./public${poster}`).metadata();
 ---
 
-<section class="shell mt-24 sm:mt-32">
-  <h2 class="section-title">{film.title}</h2>
-  <p class="mt-3 max-w-3xl text-muted">{film.lede}</p>
-  <div class="relative mx-auto mt-10 max-w-5xl" data-film data-play={film.play} data-pause={film.pause}>
-    <video
-      class="block h-auto w-full rounded-[0.52%/1%] bg-night shadow-[0_18px_22px_-6px_rgb(40_25_5/0.35)]"
-      width={width}
-      height={height}
-      poster={versioned(poster)}
-      aria-label={film.label}
-      muted
-      loop
-      playsinline
-      controls
-      preload="none"
-    >
-      <source src={versioned(`${film.video}.webm`)} type='video/webm; codecs="vp09.00.40.08"' />
-      <source src={versioned(`${film.video}.mp4`)} type='video/mp4; codecs="avc1.640028"' />
-    </video>
+<section id="brainsty" class="shell mt-20 sm:mt-32">
+  <div class="mx-auto grid max-w-3xl justify-items-center gap-4 text-center">
+    <Title eyebrow={words.eyebrow} title={words.title} class="justify-items-center" />
+    <p class={LEDE}>{words.lede}</p>
+  </div>
+  <div class="relative isolate mx-auto mt-10 max-w-[1100px]" data-film data-play={film.play} data-pause={film.pause}>
+    <div class="halo-film pointer-events-none absolute -inset-x-[6%] -inset-y-[8%] -z-10" aria-hidden="true"></div>
+    <Window label="Brainsty">
+      <video
+        class="block h-auto w-full bg-night"
+        width={width}
+        height={height}
+        poster={versioned(poster)}
+        aria-label={film.label}
+        muted
+        loop
+        playsinline
+        controls
+        preload="none"
+      >
+        <source src={versioned(`${film.video}.webm`)} type='video/webm; codecs="vp09.00.40.08"' />
+        <source src={versioned(`${film.video}.mp4`)} type='video/mp4; codecs="avc1.640028"' />
+      </video>
+    </Window>
     <button
       type="button"
-      class="absolute bottom-3 right-3 hidden h-9 w-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75"
+      class="absolute right-3.5 bottom-3.5 hidden h-10 w-10 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75"
       aria-label={film.play}
       data-film-turn
     >
@@ -46,7 +56,17 @@ const { width, height } = await sharp(`./public${poster}`).metadata();
       </svg>
     </button>
   </div>
+  <ul class="mt-6 flex flex-wrap justify-center gap-2">
+    {words.facts.map((one) => <li class="chip">{one}</li>)}
+  </ul>
 </section>
+
+<style>
+  .halo-film {
+    background: radial-gradient(50% 50% at 50% 50%, rgb(228 181 89 / 0.22), transparent 70%);
+    filter: blur(30px);
+  }
+</style>
 
 <script>
   const still = matchMedia("(prefers-reduced-motion: reduce)");

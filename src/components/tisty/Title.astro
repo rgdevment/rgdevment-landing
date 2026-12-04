@@ -1,0 +1,17 @@
+---
+import type { Split } from "../../content/apps/tisty-home";
+import { EYEBROW, LIFT, TITLE } from "./home";
+
+interface Props {
+  eyebrow?: string;
+  title: Split;
+  class?: string;
+}
+
+const { eyebrow, title, class: klass } = Astro.props;
+---
+
+<div class:list={["grid gap-3.5", klass]}>
+  {eyebrow && <p class={EYEBROW}>{eyebrow}</p>}
+  <h2 class={TITLE}>{title.lead} <span class={LIFT}>{title.lift}</span></h2>
+</div>

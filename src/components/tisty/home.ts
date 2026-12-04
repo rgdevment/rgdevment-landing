@@ -1,0 +1,15 @@
+export const LIFT = "text-[var(--lift)]";
+export const EYEBROW = `${LIFT} text-[13px] font-semibold uppercase tracking-[0.08em]`;
+export const TITLE = "text-[clamp(1.875rem,4.4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-fg";
+export const LEDE = "max-w-2xl text-lg text-body";
+export const BLOCK = "shell mt-24 sm:mt-36";
+export const PANEL = "rounded-3xl border border-line bg-surface";
+export const TINT = "bg-[rgb(var(--tint))]";
+export const PILL = `${TINT} ${LIFT} whitespace-nowrap rounded-full px-2 py-0.5 text-[11.5px] font-semibold`;
+export const FLOAT = "rounded-2xl border border-line bg-surface p-4 text-[13.5px] shadow-[var(--lift-shadow)]";
+export const FLOAT_LABEL = "mb-2 flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.06em] text-muted";
+export const FIELD = "flex items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-2 text-fg";
+export const ROW = "flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-fg";
+export const BOX = "h-[15px] w-[15px] shrink-0 rounded-[4px] border-[1.5px] border-muted";
+export const CODE = "flex items-center gap-3 rounded-2xl border border-line bg-sunken px-4 py-3 font-mono text-[13.5px] text-fg";
+export const CODE_TEXT = "min-w-0 flex-1 overflow-x-auto whitespace-nowrap";
