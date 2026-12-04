@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import sharp from "sharp";
 import path from "node:path";
 
 const ROOT = process.cwd();
@@ -42,6 +43,7 @@ function extractSitemapPaths(xml, domain) {
 
 const failures = [];
 const summary = [];
+const socialImages = [];
 const builtSites = new Map();
 
 for (const site of SITES) {
@@ -68,7 +70,9 @@ for (const site of SITES) {
     htmlByRoute.set(rel, fs.readFileSync(f, "utf8"));
   }
 
-  builtSites.set(site.domain.replace(/\/$/, ""), { site, distDir, files, htmlFiles, htmlByRoute, fileSet });
+  const redirectsFile = path.join(distDir, "_redirects");
+  const redirectSources = fs.existsSync(redirectsFile) ? parseRedirectSources(fs.readFileSync(redirectsFile, "utf8")).sources : new Set();
+  builtSites.set(site.domain.replace(/\/$/, ""), { site, distDir, files, htmlFiles, htmlByRoute, fileSet, redirectSources });
 }
 
 for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSites.values()) {
@@ -133,6 +137,8 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
 
   // A page written in one language only is the canonical target of its twin, and announces no pair.
   const canonicalOf = (html) => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? null;
+  const titlesSeen = new Map();
+  const descriptionsSeen = new Map();
   const pointedAt = new Set();
   for (const [other, html] of htmlByRoute) {
     const target = canonicalOf(html);
@@ -199,6 +205,43 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
         failures.push(`[${site.name}] ${route}: data-type is not a JSON list of roles: ${typed[1].slice(0, 80)}`);
       }
       if (roles && typed[2].trim() !== roles[0]) failures.push(`[${site.name}] ${route}: typed role starts as "${typed[2]}", not "${roles[0]}"`);
+    }
+
+    if (!is404) {
+      const meta = (kind, name) => html.match(new RegExp(`<meta ${kind}="${name}" content="([^"]*)"`, "i"))?.[1];
+      for (const name of ["og:title", "og:description", "og:image", "og:image:alt", "og:locale"]) {
+        if (!meta("property", name)?.trim()) failures.push(`[${site.name}] ${route}: missing ${name}`);
+      }
+      if (meta("name", "twitter:card") !== "summary_large_image") failures.push(`[${site.name}] ${route}: twitter:card is not summary_large_image`);
+      if (!noindex && meta("property", "og:url") !== canonicalOf(html)) {
+        failures.push(`[${site.name}] ${route}: og:url ${meta("property", "og:url")} differs from canonical ${canonicalOf(html)}`);
+      }
+      const image = meta("property", "og:image");
+      if (image) socialImages.push({ site: site.name, route, url: image, width: Number(meta("property", "og:image:width")), height: Number(meta("property", "og:image:height")) });
+
+      const title = html.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
+      const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1]?.trim();
+      if (!noindex && title && description) {
+        for (const [seen, value, label] of [[titlesSeen, title, "title"], [descriptionsSeen, description, "description"]]) {
+          if (seen.has(value)) failures.push(`[${site.name}] ${route}: same ${label} as ${seen.get(value)}`);
+          else seen.set(value, route);
+        }
+      }
+
+      const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)].flatMap((m) => {
+        try {
+          return [JSON.parse(m[1])];
+        } catch {
+          return [];
+        }
+      });
+      if (!graphs.some((one) => one["@type"] === "WebSite" && one.url && one.name)) failures.push(`[${site.name}] ${route}: no WebSite in JSON-LD`);
+      const person = graphs.find((one) => one["@type"] === "Person");
+      if (!person?.name) {
+        failures.push(`[${site.name}] ${route}: no Person in JSON-LD`);
+      } else if (!Array.isArray(person.sameAs) || !person.sameAs.length || !person.sameAs.every((one) => /^https:\/\/[^/]+\.[a-z]{2,}\//i.test(one))) {
+        failures.push(`[${site.name}] ${route}: Person.sameAs must list real https profile URLs`);
+      }
     }
 
     if (html.includes("location.replace(")) {
@@ -286,7 +329,7 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
       let target = null;
       let pathAndTail = null;
       if (raw.startsWith("/")) {
-        target = { htmlByRoute, fileSet };
+        target = builtSites.get(site.domain.replace(/\/$/, ""));
         pathAndTail = raw;
       } else {
         for (const [domain, entry] of builtSites) {
@@ -300,7 +343,9 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
       if (!target || !pathAndTail) continue;
       const [pOnly, hash] = pathAndTail.split("#");
       const cleanPath = pOnly.split("?")[0] || "/";
-      if (!target.htmlByRoute.has(cleanPath) && !target.fileSet.has(cleanPath)) {
+      if (target.redirectSources?.has(cleanPath) || target.redirectSources?.has(cleanPath.replace(/\/$/, ""))) {
+        failures.push(`[${site.name}] ${route}: internal link ${raw} goes through a redirect`);
+      } else if (!target.htmlByRoute.has(cleanPath) && !target.fileSet.has(cleanPath)) {
         failures.push(`[${site.name}] ${route}: broken internal link ${raw}`);
       } else if (hash && target.htmlByRoute.has(cleanPath) && route !== "/changelog/" && route !== "/es/novedades/") {
         const targetHtml = target.htmlByRoute.get(cleanPath);
@@ -312,7 +357,55 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
     }
   }
 
+  const sitemapFile = path.join(distDir, "sitemap.xml");
+  const sitemapRoutes = fs.existsSync(sitemapFile) ? extractSitemapPaths(fs.readFileSync(sitemapFile, "utf8"), site.domain) : [];
+  if (!sitemapRoutes.includes("/") || !sitemapRoutes.includes("/es/")) failures.push(`[${site.name}] sitemap.xml must list / and /es/`);
+  const baseDir = process.env.SITEMAP_BASE;
+  if (baseDir) {
+    const baseFile = path.join(baseDir, `${site.dir}-sitemap.xml`);
+    if (!fs.existsSync(baseFile)) failures.push(`[${site.name}] no base sitemap at ${baseFile}`);
+    else {
+      const base = new Set(extractSitemapPaths(fs.readFileSync(baseFile, "utf8"), site.domain));
+      const now = new Set(sitemapRoutes);
+      for (const gone of [...base].filter((one) => !now.has(one))) failures.push(`[${site.name}] sitemap lost ${gone}, which the base branch lists`);
+      for (const added of [...now].filter((one) => !base.has(one))) failures.push(`[${site.name}] sitemap gained ${added}, which the base branch does not list`);
+    }
+  }
+
+  const llms = path.join(distDir, "llms.txt");
+  if (!fs.existsSync(llms) || !fs.readFileSync(llms, "utf8").includes(site.domain)) failures.push(`[${site.name}] llms.txt is missing or does not name ${site.domain}`);
+  const feeds = files.filter((file) => file.endsWith(".xml") && !file.endsWith("sitemap.xml"));
+  for (const feed of feeds) {
+    const xml = fs.readFileSync(feed, "utf8");
+    const name = path.relative(distDir, feed).replace(/\\/g, "/");
+    if (!/<rss\b[\s\S]*<channel>/.test(xml)) failures.push(`[${site.name}] ${name} is not an RSS feed`);
+    for (const [, link] of xml.matchAll(/<link>([^<]+)<\/link>/g)) {
+      if (![...builtSites.keys()].some((domain) => link === domain || link.startsWith(`${domain}/`))) failures.push(`[${site.name}] ${name} links outside the sites: ${link}`);
+    }
+  }
+  for (const file of files) {
+    if (!/\.(?:html|xml|txt|json|webmanifest)$/.test(file)) continue;
+    if (/rgdevment\.(?:dev|com)\b/.test(fs.readFileSync(file, "utf8"))) failures.push(`[${site.name}] ${path.relative(distDir, file)} still names the old rgdevment.dev domain`);
+  }
+
   summary.push(`${site.name}: ${htmlFiles.length} pages OK`);
+}
+
+const measured = new Map();
+for (const image of socialImages) {
+  const domain = [...builtSites.keys()].find((one) => image.url.startsWith(`${one}/`));
+  const owner = domain && builtSites.get(domain);
+  const file = owner && decodeURIComponent(new URL(image.url).pathname);
+  if (!owner || !owner.fileSet.has(file)) {
+    failures.push(`[${image.site}] ${image.route}: og:image ${image.url} is not in any build`);
+    continue;
+  }
+  const full = path.join(owner.distDir, file);
+  if (!measured.has(full)) measured.set(full, await sharp(full).metadata());
+  const { width, height } = measured.get(full);
+  if (width !== 1200 || height !== 630 || image.width !== 1200 || image.height !== 630) {
+    failures.push(`[${image.site}] ${image.route}: og:image is ${width}×${height}, declared ${image.width}×${image.height}; it must be 1200×630`);
+  }
 }
 
 if (failures.length > 0) {
