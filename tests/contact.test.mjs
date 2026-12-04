@@ -79,6 +79,21 @@ describe("contact function", () => {
     assert.equal(big.sent.length + lying.sent.length, 0);
   });
 
+  it("accepts a form sent without Content-Length, and still caps what it reads", async () => {
+    const plain = (fields) =>
+      new Request(`${SITE}/api/contact`, { method: "POST", body: new URLSearchParams(fields).toString(), headers: { "Content-Type": "application/x-www-form-urlencoded", Origin: SITE } });
+    const small = await call(plain(GOOD));
+    assert.equal(small.status, 200);
+    const big = await call(plain({ ...GOOD, message: "x".repeat(MAX_BODY_BYTES) }));
+    assert.equal(big.status, 413);
+    assert.equal(big.sent.length, 0);
+  });
+
+  it("refuses a malformed Content-Length", async () => {
+    const result = await call(post(GOOD, { headers: { "Content-Length": "12abc" } }));
+    assert.equal(result.status, 413);
+  });
+
   it("refuses a body that is not a form", async () => {
     const result = await call(post(GOOD, { headers: { "Content-Type": "application/json" }, body: JSON.stringify(GOOD) }));
     assert.equal(result.status, 415);

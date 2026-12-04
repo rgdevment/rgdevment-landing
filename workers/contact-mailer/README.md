@@ -15,3 +15,5 @@ It has no public URL (`workers_dev` and `preview_urls` are off): only the Pages 
 5. In the GitHub repository, add the variable `TURNSTILE_SITE_KEY` with the widget's site key, so the build shows the form.
 
 Until all of that is in place, the form says it is not available yet and the build does not fail.
+
+Keep Rocket Loader and other features that rewrite HTML off for rgment.dev: its Content-Security-Policy allows inline scripts only by their build-time hash.

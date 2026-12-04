@@ -55,8 +55,8 @@ export async function handle(request, env, fetcher = fetch) {
   if (request.method !== "POST") return reply(405, { ok: false, error: "method" });
   if (!sameOrigin(request)) return reply(403, { ok: false, error: "origin" });
   if (!FORM_TYPES.test(request.headers.get("Content-Type") ?? "")) return reply(415, { ok: false, error: "invalid" });
-  const declared = Number(request.headers.get("Content-Length"));
-  if (!Number.isFinite(declared) || declared <= 0 || declared > MAX_BODY_BYTES) return reply(413, { ok: false, error: "too-large" });
+  const declared = request.headers.get("Content-Length");
+  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > MAX_BODY_BYTES)) return reply(413, { ok: false, error: "too-large" });
   if (!env.TURNSTILE_SECRET || !env.MAILER) return reply(503, { ok: false, error: "not-configured" });
 
   let form;
