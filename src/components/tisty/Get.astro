@@ -1,0 +1,107 @@
+---
+import Icon from "../Icon.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { TistyHome } from "../../content/apps/tisty-home";
+import { brewSteps } from "../../content/products";
+import { megabytes } from "../../content/releases";
+import { href } from "../../site";
+import { BLOCK, CODE, CODE_TEXT, LIFT, PANEL } from "./home";
+
+interface Props {
+  app: App;
+  home: TistyHome;
+}
+
+const { app, home } = Astro.props;
+const { product, locale, t, es, store, releases, kit, docIndex } = app;
+const words = home.start;
+const brew = brewSteps(product);
+const winget = product.winget && `winget install ${product.winget}`;
+const orLater = es ? "o posterior" : "or later";
+const OS = "rounded-3xl border border-line p-6 sm:p-7";
+const SMALL = "text-[13px] text-muted";
+const LINK = "font-medium text-fg underline decoration-muted underline-offset-4 transition hover:decoration-fg";
+---
+
+<section id="install" class={`${BLOCK} scroll-mt-24`}>
+  <Title eyebrow={t.start?.title} title={words.title} />
+  {
+    t.start && (
+      <ol class="mt-10 grid gap-4 md:grid-cols-3">
+        {t.start.steps.map((one, at) => (
+          <li class={`${PANEL} p-6`}>
+            <span class="mb-4 grid h-[34px] w-[34px] place-items-center rounded-full bg-fg font-bold text-canvas" aria-hidden="true">{at + 1}</span>
+            <h3 class="mb-1.5 text-lg font-semibold text-fg">{one.title}</h3>
+            <p class="text-[15px]">{one.body}</p>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  <div class="mt-5 grid gap-4 md:grid-cols-2">
+    <div class={OS}>
+      <h3 class="flex items-center gap-2.5 text-lg font-semibold text-fg"><Icon name="windows" class="h-4 w-4" />{words.win}</h3>
+      {product.requires && <p class={SMALL}>{product.requires.windows} {orLater}</p>}
+      {
+        store && (
+          <a class="btn-primary mt-4 h-12 px-5" href={store} rel="noopener">
+            <Icon name="store" class="h-4 w-4" />
+            Microsoft Store
+          </a>
+        )
+      }
+      {
+        winget && (
+          <div class={`mt-4 ${CODE}`}>
+            <code class={CODE_TEXT}><span class={`select-none ${LIFT}`}>&gt; </span>{winget}</code>
+            <button type="button" class="copy shrink-0 rounded-lg p-1.5 text-muted transition hover:text-fg" data-copy={winget} aria-label={words.copy} data-done={words.copied}>
+              <Icon name="copy" class="h-4 w-4" />
+            </button>
+          </div>
+        )
+      }
+      {kit.win && <p class={`mt-3 ${SMALL}`}><a class={LINK} href={kit.win.url}>.exe · {megabytes(kit.win, locale)}</a></p>}
+    </div>
+    <div class={OS}>
+      <h3 class="flex items-center gap-2.5 text-lg font-semibold text-fg"><Icon name="apple" class="h-4 w-4" />{words.mac}</h3>
+      {product.requires && <p class={SMALL}>{product.requires.macos} {orLater}</p>}
+      {
+        kit.macArm && (
+          <a class="btn-primary mt-4 h-12 px-5" href={kit.macArm.url}>
+            <Icon name="download" class="h-4 w-4" />
+            Apple Silicon · .dmg · {megabytes(kit.macArm, locale)}
+          </a>
+        )
+      }
+      {
+        brew.length > 0 && (
+          <div class={`mt-4 ${CODE} items-start`}>
+            <code class={`grid gap-1 ${CODE_TEXT}`}>
+              {brew.map((line) => <span class="whitespace-nowrap"><span class={`select-none ${LIFT}`}>$ </span>{line}</span>)}
+            </code>
+            <button type="button" class="copy shrink-0 rounded-lg p-1.5 text-muted transition hover:text-fg" data-copy={brew.join("\n")} aria-label={words.copy} data-done={words.copied}>
+              <Icon name="copy" class="h-4 w-4" />
+            </button>
+          </div>
+        )
+      }
+      {kit.macIntel && <p class={`mt-3 ${SMALL}`}>Intel: <a class={LINK} href={kit.macIntel.url}>.dmg · {megabytes(kit.macIntel, locale)}</a></p>}
+    </div>
+  </div>
+  <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+    <a class="inline-flex items-center gap-2 font-semibold text-fg hover:underline" href={releases} rel="noopener">
+      <Icon name="github" class="h-4 w-4" />
+      {words.releases}
+      <span class="font-normal text-muted">· {words.direct}</span>
+    </a>
+    {
+      t.firstRun && (
+        <a class="inline-flex items-center gap-1.5 font-semibold text-fg hover:underline" href={`${href(locale, docIndex)}#${t.firstRun.anchor}`}>
+          {t.firstRun.link}
+          <Icon name="arrow" class="h-4 w-4" />
+        </a>
+      )
+    }
+  </div>
+</section>

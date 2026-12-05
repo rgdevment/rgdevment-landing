@@ -1,0 +1,201 @@
+---
+import Icon from "../Icon.astro";
+import ScreenPicture from "./ScreenPicture.astro";
+import Window from "./Window.astro";
+import type { App } from "../app/context";
+import type { TistyHome } from "../../content/apps/tisty-home";
+import { changelogUrl, hasChangelog } from "../../content/changelog";
+import { SCREEN_SIZES } from "../../screens";
+import { href } from "../../site";
+import { BOX, FIELD, FLOAT, FLOAT_LABEL, LIFT, PILL } from "./home";
+import { shadesOf } from "./pictures";
+
+interface Props {
+  app: App;
+  home: TistyHome;
+}
+
+const { app, home } = Astro.props;
+const { product, locale, t, store, release, kit, docs, docIndex } = app;
+const mac = kit.macArm;
+
+const screen = t.screens?.find((one) => one.image === home.heroScreen);
+if (!screen) throw new Error(`Stage: no screen ${home.heroScreen} in Tisty's screens`);
+const shades = await shadesOf(screen.image, screen.alt);
+
+const later = t.kinds?.spike.steps.at(-1);
+const shown = (kind: string) => later?.shows.find(([one]) => one === kind)?.[1];
+const notes = release && (hasChangelog(product.slug) ? changelogUrl(product, locale, release.version) : release.url);
+const ways = [
+  product.winget && ["winget", "#install"],
+  product.cask && ["Homebrew", "#install"],
+  store && ["Microsoft Store", store],
+].filter((one): one is [string, string] => Boolean(one));
+const SMALL = "underline decoration-muted/60 underline-offset-[3px] transition hover:text-fg";
+---
+
+<section class="relative isolate pt-10 sm:pt-20">
+  <div class="dotgrid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="shell grid justify-items-center text-center">
+    {
+      release && notes && (
+        <a class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface py-1 pr-3.5 pl-1 text-[13.5px] text-body no-underline transition hover:border-fg/25" href={notes}>
+          <b class="rounded-full bg-[var(--lift)] px-2.5 py-0.5 text-xs font-bold text-canvas">v{release.version}</b>
+          {home.notes} →
+        </a>
+      )
+    }
+    <h1 class="mt-7 max-w-5xl">
+      <span class="mb-4 block text-[15px] font-semibold text-muted">{product.name}<span aria-hidden="true"> · </span><span class="sr-only">: </span>{home.kicker}</span>
+      <span class="block text-balance text-[clamp(2.25rem,6.4vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.045em] text-fg">
+        {home.tagline.lead} <span class={LIFT}>{home.tagline.lift}</span>
+      </span>
+    </h1>
+    <p class="mt-6 max-w-[38rem] text-[19px] text-body">{home.sub}</p>
+
+    <div id="download" class="group mt-8 grid justify-items-center">
+      <div class="flex flex-wrap justify-center gap-3">
+        {
+          store && (
+            <a
+              class="btn-primary h-12 px-5 group-data-[os=mac]:border group-data-[os=mac]:border-line group-data-[os=mac]:bg-surface group-data-[os=mac]:text-fg group-data-[os=mac]:hover:border-fg/25"
+              href={store}
+              rel="noopener"
+            >
+              <Icon name="windows" class="h-4 w-4" />
+              {home.getWin}
+            </a>
+          )
+        }
+        <a
+          class="btn-ghost h-12 px-5 group-data-[os=mac]:border-transparent group-data-[os=mac]:bg-fg group-data-[os=mac]:text-canvas group-data-[os=mac]:hover:bg-fg/85"
+          href={mac?.url ?? "#install"}
+        >
+          <Icon name="apple" class="h-4 w-4" />
+          {home.getMac}
+        </a>
+      </div>
+      <p class="mt-3.5 text-[13.5px] text-muted">
+        {ways.map(([label, to], at) => (
+          <>
+            {at > 0 && " · "}
+            <a class={SMALL} href={to} rel={to.startsWith("http") ? "noopener" : undefined}>{label}</a>
+          </>
+        ))}
+        {ways.length > 0 && " — "}<a class={SMALL} href="#install">{home.ways}</a>
+        {docs.length > 0 && <> · <a class={SMALL} href={href(locale, docIndex)}>{home.docs}</a></>}
+      </p>
+      <a class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-fg hover:underline" href={product.repo} rel="noopener">
+        <Icon name="github" class="h-[18px] w-[18px]" />
+        {home.repo} · {product.licence.replace("-only", "")} →
+      </a>
+    </div>
+
+    <ul class="mt-6 flex flex-wrap justify-center gap-2">
+      <li class="chip"><Icon name="free" class={`h-3.5 w-3.5 ${LIFT}`} />{home.free}</li>
+      <li class="chip"><Icon name="lock" class={`h-3.5 w-3.5 ${LIFT}`} />{home.noAccount}</li>
+      <li class="chip"><Icon name="eye" class={`h-3.5 w-3.5 ${LIFT}`} />{home.noTelemetry}</li>
+    </ul>
+
+    <div class="stage relative mt-14 w-full max-w-[1060px] pb-10 text-left sm:mt-16">
+      <div class="glow pointer-events-none absolute -inset-x-[8%] -top-[12%] bottom-0 -z-10" aria-hidden="true"></div>
+      <Window label={product.name}>
+        {
+          shades.map(({ shade, picture }) => (
+            <div class="contents" data-shade={shade}>
+              <ScreenPicture {...picture} sizes={SCREEN_SIZES} first />
+            </div>
+          ))
+        }
+      </Window>
+      <div class="mt-4 grid gap-3 md:mt-0">
+        <div class={`float capture ${FLOAT}`}>
+          <p class={FLOAT_LABEL}><span class={`grid h-[22px] w-[22px] place-items-center rounded-[7px] ${PILL} px-0`}>+</span>{home.capture.label}</p>
+          <p class={FIELD}>{home.capture.typed}<kbd class="ml-auto rounded-[5px] border border-line px-1.5 text-[11px] text-muted">↵</kbd></p>
+          <p class="mt-2 flex items-center gap-2 text-fg"><span class={BOX}></span>{home.capture.task}<span class={PILL}>{home.capture.when}</span></p>
+        </div>
+        <div class={`float agent hidden md:block ${FLOAT}`}>
+          <p class={FLOAT_LABEL}><span class={`grid h-[22px] w-[22px] place-items-center rounded-[7px] ${PILL} px-0`}>›_</span>{home.agent.label}</p>
+          <p class="font-semibold text-fg">{home.agent.task}</p>
+          {home.agent.lines.map((one) => <p class="mt-1.5 text-[12.5px] text-muted">{one}</p>)}
+        </div>
+        {
+          later && (
+            <div class={`float archive ${FLOAT}`}>
+              <p class={FLOAT_LABEL}><span class={`grid h-[22px] w-[22px] place-items-center rounded-[7px] ${PILL} px-0`}>⌕</span>{later.label}</p>
+              <p class={FIELD}>{shown("search")}</p>
+              <p class="mt-2 font-semibold leading-snug text-fg">{shown("found")}</p>
+              <p class="mt-1.5 text-[12.5px] text-muted">{shown("note")}</p>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <p class="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5 text-sm text-muted">
+      <span>{home.connects.lead}</span>
+      {home.connects.agents.map((one) => <span class="chip font-semibold text-fg">{one}</span>)}
+      <span>{home.connects.tail}</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .glow {
+    background: radial-gradient(50% 45% at 50% 42%, rgb(228 181 89 / 0.3), rgb(228 181 89 / 0.08) 55%, transparent 75%);
+    filter: blur(30px);
+  }
+
+  @media (min-width: 768px) {
+    .float {
+      position: absolute;
+      z-index: 2;
+      width: 260px;
+    }
+
+    .capture {
+      left: -0.5rem;
+      top: 14%;
+    }
+
+    .agent {
+      right: -0.5rem;
+      top: 34%;
+    }
+
+    .archive {
+      left: 10%;
+      bottom: -0.5rem;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .capture {
+      left: -3.5rem;
+    }
+
+    .agent {
+      right: -3.5rem;
+    }
+  }
+
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .float {
+      animation: drift 7s ease-in-out infinite;
+    }
+
+    .agent {
+      animation-delay: -2.3s;
+    }
+
+    .archive {
+      animation-delay: -4.6s;
+    }
+  }
+
+  @keyframes drift {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+</style>
