@@ -1,0 +1,49 @@
+---
+import Icon from "../Icon.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { TabearHome } from "../../content/apps/tabear-home";
+import { privacyPath } from "../../content/privacy";
+import { href } from "../../site";
+import { BLOCK, LIFT, PANEL } from "./home";
+
+interface Props {
+  app: App;
+  home: TabearHome;
+}
+
+const { app, home } = Astro.props;
+const { product, locale, t } = app;
+const words = home.data;
+---
+
+<section id="privacy" class={`${BLOCK} scroll-mt-24`}>
+  <Title eyebrow={words.eyebrow} title={words.title} />
+  <div class="mt-9 grid gap-[18px] md:grid-cols-[1.15fr_1fr]">
+    <div class={`${PANEL} min-w-0 p-7`}>
+      {
+        t.data && (
+          <ul class="grid gap-3 text-fg">
+            {t.data.checks.map((one) => (
+              <li class="flex items-start gap-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" class={`mt-[5px] h-4 w-4 shrink-0 ${LIFT}`} aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+                {one}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <a class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-fg hover:underline" href={href(locale, privacyPath(locale, product.slug))}>
+        {words.policy}
+        <Icon name="arrow" class="h-4 w-4" />
+      </a>
+    </div>
+    <div class={`${PANEL} min-w-0 p-7`}>
+      <h3 class="text-[19px] font-semibold text-fg">{words.nothing}</h3>
+      <p class="mt-1.5 text-[15px]">{t.privacy}</p>
+      <ul class="mt-3.5 grid grid-cols-2 gap-2.5">
+        {words.nevers.map((one) => <li class="rounded-[14px] border border-line bg-sunken p-3.5 font-semibold text-fg">{one}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

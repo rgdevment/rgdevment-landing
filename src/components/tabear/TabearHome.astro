@@ -1,22 +1,22 @@
 ---
 // Own components import before ../app/AppPage so Astro links their scoped CSS ahead of Layout.css, as before the split.
-import BranchingMark from "./BranchingMark.astro";
-import TabearWordmark from "./TabearWordmark.astro";
+import Band from "./Band.astro";
+import Bento from "./Bento.astro";
+import Closing from "./Closing.astro";
+import Data from "./Data.astro";
+import Demo from "./Demo.astro";
+import Essence from "./Essence.astro";
+import Get from "./Get.astro";
+import Help from "./Help.astro";
+import Motion from "./Motion.astro";
+import Screens from "./Screens.astro";
+import Stage from "./Stage.astro";
+import Steps from "./Steps.astro";
 import AppPage from "../app/AppPage.astro";
-import Docs from "../app/Docs.astro";
 import Faq from "../app/Faq.astro";
-import Features from "../app/Features.astro";
-import Guides from "../app/Guides.astro";
-import Hero from "../app/Hero.astro";
-import Install from "../app/Install.astro";
-import Mascot from "../app/Mascot.astro";
-import Others from "../app/Others.astro";
-import Privacy from "../app/Privacy.astro";
-import Start from "../app/Start.astro";
 import { appContext } from "../app/context";
-import { ICON_SHADOW } from "../app/tokens";
 import { TABEAR } from "../../content/apps/tabear";
-import { cap } from "../../content/products";
+import { HOME_EN, HOME_ES } from "../../content/apps/tabear-home";
 import type { Locale } from "../../site";
 
 interface Props {
@@ -24,23 +24,49 @@ interface Props {
 }
 
 const app = await appContext(TABEAR, Astro.props.locale);
+const home = app.es ? HOME_ES : HOME_EN;
+const { t, locale } = app;
 ---
 
 <AppPage app={app}>
-  <Hero app={app}>
-    <BranchingMark slot="mark" class={`mx-auto h-20 w-20 ${ICON_SHADOW} sm:h-24 sm:w-24`} />
-    <Fragment slot="name">
-      <TabearWordmark class="mx-auto h-[0.85em] w-auto" />
-      <span class="sr-only">{cap(TABEAR.name)}: </span>
-    </Fragment>
-  </Hero>
-  <Start app={app} />
-  <Features app={app} />
-  <Mascot app={app} />
-  <Privacy app={app} />
-  <Install app={app} />
-  <Docs app={app} />
-  <Faq app={app} />
-  <Guides app={app} />
-  <Others app={app} />
+  <div class="home">
+    <Motion />
+    <Stage app={app} home={home} />
+    <Demo home={home} />
+    <Steps app={app} home={home} />
+    <Bento app={app} home={home} />
+    {t.screens && <Screens name={TABEAR.name} screens={t.screens} locale={locale} words={home.screens} />}
+    <Band app={app} home={home} />
+    <Essence app={app} home={home} />
+    <Data app={app} home={home} />
+    <Get app={app} home={home} />
+    <Help app={app} home={home} />
+    <Faq app={app} />
+    <Closing app={app} home={home} />
+  </div>
 </AppPage>
+
+<style>
+  .home {
+    --lift: #2f62d8;
+    --on-lift: 255 255 255;
+    --tint: 232 239 252;
+    --lift-shadow: 0 30px 60px -30px rgb(20 40 90 / 0.35), 0 8px 20px -12px rgb(0 0 0 / 0.12);
+  }
+
+  :global(:root[data-theme="dark"]) .home {
+    --lift: #5d85e1;
+    --on-lift: 10 14 28;
+    --tint: 22 32 60;
+    --lift-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8), 0 10px 24px -12px rgb(0 0 0 / 0.6);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .home {
+      --lift: #5d85e1;
+      --on-lift: 10 14 28;
+      --tint: 22 32 60;
+      --lift-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8), 0 10px 24px -12px rgb(0 0 0 / 0.6);
+    }
+  }
+</style>

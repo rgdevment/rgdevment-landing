@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+  bare?: boolean;
+}
+
+// tabear's own window brings its title bar in the capture, and it is dark: the frame stays dark in both themes.
+const { class: klass, bare = false } = Astro.props;
+---
+
+<div class:list={["overflow-hidden rounded-[14px] border border-white/10 shadow-[var(--lift-shadow)]", bare ? "bg-[#12141c] p-[clamp(12px,3vw,28px)]" : "bg-[#1b1b1f]", klass]}>
+  <slot />
+</div>

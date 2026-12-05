@@ -1,0 +1,75 @@
+---
+import Icon from "../Icon.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { TabearHome } from "../../content/apps/tabear-home";
+import { bySection, docPath } from "../../content/docs";
+import { GUIDES, written } from "../../content/guides";
+import { href } from "../../site";
+import { BLOCK, LEDE, PANEL } from "./home";
+
+interface Props {
+  app: App;
+  home: TabearHome;
+}
+
+const { app, home } = Astro.props;
+const { product, locale, docs, docIndex } = app;
+const words = home.help;
+const guides = GUIDES.filter((one) => one.product === product.slug).map((one) => written(one, locale));
+---
+
+{
+  (guides.length > 0 || docs.length > 0) && (
+    <section class={BLOCK}>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="grid gap-5">
+          <Title eyebrow={words.eyebrow} title={words.title} />
+          <p class={LEDE}>{words.lede}</p>
+        </div>
+        {docs.length > 0 && (
+          <a class="inline-flex items-center gap-1.5 text-sm font-semibold text-fg hover:underline" href={href(locale, docIndex)}>
+            {words.all}
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+        )}
+      </div>
+      <ul class="mt-9 grid gap-3 md:grid-cols-2">
+        {guides.map((one) => (
+          <li class="min-w-0">
+            <a class="card-link group flex h-full items-start justify-between gap-4 p-5 sm:px-6" href={href(locale, one.slug)}>
+              <span>
+                <span class="block font-semibold leading-snug text-fg">{one.title}</span>
+                <span class="mt-1.5 block text-sm text-muted">{one.description}</span>
+              </span>
+              <Icon name="arrow" class="mt-1 h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      {
+        docs.length > 0 && (
+          <details class={`${PANEL} mt-3 p-5 sm:px-6 [&_summary]:cursor-pointer [&_summary]:font-semibold [&_summary]:text-fg`}>
+            <summary>{words.pages}</summary>
+            <div class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+              {bySection(docs).map(([section, list]) => (
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{section}</h3>
+                  <ul class="mt-3 grid gap-1.5 text-[15px]">
+                    {list.map((one) => (
+                      <li>
+                        <a class="text-body transition-colors hover:text-fg" href={href(locale, docPath(locale, product.slug, one.data.page))}>
+                          {one.data.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        )
+      }
+    </section>
+  )
+}

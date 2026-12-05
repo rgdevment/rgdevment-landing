@@ -1,0 +1,125 @@
+---
+// Small loops for the drawings on tabear's home. A box with data-cycle="N" steps through N states,
+// one every data-every ms, and gives `is-on` to each part whose data-at lists the current state.
+// Its styles travel inline, in tabear's pages only, so the CSS the other sites share never carries them.
+// The page arrives already drawn on data-rest, its fullest state, so with reduced motion, without
+// scripts or off screen it stays there, still, with all its text in the HTML.
+---
+
+<style is:inline>
+  .tb-row,
+  .tb-key,
+  .tb-chip,
+  .tb-dim,
+  .tb-strike {
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s,
+      opacity 0.3s,
+      transform 0.15s;
+  }
+
+  .tb-row.is-on {
+    border-color: var(--lift);
+    background: rgb(var(--tint));
+  }
+
+  .tb-key.is-on {
+    border-color: var(--lift);
+    color: var(--lift);
+    transform: translateY(2px);
+  }
+
+  .tb-chip.is-on {
+    border-color: var(--lift);
+    color: var(--lift);
+  }
+
+  .tb-dim:not(.is-on) {
+    opacity: 0.3;
+  }
+
+  .tb-strike.is-on {
+    color: rgb(var(--muted));
+    text-decoration: line-through;
+  }
+
+  .tb-swap:not(.is-on) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tb-swap.is-on {
+      animation: tb-fade 0.35s ease-out;
+    }
+
+    .tb-type.is-on {
+      animation: tb-type 0.9s steps(28, end);
+    }
+
+    .tb-row.tb-enter.is-on {
+      animation: tb-enter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+
+  @keyframes tb-fade {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes tb-type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  @keyframes tb-enter {
+    from {
+      opacity: 0.4;
+      transform: translateY(-6px) scale(0.98);
+    }
+  }
+</style>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-cycle]")) {
+    const count = Number(box.dataset.cycle);
+    const every = Number(box.dataset.every ?? 1800);
+    const rest = Number(box.dataset.rest ?? 0);
+    const parts = [...box.querySelectorAll<HTMLElement>("[data-at]")].map((one) => ({ one, at: one.dataset.at!.split(" ").map(Number) }));
+    let now = rest;
+    let timer = 0;
+    let seen = false;
+
+    const paint = (state: number) => parts.forEach(({ one, at }) => one.classList.toggle("is-on", at.includes(state)));
+
+    const run = () => {
+      clearInterval(timer);
+      timer = 0;
+      if (!seen || still.matches || document.hidden) {
+        now = rest;
+        paint(rest);
+        return;
+      }
+      timer = window.setInterval(() => {
+        now = (now + 1) % count;
+        paint(now);
+      }, every);
+    };
+
+    new IntersectionObserver(
+      ([entry]) => {
+        seen = entry.isIntersecting;
+        run();
+      },
+      { threshold: 0.3 },
+    ).observe(box);
+    document.addEventListener("visibilitychange", run);
+    still.addEventListener("change", run);
+  }
+</script>

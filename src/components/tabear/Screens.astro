@@ -1,0 +1,289 @@
+---
+import ScreenPicture from "./ScreenPicture.astro";
+import Window from "./Window.astro";
+import type { Screen } from "../../content/products";
+import type { TabearHome } from "../../content/apps/tabear-home";
+import { SCREEN_SIZES } from "../../screens";
+import type { Locale } from "../../site";
+import { BLOCK, EYEBROW, TITLE } from "./home";
+import { pictureOf } from "./pictures";
+
+interface Props {
+  name: string;
+  screens: Screen[];
+  locale: Locale;
+  words: TabearHome["screens"];
+}
+
+const { name, screens, locale, words } = Astro.props;
+const es = locale === "es";
+
+const say = {
+  label: es ? `${name}, pantalla por pantalla` : `${name}, screen by screen`,
+  carousel: es ? "carrusel" : "carousel",
+  slide: es ? "pantalla" : "slide",
+  stop: es ? "Detener el avance automático" : "Stop moving on its own",
+  start: es ? "Reanudar el avance automático" : "Start moving on its own",
+};
+
+const slides = await Promise.all(screens.map(async (one) => ({ ...one, picture: await pictureOf(one.image, one.alt) })));
+// The picker is a small window: it sits on a plain dark sheet, at the size it has on screen.
+const narrow = (image: string) => image.endsWith("-picker");
+
+const quiet = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted transition hover:bg-fg/5 hover:text-fg aria-disabled:opacity-30";
+---
+
+
+<section class={BLOCK}>
+  <div class="grid gap-3.5">
+    <p class={EYEBROW}>{words.eyebrow}</p>
+    <h2 class={TITLE}>{words.title}</h2>
+  </div>
+  <div class="relative mt-8" aria-roledescription={say.carousel} aria-label={say.label} data-screens data-stop={say.stop} data-start={say.start}>
+    <div data-controls hidden>
+      <div class="flex items-center gap-2">
+        <button type="button" class={quiet} aria-label={say.stop} data-turn>
+          <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true" data-playing>
+            <rect x="6.5" y="5" width="3.5" height="14" rx="1" />
+            <rect x="14" y="5" width="3.5" height="14" rx="1" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" class="hidden h-4 w-4" aria-hidden="true" data-stopped>
+            <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+          </svg>
+        </button>
+        <ul class="pills relative flex gap-2 overflow-x-auto pb-1.5">
+          {
+            slides.map((one, at) => (
+              <li class="shrink-0">
+                <button type="button" class="pill relative h-10 overflow-hidden rounded-full border border-line bg-surface px-4 text-sm font-semibold text-body" data-go={at}>
+                  {one.label}
+                  <span class="fill absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="strip relative mt-5 flex snap-x snap-mandatory gap-6 overflow-x-auto" tabindex="0" data-strip>
+      {
+        slides.map((one, at) => (
+          <figure class="w-full shrink-0 snap-center" role="group" aria-roledescription={say.slide} aria-label={`${at + 1} / ${slides.length}: ${one.label}`}>
+            <Window bare={narrow(one.image)}>
+              {at === 0 ? (
+                <ScreenPicture {...one.picture} sizes={SCREEN_SIZES} class:list={[narrow(one.image) && "mx-auto max-w-[560px]"]} />
+              ) : (
+                <>
+                  <div class="later contents">
+                    <ScreenPicture {...one.picture} sizes={SCREEN_SIZES} later class:list={[narrow(one.image) && "mx-auto max-w-[560px]"]} />
+                  </div>
+                  <noscript>
+                    <ScreenPicture {...one.picture} sizes={SCREEN_SIZES} class:list={[narrow(one.image) && "mx-auto max-w-[560px]"]} />
+                  </noscript>
+                </>
+              )}
+            </Window>
+            <figcaption class="mx-auto mt-5 max-w-2xl px-1 text-center">
+              <span class="block text-lg font-semibold text-fg sm:text-xl">{one.title}</span>
+              <span class="mt-1.5 block text-body">{one.text}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .strip {
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+
+  .strip[data-ready] {
+    scrollbar-width: none;
+  }
+
+  .strip:not([data-ready]) .later {
+    display: none;
+  }
+
+  .strip[data-ready]::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pills {
+    scrollbar-width: none;
+  }
+
+  [aria-current="true"].pill {
+    border-color: transparent;
+    background: rgb(var(--fg));
+    color: rgb(var(--canvas));
+  }
+
+  .fill {
+    background: var(--lift);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  [data-running] [aria-current="true"] > .fill {
+    animation: fill var(--turn) linear;
+  }
+
+  @keyframes fill {
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>
+
+<script>
+  const TURN = 7000;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-screens]")) {
+    const strip = box.querySelector<HTMLElement>("[data-strip]")!;
+    const slides = [...strip.children] as HTMLElement[];
+    const dots = [...box.querySelectorAll<HTMLButtonElement>("[data-go]")];
+    const pills = box.querySelector<HTMLElement>(".pills")!;
+    const turn = box.querySelector<HTMLButtonElement>("[data-turn]")!;
+    const last = slides.length - 1;
+    const held = new Set<string>();
+    let current = 0;
+    let playing = !still.matches;
+    let timer = 0;
+    let heading: number | undefined;
+
+    const reveal = (slide: HTMLElement) => {
+      for (const picture of slide.querySelectorAll("picture")) {
+        for (const node of picture.querySelectorAll<HTMLElement>("[data-srcset]")) {
+          node.setAttribute("srcset", node.dataset.srcset!);
+          node.removeAttribute("data-srcset");
+        }
+        const image = picture.querySelector<HTMLImageElement>("img[data-src]");
+        if (!image) continue;
+        image.src = image.dataset.src!;
+        image.removeAttribute("data-src");
+      }
+    };
+
+    const go = (at: number) => {
+      const index = (at + slides.length) % slides.length;
+      const slide = slides[index];
+      reveal(slide);
+      heading = still.matches ? undefined : index;
+      strip.scrollTo({ left: slide.offsetLeft, behavior: still.matches ? "auto" : "smooth" });
+    };
+
+    const schedule = () => {
+      clearTimeout(timer);
+      const running = playing && held.size === 0;
+      box.toggleAttribute("data-running", running);
+      if (running) timer = window.setTimeout(() => go(current + 1), TURN);
+    };
+
+    const show = (at: number) => {
+      current = at;
+      dots.forEach((dot, index) => dot.setAttribute("aria-current", String(index === at)));
+      const pill = dots[at];
+      pills.scrollTo({ left: pill.offsetLeft - (pills.clientWidth - pill.offsetWidth) / 2, behavior: still.matches ? "auto" : "smooth" });
+      schedule();
+    };
+
+    const play = (on: boolean) => {
+      playing = on;
+      turn.setAttribute("aria-label", (on ? box.dataset.stop : box.dataset.start)!);
+      turn.querySelector("[data-playing]")!.classList.toggle("hidden", !on);
+      turn.querySelector("[data-stopped]")!.classList.toggle("hidden", on);
+      schedule();
+    };
+
+    const hold = (why: string, on: boolean) => {
+      if (on === held.has(why)) return;
+      if (on) held.add(why);
+      else held.delete(why);
+      schedule();
+    };
+
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const at = slides.indexOf(entry.target as HTMLElement);
+          // A smooth scroll passes the slides in between, and those must not take over from where it is heading.
+          if (!entry.isIntersecting || (heading !== undefined && at !== heading)) continue;
+          heading = undefined;
+          show(at);
+        }
+      },
+      { root: strip, threshold: 0.6 },
+    );
+    slides.forEach((slide) => seen.observe(slide));
+
+    const near = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) reveal(entry.target as HTMLElement);
+      },
+      { root: strip, rootMargin: "0px 100%" },
+    );
+    const whenIdle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 200));
+    const approaching = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        approaching.disconnect();
+        whenIdle(() => slides.forEach((slide) => near.observe(slide)));
+      },
+      { rootMargin: "600px 0px" },
+    );
+    const watch = () => approaching.observe(strip);
+    if (document.readyState === "complete") watch();
+    else addEventListener("load", watch, { once: true });
+
+    new IntersectionObserver(([entry]) => hold("away", !entry.isIntersecting), { threshold: 0.4 }).observe(strip);
+    document.addEventListener("visibilitychange", () => hold("hidden", document.hidden));
+    box.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && hold("hover", true));
+    box.addEventListener("pointerleave", () => hold("hover", false));
+    box.addEventListener("focusin", (event) => hold("focus", (event.target as HTMLElement).matches(":focus-visible")));
+    box.addEventListener("focusout", (event) => box.contains(event.relatedTarget as Node) || hold("focus", false));
+
+    const keys: Record<string, () => number> = {
+      ArrowLeft: () => Math.max(current - 1, 0),
+      ArrowRight: () => Math.min(current + 1, last),
+      Home: () => 0,
+      End: () => last,
+    };
+    strip.addEventListener("keydown", (event) => {
+      const to = keys[event.key];
+      if (!to) return;
+      event.preventDefault();
+      play(false);
+      go(to());
+    });
+    strip.addEventListener("scrollend", () => (heading = undefined));
+    strip.addEventListener("pointerdown", () => {
+      heading = undefined;
+      play(false);
+    });
+    strip.addEventListener(
+      "wheel",
+      (event) => {
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        heading = undefined;
+        play(false);
+      },
+      { passive: true },
+    );
+    dots.forEach((dot, index) => dot.addEventListener("click", () => go(index)));
+    turn.addEventListener("click", () => {
+      held.delete("focus");
+      play(!playing);
+    });
+
+    box.style.setProperty("--turn", `${TURN}ms`);
+    strip.dataset.ready = "";
+    box.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+    play(playing);
+    show(0);
+  }
+</script>

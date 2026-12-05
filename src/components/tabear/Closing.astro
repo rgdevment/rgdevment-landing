@@ -1,0 +1,57 @@
+---
+import Icon from "../Icon.astro";
+import type { App } from "../app/context";
+import type { TabearHome } from "../../content/apps/tabear-home";
+import { BLOCK, TITLE } from "./home";
+
+interface Props {
+  app: App;
+  home: TabearHome;
+}
+
+const { app, home } = Astro.props;
+const { product, store, kit } = app;
+const words = home.closing;
+---
+
+<section class={BLOCK}>
+  <div class="closing relative isolate overflow-hidden rounded-[2.25rem] border border-white/10 px-6 py-[clamp(3rem,7vw,5.5rem)] text-center">
+    <img src={product.icon} alt="" width="80" height="80" class="mx-auto mb-6 h-16 w-16 rounded-[1.1rem] shadow-[0_12px_24px_-8px_rgb(30_60_160/0.45)] sm:h-20 sm:w-20" loading="lazy" decoding="async" />
+    <h2 class={`${TITLE.replace("text-fg", "")} text-[#f0f4fc]`}>{words.title.lead} <span class="text-[#8daef2]">{words.title.lift}</span></h2>
+    <p class="mx-auto mt-4 max-w-[34rem] text-[rgb(240_244_252/0.72)]">{words.line}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      {
+        store && (
+          <a class="btn h-12 bg-[#8daef2] px-5 font-semibold text-[#091024] hover:bg-[#a6c0f5]" href={store} rel="noopener">
+            <Icon name="windows" class="h-4 w-4" />
+            {home.getWin}
+          </a>
+        )
+      }
+      <a class="btn h-12 border border-[rgb(240_244_252/0.25)] px-5 font-semibold text-[#f0f4fc] hover:border-[rgb(240_244_252/0.5)]" href={kit.macArm?.url ?? "#install"}>
+        <Icon name="apple" class="h-4 w-4" />
+        {home.getMac}
+      </a>
+    </div>
+    <a class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#f0f4fc] hover:underline" href={product.repo} rel="noopener">
+      <Icon name="github" class="h-4 w-4" />
+      {home.repo}
+    </a>
+  </div>
+</section>
+
+<style>
+  .closing {
+    background: #091024;
+  }
+
+  /* A soft light from below, kept inside the card's own edges. */
+  .closing::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 45% 12% -35%;
+    background: rgb(61 123 255 / 0.32);
+    filter: blur(70px);
+  }
+</style>

@@ -1,0 +1,285 @@
+---
+import Mark from "./Mark.astro";
+import Picker from "./Picker.astro";
+import Title from "./Title.astro";
+import type { TabearHome } from "../../content/apps/tabear-home";
+import { BLOCK, KEYCAP, KIND, LEDE, LIFT, PANEL, TO } from "./home";
+
+interface Props {
+  home: TabearHome;
+}
+
+const { home } = Astro.props;
+const words = home.demo;
+const chosen = home.picker.choices[2];
+const where = `${chosen.name}${chosen.profile ? ` · ${chosen.profile}` : ""}`;
+const LINK = `font-medium ${LIFT} underline decoration-[var(--lift)]/40 underline-offset-2 [overflow-wrap:anywhere]`;
+const TOAST = "toast absolute left-4 bottom-4 flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-[13px] font-semibold text-fg shadow-[var(--lift-shadow)]";
+---
+
+<section class={BLOCK}>
+  <div class="grid justify-items-center gap-5 text-center">
+    <Title eyebrow={words.eyebrow} title={words.title} />
+    <p class={LEDE}>{words.lede}</p>
+  </div>
+
+  <!-- Without scripts, or with reduced motion, the story stays on its last picture: the reach chosen, Vivaldi lit and the rule made. -->
+  <div class={`story mt-10 grid gap-6 overflow-hidden p-4 sm:p-6 lg:grid-cols-[1fr_340px] lg:gap-10 lg:p-10 ${PANEL}`} data-story data-step="final" data-keys={JSON.stringify(words.keys)}>
+    <div class="scene relative min-w-0" aria-hidden="true">
+      <div class="chat relative h-[470px] overflow-hidden rounded-2xl border border-line bg-canvas sm:h-[440px]">
+        <div class="flex h-10 items-center gap-2 border-b border-line bg-sunken px-4 text-[13px] text-muted">
+          <span class="font-semibold text-fg">{words.app}</span><span>{words.channel}</span>
+        </div>
+        <div class="grid gap-4 p-4 text-[14px] sm:p-5">
+          <div class="relative z-[3] flex gap-3">
+            <span class="h-8 w-8 shrink-0 rounded-lg bg-[rgb(var(--tint))]"></span>
+            <p class="min-w-0">
+              <b class="block text-[13px] font-semibold text-fg">{words.who}</b>
+              {words.said} <span class="relative"><span class={LINK}>{home.picker.link}</span><svg class="cursor one" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" /></svg></span>
+            </p>
+            <div class="pop absolute top-full left-0 mt-2 w-[min(330px,100%)] sm:left-[10%]"><Picker words={home.picker} reaches chosen={-1} /></div>
+          </div>
+          <div class="later flex gap-3">
+            <span class="h-8 w-8 shrink-0 rounded-lg bg-[rgb(var(--tint))]"></span>
+            <p class="min-w-0">
+              <b class="block text-[13px] font-semibold text-fg">{words.who}</b>
+              {words.later} <span class="relative"><span class={LINK}>{words.laterLink}</span><svg class="cursor two" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" /></svg></span>
+            </p>
+          </div>
+        </div>
+        <p class={`${TOAST} opened`}><Mark hue={chosen.hue} size="sm" />{words.opened}</p>
+        <p class={`${TOAST} straight`}><Mark hue={chosen.hue} size="sm" />{words.asked} · {where}</p>
+      </div>
+      <p class="rule mt-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[var(--lift)] bg-surface px-3 py-2 text-[13.5px] text-fg">
+        <span class={`text-[11.5px] font-bold uppercase tracking-[0.06em] ${LIFT}`}>{words.saved}</span>
+        <span class={KIND}>{home.kinds.prefix}</span>github.com/acme-corp
+        <span class={TO}><Mark hue={chosen.hue} size="sm" />{where}</span>
+      </p>
+    </div>
+
+    <div class="min-w-0 self-center">
+      <ol class="grid gap-3.5" aria-label={words.label}>
+        {
+          words.beats.map((one, at) => (
+            <li class="beat grid grid-cols-[2.2rem_1fr] items-baseline gap-2 text-[15px] text-body transition-colors" data-beat={at + 1}>
+              <span class={`text-xl font-bold tracking-[-0.03em] ${LIFT}`} aria-hidden="true">{String(at + 1).padStart(2, "0")}</span>
+              <span>{one}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="hint mt-6 hidden h-[34px] items-center gap-2 text-sm text-muted" aria-hidden="true"><span class={KEYCAP} data-key></span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cursor {
+    position: absolute;
+    left: 40%;
+    top: 55%;
+    z-index: 4;
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+    stroke: #111;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+    opacity: 0;
+    transition: opacity 0.3s, translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    translate: 120px 80px;
+  }
+
+  .pop {
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transition: opacity 0.35s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .later,
+  .toast,
+  .rule {
+    opacity: 0;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+
+  .later,
+  .toast {
+    transform: translateY(6px);
+  }
+
+  .beat {
+    opacity: 0.55;
+  }
+
+  .story :global(.choice) {
+    transition: background-color 0.25s;
+  }
+
+  .story :global(.reach-more),
+  .story :global(.reach-once) {
+    transition: color 0.25s, border-color 0.25s;
+  }
+
+  /* 1 · the click */
+  [data-step="1"] .one,
+  [data-step="2"] .one,
+  [data-step="3"] .one {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* 2 and 3 · the picker, beside the cursor */
+  [data-step="2"] .pop,
+  [data-step="3"] .pop,
+  [data-step="4"] .pop,
+  [data-step="final"] .pop {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-step="4"] .pop {
+    opacity: 0;
+    transition-delay: 0.7s;
+  }
+
+  /* 3 · under More, what starts with the folder */
+  [data-step="3"] :global(.reach-prefix),
+  [data-step="4"] :global(.reach-prefix),
+  [data-step="final"] :global(.reach-prefix) {
+    display: block;
+    background: rgb(var(--tint));
+  }
+
+  [data-step="3"] :global(.remember),
+  [data-step="4"] :global(.remember),
+  [data-step="final"] :global(.remember) {
+    display: none;
+  }
+
+  [data-step="3"] :global(.remember-prefix),
+  [data-step="4"] :global(.remember-prefix),
+  [data-step="final"] :global(.remember-prefix) {
+    display: block;
+  }
+
+  [data-step="3"] :global(.reach-once),
+  [data-step="4"] :global(.reach-once),
+  [data-step="final"] :global(.reach-once) {
+    border-color: transparent;
+    font-weight: 400;
+    color: inherit;
+  }
+
+  [data-step="3"] :global(.reach-more),
+  [data-step="4"] :global(.reach-more),
+  [data-step="final"] :global(.reach-more) {
+    color: var(--lift);
+    font-weight: 600;
+  }
+
+  /* 4 · key 3, and the rule is made */
+  [data-step="4"] :global([data-choice="2"]),
+  [data-step="final"] :global([data-choice="2"]) {
+    background: rgb(var(--tint));
+  }
+
+  [data-step="4"] .opened,
+  [data-step="5"] .straight {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.8s;
+  }
+
+  [data-step="4"] .rule,
+  [data-step="5"] .rule,
+  [data-step="final"] .rule {
+    opacity: 1;
+  }
+
+  /* 5 · the next link, straight to its browser */
+  [data-step="5"] .later {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-step="5"] .two {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.4s;
+  }
+
+  [data-now] .beat {
+    opacity: 0.45;
+  }
+
+  [data-now] .beat.is-now {
+    opacity: 1;
+    color: rgb(var(--fg));
+    font-weight: 600;
+  }
+
+  [data-step="final"] .beat {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const TIMES = [700, 1300, 1500, 2100, 2400, 2800];
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+  for (const story of document.querySelectorAll<HTMLElement>("[data-story]")) {
+    const beats = [...story.querySelectorAll<HTMLElement>("[data-beat]")];
+    const hint = story.querySelector<HTMLElement>(".hint")!;
+    const key = story.querySelector<HTMLElement>("[data-key]")!;
+    const keys: string[] = JSON.parse(story.dataset.keys ?? "[]");
+    let seen = false;
+    let running = false;
+
+    const rest = () => {
+      story.dataset.step = "final";
+      story.removeAttribute("data-now");
+      beats.forEach((one) => one.classList.remove("is-now"));
+      hint.classList.add("hidden");
+      hint.classList.remove("flex");
+    };
+
+    const show = (step: number) => {
+      story.dataset.step = String(step);
+      story.toggleAttribute("data-now", step > 0);
+      beats.forEach((one) => one.classList.toggle("is-now", Number(one.dataset.beat) === step));
+      const said = keys[step - 1];
+      key.textContent = said ?? "";
+      hint.classList.toggle("hidden", !said);
+      hint.classList.toggle("flex", Boolean(said));
+    };
+
+    const play = async () => {
+      if (running) return;
+      running = true;
+      while (seen && !still.matches && !document.hidden) {
+        for (let step = 0; step < TIMES.length; step++) {
+          if (!seen || still.matches || document.hidden) break;
+          show(step);
+          await wait(TIMES[step]);
+        }
+      }
+      running = false;
+      rest();
+    };
+
+    new IntersectionObserver(
+      ([entry]) => {
+        seen = entry.isIntersecting;
+        if (seen) play();
+      },
+      { threshold: 0.35 },
+    ).observe(story);
+    document.addEventListener("visibilitychange", () => !document.hidden && seen && play());
+    still.addEventListener("change", () => (still.matches ? rest() : seen && play()));
+  }
+</script>

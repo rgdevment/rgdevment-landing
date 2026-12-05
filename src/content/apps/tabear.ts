@@ -64,6 +64,29 @@ export const TABEAR: Product = {
         "No account to create",
       ],
     },
+    screens: [
+      {
+        image: "/tabear-screen-en-picker",
+        label: "The picker",
+        title: "A list or tiles",
+        text: "Press 1, 2 or 3 to choose and hold Shift to open privately. Remember it for this time, for the site or for the app.",
+        alt: "tabear's picker in its two looks, a list and tiles, beside a github.com link that came from Slack, with Google Chrome, Mozilla Firefox and Vivaldi on keys 1, 2 and 3",
+      },
+      {
+        image: "/tabear-screen-en-rules",
+        label: "Rules",
+        title: "The most precise rule wins",
+        text: "One URL before a subdomain, and that before the whole site. The ones marked «From» win over all of them.",
+        alt: "tabear settings, Rules page: eight rules by app, site, URL and subdomain, each sent to its own browser and profile",
+      },
+      {
+        image: "/tabear-screen-en-browsers",
+        label: "Browsers",
+        title: "Every browser, every profile",
+        text: "Found on their own, with their private window. Any other you add by hand.",
+        alt: "tabear settings, Browsers page: Google Chrome with two profiles, Mozilla Firefox, and Vivaldi with one profile, each able to open a private window, above the form to add a browser by hand",
+      },
+    ],
     faq: [
       {
         q: "Is tabear the same as LinkUnbound?",
@@ -126,6 +149,29 @@ export const TABEAR: Product = {
         "Sin cuenta que crear",
       ],
     },
+    screens: [
+      {
+        image: "/tabear-screen-es-picker",
+        label: "El selector",
+        title: "En lista o en mosaicos",
+        text: "Pulsa 1, 2 o 3 para elegir y mantén Mayús para abrir en privado. Recuérdalo para esta vez, para el sitio o para la app.",
+        alt: "El selector de tabear en sus dos formas, lista y mosaicos, junto a un enlace de github.com que viene de Slack, con Google Chrome, Mozilla Firefox y Vivaldi en las teclas 1, 2 y 3",
+      },
+      {
+        image: "/tabear-screen-es-rules",
+        label: "Reglas",
+        title: "Gana la regla más precisa",
+        text: "Una URL concreta antes que un subdominio, y este antes que el sitio entero. Las marcadas «Desde» ganan a todas.",
+        alt: "Ajustes de tabear, página Reglas: ocho reglas por aplicación, sitio, URL y subdominio, cada una hacia su navegador y perfil",
+      },
+      {
+        image: "/tabear-screen-es-browsers",
+        label: "Navegadores",
+        title: "Cada navegador, cada perfil",
+        text: "Los detecta solos, con su ventana privada. Cualquier otro lo agregas a mano.",
+        alt: "Ajustes de tabear, página Navegadores: Google Chrome con dos perfiles, Mozilla Firefox y Vivaldi con un perfil, cada uno con ventana privada, sobre el formulario para agregar otro navegador a mano",
+      },
+    ],
     faq: [
       {
         q: "¿Tabear es lo mismo que LinkUnbound?",

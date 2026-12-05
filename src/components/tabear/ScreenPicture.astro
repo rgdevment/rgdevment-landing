@@ -1,0 +1,29 @@
+---
+import type { Picture } from "./pictures";
+
+interface Props extends Picture {
+  sizes: string;
+  later?: boolean;
+  first?: boolean;
+  class?: string;
+}
+
+const { avif, webp, fallback, width, height, alt, sizes, later = false, first = false, class: klass } = Astro.props;
+const source = later ? { "data-srcset": avif } : { srcset: avif };
+const image = later ? { "data-src": fallback, "data-srcset": webp } : { src: fallback, srcset: webp };
+---
+
+<picture class="contents">
+  <source type="image/avif" sizes={sizes} {...source} />
+  <img
+    {...image}
+    sizes={sizes}
+    width={width}
+    height={height}
+    alt={alt}
+    loading={later ? undefined : first ? "eager" : "lazy"}
+    fetchpriority={first ? "high" : "low"}
+    decoding="async"
+    class:list={["block h-auto w-full", klass]}
+  />
+</picture>
