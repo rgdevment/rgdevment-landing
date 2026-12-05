@@ -1,0 +1,31 @@
+---
+import type { TistyMotion } from "../../content/apps/tisty-motion";
+
+interface Props {
+  words: TistyMotion["agent"];
+}
+
+// The agent's calls on one side and the task they change on the other: one memory for both.
+// It arrives at its last picture: every call made, the step ticked, the note kept and the task closed by you.
+const { words } = Astro.props;
+---
+
+<div class="tm-agent" data-tm="agent" aria-hidden="true">
+  <div class="tm-term">
+    <p class="tm-term-bar"><i></i><i></i><i></i><span>{words.bar}</span></p>
+    <ol class="tm-term-lines">
+      {words.calls.map(([call, said], at) => <li data-at={at + 1}><code>{call}</code><span>{said}</span></li>)}
+    </ol>
+  </div>
+  <div class="tm-task">
+    <p class="tm-task-top"><span class="tm-pill">{words.list}</span><span class="tm-said">{words.said}</span><span class="tm-closed-badge">{words.closed}</span></p>
+    <p class="tm-task-title">{words.task}</p>
+    <p class="tm-sub">{words.steps}</p>
+    {words.done.map((one) => <p class="tm-step tm-done"><span class="tm-box"></span>{one}</p>)}
+    <p class="tm-step tm-done" data-tick><span class="tm-box"></span>{words.ticked}</p>
+    <p class="tm-sub">{words.notes}</p>
+    <p class="tm-note-line">{words.note}</p>
+    <p class="tm-note-line tm-by">{words.ruled} <small>{words.by}</small></p>
+    <p class="tm-task-foot"><span class="tm-btn" data-close>{words.complete}</span></p>
+  </div>
+</div>

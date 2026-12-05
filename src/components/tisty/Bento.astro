@@ -2,20 +2,25 @@
 import Icon from "../Icon.astro";
 import Title from "./Title.astro";
 import type { TistyHome } from "../../content/apps/tisty-home";
-import { BLOCK, BOX, FIELD, LEDE, PANEL, PILL, ROW, TINT } from "./home";
+import type { TistyMotion } from "../../content/apps/tisty-motion";
+import { BLOCK, BOX, LEDE, PANEL, PILL, TINT } from "./home";
 
 interface Props {
   words: TistyHome["does"];
-  typed: TistyHome["capture"];
+  motion: TistyMotion;
   idea?: { label: string; to: string };
 }
 
-const { words, typed, idea } = Astro.props;
+// Each cell's drawing arrives at its last, fullest picture; Motion.astro plays it while it is on screen.
+const { words, motion, idea } = Astro.props;
 const { capture, today, priorities, archive, documents, yours } = words;
+const { capture: typed } = motion;
 const CELL = `${PANEL} flex flex-col gap-2 overflow-hidden p-6 sm:p-7`;
-const WIDGET = "mb-3.5 grid min-h-[150px] content-center gap-2 rounded-2xl bg-sunken p-4 text-[13.5px]";
 const HEAD = "text-[19px] font-semibold tracking-[-0.015em] text-fg";
 const OVER = "whitespace-nowrap rounded-full bg-red-600/10 px-2 py-0.5 text-[11.5px] font-semibold text-red-700 dark-over";
+const WIDGET = "tm-widget min-h-[150px]";
+const BARS = [0.42, 0.58, 0.5, 0.55, 0.6, 0.7, 0.62, 0.8, 0.66, 0.52];
+const [doIt, ...otherCells] = priorities.cells;
 ---
 
 <section class={BLOCK}>
@@ -33,59 +38,84 @@ const OVER = "whitespace-nowrap rounded-full bg-red-600/10 px-2 py-0.5 text-[11.
   </div>
   <div class="mt-10 grid grid-cols-1 gap-[18px] md:grid-cols-6">
     <div class={`${CELL} md:col-span-3`}>
-      <div class={WIDGET}>
-        <p class={FIELD}>{typed.typed}<kbd class="ml-auto hidden text-[11px] text-muted sm:inline">{capture.hint}</kbd></p>
-        <p class={ROW}><span class={BOX}></span>{typed.task}<span class={`ml-auto ${PILL}`}>{typed.when}</span></p>
+      <div class={`${WIDGET} tm-tall`} data-tm="capture" data-mode="task" aria-hidden="true">
+        <div class="tm-qc">
+          <p class="tm-qc-head">
+            <span class="tm-qc-modes"><span data-m="task">{typed.modes.task}</span><span data-m="idea">{typed.modes.idea}</span><span data-m="diary">{typed.modes.diary}</span></span>
+            <span class="tm-hint hidden sm:inline">{capture.hint}</span>
+            <kbd class="tm-key" data-tab>Tab</kbd>
+          </p>
+          <p class="tm-field">
+            <span class="tm-q" data-q="task">{typed.task.typed}</span>
+            <span class="tm-q" data-q="idea">{typed.idea.typed}</span>
+            <span class="tm-q" data-q="diary">{typed.diary.typed}</span>
+            <kbd class="tm-key" data-enter>↵</kbd>
+          </p>
+        </div>
+        <div class="tm-land">
+          <p class="tm-to" data-l="task">
+            <span class="tm-to-where">{typed.to.task}</span>
+            <span class="tm-row"><span class={BOX}></span><span class="tm-grow">{typed.task.title}</span><span class={PILL}>{typed.task.when}</span><span class={OVER}>{typed.task.quadrant}</span><span class="tm-pill tm-tag">{typed.task.tag}</span></span>
+          </p>
+          <p class="tm-to" data-l="idea">
+            <span class="tm-to-where">{typed.to.idea}</span>
+            <span class="tm-sticky"><small>{typed.idea.stamp}</small>{typed.idea.typed}</span>
+          </p>
+          <p class="tm-to" data-l="diary">
+            <span class="tm-to-where">{typed.to.diary}</span>
+            <span class="tm-day"><b>{typed.diary.day}<small>{typed.diary.weekday}</small></b><span>{typed.diary.typed}</span></span>
+          </p>
+        </div>
       </div>
       <h3 class={HEAD}>{capture.title}</h3>
       <p class="text-[15px]">{capture.body}</p>
     </div>
     <div class={`${CELL} md:col-span-3`}>
-      <div class={WIDGET}>
-        {
-          today.rows.map(([task, when, kind]) => (
-            <p class={ROW}>
-              <span class:list={[BOX, kind === "today" && "box-done"]}></span>
-              {task}
-              <span class:list={["ml-auto", kind === "over" ? OVER : PILL]}>{when}</span>
-            </p>
-          ))
-        }
-      </div>
-      <h3 class={HEAD}>{today.title}</h3>
-      <p class="text-[15px]">{today.body}</p>
-    </div>
-    <div class={`${CELL} md:col-span-2`}>
-      <div class={WIDGET}>
-        <div class="grid grid-cols-2 gap-2">
+      <div class={`${WIDGET} tm-tall`} data-tm="today">
+        <p class="tm-mini-head" aria-hidden="true"><span>{motion.today.head}</span><span class="tm-sort">{motion.today.sort}</span></p>
+        <div class="tm-list" data-list>
           {
-            priorities.cells.map(([name, why], at) => (
-              <p class:list={["rounded-xl border p-2.5 font-semibold", at === 0 ? `border-transparent ${TINT} text-[var(--lift)]` : "border-line bg-surface text-fg"]}>
-                {name}
-                <small class="block text-[11.5px] font-medium text-muted">{why}</small>
+            today.rows.map(([task, when, kind]) => (
+              <p class:list={["tm-row", { "tm-done": kind === "today" }]} data-k={kind}>
+                <span class:list={[BOX, { "box-done": kind === "today" }]}></span>
+                <span class="tm-grow">{task}</span>
+                <span class={kind === "over" ? OVER : PILL}>{when}</span>
               </p>
             ))
           }
         </div>
       </div>
+      <h3 class={HEAD}>{today.title}</h3>
+      <p class="text-[15px]">{today.body}</p>
+    </div>
+    <div class={`${CELL} md:col-span-2`}>
+      <div class={WIDGET} data-tm="prio">
+        <p class="tm-tray"><span>{motion.priorities.tray}</span><span class="tm-chip-task tm-src" data-src aria-hidden="true">{motion.priorities.task}</span></p>
+        <div class="tm-quad">
+          <p class="tm-cell tm-hot p-2.5"><b>{doIt[0]}</b><small>{doIt[1]}</small><span class="tm-chip-task tm-dst">{motion.priorities.task}</span></p>
+          {otherCells.map(([name, why]) => <p class="tm-cell p-2.5"><b>{name}</b><small>{why}</small></p>)}
+        </div>
+        <svg class="tm-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z" /></svg>
+      </div>
       <h3 class={HEAD}>{priorities.title}</h3>
       <p class="text-[15px]">{priorities.body}</p>
     </div>
     <div class={`${CELL} md:col-span-2`}>
-      <div class={WIDGET}>
-        <p class={FIELD}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>{archive.query}</p>
-        <p class="grid gap-0.5 rounded-xl border border-line bg-surface px-3 py-2">
-          <b class="font-semibold text-fg">{archive.found}</b>
-          <span class="text-xs text-muted">{archive.why}</span>
+      <div class={WIDGET} data-tm="archive">
+        <p class="tm-bars" aria-hidden="true">{BARS.map((one) => <i style={`--h:${one}`}></i>)}</p>
+        <p class="tm-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="tm-ico" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <span class="tm-q" data-q>{archive.query}</span>
         </p>
+        <p class="tm-found"><b>{archive.found}</b><span>{archive.why}</span></p>
       </div>
       <h3 class={HEAD}>{archive.title}</h3>
       <p class="text-[15px]">{archive.body}</p>
     </div>
     <div class={`${CELL} md:col-span-2`}>
-      <div class={WIDGET}>
-        <p class="flex justify-between gap-2"><b class="font-semibold text-fg">{documents.name}</b><span class="text-xs text-muted">{documents.versions}</span></p>
-        {documents.parts.map(([name, size]) => <p class="flex justify-between gap-2 text-body">{name}<span class="text-xs text-muted">{size}</span></p>)}
+      <div class={WIDGET} data-tm="doc">
+        <p class="tm-doc-head"><b>{documents.name}</b><span class={PILL} data-ver>{documents.versions}</span></p>
+        {documents.parts.map(([name, size], at) => <p class="tm-sec" data-sec data-edit={at === 1 ? "" : undefined}>{name}<span>{size}</span></p>)}
       </div>
       <h3 class={HEAD}>{documents.title}</h3>
       <p class="text-[15px]">{documents.body}</p>

@@ -9,16 +9,21 @@ import Film from "./Film.astro";
 import Fixes from "./Fixes.astro";
 import Get from "./Get.astro";
 import Manual from "./Manual.astro";
+import Motion from "./Motion.astro";
 import Paths from "./Paths.astro";
 import Screens from "./Screens.astro";
 import Stage from "./Stage.astro";
+import Studio from "./Studio.astro";
 import AppPage from "../app/AppPage.astro";
 import Faq from "../app/Faq.astro";
 import { appContext } from "../app/context";
 import { TISTY } from "../../content/apps/tisty";
 import { HOME_EN, HOME_ES } from "../../content/apps/tisty-home";
+import { MOTION_EN, MOTION_ES } from "../../content/apps/tisty-motion";
 import { docPath } from "../../content/docs";
 import { href, type Locale } from "../../site";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 interface Props {
   locale: Locale;
@@ -26,6 +31,9 @@ interface Props {
 
 const app = await appContext(TISTY, Astro.props.locale);
 const home = app.es ? HOME_ES : HOME_EN;
+const motion = app.es ? MOTION_ES : MOTION_EN;
+// The animations' styles live in public/, so the CSS bundle the app sites share stays as it is for the other two.
+const css = createHash("sha256").update(readFileSync("public/tisty-home.css")).digest("hex").slice(0, 10);
 const { t, locale } = app;
 const copy = { label: home.start.copy, done: home.start.copied };
 const idea = t.kinds && app.docs.length > 0
@@ -34,21 +42,24 @@ const idea = t.kinds && app.docs.length > 0
 ---
 
 <AppPage app={app}>
+  <link rel="stylesheet" href={`/tisty-home.css?v=${css}`} />
   <div class="home">
     <Stage app={app} home={home} />
     {t.film && <Film film={t.film} words={home.film} />}
     <Paths words={home.paths} />
-    <Bento words={home.does} typed={home.capture} idea={idea} />
+    <Bento words={home.does} motion={motion} idea={idea} />
+    <Studio words={motion.studio} />
     {t.screens && <Screens name={TISTY.name} screens={t.screens} locale={locale} words={home.screens} />}
-    <Band app={app} words={home.band} copy={copy} />
+    <Band app={app} words={home.band} agent={motion.agent} copy={copy} />
     {t.fixes && <Fixes fixes={t.fixes} words={home.fixes} />}
     <Essence app={app} words={home.essence} />
-    <Data app={app} words={home.data} />
+    <Data app={app} words={home.data} log={motion.log} />
     <Get app={app} home={home} />
     <Manual app={app} home={home} />
     <Faq app={app} />
     <Closing app={app} home={home} />
   </div>
+  <Motion />
 </AppPage>
 
 <style>

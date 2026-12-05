@@ -1,0 +1,127 @@
+---
+import Title from "./Title.astro";
+import type { TistyMotion } from "../../content/apps/tisty-motion";
+import { BLOCK, LEDE } from "./home";
+
+interface Props {
+  words: TistyMotion["studio"];
+}
+
+// Four of Tisty's places, one tab each. Without scripts every case shows, one under another, at its last picture.
+const { words } = Astro.props;
+const { tabs, ideas, diary, diagram, review } = words;
+const n = diagram.nodes;
+const e = diagram.edges;
+const COLORS = ["#ffa07a", "#f2a0d8"];
+const TILT = ["-2deg", "1.5deg"];
+const CURSOR = "M5 3l14 8-6 1.6L10 19z";
+---
+
+<section class={BLOCK}>
+  <div class="grid items-end gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+    <Title eyebrow={words.eyebrow} title={words.title} />
+    <p class={LEDE}>{words.lede}</p>
+  </div>
+
+  <div class="tm-studio mt-10" data-studio role="group" aria-label={words.label}>
+    <div class="tm-tabs" data-tabs>
+      <button type="button" class="tm-tab" data-go="0" aria-pressed="true">{tabs.ideas[0]}<span>{tabs.ideas[1]}</span></button>
+      <button type="button" class="tm-tab" data-go="1" aria-pressed="false">{tabs.diary}</button>
+      <button type="button" class="tm-tab" data-go="2" aria-pressed="false">{tabs.diagram}</button>
+      <button type="button" class="tm-tab" data-go="3" aria-pressed="false">{tabs.review}</button>
+    </div>
+    <ol class="tm-cases">
+      <li class="tm-case">
+        <div class="tm-stage" data-tm-case="ideas" aria-hidden="true">
+          <div>
+            <p class="tm-board-head"><b>{ideas.sheet}</b><span>{ideas.newIdea}</span></p>
+            <div class="tm-notes">
+              {ideas.notes.map(([stamp, text], at) => <p class="tm-note" style={`--c:${COLORS[at]};--r:${TILT[at]}`}><small>{stamp}</small>{text}</p>)}
+              <p class="tm-note tm-pick" style="--c:#6fd3bf;--r:-1deg" data-pick>
+                <small>{ideas.picked[0]}</small>{ideas.picked[1]}
+                <span class="tm-menu" data-menu><span class="tm-menu-on">{ideas.menu[0]}</span><span>{ideas.menu[1]}</span></span>
+              </p>
+            </div>
+          </div>
+          <div class="tm-tasks">
+            <p class="tm-board-head"><b>{ideas.tasks}</b><span>{ideas.list}</span></p>
+            <p class="tm-row"><span class="tm-box"></span><span class="tm-grow">{ideas.open}</span></p>
+            <p class="tm-row tm-born" data-born><span class="tm-box"></span><span class="tm-grow">{ideas.picked[1]}</span><span class="tm-pill">{ideas.born}</span></p>
+          </div>
+          <svg class="tm-cursor" viewBox="0 0 24 24"><path d={CURSOR} /></svg>
+        </div>
+        <p class="tm-caption">{ideas.caption.lead} <b>{ideas.caption.action}</b> {ideas.caption.tail}</p>
+      </li>
+
+      <li class="tm-case">
+        <div class="tm-stage" data-tm-case="diary" aria-hidden="true">
+          <div class="tm-diary">
+            <p class="tm-diary-head"><span><small>{diary.month}</small><b>{diary.today}</b></span><span class="tm-lock">{diary.only}</span></p>
+            <p class="tm-field tm-diary-box"><span class="tm-q" data-q>{diary.typed}</span><kbd class="tm-key" data-enter>{diary.keep}</kbd></p>
+            <div>
+              <div class="tm-dayrow tm-new" data-new>
+                <b>{diary.now[0]}<small>{diary.now[1]}</small></b>
+                <div>
+                  <p>{diary.typed}</p>
+                  <p class="tm-closed" data-closed><span class="tm-fold">{diary.closed}</span><span class="tm-closed-list">{diary.closedTasks.map((one) => <span>{one}</span>)}</span></p>
+                </div>
+              </div>
+              {diary.days.map(([day, weekday, text], at) => (
+                <div class:list={["tm-dayrow", { "tm-faint": at > 0 }]}><b>{day}<small>{weekday}</small></b><div><p>{text}</p></div></div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p class="tm-caption">{diary.caption}</p>
+      </li>
+
+      <li class="tm-case">
+        <div class="tm-stage tm-split" data-tm-case="diagram">
+          <figure class="tm-canvas" aria-hidden="true">
+            <svg viewBox="0 0 420 300" class="tm-flow">
+              <defs><marker id="tm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c99a3e" /></marker></defs>
+              <g data-n="1"><rect x="150" y="10" width="120" height="34" rx="6" pathLength="1" /><text x="210" y="32">{n.start}</text></g>
+              <path data-n="2" d="M210 44 V70" pathLength="1" class="tm-edge" />
+              <g data-n="2"><path d="M210 70 L300 110 L210 150 L120 110 Z" pathLength="1" /><text x="210" y="106">{n.ask[0]}</text><text x="210" y="122">{n.ask[1]}</text></g>
+              <path data-n="3" d="M120 110 H55 V205" pathLength="1" class="tm-edge" />
+              <text data-n="3" x="70" y="102" class="tm-lbl">{e.doIt}</text>
+              <g data-n="3"><rect x="5" y="205" width="100" height="34" rx="6" pathLength="1" /><text x="55" y="227">{n.task}</text></g>
+              <path data-n="4" d="M300 110 H365 V205" pathLength="1" class="tm-edge" />
+              <text data-n="4" x="350" y="102" class="tm-lbl">{e.read}</text>
+              <g data-n="4"><rect x="305" y="205" width="110" height="34" rx="6" pathLength="1" /><text x="360" y="227">{n.doc}</text></g>
+              <path data-n="5" d="M210 150 V205" pathLength="1" class="tm-edge" />
+              <text data-n="5" x="216" y="182" class="tm-lbl tm-lbl-l">{e.unsure}</text>
+              <g data-n="5"><rect x="150" y="205" width="120" height="44" rx="6" pathLength="1" /><text x="210" y="223">{n.idea[0]}</text><text x="210" y="239">{n.idea[1]}</text></g>
+              <path data-n="6" d="M150 240 H125 V222 H105" pathLength="1" class="tm-edge" />
+              <text data-n="6" x="128" y="270" class="tm-lbl">{e.turn}</text>
+            </svg>
+          </figure>
+          <figure class="tm-code">
+            <figcaption><span>{diagram.written}</span><span class="tm-livetag">{diagram.live}</span></figcaption>
+            <pre>{diagram.code.map(([step, line], at) => <>{at > 0 && "\n"}<span data-n={step}>{line}</span></>)}</pre>
+          </figure>
+        </div>
+        <p class="tm-caption">{diagram.caption.lead} <code>mermaid</code> {diagram.caption.tail}</p>
+      </li>
+
+      <li class="tm-case">
+        <div class="tm-stage" data-tm-case="review" aria-hidden="true">
+          <div class="tm-review">
+            <p class="tm-review-head"><b>{review.title}</b><span>{review.lede}</span></p>
+            <div class="tm-stop"><p><span class="tm-n">1</span><b>{review.stops[0]}</b><span class="tm-count">{review.waiting}</span></p><span class="tm-btn">{review.decide}</span></div>
+            <div class="tm-stop"><p><span class="tm-n">2</span><b>{review.stops[1]}</b><span class="tm-ok">✓</span></p><small>{review.none}</small></div>
+            <div class="tm-stop">
+              <p><span class="tm-n">3</span><b>{review.stops[2]}</b><span class="tm-count" data-count>{review.unopened}</span></p>
+              <small>{review.idle}</small>
+              {review.rows.map(([name, where], at) => (
+                <p class="tm-old" data-old={at < 2 ? "" : undefined}><span>{name} <small>{where}</small></span><span class="tm-btn">{review.archive}</span></p>
+              ))}
+            </div>
+          </div>
+          <svg class="tm-cursor" viewBox="0 0 24 24"><path d={CURSOR} /></svg>
+        </div>
+        <p class="tm-caption">{review.caption}</p>
+      </li>
+    </ol>
+  </div>
+</section>

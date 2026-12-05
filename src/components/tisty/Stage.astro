@@ -110,24 +110,25 @@ const SMALL = "underline decoration-muted/60 underline-offset-[3px] transition h
           ))
         }
       </Window>
-      <div class="mt-4 grid gap-3 md:mt-0">
-        <div class={`float capture ${FLOAT}`}>
+      <!-- The three cards tell one story in turn (Motion.astro); still, they show it whole. -->
+      <div class="mt-4 grid gap-3 md:mt-0" data-tm="hero">
+        <div class={`float capture tm-card ${FLOAT}`}>
           <p class={FLOAT_LABEL}><span class={`grid h-[22px] w-[22px] place-items-center rounded-[7px] ${PILL} px-0`}>+</span>{home.capture.label}</p>
-          <p class={FIELD}>{home.capture.typed}<kbd class="ml-auto rounded-[5px] border border-line px-1.5 text-[11px] text-muted">↵</kbd></p>
-          <p class="mt-2 flex items-center gap-2 text-fg"><span class={BOX}></span>{home.capture.task}<span class={PILL}>{home.capture.when}</span></p>
+          <p class={FIELD}><span class="tm-t">{home.capture.typed}</span><kbd class="ml-auto rounded-[5px] border border-line px-1.5 text-[11px] text-muted">↵</kbd></p>
+          <p class="mt-2 flex items-center gap-2 text-fg tm-out"><span class={BOX}></span>{home.capture.task}<span class={PILL}>{home.capture.when}</span></p>
         </div>
-        <div class={`float agent hidden md:block ${FLOAT}`}>
+        <div class={`float agent tm-card hidden md:block ${FLOAT}`}>
           <p class={FLOAT_LABEL}><span class={`grid h-[22px] w-[22px] place-items-center rounded-[7px] ${PILL} px-0`}>›_</span>{home.agent.label}</p>
           <p class="font-semibold text-fg">{home.agent.task}</p>
-          {home.agent.lines.map((one) => <p class="mt-1.5 text-[12.5px] text-muted">{one}</p>)}
+          {home.agent.lines.map((one) => <p class="mt-1.5 text-[12.5px] text-muted tm-out">{one}</p>)}
         </div>
         {
           later && (
-            <div class={`float archive ${FLOAT}`}>
+            <div class={`float archive tm-card ${FLOAT}`}>
               <p class={FLOAT_LABEL}><span class={`grid h-[22px] w-[22px] place-items-center rounded-[7px] ${PILL} px-0`}>⌕</span>{later.label}</p>
-              <p class={FIELD}>{shown("search")}</p>
-              <p class="mt-2 font-semibold leading-snug text-fg">{shown("found")}</p>
-              <p class="mt-1.5 text-[12.5px] text-muted">{shown("note")}</p>
+              <p class={FIELD}><span class="tm-t">{shown("search")}</span></p>
+              <p class="mt-2 font-semibold leading-snug text-fg tm-out">{shown("found")}</p>
+              <p class="mt-1.5 text-[12.5px] text-muted tm-out">{shown("note")}</p>
             </div>
           )
         }
