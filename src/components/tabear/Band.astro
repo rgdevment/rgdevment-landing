@@ -1,0 +1,87 @@
+---
+import Icon from "../Icon.astro";
+import Mark from "./Mark.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { TabearHome } from "../../content/apps/tabear-home";
+import { GUIDES, written } from "../../content/guides";
+import { href } from "../../site";
+import { FIELD, FLOAT_ICON, FLOAT_LABEL, KIND, LIFT, ROW, TO } from "./home";
+
+interface Props {
+  app: App;
+  home: TabearHome;
+}
+
+const { app, home } = Astro.props;
+const { product, locale } = app;
+const words = home.band;
+const [chrome, , vivaldi] = home.picker.choices;
+const teams = GUIDES.find((one) => one.product === product.slug && one.en.slug.endsWith("open-teams-links-in-another-browser"));
+---
+
+<section class="band relative isolate mt-24 border-y py-[clamp(4.5rem,9vw,7.5rem)] sm:mt-36">
+  <div class="shell grid items-start gap-[clamp(2rem,5vw,4.5rem)] lg:grid-cols-2">
+    <div class="min-w-0">
+      <Title eyebrow={words.eyebrow} title={words.title} />
+      <p class="mt-5 max-w-2xl text-lg">{words.lede}</p>
+      <ol class="mt-9 grid gap-5">
+        {
+          words.ladder.map((one, at) => (
+            <li class="grid grid-cols-[3.4rem_1fr] gap-3.5">
+              <span class={`text-3xl font-bold leading-none tracking-[-0.04em] ${LIFT}`} aria-hidden="true">{String(at + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 class="mb-0.5 text-[17px] font-semibold text-fg">{one.title}</h3>
+                <p class="text-[15px]">{one.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="min-w-0">
+      <div class="grid gap-2.5 rounded-3xl border border-line bg-surface p-7 text-sm" data-cycle="2" data-every="2200" data-rest="1">
+        <p class={`${FLOAT_LABEL} mb-0`}><span class={FLOAT_ICON} aria-hidden="true">↗</span>{words.example}</p>
+        <p class={`${FIELD} font-mono text-[13px]`}>{home.picker.link}</p>
+        <p class={`${ROW} bg-sunken`}><span class={KIND}>{home.kinds.site}</span>github.com<span class={TO}><Mark hue={chrome.hue} size="sm" />Chrome · {chrome.profile}</span></p>
+        <p class:list={["tb-row", ROW, "bg-sunken is-on"]} data-at="1"><span class={KIND}>{home.kinds.prefix}</span>github.com/acme-corp<span class={TO}><Mark hue={vivaldi.hue} size="sm" />{vivaldi.name} · {vivaldi.profile}</span></p>
+        <p class="tb-dim is-on flex items-start gap-2 font-semibold text-fg" data-at="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" class={`mt-0.5 h-4 w-4 shrink-0 ${LIFT}`} aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+          {words.verdict}
+        </p>
+      </div>
+      <div class="mt-4 rounded-[20px] border border-dashed border-line px-[22px] py-5 text-[14.5px]">
+        <h3 class="mb-1.5 text-base font-semibold text-fg">{words.edge.title}</h3>
+        <p>{words.edge.body}</p>
+        {
+          teams && (
+            <a class="mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold text-fg hover:underline" href={href(locale, written(teams, locale).slug)}>
+              {written(teams, locale).title}
+              <Icon name="arrow" class="h-4 w-4 shrink-0" />
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    --canvas: 9 16 36;
+    --surface: 16 27 56;
+    --sunken: 22 36 72;
+    --fg: 240 244 252;
+    --body: 196 206 228;
+    --muted: 136 150 182;
+    --line: 36 52 92;
+    --lift: #8daef2;
+    --tint: 30 48 98;
+    --on-lift: 9 16 36;
+    color-scheme: dark;
+    border-color: rgb(36 52 92);
+    background: rgb(var(--canvas));
+    color: rgb(var(--body));
+  }
+</style>

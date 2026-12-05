@@ -1,0 +1,60 @@
+---
+import Mark from "./Mark.astro";
+import type { TabearHome } from "../../content/apps/tabear-home";
+import { LIFT } from "./home";
+
+interface Props {
+  words: TabearHome["picker"];
+  /// The demo walks the picker through More and the reach that starts with a folder; the stage shows it at rest.
+  reaches?: boolean;
+  chosen?: number;
+  class?: string;
+}
+
+const { words, reaches = false, chosen = 1, class: klass } = Astro.props;
+const [host, ...rest] = words.link.split("/");
+const path = `/${rest.join("/")}`;
+const REACH = "transition-colors";
+---
+
+<div class:list={["picker w-full max-w-[330px] overflow-hidden rounded-[14px] border border-line bg-surface text-sm shadow-[var(--lift-shadow)]", klass]} data-picker>
+  <div class="border-b border-line px-4 pt-3.5 pb-2.5">
+    <p class="truncate"><b class="font-semibold text-fg">{host}</b><span class="text-muted">{path}</span></p>
+    <p class="mt-0.5 text-xs text-muted">{words.from}</p>
+  </div>
+  <ol class="grid gap-0.5 px-2 py-1.5">
+    {
+      words.choices.map((one, at) => (
+        <li class:list={["choice flex items-center gap-2.5 rounded-[9px] px-2 py-[7px] text-fg transition-colors", at === chosen && "is-on"]} data-choice={at}>
+          <kbd class="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-md bg-sunken font-sans text-[11.5px] text-muted">{at + 1}</kbd>
+          <Mark hue={one.hue} />
+          <span class="truncate">{one.name}</span>
+          {one.profile && <span class="ml-auto shrink-0 text-[12.5px] text-muted">{one.profile}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  <div class="border-t border-line px-4 pt-2.5 pb-3 text-[12.5px] text-muted">
+    <p class="flex justify-between gap-3">
+      <span class="remember">{words.remember}</span>
+      {reaches && <span class:list={["remember-prefix hidden font-semibold", LIFT]}>{words.rememberPrefix}</span>}
+      <span class="shrink-0">⇧ {words.private}</span>
+    </p>
+    <p class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+      <span class:list={["reach-once border-b-2 border-[var(--lift)] font-semibold text-fg", REACH]}>{words.once}</span>
+      <span class={REACH}>{words.site}</span>
+      <span class:list={["reach-more", REACH]}>{words.more}</span>
+    </p>
+    {
+      reaches && (
+        <p class:list={["reach-prefix mt-2 hidden rounded-lg px-2 py-1.5 font-semibold", LIFT]}>{words.prefix}</p>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .choice.is-on {
+    background: rgb(var(--tint));
+  }
+</style>
