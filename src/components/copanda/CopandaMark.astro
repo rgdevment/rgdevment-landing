@@ -1,0 +1,25 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: klass } = Astro.props;
+// Its motion lives in public/copanda-home.css with the rest of the home, so the CSS the app sites share is left as it is.
+---
+
+<svg viewBox="6 4 232 232" class:list={["cp-mark", klass]} aria-hidden="true">
+  <defs>
+    <linearGradient id="copanda-mark-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19a3dc"></stop>
+      <stop offset="0.5" stop-color="#4a46d4"></stop>
+      <stop offset="1" stop-color="#8a2be2"></stop>
+    </linearGradient>
+  </defs>
+  <rect class="cpm-back" x="22" y="20" width="168" height="168" rx="36" fill="url(#copanda-mark-card)" opacity="0.28"></rect>
+  <rect class="cpm-mid" x="44" y="42" width="168" height="168" rx="36" fill="url(#copanda-mark-card)" opacity="0.55"></rect>
+  <rect class="cpm-front" x="66" y="64" width="168" height="168" rx="36" fill="url(#copanda-mark-card)"></rect>
+  <g transform="translate(71.92 82.09) scale(0.16792)" fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round">
+    <path class="cpm-p" pathLength="1" d="M440 80H643A211 211 0 0 1 643 502H524V705H440V547.5A262 262 0 0 0 545.3 418H643A127 127 0 0 0 643 164H524V332H440Z"></path>
+    <path class="cpm-c" pathLength="1" d="M365.0 111.6A224 224 0 1 0 524 326L440 326A140 140 0 1 1 365.0 202.0Z"></path>
+  </g>
+</svg>
