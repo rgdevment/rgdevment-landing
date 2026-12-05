@@ -1,0 +1,43 @@
+---
+import Icon from "../Icon.astro";
+import type { App } from "../app/context";
+import type { CopandaHome } from "../../content/apps/copanda-home";
+import { BLOCK, TITLE } from "./home";
+
+interface Props {
+  app: App;
+  home: CopandaHome;
+}
+
+const { app, home } = Astro.props;
+const { product, store, kit } = app;
+const words = home.closing;
+const mac = product.requires ? kit.macArm?.url : undefined;
+---
+
+<section class={`cp-closing ${BLOCK}`}>
+  <div class="closing relative isolate overflow-hidden rounded-[2.25rem] px-6 py-[clamp(3rem,7vw,5.5rem)] text-center">
+    {product.mascot && <img src={product.mascot} alt="" width="300" height="270" loading="lazy" decoding="async" class="mascot mx-auto mb-6 h-auto" />}
+    <h2 class={`${TITLE} moon`}>{words.title.lead} <span class="lilac">{words.title.lift}</span></h2>
+    <p class="soft mx-auto mt-4 max-w-[34rem]">{words.line}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      {
+        store && (
+          <a class="btn light h-12 px-5 font-semibold" href={store} rel="noopener">
+            <Icon name="windows" class="h-4 w-4" />
+            {home.getWin}
+          </a>
+        )
+      }
+      <a class="btn line moon h-12 border px-5 font-semibold" href={mac ?? "#install"}>
+        <Icon name="apple" class="h-4 w-4" />
+        {home.getMac}
+      </a>
+    </div>
+    <a class="moon mt-6 inline-flex items-center gap-2 text-sm font-semibold hover:underline" href={product.repo} rel="noopener">
+      <Icon name="github" class="h-4 w-4" />
+      {home.repo}
+    </a>
+  </div>
+</section>
+

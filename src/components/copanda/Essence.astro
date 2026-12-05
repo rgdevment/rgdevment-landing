@@ -1,0 +1,28 @@
+---
+import type { App } from "../app/context";
+import type { CopandaHome } from "../../content/apps/copanda-home";
+import { BLOCK, TINT, TITLE } from "./home";
+
+interface Props {
+  app: App;
+  words: CopandaHome["essence"];
+}
+
+const { app, words } = Astro.props;
+const { product, t } = app;
+---
+
+{
+  t.mascot && product.mascot && (
+    <section class={`cp-essence ${BLOCK}`}>
+      <div class={`grid items-center gap-[clamp(1.75rem,5vw,4rem)] rounded-[2rem] p-[clamp(2rem,5vw,3.5rem)] md:grid-cols-[16rem_1fr] ${TINT}`}>
+        <img src={product.mascot} alt={words.mascot} width="300" height="270" loading="lazy" decoding="async" class="mascot h-auto w-40 md:w-full" />
+        <div>
+          <h2 class={TITLE}>{t.mascot.title}</h2>
+          <p class="mt-4 max-w-2xl text-lg text-body">{t.mascot.body}</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+

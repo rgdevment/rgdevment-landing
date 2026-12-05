@@ -1,0 +1,62 @@
+---
+import Icon from "../Icon.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { CopandaHome } from "../../content/apps/copanda-home";
+import { brewSteps } from "../../content/products";
+import { megabytes } from "../../content/releases";
+import { BLOCK, LEDE, LIFT, PANEL } from "./home";
+
+interface Props {
+  app: App;
+  home: CopandaHome;
+}
+
+const { app, home } = Astro.props;
+const { product, locale, store, releases, kit } = app;
+const words = home.start;
+const brew = brewSteps(product);
+const ROUTE = `${PANEL} grid content-start gap-3.5 p-6`;
+const HEAD = "flex items-center gap-2.5 text-lg font-semibold text-fg";
+---
+
+<section id="install" class={`cp-get ${BLOCK} scroll-mt-24`}>
+  <div class="grid items-end gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+    <Title eyebrow={words.eyebrow} title={words.title} />
+    <p class={LEDE}>{words.lede}</p>
+  </div>
+  <div class="routes mt-10 grid gap-4">
+    {
+      store && (
+        <div class={ROUTE}>
+          <h3 class={HEAD}><Icon name="windows" class="h-[18px] w-[18px]" />{words.store}</h3>
+          <p>{words.storeBody}</p>
+          <a class="btn-primary h-12 justify-self-start px-5" href={store} rel="noopener"><Icon name="store" class="h-4 w-4" />{words.storeGo}</a>
+          {kit.win && <a class="text-[13px] text-muted underline decoration-muted underline-offset-4 transition hover:text-fg" href={kit.win.url}>{words.installer} .exe · {megabytes(kit.win, locale)}</a>}
+        </div>
+      )
+    }
+    {
+      brew.length > 0 && (
+        <div class={ROUTE}>
+          <h3 class={HEAD}><Icon name="apple" class="h-[18px] w-[18px]" />{words.brew}</h3>
+          <p>{words.brewBody}</p>
+          <div class="flex items-start gap-3 rounded-2xl border border-line bg-sunken px-4 py-3 font-mono text-[13px] text-fg">
+            <code class="grid min-w-0 flex-1 gap-1 overflow-x-auto">
+              {brew.map((line) => <span class="whitespace-nowrap"><span class={`select-none ${LIFT}`}>$ </span>{line}</span>)}
+            </code>
+            <button type="button" class="copy shrink-0 rounded-lg p-1.5 text-muted transition hover:text-fg" data-copy={brew.join("\n")} aria-label={words.copy} data-done={words.copied}>
+              <Icon name="copy" class="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )
+    }
+    <div class={ROUTE}>
+      <h3 class={HEAD}><Icon name="download" class="h-[18px] w-[18px]" />{words.releases}</h3>
+      <p>{words.releasesBody}</p>
+      <a class="btn-ghost h-12 justify-self-start px-5" href={releases} rel="noopener"><Icon name="github" class="h-4 w-4" />{words.releasesGo}</a>
+    </div>
+  </div>
+</section>
+

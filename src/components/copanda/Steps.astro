@@ -1,0 +1,54 @@
+---
+import Keys from "./Keys.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { CopandaHome } from "../../content/apps/copanda-home";
+import { BLOCK, FIELD, KIND, LEDE, PANEL, PILL, ROW } from "./home";
+
+interface Props {
+  app: App;
+  home: CopandaHome;
+}
+
+const { app, home } = Astro.props;
+const { t, es } = app;
+const words = home.steps;
+const [open, find, paste] = words.list;
+const DEMO = "demo grid content-center gap-2 rounded-2xl bg-sunken p-4 text-[13.5px]";
+const N = "text-3xl font-bold leading-none tracking-[-0.04em] text-[var(--lift)]";
+const LINE = "flex items-center justify-between gap-2.5 text-fg";
+---
+
+<section class={`cp-steps ${BLOCK}`}>
+  <div class="grid items-end gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+    <Title eyebrow={words.eyebrow} title={words.title} />
+    {t.problem && <p class={LEDE}>{t.problem}</p>}
+  </div>
+  <ol class="mt-10 grid gap-4 md:grid-cols-3" data-steps>
+    <li class={`${PANEL} grid content-start gap-4 p-6`}>
+      <div class={DEMO} aria-hidden="true"><Keys keys={home.band.global[0].keys.win} class="press justify-center" /><p class="opened text-center text-xs font-semibold text-[var(--lift)]">{home.story.open}</p></div>
+      <div><span class={N} aria-hidden="true">01</span><h3 class="mt-2.5 text-lg font-semibold text-fg">{open.title}</h3><p class="text-[15px]">{open.body}</p></div>
+    </li>
+    <li class={`${PANEL} grid content-start gap-4 p-6`}>
+      <div class={DEMO} aria-hidden="true">
+        <p class={FIELD}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5 shrink-0 text-muted"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></svg><span class={PILL}>{es ? "#enlace" : "#link"}</span> <span class="typed" style="--chars:6ch;--steps:6">github</span></p>
+        <p class={`${ROW} found`}><b class={KIND}>{es ? "Enlace" : "Link"}</b><span class="truncate">github.com/rgdevment/CopyPaste</span></p>
+      </div>
+      <div><span class={N} aria-hidden="true">02</span><h3 class="mt-2.5 text-lg font-semibold text-fg">{find.title}</h3><p class="text-[15px]">{find.body}</p></div>
+    </li>
+    <li class={`${PANEL} grid content-start gap-4 p-6`}>
+      <div class={DEMO} aria-hidden="true">
+        <p class={`${LINE} way`}><Keys keys={["Enter"]} /><span class="text-muted">{words.asCopied}</span></p>
+        <p class={`${LINE} way`}><Keys keys={["Shift", "Enter"]} /><span class="text-muted">{words.plain}</span></p>
+        <p class={`${LINE} way`}><Keys keys={["Alt", "Enter"]} /><span class="text-muted">{home.story.pick}</span></p>
+      </div>
+      <div><span class={N} aria-hidden="true">03</span><h3 class="mt-2.5 text-lg font-semibold text-fg">{paste.title}</h3><p class="text-[15px]">{paste.body}</p></div>
+    </li>
+  </ol>
+</section>
+
+
+<script>
+  const watch = new IntersectionObserver((all) => all.forEach((one) => one.target.classList.toggle("seen", one.isIntersecting)), { threshold: 0.3 });
+  document.querySelectorAll("[data-steps]").forEach((one) => watch.observe(one));
+</script>

@@ -1,0 +1,12 @@
+---
+import { KBD } from "./home";
+
+interface Props {
+  keys: string[];
+  class?: string;
+}
+
+const { keys, class: klass } = Astro.props;
+---
+
+<span class:list={["inline-flex flex-wrap items-center gap-1", klass]}>{keys.map((one) => <kbd class={KBD}>{one}</kbd>)}</span>

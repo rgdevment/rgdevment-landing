@@ -1,0 +1,39 @@
+---
+import Icon from "../Icon.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { CopandaHome } from "../../content/apps/copanda-home";
+import { privacyPath } from "../../content/privacy";
+import { href } from "../../site";
+import { BLOCK, GO, LEDE, PANEL } from "./home";
+
+interface Props {
+  app: App;
+  words: CopandaHome["data"];
+}
+
+const { app, words } = Astro.props;
+const { product, locale, t } = app;
+---
+
+<section id="privacy" class={`${BLOCK} scroll-mt-24`}>
+  <div class="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
+    <div>
+      <Title eyebrow={words.eyebrow} title={words.title} />
+      <p class={`${LEDE} mt-4`}>{t.privacy}</p>
+      <a class={`${GO} mt-4`} href={href(locale, privacyPath(locale, product.slug))}>{words.policy}<Icon name="arrow" class="h-4 w-4" /></a>
+    </div>
+    {
+      t.data && (
+        <ul class="grid gap-2.5">
+          {t.data.checks.map((one) => (
+            <li class={`${PANEL} flex items-center gap-3 rounded-2xl px-4 py-3.5 text-[15px] text-fg`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="h-4 w-4 shrink-0 text-[var(--lift)]" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              {one}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
