@@ -4,6 +4,7 @@ import Icon from "../Icon.astro";
 import Title from "./Title.astro";
 import type { App } from "../app/context";
 import type { TistyHome } from "../../content/apps/tisty-home";
+import type { TistyMotion } from "../../content/apps/tisty-motion";
 import { docPath } from "../../content/docs";
 import { href } from "../../site";
 import { BLOCK, LIFT, PANEL } from "./home";
@@ -11,15 +12,19 @@ import { BLOCK, LIFT, PANEL } from "./home";
 interface Props {
   app: App;
   words: TistyHome["data"];
+  log: TistyMotion["log"];
 }
 
-const { app, words } = Astro.props;
+const { app, words, log } = Astro.props;
 const { product, locale, t } = app;
 const { data, proof, sharing } = t;
 const FOLD = "mt-4 text-sm [&_summary]:cursor-pointer [&_summary]:font-semibold [&_summary]:text-fg";
 const DARK = "overflow-hidden rounded-2xl border border-night-line bg-night";
 const CAPTION = "flex items-center justify-between gap-3 border-b border-night-line px-4 py-2.5 font-mono text-xs text-stone-400";
 const GO = "inline-flex items-center gap-1.5 text-sm font-semibold text-fg hover:underline";
+// The log grows under the folder, one line per change (Motion.astro), and its file lights up in the tree as it does.
+const logFile = proof?.log.name.split("/").pop() ?? "";
+const [treeHead, ...treeTail] = proof && logFile ? proof.tree.body.split(logFile) : [proof?.tree.body ?? ""];
 ---
 
 <section id="data" class={`${BLOCK} scroll-mt-24`}>
@@ -73,7 +78,12 @@ const GO = "inline-flex items-center gap-1.5 text-sm font-semibold text-fg hover
           <h3 class="text-[19px] font-semibold text-fg">{proof.title}</h3>
           <figure class={`mt-4 ${DARK}`}>
             <figcaption class={CAPTION}><span>{proof.tree.title}</span></figcaption>
-            <pre class="overflow-x-auto px-4 py-3.5 font-mono text-[12.5px] leading-relaxed text-stone-100">{proof.tree.body}</pre>
+            <pre class="overflow-x-auto px-4 py-3.5 font-mono text-[12.5px] leading-relaxed text-stone-100">{treeHead}{treeTail.length > 0 && <><span class="tm-hot-name">{logFile}</span>{treeTail.join(logFile)}</>}</pre>
+          </figure>
+          <figure class={`mt-3 ${DARK}`} data-tm="log">
+            <figcaption class={CAPTION}><span>{proof.log.name}</span><span>{log.adds}</span></figcaption>
+            <pre class="overflow-x-auto px-4 py-3.5 font-mono text-[12px] leading-relaxed text-stone-100">{proof.log.body.split("\n").map((line, at) => <>{at > 0 && "\n"}<span class="tm-ll">{line}</span></>)}</pre>
+            <p class="px-4 pb-3.5 text-xs text-stone-400">{proof.log.note}</p>
           </figure>
           <p class="mt-4 text-[15px] text-fg">{proof.editors}</p>
           <details class={FOLD}>
@@ -83,11 +93,6 @@ const GO = "inline-flex items-center gap-1.5 text-sm font-semibold text-fg hover
             <figure class={`mt-3 ${DARK}`}>
               <figcaption class={CAPTION}><span>{proof.doc.name}</span><span>Markdown</span></figcaption>
               <Code code={proof.doc.body} lang="md" theme="github-dark" class="bg-transparent! px-4 py-3.5 text-[12.5px] leading-relaxed" />
-            </figure>
-            <figure class={`mt-3 ${DARK}`}>
-              <figcaption class={CAPTION}><span>{proof.log.name}</span><span>JSONL</span></figcaption>
-              <pre class="overflow-x-auto px-4 py-3.5 font-mono text-[12px] leading-relaxed text-stone-100">{proof.log.body}</pre>
-              <p class="px-4 pb-3.5 text-xs text-stone-400">{proof.log.note}</p>
             </figure>
           </details>
         </div>

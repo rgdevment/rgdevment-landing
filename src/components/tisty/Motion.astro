@@ -1,0 +1,499 @@
+---
+// The short animations on Tisty's home. Each drawing arrives in the HTML at its last, fullest picture, so without
+// scripts, with reduced motion or off screen it shows everything still. A scene's timeline only runs while its box
+// is on screen and the tab is shown: every wait checks, and pauses where it stands. Styles: public/tisty-home.css.
+---
+
+<script>
+  type Ctx = ReturnType<typeof helpers>;
+
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const still = motion.matches;
+  // The scenes leave letters, styles and moved rows mid-way; reloading is the one sure way back to the rest picture.
+  motion.addEventListener("change", () => location.reload());
+  const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  const typed = new WeakMap<HTMLElement, { chars: HTMLElement[]; caret: HTMLElement }>();
+
+  // Typed text is split into letters once, so it can appear one by one and still wrap.
+  const letters = (box: HTMLElement) => {
+    let found = typed.get(box);
+    if (!found) {
+      const chars = [...(box.textContent ?? "")].map((one) => {
+        const span = document.createElement("span");
+        span.className = "tm-ch";
+        span.textContent = one;
+        return span;
+      });
+      box.replaceChildren(...chars);
+      const caret = document.createElement("i");
+      caret.className = "tm-caret";
+      found = { chars, caret };
+      typed.set(box, found);
+    }
+    return found;
+  };
+  const caretOff = (box: HTMLElement) => typed.get(box)?.caret.remove();
+
+  const helpers = (el: HTMLElement, wait: (ms: number) => Promise<void>) => ({
+    el,
+    wait,
+    $: <T extends Element = HTMLElement>(s: string) => el.querySelector<T>(s)!,
+    $$: <T extends Element = HTMLElement>(s: string) => [...el.querySelectorAll<T>(s)],
+    blank(box: HTMLElement) {
+      letters(box).chars.forEach((one) => one.classList.add("tm-off"));
+      caretOff(box);
+    },
+    full(box: HTMLElement) {
+      letters(box).chars.forEach((one) => one.classList.remove("tm-off"));
+      caretOff(box);
+    },
+    async type(box: HTMLElement, every: number) {
+      const { chars, caret } = letters(box);
+      chars.forEach((one) => one.classList.add("tm-off"));
+      chars[0]?.before(caret);
+      for (const one of chars) {
+        one.classList.remove("tm-off");
+        one.after(caret);
+        await wait(every);
+      }
+      caret.remove();
+    },
+    async press(key: Element | null) {
+      key?.classList.add("tm-down");
+      await wait(260);
+      key?.classList.remove("tm-down");
+    },
+    // Moves a scene's pointer onto a target, measured inside the scene's box.
+    async point(cursor: Element, target: Element, ms = 750) {
+      const box = el.getBoundingClientRect();
+      const r = target.getBoundingClientRect();
+      (cursor as HTMLElement).style.transform = `translate(${r.left - box.left + r.width * 0.55}px, ${r.top - box.top + r.height * 0.55}px)`;
+      cursor.classList.add("tm-on");
+      await wait(ms);
+    },
+    async click(cursor: Element) {
+      cursor.classList.add("tm-press");
+      await wait(160);
+      cursor.classList.remove("tm-press");
+    },
+  });
+
+  // Resolves only while the element is on screen and the tab is shown; calls `first` the first time it is seen.
+  const watch = (el: Element, threshold: number, first: () => void) => {
+    let seen = false;
+    let started = false;
+    const waiting: (() => void)[] = [];
+    const resume = () => {
+      if (seen && !document.hidden) waiting.splice(0).forEach((go) => go());
+    };
+    new IntersectionObserver(
+      ([entry]) => {
+        seen = entry.isIntersecting;
+        if (seen && !started) {
+          started = true;
+          first();
+        }
+        resume();
+      },
+      { threshold },
+    ).observe(el);
+    document.addEventListener("visibilitychange", resume);
+    return async () => {
+      while (!seen || document.hidden) await new Promise<void>((go) => waiting.push(go));
+    };
+  };
+
+  // One scene: one element and one looping timeline, paused off screen.
+  const scene = (el: HTMLElement | null, play: (s: Ctx) => Promise<void>, { threshold = 0.35, once = false } = {}) => {
+    if (!el) return;
+    const s = helpers(el, async (ms) => {
+      await sleep(ms);
+      await gate();
+    });
+    const gate = watch(el, threshold, async () => {
+      el.classList.add("tm-live");
+      do {
+        await gate();
+        await play(s);
+      } while (!once);
+    });
+  };
+
+  const find = (selector: string) => document.querySelector<HTMLElement>(selector);
+  const reset = (el: HTMLElement) => {
+    el.style.transition = "none";
+    el.style.transform = "";
+    el.style.opacity = "";
+    void el.offsetWidth;
+    el.style.transition = "";
+  };
+
+  // Studio tabs work with or without motion; without it a tab only switches.
+  const studio = find("[data-studio]");
+  let showCase = (_at: number) => {};
+  let held = false;
+  let current = 0;
+  if (studio) {
+    const cases = [...studio.querySelectorAll<HTMLElement>(".tm-case")];
+    const tabs = [...studio.querySelectorAll<HTMLButtonElement>("[data-go]")];
+    studio.dataset.ready = "";
+    showCase = (at) => {
+      current = (at + cases.length) % cases.length;
+      cases.forEach((one, i) => one.classList.toggle("tm-now", i === current));
+      tabs.forEach((one, i) => one.setAttribute("aria-pressed", String(i === current)));
+      studio.dispatchEvent(new CustomEvent("tm-show", { detail: current }));
+    };
+    tabs.forEach((one) =>
+      one.addEventListener("click", () => {
+        held = true;
+        showCase(Number(one.dataset.go));
+      }),
+    );
+    showCase(0);
+  }
+
+  if (!still) {
+    // Hero: the three floating cards tell one story in turn; a card hidden on small screens is skipped.
+    scene(find("[data-tm='hero']"), async (s) => {
+      const cards = s.$$(".tm-card").filter((one) => one.offsetParent);
+      const focus = (card?: HTMLElement) =>
+        cards.forEach((one) => {
+          one.classList.toggle("tm-focus", one === card);
+          one.classList.toggle("tm-dim", Boolean(card) && one !== card);
+        });
+      cards.forEach((card) => {
+        card.querySelectorAll(".tm-out").forEach((one) => one.classList.remove("tm-in"));
+        card.querySelectorAll<HTMLElement>(".tm-t").forEach((one) => s.blank(one));
+      });
+      for (const card of cards) {
+        focus(card);
+        await s.wait(500);
+        const words = card.querySelector<HTMLElement>(".tm-t");
+        if (words) {
+          await s.type(words, 55);
+          await s.press(card.querySelector("kbd"));
+        }
+        for (const one of card.querySelectorAll(".tm-out")) {
+          one.classList.add("tm-in");
+          await s.wait(700);
+        }
+        await s.wait(1300);
+      }
+      focus();
+      await s.wait(3200);
+    });
+
+    // Quick capture: a task with its date, quadrant and tag; Tab makes it an idea, then a line in today's diary.
+    scene(find("[data-tm='capture']"), async (s) => {
+      for (const mode of ["task", "idea", "diary"]) {
+        if (mode !== "task") await s.press(s.$("[data-tab]"));
+        s.el.dataset.mode = mode;
+        const land = s.$(`[data-l='${mode}']`);
+        land.style.visibility = "hidden";
+        land.classList.remove("tm-in");
+        const words = s.$(`[data-q='${mode}']`);
+        s.blank(words);
+        await s.wait(450);
+        await s.type(words, 42);
+        await s.wait(350);
+        await s.press(s.$("[data-enter]"));
+        land.style.visibility = "";
+        land.classList.add("tm-in");
+        await s.wait(2300);
+      }
+      s.el.dataset.mode = "task";
+    });
+
+    // Today: the list sorts itself, most urgent first, then the day's task is ticked.
+    scene(find("[data-tm='today']"), async (s) => {
+      const list = s.$("[data-list]");
+      const row = (kind: string) => s.$(`[data-k='${kind}']`);
+      const sorted = [row("over"), row("late"), row("today")];
+      s.el.classList.remove("tm-sorted");
+      const done = (on: boolean) => {
+        row("today").classList.toggle("tm-done", on);
+        row("today").firstElementChild?.classList.toggle("box-done", on);
+      };
+      done(false);
+      [...sorted].reverse().forEach((one) => list.append(one));
+      await s.wait(1400);
+      const before = new Map(sorted.map((one) => [one, one.getBoundingClientRect().top]));
+      s.el.classList.add("tm-sorted");
+      sorted.forEach((one) => list.append(one));
+      for (const one of sorted) {
+        one.style.transition = "none";
+        one.style.transform = `translateY(${before.get(one)! - one.getBoundingClientRect().top}px)`;
+        void one.offsetWidth;
+        one.style.transition = "";
+        one.style.transform = "";
+      }
+      await s.wait(1500);
+      done(true);
+      await s.wait(3200);
+    });
+
+    // Priorities: a task waiting to be classified is dragged to Do.
+    scene(find("[data-tm='prio']"), async (s) => {
+      const from = s.$("[data-src]");
+      const to = s.$(".tm-dst");
+      const cursor = s.$(".tm-cursor");
+      s.el.classList.remove("tm-dropped", "tm-over-cell");
+      reset(from);
+      cursor.classList.remove("tm-on");
+      await s.wait(900);
+      await s.point(cursor, from);
+      await s.click(cursor);
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      from.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px)`;
+      await s.point(cursor, to, 0);
+      s.el.classList.add("tm-over-cell");
+      await s.wait(850);
+      s.el.classList.add("tm-dropped");
+      s.el.classList.remove("tm-over-cell");
+      cursor.classList.remove("tm-on");
+      await s.wait(3400);
+    });
+
+    // The archive: the months fill, and a search finds the finished task as it was left.
+    scene(find("[data-tm='archive']"), async (s) => {
+      const words = s.$("[data-q]");
+      s.el.classList.remove("tm-grown", "tm-hit");
+      s.blank(words);
+      await s.wait(500);
+      s.el.classList.add("tm-grown");
+      await s.wait(700);
+      await s.type(words, 60);
+      await s.wait(300);
+      s.el.classList.add("tm-hit");
+      await s.wait(3600);
+    });
+
+    // A living document: its outline, one section edited, one more version kept.
+    scene(find("[data-tm='doc']"), async (s) => {
+      const parts = s.$$("[data-sec]");
+      const edited = s.$("[data-edit]");
+      const versions = s.$("[data-ver]");
+      parts.forEach((one) => one.classList.remove("tm-in", "tm-edit-on"));
+      await s.wait(500);
+      for (const one of parts) {
+        one.classList.add("tm-in");
+        await s.wait(350);
+      }
+      await s.wait(700);
+      edited.classList.add("tm-edit-on");
+      await s.wait(1100);
+      versions.classList.add("tm-pop");
+      await s.wait(300);
+      versions.classList.remove("tm-pop");
+      await s.wait(1400);
+      edited.classList.remove("tm-edit-on");
+      await s.wait(2000);
+    });
+
+    // The agent works in the same memory: its calls on one side, the task changing on the other, closed by you.
+    const steps = [...document.querySelectorAll<HTMLElement>("[data-tm-steps] > li")];
+    // Which of the four steps shown beside it each call belongs to.
+    const stepOf: Record<number, number> = { 1: 0, 2: 1, 3: 2, 6: 3, 7: 3 };
+    scene(
+      find("[data-tm='agent']"),
+      async (s) => {
+        const calls = s.$$("[data-at]");
+        const ticked = s.$("[data-tick]");
+        const close = s.$("[data-close]");
+        const at = (n: number) => {
+          for (let i = 1; i <= 7; i++) s.el.classList.toggle(`tm-s${i}`, i === n);
+          calls.forEach((one) => one.classList.toggle("tm-on", Number(one.dataset.at) <= n));
+          steps.forEach((one, i) => one.classList.toggle("tm-step-on", i === stepOf[n]));
+        };
+        steps[0]?.parentElement?.classList.add("tm-steplist-live");
+        ticked.classList.remove("tm-done");
+        close.classList.remove("tm-hit");
+        at(0);
+        await s.wait(700);
+        for (let n = 1; n <= 6; n++) {
+          at(n);
+          if (n === 4) ticked.classList.add("tm-done", "tm-flash");
+          await s.wait(n === 6 ? 1700 : 1250);
+          ticked.classList.remove("tm-flash");
+        }
+        close.classList.add("tm-hit");
+        await s.wait(350);
+        at(7);
+        await s.wait(3400);
+        close.classList.remove("tm-hit");
+      },
+      { threshold: 0.25 },
+    );
+
+    // The headline saving counts up once, the first time it is seen.
+    const count = find("[data-tm-count]");
+    if (count) {
+      const end = Number(count.dataset.tmCount);
+      scene(
+        count.parentElement,
+        async () => {
+          const start = performance.now();
+          await new Promise<void>((done) => {
+            const frame = (now: number) => {
+              const k = Math.min(1, (now - start) / 1400);
+              count.textContent = String(Math.round(end * (1 - (1 - k) ** 3)));
+              if (k < 1) requestAnimationFrame(frame);
+              else done();
+            };
+            requestAnimationFrame(frame);
+          });
+        },
+        { once: true, threshold: 0.6 },
+      );
+    }
+
+    // On disk: every change to a task is one more line at the end of its log, and its file lights up in the tree.
+    const file = find(".tm-hot-name");
+    scene(find("[data-tm='log']"), async (s) => {
+      const lines = s.$$(".tm-ll");
+      lines.forEach((one) => one.classList.remove("tm-on"));
+      await s.wait(700);
+      for (const one of lines) {
+        one.classList.add("tm-on");
+        file?.classList.add("tm-on");
+        await s.wait(500);
+        file?.classList.remove("tm-on");
+        await s.wait(900);
+      }
+      await s.wait(3200);
+    });
+
+    // Studio: each case plays once, then the next tab comes, unless a tab was clicked, which keeps that one.
+    if (studio) {
+      class Moved {}
+      let token = 0;
+      const stages = [...studio.querySelectorAll<HTMLElement>("[data-tm-case]")];
+      let started = false;
+      const gate = watch(studio, 0.3, () => {
+        started = true;
+        run(current);
+      });
+      const plays: Record<string, (s: Ctx) => Promise<void>> = {
+        async ideas(s) {
+          const picked = s.$("[data-pick]");
+          const menu = s.$("[data-menu]");
+          const choice = s.$(".tm-menu-on");
+          const born = s.$("[data-born]");
+          const cursor = s.$(".tm-cursor");
+          reset(picked);
+          born.classList.remove("tm-in");
+          menu.classList.remove("tm-open");
+          choice.classList.remove("tm-hl");
+          await s.wait(900);
+          await s.point(cursor, picked);
+          await s.click(cursor);
+          menu.classList.add("tm-open");
+          await s.wait(450);
+          await s.point(cursor, choice, 500);
+          choice.classList.add("tm-hl");
+          await s.click(cursor);
+          await s.wait(200);
+          menu.classList.remove("tm-open");
+          cursor.classList.remove("tm-on");
+          const a = picked.getBoundingClientRect();
+          const b = born.getBoundingClientRect();
+          picked.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(.55)`;
+          picked.style.opacity = "0";
+          await s.wait(700);
+          born.classList.add("tm-in");
+          await s.wait(2600);
+        },
+        async diary(s) {
+          const words = s.$("[data-q]");
+          const fresh = s.$("[data-new]");
+          const closed = s.$("[data-closed]");
+          fresh.classList.remove("tm-in");
+          closed.classList.remove("tm-open");
+          fresh.style.display = "none";
+          s.blank(words);
+          await s.wait(700);
+          await s.type(words, 32);
+          await s.wait(400);
+          await s.press(s.$("[data-enter]"));
+          s.blank(words);
+          fresh.style.display = "";
+          void fresh.offsetWidth;
+          fresh.classList.add("tm-in");
+          await s.wait(1300);
+          closed.classList.add("tm-open");
+          await s.wait(3000);
+          s.full(words);
+        },
+        async diagram(s) {
+          const parts = s.$$("[data-n]");
+          const code = s.$$("pre [data-n]");
+          const upto = (n: number) => parts.forEach((one) => one.classList.toggle("tm-on", Number(one.dataset.n) <= n));
+          upto(-1);
+          await s.wait(600);
+          for (let n = 0; n <= 6; n++) {
+            upto(n);
+            code.forEach((one) => one.classList.toggle("tm-just", n > 0 && Number(one.dataset.n) === n));
+            await s.wait(n === 0 ? 500 : 1050);
+          }
+          code.forEach((one) => one.classList.remove("tm-just"));
+          await s.wait(2600);
+        },
+        async review(s) {
+          const cursor = s.$(".tm-cursor");
+          const count = s.$("[data-count]");
+          const rows = s.$$("[data-old]");
+          // The number the HTML arrived with: an interrupted run may have left the counter lower.
+          const total = (count.dataset.total ??= count.textContent ?? "");
+          let left = Number(total);
+          rows.forEach((one) => {
+            one.classList.remove("tm-gone");
+            one.querySelector(".tm-btn")?.classList.remove("tm-hit");
+          });
+          await s.wait(900);
+          for (const one of rows) {
+            const button = one.querySelector(".tm-btn")!;
+            await s.point(cursor, button);
+            await s.click(cursor);
+            button.classList.add("tm-hit");
+            await s.wait(250);
+            one.classList.add("tm-gone");
+            count.textContent = String(--left);
+            count.classList.add("tm-pop");
+            await s.wait(700);
+            count.classList.remove("tm-pop");
+          }
+          cursor.classList.remove("tm-on");
+          await s.wait(2400);
+          rows.forEach((one) => one.classList.remove("tm-gone"));
+          count.textContent = total;
+        },
+      };
+      const run = async (at: number) => {
+        const mine = ++token;
+        const stage = stages[at];
+        stage.classList.add("tm-live");
+        try {
+          await gate();
+          if (mine !== token) return;
+          // This run's own waits give up as soon as another run takes over, even one on this same stage.
+          const s = helpers(stage, async (ms) => {
+            await sleep(ms);
+            await gate();
+            if (mine !== token) throw new Moved();
+          });
+          await plays[stage.dataset.tmCase ?? ""](s);
+        } catch (error) {
+          if (error instanceof Moved) return;
+          throw error;
+        }
+        if (mine !== token) return;
+        if (held) run(at);
+        else showCase(at + 1);
+      };
+      studio.addEventListener("tm-show", (event) => {
+        if (started) run((event as CustomEvent<number>).detail);
+      });
+    }
+  }
+</script>
