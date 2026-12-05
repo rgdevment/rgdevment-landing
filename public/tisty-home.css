@@ -238,3 +238,6 @@
 [data-tm="hero"].tm-live .tm-card.tm-focus { border-color: var(--lift); }
 .tm-out { transition: opacity .35s, transform .35s; }
 [data-tm="hero"].tm-live .tm-out:not(.tm-in) { opacity: 0; transform: translateY(4px); }
+
+/* The hero's glow reaches 8% past each side; on a phone that let the page scroll sideways. */
+.home > section:first-of-type { overflow-x: clip; }
