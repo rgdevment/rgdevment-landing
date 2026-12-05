@@ -1,0 +1,133 @@
+---
+import Icon from "../Icon.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { CopandaHome } from "../../content/apps/copanda-home";
+import { href } from "../../site";
+import { BLOCK, FIELD, GO, KIND, LEDE, PANEL, PILL, ROW, TINT } from "./home";
+
+interface Props {
+  app: App;
+  home: CopandaHome;
+}
+
+const { app, home } = Astro.props;
+const { locale, es, compare } = app;
+const words = home.does;
+const { history, filter, ocr, secret, backup, banner } = words;
+const TAGS = es
+  ? ["#texto", "#codigo", "#json", "#enlace", "#correo", "#telefono", "#color", "#ip", "#uuid", "#token", "#imagen", "#archivo", "#carpeta", "#audio", "#video"]
+  : ["#text", "#code", "#json", "#link", "#email", "#phone", "#color", "#ip", "#uuid", "#token", "#image", "#file", "#folder", "#audio", "#video"];
+const CYCLE = es ? ["#imagen", "#enlace", "#token", "#color", "#json"] : ["#image", "#link", "#token", "#color", "#json"];
+const kinds = es ? { link: "Enlace", color: "Color", code: "Código" } : { link: "Link", color: "Colour", code: "Code" };
+const CELL = `${PANEL} cell flex flex-col gap-4 overflow-hidden p-6`;
+const DEMO = "demo grid content-center gap-2 rounded-2xl bg-sunken p-4 text-[13.5px]";
+const HEAD = "text-lg font-semibold text-fg";
+const SEARCH = "h-3.5 w-3.5 shrink-0 text-muted";
+const [before, ...rest] = ocr.shot[1].split(ocr.word);
+const after = rest.join(ocr.word);
+---
+
+<section class={`cp-bento ${BLOCK}`}>
+  <div class="grid items-end gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+    <Title eyebrow={words.eyebrow} title={words.title} />
+    <div>
+      <p class={LEDE}>{words.lede}</p>
+      {compare && <a class={`${GO} mt-3`} href={href(locale, compare.path)}>{compare.label}<Icon name="arrow" class="h-4 w-4" /></a>}
+    </div>
+  </div>
+
+  <div class="cells mt-10 grid gap-4 md:grid-cols-2">
+    <article class={`${CELL} half`}>
+      <ul class={DEMO} data-history aria-hidden="true">
+        <li class={ROW}><b class={KIND}>{kinds.link}</b><span class="truncate">https://github.com/rgdevment/CopyPaste</span></li>
+        <li class={ROW}><b class={KIND}>{kinds.color}</b><span class="swatch h-4 w-4 shrink-0 rounded-[5px]"></span><code>#1E90FF</code></li>
+        <li class={ROW}><b class={KIND}>UUID</b><code class="truncate">550e8400-e29b-41d4-a716-446655440000</code></li>
+        <li class={ROW}><b class={KIND}>{kinds.code}</b><code class="truncate">git commit -m "listo"</code></li>
+      </ul>
+      <div><h3 class={HEAD}>{history.title}</h3><p class="mt-1.5 text-[15px]">{history.body}</p></div>
+    </article>
+
+    <article class={`${CELL} half`}>
+      <div class={DEMO}>
+        <p class="flex flex-wrap gap-1.5" data-tags data-cycle={CYCLE.join(" ")}>
+          {TAGS.map((one) => <span class:list={["tag rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-xs text-fg", { on: one === CYCLE[0] }]}>{one}</span>)}
+        </p>
+      </div>
+      <div><h3 class={HEAD}>{filter.title}</h3><p class="mt-1.5 text-[15px]">{filter.body}</p></div>
+    </article>
+
+    <article class={`${CELL} third`}>
+      <div class={DEMO} aria-hidden="true">
+        <div class="shot relative overflow-hidden rounded-xl px-3.5 py-3 text-[12.5px] leading-relaxed">
+          <p class="font-semibold text-white">⚠ {ocr.shot[0]}</p>
+          <p>{before}<mark>{ocr.word}</mark>{after}</p>
+          <p>{ocr.shot[2]}</p>
+          <i class="scan"></i>
+        </div>
+        <p class={FIELD}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class={SEARCH}><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></svg><span class="typed font-mono" style={`--chars:${ocr.word.length}ch;--steps:${ocr.word.length}`}>{ocr.word}</span></p>
+      </div>
+      <div><h3 class={HEAD}>{ocr.title}</h3><p class="mt-1.5 text-[15px]">{ocr.body}</p></div>
+    </article>
+
+    <article class={`${CELL} third`}>
+      <div class={DEMO} aria-hidden="true">
+        <p class={`${ROW} incoming`}><Icon name="lock" class="h-4 w-4 shrink-0 text-[var(--lift)]" /><code>••••••••••••</code><span class="ml-auto text-xs text-muted">{secret.from}</span></p>
+        <p class="flex justify-center"><span class={`${PILL} verdict`}>{secret.verdict}</span></p>
+      </div>
+      <div><h3 class={HEAD}>{secret.title}</h3><p class="mt-1.5 text-[15px]">{secret.body}</p></div>
+    </article>
+
+    <article class={`${CELL} third`}>
+      <div class={DEMO} aria-hidden="true">
+        <p class={`${ROW} justify-between`}><span class="flex items-center gap-2.5"><Icon name="disk" class="h-4 w-4 text-[var(--lift)]" />{backup.file}</span></p>
+        <p class="flex justify-center gap-2">
+          <span class={`${PILL} trip-out`}>↑ {backup.out}</span>
+          <span class={`${PILL} trip-in`}>↓ {backup.in}</span>
+        </p>
+      </div>
+      <div><h3 class={HEAD}>{backup.title}</h3><p class="mt-1.5 text-[15px]">{backup.body}</p></div>
+    </article>
+  </div>
+
+  <div class={`banner mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 ${TINT}`}>
+    <strong class="text-[22px] tracking-[-0.02em] text-fg">{banner.title}</strong>
+    <span>{banner.line}</span>
+    <a class={GO} href="#privacy">{banner.go}<Icon name="arrow" class="h-4 w-4" /></a>
+  </div>
+</section>
+
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cells = [...document.querySelectorAll<HTMLElement>(".cell")];
+  const seen = new IntersectionObserver((all) => all.forEach((one) => one.target.classList.toggle("seen", one.isIntersecting)), { threshold: 0.3 });
+  cells.forEach((one) => seen.observe(one));
+  const showing = (box: Element) => box.closest(".cell")?.classList.contains("seen");
+
+  if (!still) {
+    const list = document.querySelector<HTMLElement>("[data-history]");
+    if (list) {
+      setInterval(() => {
+        if (!showing(list)) return;
+        const last = list.lastElementChild as HTMLElement;
+        last.classList.remove("enter");
+        list.prepend(last);
+        void last.offsetWidth;
+        last.classList.add("enter");
+      }, 2600);
+    }
+
+    const tags = document.querySelector<HTMLElement>("[data-tags]");
+    if (tags) {
+      const all = [...tags.children] as HTMLElement[];
+      const order = (tags.dataset.cycle ?? "").split(" ").map((name) => all.find((one) => one.textContent === name)).filter(Boolean) as HTMLElement[];
+      let at = 0;
+      setInterval(() => {
+        if (!showing(tags)) return;
+        at = (at + 1) % order.length;
+        all.forEach((one) => one.classList.toggle("on", one === order[at]));
+      }, 1600);
+    }
+  }
+</script>

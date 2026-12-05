@@ -1,0 +1,89 @@
+---
+import Icon from "../Icon.astro";
+import Keys from "./Keys.astro";
+import type { App } from "../app/context";
+import type { CopandaHome } from "../../content/apps/copanda-home";
+import { docPath } from "../../content/docs";
+import { href } from "../../site";
+
+interface Props {
+  app: App;
+  words: CopandaHome["band"];
+}
+
+const { app, words } = Astro.props;
+const { product, locale, es, docs } = app;
+const page = docs.find((one) => one.data.page === (es ? "atajos-de-teclado" : "keyboard-shortcuts"));
+const both = (keys: { win: string[]; mac: string[] }) => [
+  { os: "win", keys: keys.win },
+  { os: "mac", keys: keys.mac },
+];
+---
+
+<section class="cp-band band relative isolate mt-24 py-[clamp(4.5rem,9vw,7.5rem)] sm:mt-36" data-os="win" data-keys-band>
+  <div class="shell grid items-start gap-[clamp(2rem,5vw,4.5rem)] lg:grid-cols-2">
+    <div>
+      <div class="grid gap-3.5">
+        <p class="eyebrow-moon text-[13px] font-semibold uppercase tracking-[0.08em]">{words.eyebrow}</p>
+        <h2 class="text-[clamp(1.875rem,4.4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-balance moon-title">
+          {words.title.lead} <span class="moon">{words.title.lift}</span>
+        </h2>
+      </div>
+      <p class="mt-5 max-w-2xl text-lg">{words.lede}</p>
+      <div class="os mt-7 inline-flex gap-1 rounded-full" role="group" aria-label={words.keysFor}>
+        <button type="button" aria-pressed="true" data-os-set="win">Windows</button>
+        <button type="button" aria-pressed="false" data-os-set="mac">macOS</button>
+      </div>
+      <ul class="turns mt-5 grid gap-2.5" data-turns>
+        {
+          words.global.map((one) => (
+            <li class="sc">
+              {both(one.keys).map(({ os, keys }) => <Keys keys={keys} class={`only-${os}`} />)}
+              <span class="what">{one.what}</span>
+              {one.note && <small>{one.note}</small>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="panel-dark rounded-3xl p-6">
+      <h3 class="eyebrow-moon text-[13px] font-semibold uppercase tracking-[0.08em]">{words.inPanel}</h3>
+      <table class="turns mt-3.5 w-full border-collapse text-[14.5px]" data-turns>
+        <tbody>
+          {
+            words.local.map((one) => (
+              <tr>
+                <td>{one.what}</td>
+                <td class="text-right">{both(one.keys).map(({ os, keys }) => <Keys keys={keys} class={`only-${os} keys-end`} />)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      {
+        page && (
+          <a class="moon-link mt-5 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" href={href(locale, docPath(locale, product.slug, page.data.page))}>
+            {words.all}
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+
+<script>
+  for (const band of document.querySelectorAll<HTMLElement>("[data-keys-band]")) {
+    const buttons = [...band.querySelectorAll<HTMLButtonElement>("[data-os-set]")];
+    const pick = (os: string) => {
+      band.dataset.os = os;
+      buttons.forEach((one) => one.setAttribute("aria-pressed", String(one.dataset.osSet === os)));
+    };
+    buttons.forEach((one) => one.addEventListener("click", () => pick(one.dataset.osSet ?? "win")));
+    const watch = new IntersectionObserver((all) => all.forEach((one) => one.target.classList.toggle("seen", one.isIntersecting)), { threshold: 0.3 });
+    band.querySelectorAll("[data-turns]").forEach((one) => watch.observe(one));
+    const said = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform || navigator.userAgent;
+    if (/mac|iphone|ipad/i.test(said)) pick("mac");
+  }
+</script>

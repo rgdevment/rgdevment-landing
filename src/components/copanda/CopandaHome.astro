@@ -1,35 +1,53 @@
 ---
+import Band from "./Band.astro";
+import Bento from "./Bento.astro";
+import Closing from "./Closing.astro";
+import Data from "./Data.astro";
+import Essence from "./Essence.astro";
+import Get from "./Get.astro";
+import Manual from "./Manual.astro";
+import PasteAs from "./PasteAs.astro";
+import Screens from "./Screens.astro";
+import Stage from "./Stage.astro";
+import Steps from "./Steps.astro";
 import AppPage from "../app/AppPage.astro";
-import Docs from "../app/Docs.astro";
 import Faq from "../app/Faq.astro";
-import Features from "../app/Features.astro";
 import Guides from "../app/Guides.astro";
-import Hero from "../app/Hero.astro";
-import Install from "../app/Install.astro";
-import Mascot from "../app/Mascot.astro";
 import Others from "../app/Others.astro";
-import Privacy from "../app/Privacy.astro";
-import Start from "../app/Start.astro";
 import { appContext } from "../app/context";
 import { COPANDA } from "../../content/apps/copanda";
+import { HOME_EN, HOME_ES } from "../../content/apps/copanda-home";
 import type { Locale } from "../../site";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 interface Props {
   locale: Locale;
 }
 
 const app = await appContext(COPANDA, Astro.props.locale);
+const home = app.es ? HOME_ES : HOME_EN;
+// CoPanda's styles live in public/, so the CSS bundle the app sites share stays as it is for the other two.
+const css = createHash("sha256").update(readFileSync("public/copanda-home.css")).digest("hex").slice(0, 10);
 ---
 
 <AppPage app={app}>
-  <Hero app={app} />
-  <Start app={app} />
-  <Features app={app} />
-  <Mascot app={app} />
-  <Privacy app={app} />
-  <Install app={app} />
-  <Docs app={app} />
-  <Faq app={app} />
-  <Guides app={app} />
-  <Others app={app} />
+  <link rel="stylesheet" href={`/copanda-home.css?v=${css}`} />
+  <div class="cp-home home">
+    <Stage app={app} home={home} />
+    <Steps app={app} home={home} />
+    <Bento app={app} home={home} />
+    <PasteAs app={app} home={home} />
+    <Screens words={home.screens} es={app.es} />
+    <Band app={app} words={home.band} />
+    <Essence app={app} words={home.essence} />
+    <Data app={app} words={home.data} />
+    <Get app={app} home={home} />
+    <Manual app={app} words={home.manual} />
+    <Faq app={app} />
+    <Guides app={app} />
+    <Others app={app} />
+    <Closing app={app} home={home} />
+  </div>
 </AppPage>
+

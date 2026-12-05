@@ -1,0 +1,117 @@
+---
+import Icon from "../Icon.astro";
+import Keys from "./Keys.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { CopandaHome, Transform } from "../../content/apps/copanda-home";
+import { docPath } from "../../content/docs";
+import { href } from "../../site";
+import { BLOCK, GO, LEDE, PILL } from "./home";
+
+interface Props {
+  app: App;
+  home: CopandaHome;
+}
+
+const { app, home } = Astro.props;
+const { product, locale, es, docs } = app;
+const words = home.pasteAs;
+const page = docs.find((one) => one.data.page === (es ? "pegar-como" : "paste-as"));
+const bold = (text: string) => text.split(/\*\*(.+?)\*\*/).map((part, at) => ({ part, strong: at % 2 === 1 }));
+const shown = (one: Transform, side: "copied" | "pasted") => (side === "copied" && one.look === "rich" ? bold(one.copied) : [{ part: one[side], strong: false }]);
+const BOX = "box min-w-0 rounded-2xl border border-line bg-surface p-4";
+const LABEL = "mb-2 text-[11.5px] font-bold uppercase tracking-[0.06em] text-muted";
+---
+
+<section class={`cp-paste ${BLOCK}`}>
+  <div class="grid items-end gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+    <Title eyebrow={words.eyebrow} title={words.title} />
+    <div>
+      <p class={LEDE}>{words.lede}</p>
+      {page && <a class={`${GO} mt-3`} href={href(locale, docPath(locale, product.slug, page.data.page))}>{words.all}<Icon name="arrow" class="h-4 w-4" /></a>}
+    </div>
+  </div>
+
+  <div class="studio mt-10 grid gap-4 bg-[rgb(var(--tint))] p-3" data-paste role="group" aria-label={words.label}>
+    <div class="tabs hidden gap-2 overflow-x-auto" data-tabs>
+      {
+        words.transforms.map((one, at) => (
+          <button type="button" class="tab flex shrink-0 items-center gap-2 rounded-xl border border-transparent px-3 py-2 text-left text-sm font-semibold text-body" data-go={at} aria-pressed={at === 0 ? "true" : "false"}>
+            <span class="kind">{one.kind}</span>
+            <span class="font-normal text-muted">→ {one.form}</span>
+          </button>
+        ))
+      }
+    </div>
+    <ol class="cases grid gap-4">
+      {
+        words.transforms.map((one, at) => (
+          <li class="case grid gap-3" data-case={at}>
+            <div class={BOX}>
+              <p class={LABEL}>{words.copied} · <span class="text-[var(--lift)]">{one.kind}</span></p>
+              <pre class:list={["text", { code: one.look === "code" }]}>{shown(one, "copied").map(({ part, strong }) => (strong ? <strong>{part}</strong> : part))}</pre>
+            </div>
+            <p class="form flex flex-wrap items-center justify-center gap-2 text-sm">
+              <Keys keys={["Alt", "Enter"]} />
+              <span class={`${PILL} text-[12.5px]`}>{one.form}</span>
+            </p>
+            <div class={`${BOX} out`}>
+              <p class={LABEL}>{words.pasted} · <span class="text-[var(--lift)]">{one.form}</span></p>
+              <pre class:list={["text", { code: one.look === "code" }]}>{one.pasted}</pre>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+
+<script>
+  const TURN = 4800;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const box of document.querySelectorAll<HTMLElement>("[data-paste]")) {
+    const cases = [...box.querySelectorAll<HTMLElement>("[data-case]")];
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>("[data-go]")];
+    let now = 0;
+    let timer = 0;
+    let shown = false;
+    let held = false;
+
+    const show = (at: number, play: boolean) => {
+      now = (at + cases.length) % cases.length;
+      cases.forEach((one, i) => {
+        one.classList.toggle("now", i === now);
+        one.classList.remove("play");
+      });
+      tabs.forEach((one, i) => one.setAttribute("aria-pressed", String(i === now)));
+      if (play && !still) {
+        void cases[now].offsetWidth;
+        cases[now].classList.add("play");
+      }
+    };
+    const schedule = () => {
+      clearInterval(timer);
+      if (!still && shown && !held) timer = window.setInterval(() => show(now + 1, true), TURN);
+    };
+
+    box.dataset.ready = "";
+    show(0, false);
+    tabs.forEach((one) =>
+      one.addEventListener("click", () => {
+        held = true;
+        show(Number(one.dataset.go), true);
+        schedule();
+      }),
+    );
+    new IntersectionObserver(
+      ([seen]) => {
+        const first = !shown && seen.isIntersecting;
+        shown = seen.isIntersecting;
+        if (first) show(now, true);
+        schedule();
+      },
+      { threshold: 0.35 },
+    ).observe(box);
+  }
+</script>

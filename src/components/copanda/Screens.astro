@@ -1,0 +1,135 @@
+---
+import type { CopandaHome } from "../../content/apps/copanda-home";
+import { BLOCK, EYEBROW, TITLE } from "./home";
+
+interface Props {
+  words: CopandaHome["screens"];
+  es: boolean;
+}
+
+const { words, es } = Astro.props;
+const say = { carousel: es ? "carrusel" : "carousel", slide: es ? "pantalla" : "slide" };
+const QUIET = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted transition hover:bg-fg/5 hover:text-fg";
+---
+
+<section class={`cp-screens ${BLOCK}`}>
+  <div class="grid gap-3.5">
+    <p class={EYEBROW}>{words.eyebrow}</p>
+    <h2 class={TITLE}>{words.title}</h2>
+  </div>
+  <div class="mt-8" aria-roledescription={say.carousel} aria-label={words.label} data-screens data-stop={words.stop} data-start={words.start}>
+    <div class="flex items-center gap-2" data-controls hidden>
+      <button type="button" class={QUIET} aria-label={words.stop} data-turn>
+        <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true" data-playing><rect x="6.5" y="5" width="3.5" height="14" rx="1" /><rect x="14" y="5" width="3.5" height="14" rx="1" /></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" class="hidden h-4 w-4" aria-hidden="true" data-stopped><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+      </button>
+      <ul class="pills flex gap-2 overflow-x-auto pb-1.5">
+        {
+          words.slides.map((one, at) => (
+            <li class="shrink-0">
+              <button type="button" class="pill relative h-10 overflow-hidden rounded-full border border-line bg-surface px-4 text-sm font-semibold text-body" data-go={at} aria-current={at === 0 ? "true" : "false"}>
+                {one.tab}
+                <span class="fill absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="strip mt-5 flex snap-x snap-mandatory gap-6 overflow-x-auto" tabindex="0" data-strip>
+      {
+        words.slides.map((one, at) => (
+          <figure class="w-full shrink-0 snap-center" role="group" aria-roledescription={say.slide} aria-label={`${at + 1} / ${words.slides.length}: ${one.tab}`}>
+            <div class="scene">
+              <div class:list={["cap", { wide: one.width > one.height }]}>
+                <img src={one.image} alt={one.alt} width={one.width} height={one.height} loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <figcaption class="mx-auto mt-5 max-w-2xl px-1 text-center">
+              <span class="block text-lg font-semibold text-fg sm:text-xl">{one.title}</span>
+              <span class="mt-1.5 block text-body">{one.text}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+
+<script>
+  const TURN = 7000;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const box of document.querySelectorAll<HTMLElement>("[data-screens]")) {
+    const strip = box.querySelector<HTMLElement>("[data-strip]")!;
+    const slides = [...strip.children] as HTMLElement[];
+    const dots = [...box.querySelectorAll<HTMLButtonElement>("[data-go]")];
+    const turn = box.querySelector<HTMLButtonElement>("[data-turn]")!;
+    let current = 0;
+    let playing = !still;
+    let timer = 0;
+    let shown = false;
+    let steered = 0;
+
+    box.style.setProperty("--turn", `${TURN}ms`);
+    box.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+
+    const mark = () => dots.forEach((one, at) => one.setAttribute("aria-current", String(at === current)));
+    const show = (at: number) => {
+      current = (at + slides.length) % slides.length;
+      steered = Date.now();
+      strip.scrollTo({ left: slides[current].offsetLeft - strip.offsetLeft, behavior: still ? "auto" : "smooth" });
+      mark();
+      const fill = dots[current].querySelector<HTMLElement>(".fill");
+      if (fill) {
+        fill.style.animation = "none";
+        void fill.offsetWidth;
+        fill.style.animation = "";
+      }
+    };
+    const schedule = () => {
+      clearInterval(timer);
+      const running = playing && shown;
+      box.toggleAttribute("data-running", running);
+      if (running) timer = window.setInterval(() => show(current + 1), TURN);
+    };
+    const paint = () => {
+      turn.querySelector("[data-playing]")!.classList.toggle("hidden", !playing);
+      turn.querySelector("[data-stopped]")!.classList.toggle("hidden", playing);
+      turn.setAttribute("aria-label", (playing ? box.dataset.stop : box.dataset.start) ?? "");
+    };
+
+    dots.forEach((one) =>
+      one.addEventListener("click", () => {
+        show(Number(one.dataset.go));
+        schedule();
+      }),
+    );
+    turn.addEventListener("click", () => {
+      playing = !playing;
+      paint();
+      schedule();
+    });
+    new IntersectionObserver(
+      ([seen]) => {
+        shown = seen.isIntersecting;
+        schedule();
+      },
+      { threshold: 0.4 },
+    ).observe(strip);
+    let settle = 0;
+    strip.addEventListener("scroll", () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        if (Date.now() - steered < 1200) return;
+        const at = Math.round(strip.scrollLeft / strip.clientWidth);
+        if (at !== current) {
+          current = at;
+          mark();
+          schedule();
+        }
+      }, 120);
+    });
+    paint();
+  }
+</script>
