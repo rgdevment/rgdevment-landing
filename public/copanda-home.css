@@ -1395,3 +1395,111 @@ tr:is(.cp-band, .cp-band *) {
     min-width: 2.75rem;
   }
 
+
+/* The mark above the hero: the stack spreads out from behind the front card, the CP writes itself slowly, and the cards fan twice before they rest. */
+  .cp-mark {
+    display: block;
+    width: 5rem;
+    height: 5rem;
+    overflow: visible;
+    filter: drop-shadow(0 16px 22px rgb(74 70 212 / 0.32));
+  }
+
+  @media (min-width: 40rem) {
+    .cp-mark {
+      width: 7rem;
+      height: 7rem;
+    }
+  }
+
+  .cp-mark .cpm-front {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cpm-land 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .cp-mark .cpm-mid {
+    animation:
+      cpm-spread-mid 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards,
+      cpm-fan-mid 3.6s ease-in-out 4.6s 2;
+  }
+
+  .cp-mark .cpm-back {
+    animation:
+      cpm-spread-back 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s backwards,
+      cpm-fan-back 3.6s ease-in-out 4.6s 2;
+  }
+
+  .cp-mark .cpm-c {
+    animation: cpm-write 2s ease-in-out 1s backwards;
+  }
+
+  .cp-mark .cpm-p {
+    animation: cpm-write 2s ease-in-out 2.4s backwards;
+  }
+
+  @keyframes cpm-land {
+    from {
+      opacity: 0;
+      transform: translate(0, 10px) scale(0.9);
+    }
+  }
+
+  @keyframes cpm-spread-mid {
+    from {
+      opacity: 0;
+      transform: translate(22px, 22px);
+    }
+  }
+
+  @keyframes cpm-spread-back {
+    from {
+      opacity: 0;
+      transform: translate(44px, 44px);
+    }
+  }
+
+  @keyframes cpm-write {
+    0% {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      fill-opacity: 0;
+    }
+    75% {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      fill-opacity: 0;
+    }
+    100% {
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+      fill-opacity: 1;
+    }
+  }
+
+  @keyframes cpm-fan-mid {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(-6px, -6px);
+    }
+  }
+
+  @keyframes cpm-fan-back {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(-12px, -12px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cp-mark *,
+    .cp-mark {
+      animation: none;
+    }
+  }
