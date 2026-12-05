@@ -2,6 +2,7 @@
 import Icon from "../Icon.astro";
 import ScreenPicture from "./ScreenPicture.astro";
 import Window from "./Window.astro";
+import WritingMark from "./WritingMark.astro";
 import type { App } from "../app/context";
 import type { TistyHome } from "../../content/apps/tisty-home";
 import { changelogUrl, hasChangelog } from "../../content/changelog";
@@ -37,9 +38,10 @@ const SMALL = "underline decoration-muted/60 underline-offset-[3px] transition h
 <section class="relative isolate pt-10 sm:pt-20">
   <div class="dotgrid absolute inset-0 -z-10" aria-hidden="true"></div>
   <div class="shell grid justify-items-center text-center">
+    <WritingMark class="h-20 w-20 sm:h-32 sm:w-32" />
     {
       release && notes && (
-        <a class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface py-1 pr-3.5 pl-1 text-[13.5px] text-body no-underline transition hover:border-fg/25" href={notes}>
+        <a class="mt-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface py-1 pr-3.5 pl-1 text-[13.5px] text-body no-underline transition hover:border-fg/25" href={notes}>
           <b class="rounded-full bg-[var(--lift)] px-2.5 py-0.5 text-xs font-bold text-canvas">v{release.version}</b>
           {home.notes} →
         </a>
