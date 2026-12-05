@@ -1,0 +1,106 @@
+---
+import Icon from "../Icon.astro";
+import Mark from "./Mark.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import { PARTS, type TabearHome } from "../../content/apps/tabear-home";
+import { href } from "../../site";
+import { BLOCK, FIELD, KEYCAP, KIND, LEDE, PANEL, PILL, ROW, TINT, TO, WIDGET } from "./home";
+
+interface Props {
+  app: App;
+  home: TabearHome;
+}
+
+const { app, home } = Astro.props;
+const { locale, compare } = app;
+const words = home.does;
+const kinds = home.kinds;
+const [chrome, firefox, vivaldi] = home.picker.choices;
+const CELL = `${PANEL} flex min-w-0 flex-col gap-2 overflow-hidden p-6 sm:p-7`;
+const HEAD = "text-[19px] font-semibold leading-tight tracking-[-0.015em] text-fg";
+const MONO = "font-mono text-[12.5px]";
+---
+
+<section class={BLOCK}>
+  <div class="grid items-end gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+    <Title eyebrow={words.eyebrow} title={words.title} />
+    <div>
+      <p class={LEDE}>{words.lede}</p>
+      {
+        compare && (
+          <a class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-fg hover:underline" href={href(locale, compare.path)}>
+            {words.compare}
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+  <div class="mt-10 grid grid-cols-1 gap-[18px] md:grid-cols-6">
+    <div class={`${CELL} md:col-span-3`}>
+      <div class={WIDGET} aria-hidden="true" data-cycle="3" data-every="1900" data-rest="0">
+        <p class={`${FIELD} h-[38px] text-[12.5px]`}>
+          {words.rules.links.map((one, at) => <span class:list={["tb-swap tb-type truncate", at === 0 && "is-on"]} data-at={at}>{one}</span>)}
+        </p>
+        <p class:list={["tb-row", ROW, "is-on"]} data-at="0"><span class={KIND}>{kinds.from}</span>Slack<span class={TO}><Mark hue={vivaldi.hue} size="sm" />{vivaldi.name} · {vivaldi.profile}</span></p>
+        <p class:list={["tb-row", ROW]} data-at="1"><span class={KIND}>{kinds.site}</span>github.com<span class={TO}><Mark hue={chrome.hue} size="sm" />Chrome · {chrome.profile}</span></p>
+        <p class:list={["tb-row", ROW]} data-at="2"><span class={KIND}>{kinds.host}</span>mail.proton.me<span class={TO}><Mark hue={firefox.hue} size="sm" />Firefox</span></p>
+      </div>
+      <h3 class={HEAD}>{words.rules.title}</h3>
+      <p class="text-[15px]">{words.rules.body}</p>
+    </div>
+    <div class={`${CELL} md:col-span-3`}>
+      <div class={WIDGET} aria-hidden="true" data-cycle="3" data-every="2100" data-rest="0">
+        <p class={`${FIELD} h-[38px] ${MONO}`}>
+          {PARTS.map((one, at) => <span class:list={["tb-swap tb-type truncate", at === 0 && "is-on"]} data-at={at}>{one}</span>)}
+        </p>
+        <p class:list={["tb-row", ROW, "is-on"]} data-at="0"><span class={KIND}>{kinds.prefix}</span><span class={MONO}>github.com/acme-corp</span><span class={TO}><Mark hue={vivaldi.hue} size="sm" />{vivaldi.profile}</span></p>
+        <p class:list={["tb-row", ROW]} data-at="1"><span class={KIND}>{kinds.suffix}</span><span class={MONO}>.pdf</span><span class={TO}><Mark hue={firefox.hue} size="sm" />Firefox</span></p>
+        <p class:list={["tb-row", ROW]} data-at="2"><span class={KIND}>{kinds.contains}</span><span class={MONO}>contoso</span><span class={TO}><Mark hue={firefox.hue} size="sm" />Firefox</span></p>
+      </div>
+      <h3 class={HEAD}>{words.parts.title} <span class={`${PILL} ml-1.5 align-[3px]`}>{words.parts.new}</span></h3>
+      <p class="text-[15px]">{words.parts.body}</p>
+    </div>
+    <div class={`${CELL} md:col-span-2`}>
+      <div class={WIDGET} aria-hidden="true" data-cycle="4" data-every="1300" data-rest="3">
+        {
+          words.browsers.profiles.map(([name, count], at) => (
+            <p class:list={["tb-dim", ROW, "is-on"]} data-at={[0, 1, 2, 3].filter((state) => state >= at).join(" ")}>
+              <Mark hue={home.picker.choices[at].hue} size="sm" />
+              {name}
+              {count && <span class={`ml-auto ${PILL}`}>{count}</span>}
+            </p>
+          ))
+        }
+      </div>
+      <h3 class={HEAD}>{words.browsers.title}</h3>
+      <p class="text-[15px]">{words.browsers.body}</p>
+    </div>
+    <div class={`${CELL} md:col-span-2`}>
+      <div class={WIDGET} aria-hidden="true" data-cycle="2" data-every="1800" data-rest="1">
+        <p class={FIELD}><span class="tb-strike is-on truncate font-mono text-xs" data-at="1">…safelinks.protection.outlook.com/?url=…</span></p>
+        <p class="text-center text-muted">↓</p>
+        <p class:list={["tb-row tb-dim tb-enter", ROW, MONO, "is-on"]} data-at="1">contoso.sharepoint.com/…</p>
+      </div>
+      <h3 class={HEAD}>{words.safe.title}</h3>
+      <p class="text-[15px]">{words.safe.body}</p>
+    </div>
+    <div class={`${CELL} md:col-span-2`}>
+      <div class={`${WIDGET} justify-items-center`} aria-hidden="true" data-cycle="2" data-every="1700" data-rest="1">
+        <p class="flex items-center gap-2"><span class={`tb-key ${KEYCAP} is-on`} data-at="1">⇧ {words.private.shift}</span><span class="text-muted">+</span><span class={`tb-key ${KEYCAP} is-on`} data-at="1">2</span></p>
+        <p class:list={["tb-row tb-dim tb-enter", ROW, "text-[12.5px] is-on"]} data-at="1"><Mark hue={firefox.hue} size="sm" />{words.private.opens}</p>
+      </div>
+      <h3 class={HEAD}>{words.private.title}</h3>
+      <p class="text-[15px]">{words.private.body}</p>
+    </div>
+    <div class={`flex flex-wrap items-center gap-x-6 gap-y-2 rounded-3xl p-6 sm:p-7 md:col-span-6 ${TINT}`}>
+      <p class="text-[26px] font-bold leading-tight tracking-[-0.03em] text-fg">{words.yours.title}</p>
+      <p class="text-[15px]">{words.yours.body}</p>
+      <a class="inline-flex items-center gap-1.5 text-sm font-semibold text-fg hover:underline md:ml-auto" href="#privacy">
+        {words.yours.go}
+        <Icon name="arrow" class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,79 @@
+---
+import Mark from "./Mark.astro";
+import Title from "./Title.astro";
+import type { App } from "../app/context";
+import type { TabearHome } from "../../content/apps/tabear-home";
+import { BLOCK, FIELD, KEYCAP, KIND, PANEL, ROW, TO, WIDGET } from "./home";
+
+interface Props {
+  app: App;
+  home: TabearHome;
+}
+
+const { app, home } = Astro.props;
+const { t, product } = app;
+const work = home.picker.choices[2];
+const apps = home.works.apps.slice(0, 3);
+const HEAD = "mt-1.5 text-[19px] font-semibold leading-tight tracking-[-0.015em] text-fg";
+const NUM = "grid h-8 w-8 place-items-center rounded-full bg-fg text-[15px] font-bold text-canvas";
+---
+
+{
+  t.start && (
+    <section class={BLOCK}>
+      <Title eyebrow={home.steps.eyebrow} title={home.steps.title} />
+      <ol class="mt-10 grid gap-[18px] md:grid-cols-3">
+        <li class={`${PANEL} flex min-w-0 flex-col gap-2 p-6 sm:p-7`}>
+          <div class={WIDGET} aria-hidden="true" data-cycle={apps.length} data-every="1700" data-rest="0">
+            <p class="flex flex-wrap justify-center gap-1.5">
+              {apps.map((one, at) => <span class:list={["tb-chip chip px-2.5 py-0.5 text-[12.5px]", at === 0 && "is-on"]} data-at={at}>{one}</span>)}
+              <span class="chip px-2.5 py-0.5 text-[12.5px]">PDF</span>
+            </p>
+            <p class="text-center text-muted">↓</p>
+            <p class="flex justify-center">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--lift)] py-1 pr-3 pl-1 text-[13px] font-semibold text-[rgb(var(--on-lift))]">
+                <img src={product.icon} alt="" width="22" height="22" class="h-[22px] w-[22px] rounded-md" loading="lazy" />
+                {product.name}
+              </span>
+            </p>
+            <p class="h-5 text-center text-[12.5px] text-muted">
+              {apps.map((one, at) => <span class:list={["tb-swap", at === 0 && "is-on"]} data-at={at}>{home.kinds.from} {one}</span>)}
+            </p>
+          </div>
+          <span class={NUM} aria-hidden="true">1</span>
+          <h3 class={HEAD}>{t.start.steps[0].title}</h3>
+          <p class="text-[15px]">{t.start.steps[0].body}</p>
+        </li>
+        <li class={`${PANEL} flex min-w-0 flex-col gap-2 p-6 sm:p-7`}>
+          <div class={`${WIDGET} justify-items-center`} aria-hidden="true" data-cycle="3" data-every="1400" data-rest="2">
+            <p class="flex gap-2">
+              {[1, 2, 3].map((key, at) => <span class:list={["tb-key", KEYCAP, at === 2 && "is-on"]} data-at={at}>{key}</span>)}
+              <span class={`${KEYCAP} text-muted`}>…</span><span class={KEYCAP}>9</span>
+            </p>
+            <p class="flex h-6 items-center gap-1.5 text-[13px] font-semibold text-fg">
+              {home.picker.choices.map((one, at) => (
+                <span class:list={["tb-swap items-center gap-1.5 [&.is-on]:inline-flex", at === 2 && "is-on"]} data-at={at}><Mark hue={one.hue} size="sm" />{one.name}{one.profile && ` · ${one.profile}`}</span>
+              ))}
+            </p>
+            <p class="text-[12.5px] text-muted">{home.steps.mouse}</p>
+          </div>
+          <span class={NUM} aria-hidden="true">2</span>
+          <h3 class={HEAD}>{t.start.steps[1].title}</h3>
+          <p class="text-[15px]">{t.start.steps[1].body}</p>
+        </li>
+        <li class={`${PANEL} flex min-w-0 flex-col gap-2 p-6 sm:p-7`}>
+          <div class={WIDGET} aria-hidden="true" data-cycle="2" data-every="1900" data-rest="0">
+            <p class={`${FIELD} h-[38px] text-[12.5px]`}>
+              {home.steps.links.map((one, at) => <span class:list={["tb-swap tb-type truncate", at === 0 && "is-on"]} data-at={at}>{one}</span>)}
+            </p>
+            <p class:list={["tb-row", ROW, "is-on"]} data-at="0"><span class={KIND}>{home.kinds.from}</span>Teams<span class={TO}><Mark hue={work.hue} size="sm" />{work.name} · {work.profile}</span></p>
+            <p class:list={["tb-row", ROW]} data-at="1"><span class={KIND}>{home.kinds.site}</span>figma.com<span class={TO}><Mark hue={work.hue} size="sm" />{work.profile}</span></p>
+          </div>
+          <span class={NUM} aria-hidden="true">3</span>
+          <h3 class={HEAD}>{t.start.steps[2].title}</h3>
+          <p class="text-[15px]">{t.start.steps[2].body}</p>
+        </li>
+      </ol>
+    </section>
+  )
+}

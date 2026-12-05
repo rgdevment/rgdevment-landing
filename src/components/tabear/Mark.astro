@@ -1,0 +1,17 @@
+---
+import { HUE } from "./home";
+
+interface Props {
+  hue: keyof typeof HUE;
+  size?: "sm" | "md";
+}
+
+const { hue, size = "md" } = Astro.props;
+---
+
+<span class:list={["grid shrink-0 place-items-center rounded-full text-white", HUE[hue], size === "sm" ? "h-4 w-4" : "h-[22px] w-[22px]"]} aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class={size === "sm" ? "h-2.5 w-2.5" : "h-3.5 w-3.5"}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+  </svg>
+</span>
