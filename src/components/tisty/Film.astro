@@ -1,11 +1,9 @@
 ---
-import sharp from "sharp";
 import Title from "./Title.astro";
-import Window from "./Window.astro";
 import type { Film } from "../../content/products";
 import type { TistyHome } from "../../content/apps/tisty-home";
-import { versioned } from "../../versioned";
 import { LEDE } from "./home";
+import { restMarkup, type Named } from "./brainsty";
 
 interface Props {
   film: Film;
@@ -13,8 +11,10 @@ interface Props {
 }
 
 const { film, words } = Astro.props;
-const poster = `${film.video}-poster.webp`;
-const { width, height } = await sharp(`./public${poster}`).metadata();
+const { stage } = words;
+const rest = restMarkup();
+const labels = Object.entries(stage.labels) as [Named, string][];
+const NET = "M12 7.5v4M12 11.5l-5.5 4.5M12 11.5l5.5 4.5";
 ---
 
 <section id="brainsty" class="shell mt-20 sm:mt-32">
@@ -22,41 +22,74 @@ const { width, height } = await sharp(`./public${poster}`).metadata();
     <Title eyebrow={words.eyebrow} title={words.title} class="justify-items-center" />
     <p class={LEDE}>{words.lede}</p>
   </div>
-  <div class="relative isolate mx-auto mt-10 max-w-[1100px]" data-film data-play={film.play} data-pause={film.pause}>
+  <div class="relative isolate mx-auto mt-10 max-w-[1100px]">
     <div class="halo-film pointer-events-none absolute -inset-x-[6%] -inset-y-[8%] -z-10" aria-hidden="true"></div>
-    <Window label="Brainsty">
-      <video
-        class="block h-auto w-full bg-night"
-        width={width}
-        height={height}
-        poster={versioned(poster)}
-        aria-label={film.label}
-        muted
-        loop
-        playsinline
-        controls
-        preload="none"
-      >
-        <source src={versioned(`${film.video}.webm`)} type='video/webm; codecs="vp09.00.40.08"' />
-        <source src={versioned(`${film.video}.mp4`)} type='video/mp4; codecs="avc1.640028"' />
-      </video>
-    </Window>
-    <button
-      type="button"
-      class="absolute right-3.5 bottom-3.5 hidden h-10 w-10 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75"
-      aria-label={film.play}
-      data-film-turn
-    >
-      <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true" data-film-playing>
-        <rect x="6.5" y="5" width="3.5" height="14" rx="1" />
-        <rect x="14" y="5" width="3.5" height="14" rx="1" />
-      </svg>
-      <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true" data-film-stopped>
-        <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
-      </svg>
-    </button>
+    <div class="tb-film" data-brainsty>
+      <div class="tb-stage">
+        <div class="tb-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="18" r="2.5" /><circle cx="19" cy="18" r="2.5" /><path d={NET} />
+          </svg>
+          <b>Brainsty</b><small>{stage.count}</small>
+          <span class="tb-find" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            {stage.search}
+          </span>
+        </div>
+        <div class="tb-graph" role="img" aria-label={film.label}>
+          <canvas></canvas>
+          <Fragment set:html={rest.svg} />
+          {
+            labels.map(([node, text]) => (
+              <span
+                class="tb-lab"
+                data-node={node}
+                data-long={(text.startsWith("#") && node !== "agent") || node === "task" ? undefined : ""}
+                style={`left:${rest.labels[node][0]}%;top:${rest.labels[node][1]}%`}
+              >
+                {text}
+              </span>
+            ))
+          }
+          <span class="tb-tip" data-tip="agent">{stage.labels.agent}</span>
+          <span class="tb-tip" data-tip="task">{stage.task.title}</span>
+          <div class="tb-card">
+            <p class="tb-title">{stage.task.title}</p>
+            <p>{stage.task.meta}</p>
+            <dl>{stage.task.rows.map(([key, value]) => <><dt>{key}</dt><dd>{value}</dd></>)}</dl>
+            <p class="tb-sub">{stage.task.tagsTitle}</p>
+            <p class="tb-chips">{stage.task.tags.map((tag) => <span>{tag}</span>)}</p>
+            <div class="tb-like">
+              <p class="tb-sub">{stage.task.alikeTitle}</p>
+              {
+                stage.task.alike.map(([title, shared]) => (
+                  <p>
+                    <b>{title}</b>
+                    <span>
+                      {stage.task.share}{" "}
+                      {shared.map((word, at) => <>{at > 0 && (at === shared.length - 1 ? ` ${stage.task.and} ` : ", ")}<em>{word}</em></>)}
+                    </span>
+                  </p>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+        <p class="tb-keys" aria-hidden="true">
+          <span><i class="tb-k-doc"></i>{stage.keys[0]}</span>
+          <span><i></i>{stage.keys[1]}</span>
+          <span><i class="tb-k-tag"></i>{stage.keys[2]}</span>
+          <span><i class="tb-k-like"></i>{stage.keys[3]}</span>
+        </p>
+        <button type="button" class="tb-turn absolute right-3.5 bottom-3.5" aria-label={film.pause} data-play={film.play} data-pause={film.pause}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" data-playing><rect x="6.5" y="5" width="3.5" height="14" rx="1" /><rect x="14" y="5" width="3.5" height="14" rx="1" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="hidden" data-stopped><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+        </button>
+        <svg class="tb-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z" /></svg>
+      </div>
+    </div>
   </div>
-  <ul class="mt-6 flex flex-wrap justify-center gap-2">
+  <ul class="tb-facts mt-6 flex flex-wrap justify-center gap-2">
     {words.facts.map((one) => <li class="chip">{one}</li>)}
   </ul>
 </section>
@@ -69,46 +102,10 @@ const { width, height } = await sharp(`./public${poster}`).metadata();
 </style>
 
 <script>
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  import { start } from "./brainsty";
 
-  for (const box of document.querySelectorAll<HTMLElement>("[data-film]")) {
-    const video = box.querySelector("video")!;
-    const turn = box.querySelector<HTMLButtonElement>("[data-film-turn]")!;
-    let wanted = !still.matches;
-    let seen = false;
-
-    const draw = () => {
-      const playing = !video.paused;
-      turn.setAttribute("aria-label", (playing ? box.dataset.pause : box.dataset.play)!);
-      turn.querySelector("[data-film-playing]")!.classList.toggle("hidden", !playing);
-      turn.querySelector("[data-film-stopped]")!.classList.toggle("hidden", playing);
-    };
-
-    const follow = () => {
-      if (wanted && seen) video.play().catch(() => {});
-      else video.pause();
-    };
-
-    video.controls = false;
-    turn.classList.replace("hidden", "grid");
-    video.addEventListener("play", draw);
-    video.addEventListener("pause", draw);
-    turn.addEventListener("click", () => {
-      wanted = video.paused;
-      if (wanted) video.play().catch(() => {});
-      else video.pause();
-    });
-    still.addEventListener("change", () => {
-      wanted = !still.matches;
-      follow();
-    });
-    new IntersectionObserver(
-      ([entry]) => {
-        seen = entry.isIntersecting;
-        follow();
-      },
-      { threshold: 0.4 },
-    ).observe(video);
-    draw();
+  for (const film of document.querySelectorAll<HTMLElement>("[data-brainsty]")) {
+    const facts = [...(film.closest("section")?.querySelectorAll<HTMLElement>(".tb-facts .chip") ?? [])];
+    start(film, facts);
   }
 </script>

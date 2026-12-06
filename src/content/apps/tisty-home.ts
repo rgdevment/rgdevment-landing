@@ -1,4 +1,26 @@
+import type { Named } from "../../components/tisty/brainsty";
+
 export type Split = { lead: string; lift: string };
+
+// What the Brainsty animation shows: the count and the search of its header, its legend, the task it picks with its
+// card, and the titles of what joins it. Labels are keyed by the node they name (see src/components/tisty/brainsty.ts).
+export type BrainstyStage = {
+  count: string;
+  search: string;
+  keys: [string, string, string, string];
+  task: {
+    title: string;
+    meta: string;
+    rows: [string, string][];
+    tagsTitle: string;
+    tags: string[];
+    alikeTitle: string;
+    share: string;
+    and: string;
+    alike: [string, string[]][];
+  };
+  labels: Record<Named, string>;
+};
 
 export type TistyHome = {
   heroScreen: string;
@@ -17,7 +39,7 @@ export type TistyHome = {
   capture: { label: string; typed: string; task: string; when: string };
   agent: { label: string; task: string; lines: string[] };
   connects: { lead: string; tail: string; agents: string[] };
-  film: { eyebrow: string; title: Split; lede: string; facts: string[] };
+  film: { eyebrow: string; title: Split; lede: string; facts: string[]; stage: BrainstyStage };
   paths: {
     eyebrow: string;
     title: Split;
@@ -80,6 +102,39 @@ export const HOME_EN: TistyHome = {
     title: { lead: "Everything you keep,", lift: "joined." },
     lede: "Your documents, tasks and tags as one map that slowly turns. What is alike though nobody tied it shows apart, with no AI.",
     facts: ["Up close, each one shows its title", "A click opens its card with what points at it", "What is alike, apart and with no AI"],
+    stage: {
+      count: "1,910 nodes · 4,524 connections",
+      search: "Search the network",
+      keys: ["Document", "Task", "Tag", "Alike"],
+      task: {
+        title: "CoPanda: panel size, “List” density and high contrast",
+        meta: "Task · CopyPaste Project · 4 connections",
+        rows: [
+          ["State", "Done"],
+          ["Steps", "6 of 6 done"],
+        ],
+        tagsTitle: "Tags",
+        tags: ["#agent", "#copypaste", "#interface", "#panel"],
+        alikeTitle: "Alike",
+        share: "They share",
+        and: "and",
+        alike: [
+          ["CoPanda: test on a real Mac before the release", ["high", "contrast", "grid", "density"]],
+          ["LinkUnbound: dependencies, rules and look", ["density", "contrast", "look", "sizes"]],
+          ["CoPanda: announce in #193 and #194 and get the release ready", ["contrast", "look", "high"]],
+        ],
+      },
+      labels: {
+        copypaste: "#copypaste",
+        mac: "CoPanda: test on a real Mac before the release",
+        agent: "#agent",
+        task: "CoPanda: panel size, “List” density and high contrast",
+        panel: "#panel",
+        interfaz: "#interface",
+        avisar: "CoPanda: announce in #193 and #194 and get the release ready",
+        link: "LinkUnbound: dependencies, rules and look",
+      },
+    },
   },
   paths: {
     eyebrow: "Two ways to use it",
@@ -206,6 +261,39 @@ export const HOME_ES: TistyHome = {
     title: { lead: "Todo lo que guardas,", lift: "unido." },
     lede: "Tus documentos, tareas y etiquetas como un solo mapa que gira despacio. Lo que se parece sin que nadie lo uniera se ve aparte, sin IA.",
     facts: ["De cerca, cada uno muestra su título", "Un clic abre su ficha con lo que apunta a él", "Lo parecido, aparte y sin IA"],
+    stage: {
+      count: "1910 nodos · 4524 conexiones",
+      search: "Buscar en la red",
+      keys: ["Documento", "Tarea", "Etiqueta", "Parecido"],
+      task: {
+        title: "CoPanda: tamaño del panel, densidad «Lista» y contraste alto",
+        meta: "Tarea · CopyPaste Project · 4 conexiones",
+        rows: [
+          ["Estado", "Terminadas"],
+          ["Pasos", "6 de 6 hechos"],
+        ],
+        tagsTitle: "Etiquetas",
+        tags: ["#agent", "#copypaste", "#interfaz", "#panel"],
+        alikeTitle: "Parecidos",
+        share: "Comparten",
+        and: "y",
+        alike: [
+          ["CoPanda: probar en un Mac real antes del release", ["alto", "contraste", "rejilla", "densidad"]],
+          ["LinkUnbound: dependencias, reglas y apariencia", ["densidad", "contraste", "apariencia", "tamaños"]],
+          ["CoPanda: avisar en #193 y #194 y preparar el release", ["contraste", "apariencia", "alto"]],
+        ],
+      },
+      labels: {
+        copypaste: "#copypaste",
+        mac: "CoPanda: probar en un Mac real antes del release",
+        agent: "#agent",
+        task: "CoPanda: tamaño del panel, densidad «Lista» y contraste alto",
+        panel: "#panel",
+        interfaz: "#interfaz",
+        avisar: "CoPanda: avisar en #193 y #194 y preparar el release",
+        link: "LinkUnbound: dependencias, reglas y apariencia",
+      },
+    },
   },
   paths: {
     eyebrow: "Dos formas de usarlo",
