@@ -24,7 +24,8 @@ const at = stories.findIndex((one) => one.page[locale] === page);
 const story = stories[at];
 const [newer, older] = [stories[at - 1], stories[at + 1]];
 const article = story.article[locale];
-const { title, description, cover, video, shows } = article.data;
+const { title, description, seoDescription, cover, video, shows } = article.data;
+const metaDescription = seoDescription ?? description;
 const { Content, headings } = await render(article);
 const stats = readingStats(article.body);
 const readTime = readingTimeLabel(stats.minutes, locale);
@@ -45,7 +46,7 @@ const posting = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title,
-  description,
+  description: metaDescription,
   articleSection: t.short,
   wordCount: stats.words,
   timeRequired: `PT${stats.minutes}M`,
@@ -75,7 +76,7 @@ const posting = {
 const neighbour = "block rounded-3xl border border-line p-5 transition-colors hover:border-fg/30";
 ---
 
-<Layout title={title} description={description} locale={locale} paths={paths} published={story.date} modified={story.date} image={image} imageAlt={shows} schema={[crumbs(locale, trail), posting]}>
+<Layout title={title} description={metaDescription} locale={locale} paths={paths} published={story.date} modified={story.date} image={image} imageAlt={shows} schema={[crumbs(locale, trail), posting]}>
   {poster && <link slot="head" rel="preload" as="image" href={poster} type="image/webp" fetchpriority="high" />}
   <article class="shell pt-10 sm:pt-14" style={`--accent: ${product.accent}`}>
     <Crumbs locale={locale} trail={trail} />

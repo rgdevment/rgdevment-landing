@@ -46,6 +46,7 @@ const there: Locale = es ? "en" : "es";
 /// than assumed: without that the hreflang pair would point at a URL that does not exist.
 const at = (one: Locale) => paths?.[one] ?? path;
 const url = textIn ? canonical(textIn, at(textIn)) : canonical(locale, at(locale));
+const mirror = Boolean(textIn && textIn !== locale);
 const paired = !noindex && !textIn;
 // Cloudflare Web Analytics token (public) for tabear.app; the other sites get the beacon from Pages.
 const BEACON = { tabear: JSON.stringify({ token: "b97cf09f9793441e980b2fb7baa1124d" }) };
@@ -56,9 +57,8 @@ const full = title.toLowerCase().includes(brand.toLowerCase()) || title.length >
 const ownCard = owner && cardOf(owner, locale);
 // An app's own site points at its policies from the foot, where people look for them.
 const terms = owner && (await getCollection("terms")).find((one) => one.id === owner.slug);
-const ogLang = textIn ?? contentLang;
-const ogLocale = ogLang === "es" ? "es_CL" : "en_US";
-const ogAlternate = ogLang === "es" ? "en_US" : "es_CL";
+const ogLocale = contentLang === "es" ? "es_ES" : "en_US";
+const ogAlternate = contentLang === "es" ? "en_US" : "es_ES";
 const compared = comparisonOf(owner?.slug ?? null);
 const card = image ?? ownCard ?? { src: es ? "/social-es.png" : "/social.png", width: 1200, height: 630 };
 const socialAlt = imageAlt ?? title;
@@ -138,7 +138,19 @@ const say = es
     <title>{full}</title>
     <meta name="description" content={description} />
     <meta name="author" content={AUTHOR.name} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <meta
+            name="robots"
+            content={mirror ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+          />
+          <link rel="canonical" href={url} />
+        </>
+      )
+    }
 
     {
       paired &&

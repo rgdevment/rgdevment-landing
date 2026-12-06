@@ -428,6 +428,7 @@ const TABEAR_GUIDES: Guide[] = [
     es: {
       slug: "guias/desenvolver-safelinks-de-outlook-y-teams-automaticamente",
       title: "Desenvolver SafeLinks de Outlook y Teams antes de abrir el navegador",
+      seoTitle: "Desenvolver SafeLinks de Outlook y Teams antes del navegador",
       description:
         "Outlook y Teams envuelven los enlaces en safelinks.protection.outlook.com y rompen tus reglas de navegador. Cómo funcionan y cómo desenvolverlos en local.",
       lede: "Microsoft Defender SafeLinks reescribe cada URL en correos de trabajo y chats de Teams en un redirector largo bajo safelinks.protection.outlook.com. Eso rompe las reglas por dominio, ensucia los enlaces al copiarlos y oculta el destino real.",

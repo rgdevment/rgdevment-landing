@@ -7,6 +7,7 @@ import Layout from "../layouts/Layout.astro";
 import { bySection, type Doc, docPath, docsOf } from "../content/docs";
 import { PRODUCTS, cap, cardOf, inkOf, iconAlt } from "../content/products";
 import { AUTHOR, DOMAIN, HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
+import { describe } from "../../scripts/wiki-meta.mjs";
 
 interface Props {
   doc: Doc;
@@ -48,8 +49,16 @@ const path = docPath(locale, product.slug, data.page);
 const other: Locale = es ? "en" : "es";
 const paths = { [locale]: path, [other]: docPath(other, product.slug, data.twin ?? "") };
 const heading = data.page ? data.title : say.title;
-const baseTitle = data.page ? `${data.title} · ${es ? `Ayuda de ${product.name}` : `${product.name} docs`}` : es ? `Ayuda de ${product.name}: guías y referencia` : `${cap(product.name)} documentation: guides and reference`;
-const title = baseTitle.length < 28 ? `${data.title} · ${es ? `Documentación de ${product.name}` : `${product.name} documentation`}` : baseTitle;
+const title = data.page
+  ? `${data.title} · ${es ? `Documentación de ${product.name}` : `${product.name} documentation`}`
+  : es
+    ? `Documentación de ${product.name}: guías y referencia`
+    : `${cap(product.name)} documentation: guides and reference`;
+const metaDescription =
+  data.seoDescription ||
+  describe(doc.body ?? "", locale, { title: heading, product: product.name, section: data.section }) ||
+  data.description ||
+  heading;
 const trail: [string, string][] = [
   [cap(product.name), product.slug],
   [say.docs, index],
@@ -69,7 +78,7 @@ const schema = [
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: heading,
-    description: data.description,
+    description: metaDescription,
     inLanguage: locale,
     dateModified: data.updated,
     author: { "@id": PERSON_ID, "@type": "Person", name: AUTHOR.name },
@@ -86,7 +95,7 @@ const schema = [
 
 <Layout
   title={title}
-  description={data.description || heading}
+  description={metaDescription}
   locale={locale}
   path={path}
   paths={paths}

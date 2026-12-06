@@ -78,7 +78,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
   es: {
     title: "Mario Hidalgo · Desarrollador Fullstack en Chile",
     description:
-      "Portafolio de Mario Hidalgo (rgdevment), desarrollador Fullstack en Chile: Tisty, tabear y CoPanda, otros proyectos de código abierto, stack y actividad en GitHub.",
+      "Portafolio de Mario Hidalgo (rgdevment), desarrollador Fullstack en Chile: Tisty, tabear y CoPanda, proyectos de código abierto, stack y actividad en GitHub.",
     skip: "Ir al contenido",
     nav: { about: "Sobre mí", projects: "Proyectos", stack: "Stack", activity: "Actividad", contact: "Contacto", home: "Inicio", menu: "Menú", onPage: "En esta página" },
     hire: "Trabajemos juntos",

@@ -8,6 +8,7 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    seoDescription: z.string().optional(),
     product: z.string(),
     locale: z.enum(["en", "es"]),
     page: z.string(),
@@ -43,6 +44,7 @@ const news = defineCollection({
       .object({
         title: z.string(),
         description: z.string().max(170),
+        seoDescription: z.string().max(160).optional(),
         date: z.coerce.date().optional(),
         release: z.string().regex(/^\d+\.\d+\.\d+$/).optional(),
         page: z.string().regex(/^[a-z0-9-]+$/).optional(),

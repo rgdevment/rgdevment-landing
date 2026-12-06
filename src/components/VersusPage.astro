@@ -56,7 +56,7 @@ const say = es
 
 <Layout
   title={t.title}
-  description={t.meta}
+  description={t.seoMeta ?? t.meta}
   locale={locale}
   paths={paths}
   schema={[
@@ -66,7 +66,7 @@ const say = es
       "@type": "WebPage",
       url: canonical(locale, path),
       name: t.title,
-      description: t.meta,
+      description: t.seoMeta ?? t.meta,
       about: appRef(product),
       mentions: [{ "@type": "SoftwareApplication", name: data.rival.name, url: data.rival.url }],
     },

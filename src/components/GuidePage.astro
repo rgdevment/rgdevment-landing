@@ -45,7 +45,7 @@ const schema = [
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: t.title,
-    description: t.description,
+    description: t.seoDescription ?? t.description,
     inLanguage: locale,
     datePublished: guide.published,
     dateModified: lastChanged(guide),
@@ -73,8 +73,8 @@ const schema = [
 ---
 
 <Layout
-  title={t.title}
-  description={t.description}
+  title={t.seoTitle ?? t.title}
+  description={t.seoDescription ?? t.description}
   image={card}
   locale={locale}
   path={t.slug}

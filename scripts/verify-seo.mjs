@@ -34,6 +34,15 @@ function parseRedirectSources(text) {
   return { sources, temporary };
 }
 
+function decodeEntities(text) {
+  return text
+    .replace(/&quot;|&#34;/g, '"')
+    .replace(/&#39;|&#x27;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
 function extractSitemapPaths(xml, domain) {
   const prefix = domain.replace(/\/$/, "");
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
@@ -76,7 +85,7 @@ for (const site of SITES) {
   builtSites.set(site.domain.replace(/\/$/, ""), { site, distDir, files, htmlFiles, htmlByRoute, fileSet, redirectSources });
 }
 
-for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSites.values()) {
+for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values()) {
 
   // Asset isolation checks (T-14): vendor Mermaid/KaTeX only when rendered HTML actually uses them
   const allHtml = [...htmlByRoute.values()].join("\n");
@@ -247,14 +256,34 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
       if (missing.length) failures.push(`[${site.name}] ${route}: <img> without ${missing.join(", ")}: ${tag.slice(0, 120)}`);
     }
 
-    const noindex = /<meta name="robots" content="[^"]*noindex/i.test(html);
+    const robots = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1]?.trim() ?? "";
+    const noindex = /\bnoindex\b/i.test(robots);
+    const canonical = canonicalOf(html);
+    const self = `${site.domain}${route}`;
+    const isMirror = Boolean(!is404 && canonical && canonical !== self);
+    if (is404) {
+      if (robots !== "noindex") failures.push(`[${site.name}] ${route}: 404 page must send robots=noindex, got "${robots}"`);
+      if (canonical) failures.push(`[${site.name}] ${route}: 404 page must not emit canonical (${canonical})`);
+    } else if (isMirror) {
+      if (robots !== "noindex, follow") {
+        failures.push(`[${site.name}] ${route}: mirror page must send robots="noindex, follow", got "${robots}"`);
+      }
+    } else if (robots === "noindex, follow" && !canonical) {
+      failures.push(`[${site.name}] ${route}: noindex, follow page is missing canonical`);
+    } else if (!noindex && robots !== "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1") {
+      failures.push(`[${site.name}] ${route}: indexable page missing full robots directives, got "${robots}"`);
+    }
     if (!is404) {
       const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1]?.trim() ?? "";
-      if (!description) failures.push(`[${site.name}] ${route}: missing meta description`);
+      const decodedDesc = decodeEntities(description);
+      if (!decodedDesc) failures.push(`[${site.name}] ${route}: missing meta description`);
+      else if (decodedDesc.length > 160) {
+        failures.push(`[${site.name}] ${route}: meta description too long (${decodedDesc.length} chars)`);
+      } else if ((route.startsWith("/docs/") || route.startsWith("/es/ayuda/")) && decodedDesc.length < 85) {
+        failures.push(`[${site.name}] ${route}: docs meta description too short (${decodedDesc.length} chars): "${decodedDesc}"`);
+      }
     }
     if (!is404 && !noindex) {
-      const canonical = canonicalOf(html);
-      const self = `${site.domain}${route}`;
       if (!canonical) {
         failures.push(`[${site.name}] ${route}: missing canonical`);
       } else if (canonical === self && !pointedAt.has(self)) {
@@ -301,8 +330,14 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
         if (!meta("property", name)?.trim()) failures.push(`[${site.name}] ${route}: missing ${name}`);
       }
       if (meta("name", "twitter:card") !== "summary_large_image") failures.push(`[${site.name}] ${route}: twitter:card is not summary_large_image`);
-      if (!noindex && meta("property", "og:url") !== canonicalOf(html)) {
-        failures.push(`[${site.name}] ${route}: og:url ${meta("property", "og:url")} differs from canonical ${canonicalOf(html)}`);
+      if ((!noindex || isMirror) && meta("property", "og:url") !== canonical) {
+        failures.push(`[${site.name}] ${route}: og:url ${meta("property", "og:url")} differs from canonical ${canonical}`);
+      }
+      const htmlLang = html.match(/<html[^>]*\slang="([^"]+)"/i)?.[1] ?? "";
+      const ogLocale = meta("property", "og:locale") ?? "";
+      const expectedLocale = htmlLang === "es" ? "es_ES" : htmlLang === "en" ? "en_US" : null;
+      if (!expectedLocale || ogLocale !== expectedLocale) {
+        failures.push(`[${site.name}] ${route}: html[lang]="${htmlLang}" conflicts with og:locale="${ogLocale}" (expected ${expectedLocale ?? "en_US/es_ES"})`);
       }
       const image = meta("property", "og:image");
       if (image) socialImages.push({ site: site.name, route, url: image, width: Number(meta("property", "og:image:width")), height: Number(meta("property", "og:image:height")) });
@@ -355,8 +390,8 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
       failures.push(`[${site.name}] ${route}: title too short (${title.length} chars): "${title}"`);
     }
 
-    if (html.includes('content="es_LA"')) {
-      failures.push(`[${site.name}] ${route}: invalid og:locale es_LA`);
+    if (html.includes('content="es_LA"') || html.includes('content="es_CL"')) {
+      failures.push(`[${site.name}] ${route}: invalid or regional og:locale (es_LA/es_CL); use es_ES`);
     }
     if (is404 && html.includes('property="og:url"')) {
       failures.push(`[${site.name}] ${route}: 404 page must not emit og:url`);

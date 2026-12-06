@@ -2,9 +2,15 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
+import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 import { APPS } from "./apps.mjs";
 import { parsePolicyUpdated } from "./dates.mjs";
+import { askedOn, describe, leadDescription } from "./wiki-meta.mjs";
+
+export { askedOn, describe, leadDescription };
+
+const PRODUCT_NAMES = { tisty: "Tisty", tabear: "tabear", copanda: "CoPanda" };
 
 const CACHE = ".wikis/src";
 const OUT = ".wikis/out";
@@ -197,43 +203,6 @@ function titleOf(text, fallback) {
   return (html?.[1] ?? md?.[1] ?? fallback).trim();
 }
 
-const QUESTIONS = { en: "Answers to: ", es: "Respuestas a: " };
-const CONNECTOR = /^(But|And|So|That|Also|Pero|Y|Así|Eso|También)(?!\p{L})/u;
-
-const plainText = (text) =>
-  text.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "").replace(/\s+/g, " ").trim();
-
-const clip = (text) => {
-  if (text.length <= 158) return text;
-  const sentence = text.slice(0, 158).match(/^.{70,}[.!?](?=\s)/)?.[0];
-  return sentence ?? `${text.slice(0, 155).replace(/\s\S*$/, "")}…`;
-};
-
-function askedOn(body, locale) {
-  const questions = [...body.matchAll(/^\*\*([^*\n]+\?)\*\*\s*$/gm)].map((one) => plainText(one[1]));
-  if (questions.length < 3) return null;
-  const lead = QUESTIONS[locale];
-  const picked = [];
-  for (const one of questions) {
-    if ((lead + [...picked, one].join(" ")).length > 158) break;
-    picked.push(one);
-  }
-  return picked.length > 0 ? lead + picked.join(" ") : null;
-}
-
-function describe(body, locale) {
-  const asked = askedOn(body, locale);
-  if (asked) return asked;
-  const paragraphs = body
-    .split(/\n\s*\n/)
-    .map((one) => one.trim())
-    .filter((one) => one && !/^([#>|`<!\-\d]|\* )/.test(one))
-    .map(plainText);
-  const standing = paragraphs.filter((one) => one.length >= 60 && !CONNECTOR.test(one) && !one.endsWith(":"));
-  const whole = standing.slice(0, 3).map(clip).find((one) => !one.endsWith("…"));
-  return whole ?? clip(standing[0] ?? paragraphs[0] ?? "");
-}
-
 function twinOf(page, sidebar) {
   if (page === sidebar.home.en) return sidebar.home.es;
   if (page === sidebar.home.es) return sidebar.home.en;
@@ -264,9 +233,15 @@ async function syncWiki(wiki) {
     if (entry.locale === "es") body = body.replace(/\]\(https:\/\/tisty\.cl\/?\)/g, "](https://tisty.cl/es/)");
     body = await localiseImages(body, wiki.product);
     const twin = pages.get(twinOf(page, sidebar));
+    const title = titleOf(raw, entry.label || page);
     const meta = {
-      title: titleOf(raw, entry.label || page),
-      description: describe(body, entry.locale),
+      title,
+      description: leadDescription(body, entry.locale),
+      seoDescription: describe(body, entry.locale, {
+        title,
+        product: PRODUCT_NAMES[wiki.product] ?? wiki.product,
+        section: entry.section,
+      }),
       product: wiki.product,
       locale: entry.locale,
       page: entry.slug,
@@ -300,14 +275,16 @@ function syncPolicy({ repo, product }, { file, dir, fallback, route }) {
   console.log(`${route}: ${repo} → /${product}/${route}/`);
 }
 
-rmSync(OUT, { recursive: true, force: true });
-rmSync(PRIVACY, { recursive: true, force: true });
-rmSync(TERMS, { recursive: true, force: true });
-mkdirSync(ASSETS, { recursive: true });
-mkdirSync(PRIVACY, { recursive: true });
-mkdirSync(TERMS, { recursive: true });
-for (const wiki of APPS) await syncWiki(wiki);
-for (const app of APPS) {
-  syncPolicy(app, { file: "PRIVACY.md", dir: PRIVACY, fallback: "Privacy policy", route: "privacy" });
-  if (app.terms) syncPolicy(app, { file: "TERMS.md", dir: TERMS, fallback: "Terms of use", route: "terms" });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  rmSync(OUT, { recursive: true, force: true });
+  rmSync(PRIVACY, { recursive: true, force: true });
+  rmSync(TERMS, { recursive: true, force: true });
+  mkdirSync(ASSETS, { recursive: true });
+  mkdirSync(PRIVACY, { recursive: true });
+  mkdirSync(TERMS, { recursive: true });
+  for (const wiki of APPS) await syncWiki(wiki);
+  for (const app of APPS) {
+    syncPolicy(app, { file: "PRIVACY.md", dir: PRIVACY, fallback: "Privacy policy", route: "privacy" });
+    if (app.terms) syncPolicy(app, { file: "TERMS.md", dir: TERMS, fallback: "Terms of use", route: "terms" });
+  }
 }

@@ -5,7 +5,9 @@ export type Step = { title: string; body: string };
 export type Written = {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
+  seoDescription?: string;
   lede: string;
   nativeTitle: string;
   nativeSteps: Step[];
