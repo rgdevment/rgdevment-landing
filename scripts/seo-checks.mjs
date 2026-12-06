@@ -223,6 +223,9 @@ export function checkHeaders(site, headersText) {
     if (!/^Link:\s*<\/llms\.txt>;\s*rel="alternate";\s*type="text\/plain"$/im.test(blockOf(htmlRoute))) {
       failures.push(`[${site.name}] _headers ${htmlRoute} must send Link: </llms.txt>; rel="alternate"; type="text/plain"`);
     }
+    if (!/^Vary:\s*Accept$/im.test(blockOf(htmlRoute))) {
+      failures.push(`[${site.name}] _headers ${htmlRoute} must send Vary: Accept`);
+    }
   }
   if (!/^Strict-Transport-Security:[^\r\n]*includeSubDomains/im.test(blockOf("/*"))) {
     failures.push(`[${site.name}] _headers /* Strict-Transport-Security must include includeSubDomains`);
@@ -239,6 +242,105 @@ export function checkHeaders(site, headersText) {
   }
   if (!/^Content-Type:\s*text\/plain;\s*charset=utf-8$/im.test(blockOf("/.well-known/security.txt"))) {
     failures.push(`[${site.name}] _headers /.well-known/security.txt must send Content-Type: text/plain; charset=utf-8`);
+  }
+  if (!/^Content-Type:\s*text\/markdown;\s*charset=utf-8$/im.test(blockOf("/*.md"))) {
+    failures.push(`[${site.name}] _headers /*.md must send Content-Type: text/markdown; charset=utf-8`);
+  }
+  if (!/^X-Robots-Tag:\s*noindex$/im.test(blockOf("/*.md"))) {
+    failures.push(`[${site.name}] _headers /*.md must send X-Robots-Tag: noindex`);
+  }
+  return failures;
+}
+
+function routeRuleMatches(rule, route) {
+  if (rule.endsWith("*")) return route.startsWith(rule.slice(0, -1));
+  return route === rule;
+}
+
+export function checkRoutesJson(site, routesText, htmlByRoute = null) {
+  const failures = [];
+  if (typeof routesText !== "string") {
+    failures.push(`[${site.name}] missing _routes.json`);
+    return failures;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(routesText);
+  } catch (e) {
+    failures.push(`[${site.name}] invalid _routes.json (${e.message})`);
+    return failures;
+  }
+  if (parsed?.version !== 1 || !Array.isArray(parsed.include) || !Array.isArray(parsed.exclude)) {
+    failures.push(`[${site.name}] _routes.json must declare version: 1 with include and exclude arrays`);
+    return failures;
+  }
+  if (!parsed.include.includes("/*")) {
+    failures.push(`[${site.name}] _routes.json must include "/*"`);
+  }
+  if (!parsed.exclude.includes("/_astro/*")) {
+    failures.push(`[${site.name}] _routes.json must exclude "/_astro/*"`);
+  }
+  const allRules = [...parsed.include, ...parsed.exclude];
+  if (allRules.length > 100) {
+    failures.push(`[${site.name}] _routes.json exceeds Cloudflare's 100-rule limit (${allRules.length})`);
+  }
+  for (const rule of allRules) {
+    if (typeof rule !== "string" || !rule.startsWith("/") || rule.length > 100) {
+      failures.push(`[${site.name}] _routes.json invalid rule "${rule}" (must start with / and be <= 100 chars)`);
+    } else if (rule.includes("*") && (!rule.endsWith("*") || rule.indexOf("*") !== rule.length - 1)) {
+      failures.push(`[${site.name}] _routes.json rule "${rule}" may only use a single trailing "*" wildcard`);
+    }
+  }
+  if (htmlByRoute) {
+    for (const [route, html] of htmlByRoute) {
+      if (route === "/404.html") continue;
+      const robots = (html.match(/<meta name="robots" content="([^"]*)"/i)?.[1] ?? "").toLowerCase();
+      if (robots.includes("noindex")) continue;
+      const blockedBy = parsed.exclude.find((rule) => typeof rule === "string" && routeRuleMatches(rule, route));
+      if (blockedBy) {
+        failures.push(`[${site.name}] _routes.json exclude rule "${blockedBy}" accidentally blocks HTML route ${route}`);
+      }
+    }
+  }
+  return failures;
+}
+
+export function checkMarkdownPages(site, distDir, htmlByRoute, fileSet) {
+  const failures = [];
+  const domainPrefix = site.domain.replace(/\/$/, "");
+  for (const [route, html] of htmlByRoute) {
+    const robots = (html.match(/<meta name="robots" content="([^"]*)"/i)?.[1] ?? "").toLowerCase();
+    const isIndexable = route !== "/404.html" && !robots.includes("noindex");
+    const mdRel = route === "/" ? "/index.md" : `${route}index.md`;
+    const altMatch = html.match(/<link rel="alternate" type="text\/markdown" href="([^"]+)"/i);
+
+    if (!isIndexable) {
+      if (altMatch) failures.push(`[${site.name}] ${route}: noindex page must not emit alternate text/markdown link`);
+      if (route !== "/404.html" && fileSet.has(mdRel)) {
+        failures.push(`[${site.name}] ${route}: noindex page must not emit ${mdRel}`);
+      }
+      continue;
+    }
+
+    const expectedHref = `${domainPrefix}${mdRel}`;
+    if (!altMatch || altMatch[1] !== expectedHref) {
+      failures.push(`[${site.name}] ${route}: missing or mismatched <link rel="alternate" type="text/markdown" href="${expectedHref}">`);
+    }
+    if (!fileSet.has(mdRel)) {
+      failures.push(`[${site.name}] ${route}: missing generated Markdown file ${mdRel}`);
+      continue;
+    }
+    const mdText = fs.readFileSync(path.join(distDir, mdRel.slice(1)), "utf8");
+    if (!mdText.startsWith("---\n")) {
+      failures.push(`[${site.name}] ${mdRel}: missing YAML front matter`);
+    }
+    const body = mdText.replace(/^---\n[\s\S]*?\n---\n*/, "").trim();
+    if (body.length < 80) {
+      failures.push(`[${site.name}] ${mdRel}: Markdown body too short (${body.length} chars)`);
+    }
+    if (/<(?:script|style|svg)\b/i.test(body)) {
+      failures.push(`[${site.name}] ${mdRel}: leaked raw HTML <script>/<style>/<svg> tag`);
+    }
   }
   return failures;
 }
@@ -1061,6 +1163,8 @@ export async function verifyBuiltSites({ root = process.cwd(), sites = SITES, si
     };
 
     failures.push(...checkHeaders(site, readIfExists("_headers")));
+    failures.push(...checkRoutesJson(site, readIfExists("_routes.json"), htmlByRoute));
+    failures.push(...checkMarkdownPages(site, distDir, htmlByRoute, fileSet));
 
     let baseSitemapXml = null;
     if (sitemapBase) {

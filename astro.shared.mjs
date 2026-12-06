@@ -11,6 +11,7 @@ import sharp from 'sharp';
 import { PRODUCTS as CATALOG } from './src/content/products.ts';
 import { HOMES, MAIN, homeOf, redirects, relocate, renamed } from './src/hosts.ts';
 import { contentSecurityPolicy } from './scripts/csp.mjs';
+import { buildRoutesJson, writeMarkdownPages } from './scripts/markdown-for-agents.mjs';
 
 const PRODUCTS = Object.values(HOMES);
 
@@ -307,6 +308,10 @@ export function ownFiles(product = null) {
     hooks: {
       'astro:build:done': async ({ dir }) => {
         const at = (path) => new URL(path, dir);
+        const emitMarkdownAndRoutes = () => {
+          writeMarkdownPages(fileURLToPath(dir), product ? homeOf(product) : MAIN);
+          writeFileSync(at('_routes.json'), `${JSON.stringify(buildRoutesJson(), null, 2)}\n`);
+        };
         if (!product) {
           writeFileSync(at('_redirects'), redirects() + renamed({ '/en/': '/' }));
           appendFileSync(at('_headers'), `\n/*\n  Content-Security-Policy: ${contentSecurityPolicy(dir)}\n`);
@@ -316,6 +321,7 @@ export function ownFiles(product = null) {
           readdirSync(at('.'))
             .filter(appOnly)
             .forEach((path) => rmSync(at(path), { force: true }));
+          emitMarkdownAndRoutes();
           return;
         }
         const others = PRODUCTS.filter((one) => one !== product);
@@ -339,6 +345,7 @@ export function ownFiles(product = null) {
             writeFileSync(at('apple-touch-icon.png'), await sharp(`./public${icon}`).resize(180, 180).png({ compressionLevel: 9 }).toBuffer()))(),
         ]);
         writeFileSync(at('_redirects'), renamed({ '/en/': '/', ...SUPPORT_MOVED, ...HELP_MOVED[product], ...TOPIC_GONE[product], ...newsMoved(product) }));
+        emitMarkdownAndRoutes();
       },
     },
   };
