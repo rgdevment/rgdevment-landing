@@ -8,9 +8,11 @@ import {
   SITES,
   checkHeaders,
   checkLlmsFiles,
+  checkMarkdownPages,
   checkPageHtml,
   checkPageJsonLd,
   checkRobots,
+  checkRoutesJson,
   checkSitemap,
   parseJsonLd,
   verifyBuiltSites,
@@ -78,6 +80,7 @@ function buildHtml({
   extraHead = "",
   body = '<h1>Main heading</h1><img src="/shot.webp" alt="Preview" width="800" height="450">',
   includeLlmsDiscovery = true,
+  includeMarkdownAlternate = true,
   includeTouchIcon = true,
   includeHreflang = true,
   rawJsonLd = null,
@@ -89,6 +92,10 @@ function buildHtml({
   const hreflangLinks =
     includeHreflang && !is404 && !robots.includes("noindex")
       ? `<link rel="alternate" hreflang="en" href="${site.domain}/"><link rel="alternate" hreflang="es" href="${site.domain}/es/">`
+      : "";
+  const mdAlternateLink =
+    includeMarkdownAlternate && !is404 && !robots.includes("noindex")
+      ? `<link rel="alternate" type="text/markdown" href="${site.domain}${route === "/" ? "/index.md" : `${route}index.md`}">`
       : "";
 
   return [
@@ -104,6 +111,7 @@ function buildHtml({
     includeLlmsDiscovery
       ? '<link rel="alternate" type="text/plain" href="/llms.txt"><link rel="alternate" type="text/plain" href="/es/llms.txt">'
       : "",
+    mdAlternateLink,
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
     ogUrl ? `<meta property="og:url" content="${ogUrl}">` : "",
@@ -131,6 +139,12 @@ function makePageContext(
 ) {
   const htmlByRoute = new Map(routeHtmlEntries);
   const fileSet = new Set(fileList);
+  for (const [, html] of htmlByRoute) {
+    const mdMatch = html.match(/<link rel="alternate" type="text\/markdown" href="([^"]+)"/i);
+    if (mdMatch && mdMatch[1].startsWith(`${site.domain}/`)) {
+      fileSet.add(mdMatch[1].slice(site.domain.length));
+    }
+  }
   const builtSites = new Map([
     [site.domain, { site, htmlByRoute, fileSet, redirectSources: new Set(["/old-page/"]) }],
   ]);
@@ -155,8 +169,10 @@ function validHeaders() {
     "  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
     "/",
     '  Link: </llms.txt>; rel="alternate"; type="text/plain"',
+    "  Vary: Accept",
     "/*/",
     '  Link: </llms.txt>; rel="alternate"; type="text/plain"',
+    "  Vary: Accept",
     "/llms.txt",
     "  Content-Type: text/plain; charset=utf-8",
     "/es/llms.txt",
@@ -173,7 +189,22 @@ function validHeaders() {
     "  Content-Type: application/rss+xml; charset=utf-8",
     "/.well-known/security.txt",
     "  Content-Type: text/plain; charset=utf-8",
+    "/*.md",
+    "  Content-Type: text/markdown; charset=utf-8",
+    "  X-Robots-Tag: noindex",
   ].join("\n");
+}
+
+function validRoutesJson() {
+  return JSON.stringify({
+    version: 1,
+    include: ["/*"],
+    exclude: ["/_astro/*", "/pagefind/*"],
+  });
+}
+
+function validMarkdownFile(title, body) {
+  return `---\ntitle: ${JSON.stringify(title)}\n---\n\n# ${title}\n\n${body}\n`;
 }
 
 function validRobots(allowDocsAssets = true) {
@@ -323,6 +354,135 @@ describe("verify-seo: sitemap & _headers & robots & llms checks", () => {
     assert.ok(noindexFailures.some((f) => /\/llms\.txt must not send X-Robots-Tag: noindex/.test(f)));
     assert.ok(noindexFailures.some((f) => /\/es\/llms\.txt must not send X-Robots-Tag: noindex/.test(f)));
     assert.ok(noindexFailures.some((f) => /_headers \/es\/llms\.txt must send Content-Type/.test(f)));
+
+    const missingMdContentType = validHeaders().replace(
+      "/*.md\n  Content-Type: text/markdown; charset=utf-8",
+      "/*.md\n  Content-Type: text/plain; charset=utf-8",
+    );
+    assert.ok(
+      checkHeaders(TISTY, missingMdContentType).some((f) => /_headers \/\*\.md must send Content-Type: text\/markdown/.test(f)),
+    );
+
+    const missingMdNoindex = validHeaders().replace("/*.md\n  Content-Type: text/markdown; charset=utf-8\n  X-Robots-Tag: noindex", "/*.md\n  Content-Type: text/markdown; charset=utf-8");
+    assert.ok(
+      checkHeaders(TISTY, missingMdNoindex).some((f) => /_headers \/\*\.md must send X-Robots-Tag: noindex/.test(f)),
+    );
+
+    const missingVary = validHeaders().replaceAll("  Vary: Accept\n", "");
+    const varyFailures = checkHeaders(TISTY, missingVary);
+    assert.ok(varyFailures.some((f) => /_headers \/ must send Vary: Accept/.test(f)));
+    assert.ok(varyFailures.some((f) => /_headers \/\*\/ must send Vary: Accept/.test(f)));
+  });
+
+  it("validates _routes.json structure, wildcard syntax, HTML route exclusions, and Cloudflare 100-rule limit", () => {
+    assert.deepEqual(checkRoutesJson(TISTY, validRoutesJson()), []);
+    assert.ok(checkRoutesJson(TISTY, null).some((f) => /missing _routes\.json/.test(f)));
+    assert.ok(checkRoutesJson(TISTY, "{bad-json").some((f) => /invalid _routes\.json/.test(f)));
+    assert.ok(
+      checkRoutesJson(TISTY, JSON.stringify({ version: 2, include: ["/*"], exclude: ["/_astro/*"] })).some((f) =>
+        /must declare version: 1/.test(f),
+      ),
+    );
+    assert.ok(
+      checkRoutesJson(TISTY, JSON.stringify({ version: 1, include: ["/docs/*"], exclude: ["/_astro/*"] })).some((f) =>
+        /must include "\/\*"/.test(f),
+      ),
+    );
+    assert.ok(
+      checkRoutesJson(TISTY, JSON.stringify({ version: 1, include: ["/*"], exclude: ["/pagefind/*"] })).some((f) =>
+        /must exclude "\/_astro\/\*"/.test(f),
+      ),
+    );
+    const badWildcard = JSON.stringify({
+      version: 1,
+      include: ["/*"],
+      exclude: ["/_astro/*", "/docs/*/guide", "no-leading-slash"],
+    });
+    const wildcardFailures = checkRoutesJson(TISTY, badWildcard);
+    assert.ok(wildcardFailures.some((f) => /rule "\/docs\/\*\/guide" may only use a single trailing "\*" wildcard/.test(f)));
+    assert.ok(wildcardFailures.some((f) => /invalid rule "no-leading-slash"/.test(f)));
+
+    const blockedHtmlRoutes = new Map([
+      ["/docs/guide/", '<meta name="robots" content="index, follow">'],
+      ["/es/privacidad/", '<meta name="robots" content="noindex, follow">'],
+    ]);
+    const blockingExclude = JSON.stringify({
+      version: 1,
+      include: ["/*"],
+      exclude: ["/_astro/*", "/docs/*", "/es/privacidad/*"],
+    });
+    const excludeFailures = checkRoutesJson(TISTY, blockingExclude, blockedHtmlRoutes);
+    assert.ok(
+      excludeFailures.some((f) => /_routes\.json exclude rule "\/docs\/\*" accidentally blocks HTML route \/docs\/guide\//.test(f)),
+    );
+    assert.ok(!excludeFailures.some((f) => /\/es\/privacidad\//.test(f)));
+
+    const tooMany = {
+      version: 1,
+      include: ["/*"],
+      exclude: ["/_astro/*", ...Array.from({ length: 100 }, (_, i) => `/r-${i}/*`)],
+    };
+    assert.ok(checkRoutesJson(TISTY, JSON.stringify(tooMany)).some((f) => /exceeds Cloudflare's 100-rule limit/.test(f)));
+  });
+
+  it("validates alternate text/markdown links, emitted index.md files, noindex isolation, and raw HTML leaks", () => {
+    const mdTmp = fs.mkdtempSync(path.join(os.tmpdir(), "verify-md-pages-"));
+    try {
+      fs.mkdirSync(path.join(mdTmp, "missing-md"), { recursive: true });
+      fs.mkdirSync(path.join(mdTmp, "es", "privacidad"), { recursive: true });
+      fs.mkdirSync(path.join(mdTmp, "leaked-script"), { recursive: true });
+
+      const cleanHome = buildHtml({ site: TISTY, route: "/" });
+      fs.writeFileSync(
+        path.join(mdTmp, "index.md"),
+        validMarkdownFile(
+          "Tisty home",
+          "Keep your notes, tasks, and Markdown diagrams local on your own computer with full ownership.",
+        ),
+      );
+      assert.deepEqual(
+        checkMarkdownPages(TISTY, mdTmp, new Map([["/", cleanHome]]), new Set(["/index.md"])),
+        [],
+      );
+
+      const noAltHome = buildHtml({ site: TISTY, route: "/", includeMarkdownAlternate: false });
+      const missingMdHtml = buildHtml({ site: TISTY, route: "/missing-md/" });
+      const badNoindexHtml = buildHtml({
+        site: TISTY,
+        route: "/es/privacidad/",
+        lang: "es",
+        robots: "noindex, follow",
+        canonical: `${TISTY.domain}/privacy/`,
+        extraHead: `<link rel="alternate" type="text/markdown" href="${TISTY.domain}/es/privacidad/index.md">`,
+      });
+      const leakedScriptHtml = buildHtml({ site: TISTY, route: "/leaked-script/" });
+
+      fs.writeFileSync(path.join(mdTmp, "es", "privacidad", "index.md"), validMarkdownFile("Privacidad", "x".repeat(90)));
+      fs.writeFileSync(
+        path.join(mdTmp, "leaked-script", "index.md"),
+        validMarkdownFile("Script leak", `${"x".repeat(90)} <script>alert(1)</script>`),
+      );
+
+      const failures = checkMarkdownPages(
+        TISTY,
+        mdTmp,
+        new Map([
+          ["/", noAltHome],
+          ["/missing-md/", missingMdHtml],
+          ["/es/privacidad/", badNoindexHtml],
+          ["/leaked-script/", leakedScriptHtml],
+        ]),
+        new Set(["/index.md", "/es/privacidad/index.md", "/leaked-script/index.md"]),
+      );
+
+      assert.ok(failures.some((f) => /\/: missing or mismatched <link rel="alternate" type="text\/markdown"/.test(f)));
+      assert.ok(failures.some((f) => /\/missing-md\/: missing generated Markdown file \/missing-md\/index\.md/.test(f)));
+      assert.ok(failures.some((f) => /\/es\/privacidad\/: noindex page must not emit alternate text\/markdown link/.test(f)));
+      assert.ok(failures.some((f) => /\/es\/privacidad\/: noindex page must not emit \/es\/privacidad\/index\.md/.test(f)));
+      assert.ok(failures.some((f) => /\/leaked-script\/index\.md: leaked raw HTML <script>\/<style>\/<svg> tag/.test(f)));
+    } finally {
+      fs.rmSync(mdTmp, { recursive: true, force: true });
+    }
   });
 
   it("detects broken URLs, redirected URLs, bare list URLs, missing files, and size budget overflow in llms*.txt", () => {
@@ -851,6 +1011,7 @@ describe("verify-seo: end-to-end synthetic build directory (icons & OG image dim
       .toFile(path.join(dist, "shot.webp"));
 
     fs.writeFileSync(path.join(dist, "_headers"), validHeaders());
+    fs.writeFileSync(path.join(dist, "_routes.json"), validRoutesJson());
     fs.writeFileSync(path.join(dist, "robots.txt"), validRobots(true));
     fs.writeFileSync(
       path.join(dist, ".well-known", "security.txt"),
@@ -981,6 +1142,16 @@ describe("verify-seo: end-to-end synthetic build directory (icons & OG image dim
       path.join(dist, "llms-full.txt"),
       `# tabear Full\nSource: ${TABEAR.domain}/pricing/\nSource: ${TABEAR.domain}/privacy/\n`,
     );
+    const longFiller = "tabear routes every link locally on your computer across Windows, macOS, and Linux without accounts.";
+    fs.writeFileSync(path.join(dist, "index.md"), validMarkdownFile("tabear", longFiller));
+    fs.writeFileSync(path.join(dist, "es", "index.md"), validMarkdownFile("tabear", longFiller));
+    fs.writeFileSync(path.join(dist, "docs", "faq", "index.md"), validMarkdownFile("FAQ", longFiller));
+    fs.writeFileSync(
+      path.join(dist, "es", "ayuda", "preguntas-frecuentes", "index.md"),
+      validMarkdownFile("Preguntas frecuentes", longFiller),
+    );
+    fs.writeFileSync(path.join(dist, "pricing", "index.md"), validMarkdownFile("Pricing", longFiller));
+    fs.writeFileSync(path.join(dist, "privacy", "index.md"), validMarkdownFile("Privacy", longFiller));
   });
 
   after(() => {

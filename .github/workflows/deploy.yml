@@ -178,6 +178,7 @@ jobs:
           sparse-checkout: |
             scripts/indexnow.sh
             scripts/purge-cache.sh
+            functions/_middleware.js
           sparse-checkout-cone-mode: false
 
       - name: The builds
