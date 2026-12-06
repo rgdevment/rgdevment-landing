@@ -183,6 +183,249 @@ export const VERSUS: Versus[] = [
       ],
     },
   },
+  {
+    product: "copanda",
+    slug: "ditto",
+    rivalName: "Ditto",
+    en: {
+      title: "CoPanda vs Ditto: clipboard manager for Windows and macOS",
+      heading: "CoPanda vs Ditto",
+      short: "CoPanda vs Ditto",
+      meta: "Cell-by-cell comparison of CoPanda and Ditto: Windows and macOS support, offline image OCR, fifteen kind filters, Markdown and JSON paste, and privacy.",
+      lede: "Both are free, open source GPL-3.0 clipboard managers with no telemetry and file export/import. They split on platform and built-in tools: Ditto is Windows-only with network clip sharing, groups and scripting, while CoPanda runs on Windows 10/11 and macOS 13.3+ with offline image OCR, fifteen kind filters and Paste as… formats such as Markdown, formatted JSON and colour notations.",
+      chooseOwn: {
+        title: "Choose CoPanda if…",
+        points: [
+          "You use both Windows 10/11 and macOS 13.3 or later and want the same clipboard manager on both machines.",
+          "You want search to find text inside copied screenshots using offline system OCR without installing add-ons.",
+          "You filter clips by kind (fifteen built-in kinds, such as #image) or paste the same item as Markdown, formatted JSON or another colour notation.",
+          "You want stable builds that automatically leave out items password managers mark as secret, rather than relying on nightly builds.",
+        ],
+      },
+      chooseRival: {
+        title: "Choose Ditto if…",
+        points: [
+          "You only use Windows and want to send clipboard items directly to chosen PCs on your network.",
+          "You rely on Ditto's groups, starred clips, scripting or its wide set of Windows special pastes.",
+          "You do not need macOS support, built-in OCR inside images, or Markdown and JSON paste conversions.",
+        ],
+      },
+      faq: [
+        {
+          q: "Does Ditto work on macOS like CoPanda?",
+          a: "No. Ditto is Windows-only. CoPanda runs on Windows 10 and 11 as well as macOS 13.3 or later.",
+        },
+        {
+          q: "Can Ditto search text inside copied screenshots?",
+          a: "No. Ditto does not index text inside images. CoPanda uses your system's offline OCR locally to make text inside screenshots searchable.",
+        },
+        {
+          q: "Does Ditto ignore passwords copied from password managers?",
+          a: "Ditto's project pages note that skipping secret clipboard items is only in nightly builds. CoPanda leaves out what password managers mark as secret out of the box.",
+        },
+      ],
+    },
+    es: {
+      title: "CoPanda vs Ditto: portapapeles para Windows y macOS",
+      heading: "CoPanda frente a Ditto",
+      short: "CoPanda vs Ditto",
+      meta: "Comparativa directa entre CoPanda y Ditto: soporte en Windows y macOS, OCR local en imágenes, filtros por tipo, pegado en Markdown o JSON y privacidad.",
+      lede: "Ambos son gestores de portapapeles gratis, de código abierto bajo GPL-3.0, sin telemetría y con exportación e importación en archivo. Se diferencian en plataforma y funciones integradas: Ditto es solo para Windows y destaca por enviar recortes en red, grupos y scripts, mientras que CoPanda funciona en Windows 10/11 y macOS 13.3+ con OCR local en imágenes, quince filtros por tipo y pegado en formatos como Markdown, JSON formateado o colores.",
+      chooseOwn: {
+        title: "Elige CoPanda si…",
+        points: [
+          "Usas Windows 10/11 y macOS 13.3 o posterior y quieres el mismo gestor de portapapeles en ambos equipos.",
+          "Quieres buscar texto dentro de capturas copiadas mediante OCR local del propio sistema sin instalar nada aparte.",
+          "Necesitas filtrar el historial por tipo (quince tipos, con #imagen o un clic) o pegar un mismo recorte como Markdown, JSON formateado o un color en otra notación.",
+          "Quieres que las versiones estables ignoren automáticamente lo que los gestores de contraseñas marcan como secreto, sin depender de versiones nocturnas.",
+        ],
+      },
+      chooseRival: {
+        title: "Elige Ditto si…",
+        points: [
+          "Solo trabajas en Windows y necesitas enviar recortes directamente a los PC que elijas en tu red.",
+          "Aprovechas sus grupos, recortes destacados, scripts y su amplia lista de pegados especiales en Windows.",
+          "No necesitas soporte para macOS, búsqueda de texto dentro de imágenes ni conversiones a Markdown o JSON al pegar.",
+        ],
+      },
+      faq: [
+        {
+          q: "¿Existe Ditto para macOS como CoPanda?",
+          a: "No. Ditto funciona solo en Windows. CoPanda está disponible para Windows 10 y 11 y para macOS 13.3 o posterior.",
+        },
+        {
+          q: "¿Puede Ditto buscar texto dentro de las imágenes copiadas?",
+          a: "No. Ditto no indexa texto dentro de capturas. CoPanda usa el OCR local de tu sistema para encontrar texto dentro de las imágenes del historial.",
+        },
+        {
+          q: "¿Ditto ignora los secretos copiados desde gestores de contraseñas?",
+          a: "En Ditto esa opción aparece solo en versiones nocturnas. CoPanda deja fuera de forma automática lo que los gestores de contraseñas marcan como secreto.",
+        },
+      ],
+    },
+  },
+  {
+    product: "copanda",
+    slug: "maccy",
+    rivalName: "Maccy",
+    en: {
+      title: "CoPanda vs Maccy: open source clipboard managers compared",
+      heading: "CoPanda vs Maccy",
+      short: "CoPanda vs Maccy",
+      meta: "Side-by-side comparison of CoPanda and Maccy: Windows and macOS 13.3+ support, kind filters, Paste as… formats, .cpbackup export, OCR and privacy.",
+      lede: "Both are free, open source clipboard managers that search text inside images, paste as plain text, ignore password manager secrets and stay local without cloud sync. Maccy is a small, keyboard-first native app for macOS 14+ under MIT, while CoPanda runs on Windows 10/11 and macOS 13.3+ (GPL-3.0-only) and adds fifteen kind filters, Paste as… format conversions, .cpbackup file export and zero telemetry.",
+      chooseOwn: {
+        title: "Choose CoPanda if…",
+        points: [
+          "You work on Windows 10/11, run macOS 13 (13.3+), or switch between a Windows PC and a Mac and want one clipboard history tool.",
+          "You want to filter clips by fifteen kinds (such as #image) or paste the same clip as Markdown, formatted JSON or another colour notation.",
+          "You want to export and import your full history, images and settings as a .cpbackup file, or set retention by days (7, 30 or 90 days) as well as forever.",
+          "You want zero telemetry with no error reports — CoPanda only checks whether a new version is out, sending nothing.",
+        ],
+      },
+      chooseRival: {
+        title: "Choose Maccy if…",
+        points: [
+          "You only use macOS 14 or later and want a small, fast utility built with native macOS controls, made for the keyboard.",
+          "You want built-in search inside images without needing kind filters, Paste as… format transforms or history file export.",
+          "You prefer a permissive MIT licence over GPL-3.0-only.",
+        ],
+      },
+      faq: [
+        {
+          q: "Is Maccy available for Windows or macOS 13?",
+          a: "No. Maccy requires macOS 14 or later and has no Windows build. CoPanda runs on Windows 10 and 11 as well as macOS 13.3 or later.",
+        },
+        {
+          q: "Do both CoPanda and Maccy search text inside images?",
+          a: "Yes. Both search text inside copied images. CoPanda also lets you filter the history by fifteen kinds and transform clips into formats like Markdown or formatted JSON on paste.",
+        },
+        {
+          q: "Can you export your clipboard history from Maccy or CoPanda?",
+          a: "Maccy does not offer history export and import as a file. CoPanda exports and imports your history, images and settings in a single .cpbackup file so you can move it between machines.",
+        },
+      ],
+    },
+    es: {
+      title: "CoPanda vs Maccy: gestor de portapapeles en Mac y Windows",
+      heading: "CoPanda frente a Maccy",
+      short: "CoPanda vs Maccy",
+      meta: "Comparativa directa entre CoPanda y Maccy: soporte en Windows y macOS 13.3+, filtros por tipo, Pegar como…, respaldo .cpbackup, OCR y telemetría.",
+      lede: "Ambos son gestores de portapapeles gratis y de código abierto que buscan texto dentro de imágenes, pegan sin formato, ignoran secretos de gestores de contraseñas y funcionan sin sincronización en la nube. Maccy es pequeño, rápido y nativo para macOS 14+ bajo licencia MIT, mientras que CoPanda corre en Windows 10/11 y macOS 13.3+ (GPL-3.0-only) y suma quince filtros por tipo, conversiones al pegar, respaldo .cpbackup y cero telemetría.",
+      chooseOwn: {
+        title: "Elige CoPanda si…",
+        points: [
+          "Trabajas en Windows 10/11, usas macOS 13 (13.3+) o alternas entre Windows y Mac y quieres la misma herramienta en ambos.",
+          "Necesitas filtrar el historial por quince tipos (con #imagen o un clic) o pegar un mismo recorte como Markdown, JSON formateado o un color en otra notación.",
+          "Quieres exportar e importar el historial completo con imágenes y ajustes en un archivo .cpbackup, o elegir retención por días (7, 30 o 90 días) además de para siempre.",
+          "Prefieres cero telemetría sin informes de errores: CoPanda solo revisa si hay una versión nueva, sin enviar nada.",
+        ],
+      },
+      chooseRival: {
+        title: "Elige Maccy si…",
+        points: [
+          "Solo usas macOS 14 o posterior y buscas una utilidad pequeña, rápida y con controles nativos de macOS pensada para el teclado.",
+          "Te basta con buscar texto dentro de imágenes y pegar sin formato, sin filtros por tipo, transformaciones al pegar ni exportación en archivo.",
+          "Prefieres una licencia permisiva MIT frente a GPL-3.0-only.",
+        ],
+      },
+      faq: [
+        {
+          q: "¿Funciona Maccy en Windows o en macOS 13?",
+          a: "No. Maccy requiere macOS 14 o posterior y no tiene versión para Windows. CoPanda funciona en Windows 10 y 11 y en macOS 13.3 o posterior.",
+        },
+        {
+          q: "¿Tanto CoPanda como Maccy buscan texto dentro de las imágenes?",
+          a: "Sí. Ambos encuentran texto dentro de las imágenes copiadas. CoPanda añade además filtros por quince tipos y opciones para pegar el mismo elemento en otro formato.",
+        },
+        {
+          q: "¿Se puede exportar el historial en Maccy o en CoPanda?",
+          a: "Maccy no incluye exportación ni importación del historial como archivo. CoPanda guarda tu historial, imágenes y ajustes en un archivo .cpbackup para respaldarlo o moverlo a otro equipo.",
+        },
+      ],
+    },
+  },
+  {
+    product: "copanda",
+    slug: "copyq",
+    rivalName: "CopyQ",
+    en: {
+      title: "CoPanda vs CopyQ: open source clipboard managers compared",
+      heading: "CoPanda vs CopyQ",
+      short: "CoPanda vs CopyQ",
+      meta: "Cell-by-cell comparison of CoPanda and CopyQ: Windows, macOS and Linux support, offline history OCR, built-in kind filters, Paste as… and scripting.",
+      lede: "Both are free, open source GPL-3.0 clipboard managers with no telemetry, password-manager secret filtering and file export/import. CopyQ also runs on Linux and is scriptable from end to end with tabs, a command line, automatic commands and optional encryption, while CoPanda focuses on out-of-the-box ergonomics on Windows and macOS: offline OCR across your image history, fifteen kind filters and built-in Paste as… conversions without writing commands.",
+      chooseOwn: {
+        title: "Choose CoPanda if…",
+        points: [
+          "You want search to read and index text inside copied images in your history automatically via offline system OCR.",
+          "You want fifteen kind filters (such as #image), plain-text paste shortcuts (Shift+Enter or Alt+Shift+V) and Paste as… conversions for Markdown, formatted JSON and colours ready out of the box.",
+          "You prefer time-based history retention (7, 30 or 90 days, or forever) and a single .cpbackup export containing history, images and settings.",
+          "You use Windows 10/11 or macOS 13.3+ and do not want to maintain custom commands or scripts.",
+        ],
+      },
+      chooseRival: {
+        title: "Choose CopyQ if…",
+        points: [
+          "You need Linux support alongside Windows and macOS.",
+          "You want end-to-end scripting, a command-line interface, custom tabs, automatic commands or optional encryption.",
+          "You want a plugin that mirrors a clipboard tab to a folder to sync items across machines.",
+        ],
+      },
+      faq: [
+        {
+          q: "Does CopyQ search text inside images in the clipboard history?",
+          a: "No. CopyQ has an add-on that reads the screen, not the saved image history. CoPanda runs your system's offline OCR locally on copied screenshots so their text is searchable in the history.",
+        },
+        {
+          q: "Which one works on Linux: CoPanda or CopyQ?",
+          a: "CopyQ runs on Windows, macOS and Linux. CoPanda currently supports Windows 10 and 11 and macOS 13.3 or later, with no Linux build.",
+        },
+        {
+          q: "Do I need to add commands in CoPanda to paste as plain text or format JSON?",
+          a: "No. Plain-text paste (Shift+Enter or Alt+Shift+V) and Paste as… formats such as Markdown, formatted JSON or colour notations are built into CoPanda. In CopyQ, plain-text paste and custom transformations are set up through commands.",
+        },
+      ],
+    },
+    es: {
+      title: "CoPanda vs CopyQ: gestores de portapapeles comparados",
+      heading: "CoPanda frente a CopyQ",
+      short: "CoPanda vs CopyQ",
+      meta: "Comparativa directa entre CoPanda y CopyQ: Windows, macOS y Linux, OCR local en el historial, filtros por tipo, Pegar como… y automatización con scripts.",
+      lede: "Ambos son gestores de portapapeles gratis, de código abierto bajo GPL-3.0, sin telemetría, que ignoran secretos de gestores de contraseñas y exportan el historial en archivo. CopyQ funciona además en Linux y se programa de punta a punta con línea de comandos, pestañas, comandos automáticos y cifrado opcional, mientras que CoPanda apuesta por tener todo listo en Windows y macOS: OCR local sobre las imágenes del historial, quince filtros por tipo y conversiones al pegar sin configurar comandos.",
+      chooseOwn: {
+        title: "Elige CoPanda si…",
+        points: [
+          "Quieres buscar texto dentro de las imágenes guardadas en tu historial de forma automática con el OCR local del sistema.",
+          "Prefieres tener listos de serie quince filtros por tipo (con #imagen o un clic), pegado sin formato (Shift+Enter o Alt+Shift+V) y conversiones a Markdown, JSON formateado o colores.",
+          "Quieres retención por días (7, 30 o 90 días, o para siempre) y exportar historial, imágenes y ajustes en un único archivo .cpbackup.",
+          "Trabajas en Windows 10/11 o macOS 13.3+ y no necesitas escribir scripts ni mantener comandos propios.",
+        ],
+      },
+      chooseRival: {
+        title: "Elige CopyQ si…",
+        points: [
+          "Necesitas soporte para Linux además de Windows y macOS.",
+          "Buscas automatización completa con scripts, línea de comandos, pestañas personalizadas, comandos automáticos o cifrado opcional.",
+          "Quieres usar un complemento que refleje una pestaña en una carpeta para sincronizar recortes entre equipos.",
+        ],
+      },
+      faq: [
+        {
+          q: "¿CopyQ busca texto dentro de las imágenes del historial?",
+          a: "No. CopyQ cuenta con un complemento que lee la pantalla, no el historial guardado. CoPanda lee el texto de las capturas copiadas con el OCR local del sistema para encontrarlo en la búsqueda.",
+        },
+        {
+          q: "¿Cuál funciona en Linux: CoPanda o CopyQ?",
+          a: "CopyQ funciona en Windows, macOS y Linux. CoPanda está disponible para Windows 10 y 11 y macOS 13.3 o posterior, sin versión para Linux.",
+        },
+        {
+          q: "¿Hay que agregar comandos en CoPanda para pegar sin formato o en JSON?",
+          a: "No. En CoPanda el pegado sin formato (Shift+Enter o Alt+Shift+V) y las opciones de Pegar como… para Markdown, JSON formateado o colores vienen integrados. En CopyQ se configuran mediante comandos.",
+        },
+      ],
+    },
+  },
 ];
 
 export function versusOf(product: string | null): Versus[] {
