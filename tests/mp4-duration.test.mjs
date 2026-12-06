@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { formatIsoDuration, mp4IsoDuration, parseMp4DurationSeconds } from "../scripts/mp4-duration.mjs";
+import { formatIsoDuration, mp4DurationSeconds, mp4IsoDuration, parseMp4DurationSeconds } from "../scripts/mp4-duration.mjs";
 
 function box(type, payload, large = false) {
   const headerSize = large ? 16 : 8;
@@ -71,5 +73,26 @@ describe("mp4-duration", () => {
     const iso = mp4IsoDuration(path.resolve("public/tisty-brainsty-network.mp4"));
     assert.ok(iso, "expected non-null ISO-8601 duration for public/tisty-brainsty-network.mp4");
     assert.match(iso, /^PT(?=\d)(?:\d+H)?(?:\d+M)?(?:\d+S)?$/);
+  });
+
+  it("returns rounded positive integer seconds or null from mp4DurationSeconds", () => {
+    assert.equal(mp4DurationSeconds(path.resolve("public/does-not-exist.mp4")), null);
+
+    const realSeconds = mp4DurationSeconds(path.resolve("public/tisty-brainsty-network.mp4"));
+    assert.equal(typeof realSeconds, "number");
+    assert.ok(Number.isInteger(realSeconds) && realSeconds > 0);
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "mp4-dur-"));
+    try {
+      const subSecondPath = path.join(tmpDir, "short.mp4");
+      fs.writeFileSync(subSecondPath, Buffer.concat([box("ftyp", Buffer.alloc(12)), box("moov", mvhdV0(1000, 300))]));
+      assert.equal(mp4DurationSeconds(subSecondPath), 1);
+
+      const roundUpPath = path.join(tmpDir, "round.mp4");
+      fs.writeFileSync(roundUpPath, Buffer.concat([box("ftyp", Buffer.alloc(12)), box("moov", mvhdV0(1000, 14500))]));
+      assert.equal(mp4DurationSeconds(roundUpPath), 15);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

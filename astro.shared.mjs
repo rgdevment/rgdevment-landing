@@ -331,11 +331,13 @@ export function ownFiles(product = null) {
         const icon = CATALOG.find((one) => one.slug === product).icon;
         drop.forEach((path) => rmSync(at(path), { force: true }));
         writeFileSync(at('favicon.ico'), await favicon(`./public${icon}`));
-        await Promise.all(
-          [192, 512].map(async (size) =>
+        await Promise.all([
+          ...[192, 512].map(async (size) =>
             writeFileSync(at(`icon-${size}.png`), await sharp(`./public${icon}`).resize(size, size).png({ compressionLevel: 9 }).toBuffer()),
           ),
-        );
+          (async () =>
+            writeFileSync(at('apple-touch-icon.png'), await sharp(`./public${icon}`).resize(180, 180).png({ compressionLevel: 9 }).toBuffer()))(),
+        ]);
         writeFileSync(at('_redirects'), renamed({ '/en/': '/', ...SUPPORT_MOVED, ...HELP_MOVED[product], ...TOPIC_GONE[product], ...newsMoved(product) }));
       },
     },

@@ -3,7 +3,8 @@ import Crumbs from "./Crumbs.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { privacyPath } from "../content/privacy";
-import { PRODUCTS, type Product, cap, words, iconAlt } from "../content/products";
+import { PRODUCTS, type Product, cap, words } from "../content/products";
+import { pricingCard } from "../og";
 import { WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
 import { fileLastMod } from "../sitemap";
 
@@ -185,6 +186,7 @@ const schema = [
 <Layout
   title={named?.seo ?? say.seo}
   description={named?.description ?? say.description}
+  image={pricingCard(locale)}
   locale={locale}
   path={paths[locale]}
   paths={paths}
@@ -217,7 +219,7 @@ const schema = [
               aria-hidden="true"
             />
             <div class="relative flex items-center gap-3">
-              <img src={product.icon} alt={iconAlt(product, locale)} width="44" height="44" class="h-11 w-11 rounded-xl" loading="lazy" />
+              <img src={product.icon} alt="" aria-hidden="true" width="44" height="44" class="h-11 w-11 rounded-xl" loading="lazy" />
               <h2 class="text-2xl font-semibold">{cap(product.name)}</h2>
             </div>
             <p class="relative mt-3 text-[15px] leading-snug text-muted">{words(product, locale).tagline}</p>

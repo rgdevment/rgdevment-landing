@@ -70,18 +70,7 @@ const quiet = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted 
         slides.map((one, at) => (
           <figure class="w-full shrink-0 snap-center" role="group" aria-roledescription={say.slide} aria-label={`${at + 1} / ${slides.length}: ${one.label}`}>
             <Window bare={narrow(one.image)}>
-              {at === 0 ? (
-                <ScreenPicture {...one.picture} sizes={SCREEN_SIZES} class:list={[narrow(one.image) && "mx-auto max-w-[560px]"]} />
-              ) : (
-                <>
-                  <div class="later contents">
-                    <ScreenPicture {...one.picture} sizes={SCREEN_SIZES} later class:list={[narrow(one.image) && "mx-auto max-w-[560px]"]} />
-                  </div>
-                  <noscript>
-                    <ScreenPicture {...one.picture} sizes={SCREEN_SIZES} class:list={[narrow(one.image) && "mx-auto max-w-[560px]"]} />
-                  </noscript>
-                </>
-              )}
+              <ScreenPicture {...one.picture} sizes={SCREEN_SIZES} class:list={[narrow(one.image) && "mx-auto max-w-[560px]"]} />
             </Window>
             <figcaption class="mx-auto mt-5 max-w-2xl px-1 text-center">
               <span class="block text-lg font-semibold text-fg sm:text-xl">{one.title}</span>
@@ -102,10 +91,6 @@ const quiet = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted 
 
   .strip[data-ready] {
     scrollbar-width: none;
-  }
-
-  .strip:not([data-ready]) .later {
-    display: none;
   }
 
   .strip[data-ready]::-webkit-scrollbar {
@@ -156,23 +141,9 @@ const quiet = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted 
     let timer = 0;
     let heading: number | undefined;
 
-    const reveal = (slide: HTMLElement) => {
-      for (const picture of slide.querySelectorAll("picture")) {
-        for (const node of picture.querySelectorAll<HTMLElement>("[data-srcset]")) {
-          node.setAttribute("srcset", node.dataset.srcset!);
-          node.removeAttribute("data-srcset");
-        }
-        const image = picture.querySelector<HTMLImageElement>("img[data-src]");
-        if (!image) continue;
-        image.src = image.dataset.src!;
-        image.removeAttribute("data-src");
-      }
-    };
-
     const go = (at: number) => {
       const index = (at + slides.length) % slides.length;
       const slide = slides[index];
-      reveal(slide);
       heading = still.matches ? undefined : index;
       strip.scrollTo({ left: slide.offsetLeft, behavior: still.matches ? "auto" : "smooth" });
     };
@@ -220,25 +191,6 @@ const quiet = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted 
       { root: strip, threshold: 0.6 },
     );
     slides.forEach((slide) => seen.observe(slide));
-
-    const near = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) reveal(entry.target as HTMLElement);
-      },
-      { root: strip, rootMargin: "0px 100%" },
-    );
-    const whenIdle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 200));
-    const approaching = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        approaching.disconnect();
-        whenIdle(() => slides.forEach((slide) => near.observe(slide)));
-      },
-      { rootMargin: "600px 0px" },
-    );
-    const watch = () => approaching.observe(strip);
-    if (document.readyState === "complete") watch();
-    else addEventListener("load", watch, { once: true });
 
     new IntersectionObserver(([entry]) => hold("away", !entry.isIntersecting), { threshold: 0.4 }).observe(strip);
     document.addEventListener("visibilitychange", () => hold("hidden", document.hidden));

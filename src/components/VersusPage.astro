@@ -8,6 +8,7 @@ import { COMPARE_PATH, comparisonOf } from "../content/compare";
 import { GUIDES, written } from "../content/guides";
 import { PRODUCTS, cap, inkOf } from "../content/products";
 import { versusEntry, versusPath, versusRows } from "../content/versus";
+import { versusCard } from "../og";
 import { HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
 import { newestDate } from "../sitemap";
 
@@ -59,6 +60,7 @@ const say = es
 <Layout
   title={t.title}
   description={t.seoMeta ?? t.meta}
+  image={versusCard(entry.slug, locale)}
   locale={locale}
   paths={paths}
   schema={[

@@ -8,6 +8,7 @@ import { COMPARE_PATH, comparisonOf, tally } from "../content/compare";
 import { GUIDES, written } from "../content/guides";
 import { PRODUCTS, cap, inkOf } from "../content/products";
 import { versusOf, versusPath } from "../content/versus";
+import { compareCard } from "../og";
 import { HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
 
 interface Props {
@@ -44,6 +45,7 @@ const extraCopy = es
 <Layout
   title={t.title}
   description={t.meta}
+  image={compareCard(locale)}
   locale={locale}
   paths={COMPARE_PATH}
   schema={[

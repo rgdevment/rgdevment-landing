@@ -75,6 +75,16 @@ export function formatIsoDuration(seconds) {
   return out;
 }
 
+export function mp4DurationSeconds(filePath) {
+  try {
+    const buffer = fs.readFileSync(filePath);
+    const seconds = parseMp4DurationSeconds(buffer);
+    return seconds ? Math.max(1, Math.round(seconds)) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function mp4IsoDuration(filePath) {
   try {
     const buffer = fs.readFileSync(filePath);

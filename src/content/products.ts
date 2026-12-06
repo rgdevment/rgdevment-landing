@@ -14,10 +14,6 @@ export function cap(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
-export function iconAlt(product: Product, locale: Locale): string {
-  return locale === "es" ? `Ícono de ${product.name}` : `${product.name} icon`;
-}
-
 export function inkOf(product: Product): string {
   return `--ink: ${product.accent}; --ink-dark: ${product.accentDark}`;
 }

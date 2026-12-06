@@ -1,15 +1,17 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { HOME_EN as COPANDA_HOME_EN, HOME_ES as COPANDA_HOME_ES } from "../../../content/apps/copanda-home";
 import { CHANGELOG_PATH, hasChangelog } from "../../../content/changelog";
 import { COMPARE_PATH, comparisonOf } from "../../../content/compare";
 import { github, type App } from "../../../content/github";
 import { privacyPath } from "../../../content/privacy";
-import { PRODUCTS } from "../../../content/products";
+import { PRODUCTS, type Product, cap, shotSrc } from "../../../content/products";
 import { latestRelease } from "../../../content/releases";
 import { termsPath } from "../../../content/terms";
 import { versusOf, versusPath } from "../../../content/versus";
-import { HOME_PRODUCT } from "../../../site";
-import { docEntries, fileLastMod, newestDate, newsEntries, policyLastMod, sitemap, toIsoDate } from "../../../sitemap";
+import { variantsOf } from "../../../screens";
+import { HOME_PRODUCT, type Locale } from "../../../site";
+import { type SitemapImage, docEntries, fileLastMod, newestDate, newsEntries, policyLastMod, sitemap, toIsoDate } from "../../../sitemap";
 
 const product = HOME_PRODUCT!;
 const PRICING_LASTMOD = fileLastMod(
@@ -17,9 +19,30 @@ const PRICING_LASTMOD = fileLastMod(
   "2026-12-04",
 );
 
+function homeImages(owner: Product, locale: Locale): SitemapImage[] {
+  const images: SitemapImage[] = [];
+  const shot = shotSrc(owner, locale);
+  if (shot && owner.shot) {
+    images.push({ loc: shot, title: cap(owner.name), caption: owner.shot[locale] });
+  }
+  if (owner.slug === "copanda") {
+    const slides = (locale === "es" ? COPANDA_HOME_ES : COPANDA_HOME_EN).screens.slides;
+    for (const slide of slides) {
+      images.push({ loc: slide.image, title: slide.title, caption: slide.alt });
+    }
+  } else if (owner[locale].screens) {
+    for (const screen of owner[locale].screens) {
+      const best = variantsOf(screen.image, "webp").at(-1)?.path;
+      if (best) images.push({ loc: best, title: screen.title, caption: screen.alt });
+    }
+  }
+  return images;
+}
+
 export const GET: APIRoute = async () => {
+  const owner = PRODUCTS.find((one) => one.slug === product)!;
   const [release, privacyAll, termsAll, news, docs] = await Promise.all([
-    latestRelease(PRODUCTS.find((one) => one.slug === product)!),
+    latestRelease(owner),
     getCollection("privacy"),
     getCollection("terms"),
     newsEntries(),
@@ -34,7 +57,13 @@ export const GET: APIRoute = async () => {
   const comparison = comparisonOf(product);
 
   return sitemap([
-    { en: product, es: product, priority: "1.0", lastmod: releasedOn },
+    {
+      en: product,
+      es: product,
+      priority: "1.0",
+      lastmod: releasedOn,
+      images: { en: homeImages(owner, "en"), es: homeImages(owner, "es") },
+    },
     { en: privacyPath("en", product), es: privacyPath("es", product), priority: "0.4", lastmod: policyLastMod(privacyEntry, releasedOn), textIn: "en" as const },
     ...(termsEntry
       ? [{ en: termsPath("en", product), es: termsPath("es", product), priority: "0.3", lastmod: policyLastMod(termsEntry, releasedOn), textIn: "en" as const }]

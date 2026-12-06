@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import sharp from "sharp";
 import Crumbs from "./Crumbs.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
@@ -18,6 +19,25 @@ const product = homeProduct()!;
 const t = newsWords(product, locale);
 const trail: [string, string][] = [[cap(product.name), ""], [t.short, NEWS_PATH[locale]]];
 const stories = await storiesOf(product);
+const items = await Promise.all(
+  stories.map(async (one) => {
+    const item = one.article[locale];
+    const { title, description, cover, video } = item.data;
+    const poster = video && versioned(`${video}-poster.webp`);
+    const posterMeta = !cover && video ? await sharp(`./public${video}-poster.webp`).metadata() : undefined;
+    return {
+      date: one.date,
+      title,
+      description,
+      cover,
+      poster,
+      posterWidth: posterMeta?.width,
+      posterHeight: posterMeta?.height,
+      readTime: readingTimeLabel(readingStats(item.body).minutes, locale),
+      link: href(locale, storyPath(locale, one.page[locale])),
+    };
+  }),
+);
 const blog = {
   "@type": "Blog",
   name: t.title,
@@ -54,18 +74,12 @@ const blog = {
 
     <ol class="mt-12 max-w-4xl divide-y divide-line">
       {
-        stories.map((one) => {
-          const item = one.article[locale];
-          const { title, description, cover, video } = item.data;
-          const readTime = readingTimeLabel(readingStats(item.body).minutes, locale);
-          const link = href(locale, storyPath(locale, one.page[locale]));
-          const poster = video && versioned(`${video}-poster.webp`);
-          return (
+        items.map(({ date, title, description, cover, poster, posterWidth, posterHeight, readTime, link }) => (
             <li class="py-10 first:pt-0">
               <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-center">
                 <div>
                   <p class="text-sm text-muted">
-                    <time datetime={one.date}>{longDate(one.date, locale)}</time>
+                    <time datetime={date}>{longDate(date, locale)}</time>
                     <span aria-hidden="true"> · </span>
                     <span>{readTime}</span>
                   </p>
@@ -91,6 +105,8 @@ const blog = {
                       <img
                         src={poster}
                         alt=""
+                        width={posterWidth}
+                        height={posterHeight}
                         loading="lazy"
                         decoding="async"
                         class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
@@ -100,8 +116,7 @@ const blog = {
                 )}
               </div>
             </li>
-          );
-        })
+        ))
       }
     </ol>
 

@@ -184,11 +184,39 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
     failures.push(`[${site.name}] missing sitemap.xml`);
   } else {
     const sitemapXml = fs.readFileSync(sitemapPath, "utf8");
+    const hasImageTag = /<image:image>/.test(sitemapXml);
+    const hasVideoTag = /<video:video>/.test(sitemapXml);
+    if (!hasImageTag || !sitemapXml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"')) {
+      failures.push(`[${site.name}] sitemap.xml missing xmlns:image namespace or <image:image> entries`);
+    }
+    if (hasVideoTag && !sitemapXml.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"')) {
+      failures.push(`[${site.name}] sitemap.xml has <video:video> without xmlns:video namespace`);
+    }
+    if (site.name === "tisty" && !hasVideoTag) {
+      failures.push(`[${site.name}] sitemap.xml missing <video:video> entry for news video`);
+    }
+    const domainPrefix = site.domain.replace(/\/$/, "");
     for (const [, block] of sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
       const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim() ?? "(unknown)";
       const lastmod = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.trim() ?? "";
       if (!isCalendarDate(lastmod)) {
         failures.push(`[${site.name}] sitemap.xml URL missing valid YYYY-MM-DD <lastmod>: ${loc}`);
+      }
+      for (const [, mediaUrl] of block.matchAll(/<(?:image:loc|video:thumbnail_loc|video:content_loc)>([^<]+)<\/(?:image:loc|video:thumbnail_loc|video:content_loc)>/g)) {
+        const cleanUrl = decodeEntities(mediaUrl.trim());
+        if (!cleanUrl.startsWith(`${domainPrefix}/`)) {
+          failures.push(`[${site.name}] sitemap.xml media URL outside site domain: ${cleanUrl}`);
+          continue;
+        }
+        const mediaPath = decodeURIComponent(new URL(cleanUrl).pathname);
+        if (!builtSites.get(domainPrefix).fileSet.has(mediaPath)) {
+          failures.push(`[${site.name}] sitemap.xml media URL missing from build: ${mediaPath}`);
+        }
+      }
+      for (const [, dur] of block.matchAll(/<video:duration>([^<]+)<\/video:duration>/g)) {
+        if (!/^\d+$/.test(dur.trim()) || Number(dur.trim()) <= 0) {
+          failures.push(`[${site.name}] sitemap.xml invalid <video:duration>: ${dur}`);
+        }
       }
     }
     if (fs.existsSync(redirectsPath)) {
@@ -257,6 +285,17 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
     }
   }
 
+  // apple-touch-icon.png check (180x180 PNG)
+  const touchIconPath = path.join(distDir, "apple-touch-icon.png");
+  if (!fs.existsSync(touchIconPath)) {
+    failures.push(`[${site.name}] missing /apple-touch-icon.png`);
+  } else {
+    const touchMeta = await sharp(touchIconPath).metadata();
+    if (touchMeta.width !== 180 || touchMeta.height !== 180) {
+      failures.push(`[${site.name}] /apple-touch-icon.png is ${touchMeta.width}×${touchMeta.height}, expected 180×180`);
+    }
+  }
+
   // site.webmanifest checks (T-25)
   const manifestPath = path.join(distDir, "site.webmanifest");
   if (fs.existsSync(manifestPath)) {
@@ -292,6 +331,18 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
         /\sheight="\d/i.test(tag) ? null : "height",
       ].filter(Boolean);
       if (missing.length) failures.push(`[${site.name}] ${route}: <img> without ${missing.join(", ")}: ${tag.slice(0, 120)}`);
+      if (/\bdata-src(?:set)?=/i.test(tag)) {
+        failures.push(`[${site.name}] ${route}: <img> uses JS-only data-src/data-srcset: ${tag.slice(0, 120)}`);
+      }
+      if (/rgdevment(?:-white)?\.svg/i.test(tag) && /\balt="[^"]+"/i.test(tag)) {
+        failures.push(`[${site.name}] ${route}: Logo <img> must use empty alt="" to avoid duplicate alt text`);
+      }
+    }
+    if (/<source\b[^>]*\bdata-srcset=/i.test(html)) {
+      failures.push(`[${site.name}] ${route}: <source> uses JS-only data-srcset`);
+    }
+    if (!html.includes('rel="apple-touch-icon" href="/apple-touch-icon.png"')) {
+      failures.push(`[${site.name}] ${route}: missing <link rel="apple-touch-icon" href="/apple-touch-icon.png">`);
     }
 
     const robots = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1]?.trim() ?? "";
@@ -451,10 +502,21 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
       failures.push(`[${site.name}] ${route}: duplicate mobile xl:hidden compare markup`);
     }
 
-    if ((route.startsWith("/guides/") || route.startsWith("/es/guias/")) && route !== "/guides/" && route !== "/es/guias/") {
+    const needsDedicatedOg =
+      route === "/pricing/" ||
+      route === "/es/precios/" ||
+      route === "/guides/" ||
+      route === "/es/guias/" ||
+      route.startsWith("/guides/") ||
+      route.startsWith("/es/guias/") ||
+      route.startsWith("/docs/") ||
+      route.startsWith("/es/ayuda/") ||
+      route.startsWith("/compare/") ||
+      route.startsWith("/es/comparar/");
+    if (needsDedicatedOg) {
       const ogImg = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? "";
-      if (ogImg.endsWith("/social.png") || ogImg.endsWith("/social-es.png")) {
-        failures.push(`[${site.name}] ${route}: guide falls back to generic ${ogImg}`);
+      if (/\/(?:(?:[a-z]+-)?social(?:-es)?|og\/(?:tisty|tabear|copanda)-(?:en|es))\.png$/i.test(ogImg)) {
+        failures.push(`[${site.name}] ${route}: page falls back to generic ${ogImg}`);
       }
     }
 

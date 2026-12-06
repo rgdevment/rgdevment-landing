@@ -6,7 +6,7 @@ import Icon from "../components/Icon.astro";
 import Logo from "../components/Logo.astro";
 import Nav from "../components/Nav.astro";
 import ProductNav from "../components/ProductNav.astro";
-import { PRODUCTS, cap, cardOf, iconAlt, words } from "../content/products";
+import { PRODUCTS, cap, cardOf, words } from "../content/products";
 import { PORTFOLIO } from "../content/portfolio";
 import { CHANGELOG_PATH, FEED, hasChangelog } from "../content/changelog";
 import { COMPARE_PATH, comparisonOf } from "../content/compare";
@@ -204,13 +204,13 @@ const say = es
         <>
           <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
           <link rel="icon" type="image/png" href={owner.icon} />
-          <link rel="apple-touch-icon" href={owner.icon} />
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         </>
       ) : (
         <>
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
           <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
-          <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         </>
       )
     }
@@ -278,7 +278,7 @@ const say = es
     <footer class:list={["mt-24 border-t border-line bg-sunken/60 sm:mt-32", docked && "pb-20 xl:pb-0"]}>
       <div class="shell grid gap-12 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <a href={owner ? mainHref(locale) : href(locale)} class="inline-block"><Logo class="h-6 w-auto" /></a>
+          <a href={owner ? mainHref(locale) : href(locale)} class="inline-block" aria-label={es ? "rgment, inicio" : "rgment, home"}><Logo class="h-6 w-auto" /></a>
           <p class="mt-4 max-w-sm text-lg text-fg">{say.motto}</p>
           <p class="mt-2 max-w-sm text-sm text-muted">{promise ?? say.promise}</p>
           <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
@@ -299,7 +299,7 @@ const say = es
                 PRODUCTS.map((one) => (
                   <li>
                     <a class="group inline-flex items-start gap-2.5 text-body transition-colors hover:text-fg" href={href(locale, one.slug)}>
-                      <img src={one.icon} alt={iconAlt(one, locale)} width="20" height="20" class="mt-0.5 h-5 w-5 shrink-0 rounded-md" loading="lazy" />
+                      <img src={one.icon} alt="" aria-hidden="true" width="20" height="20" class="mt-0.5 h-5 w-5 shrink-0 rounded-md" loading="lazy" />
                       <span>
                         <span class="block font-medium text-fg group-hover:underline">{one.name}</span>
                         <span class="block text-xs text-muted">{words(one, locale).shortKind}</span>
