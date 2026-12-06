@@ -3,8 +3,10 @@ import Crumbs from "./Crumbs.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { CHANGELOG_PATH, FEED, changelogWords, notesOf } from "../content/changelog";
+import { github, type App } from "../content/github";
 import { PRODUCTS, cap, releasesUrl } from "../content/products";
-import { HOME_PRODUCT, crumbs, longDate, type Locale } from "../site";
+import { HOME_PRODUCT, WEBSITE_ID, appRef, canonical, crumbs, longDate, type Locale } from "../site";
+import { toIsoDate } from "../sitemap";
 
 interface Props {
   locale: Locale;
@@ -18,9 +20,23 @@ const trail: [string, string][] = [[cap(product.name), ""], [t.short, path]];
 const notes = await notesOf(product);
 const written = locale === "en" ? undefined : "en";
 const day = (date: string) => longDate(date, locale);
+const modified = toIsoDate(notes[0]?.date) ?? toIsoDate((await github()).releases[product.slug as App]?.date);
+const schema = [
+  crumbs(locale, trail),
+  {
+    "@type": "CollectionPage",
+    url: canonical(locale, path),
+    name: t.seo,
+    description: t.meta,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: appRef(product),
+    ...(modified ? { dateModified: modified } : {}),
+  },
+];
 ---
 
-<Layout title={t.seo} description={t.meta} locale={locale} textIn="en" paths={CHANGELOG_PATH} schema={crumbs(locale, trail)}>
+<Layout title={t.seo} description={t.meta} locale={locale} textIn="en" paths={CHANGELOG_PATH} schema={schema}>
   <section class="shell pt-10 sm:pt-14" style={`--accent: ${product.accent}`}>
     <Crumbs locale={locale} trail={trail} />
     <header class="mt-10">

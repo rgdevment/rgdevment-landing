@@ -10,6 +10,7 @@ import { versioned } from "../versioned";
 import { NEWS_PATH, homeProduct, newsWords, readingStats, readingTimeLabel, storiesOf, storyPath } from "../content/news";
 import { cap, cardOf } from "../content/products";
 import { DOMAIN, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, longDate, type Locale } from "../site";
+import { mp4IsoDuration } from "../../scripts/mp4-duration.mjs";
 
 interface Props {
   locale: Locale;
@@ -42,8 +43,8 @@ const image = shared
     : undefined;
 const card = image ?? cardOf(product, locale);
 const url = canonical(locale, paths[locale]);
+const videoDuration = video ? mp4IsoDuration(`./public${video}.mp4`) : null;
 const posting = {
-  "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title,
   description: metaDescription,
@@ -68,6 +69,8 @@ const posting = {
           description: shows ?? description,
           thumbnailUrl: new URL(poster, DOMAIN).toString(),
           contentUrl: new URL(versioned(`${video}.mp4`), DOMAIN).toString(),
+          encodingFormat: "video/mp4",
+          ...(videoDuration ? { duration: videoDuration } : {}),
           uploadDate: story.date,
         },
       }

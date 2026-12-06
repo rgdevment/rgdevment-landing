@@ -86,6 +86,95 @@ function appendHeadings(base, headings, locale, context = {}) {
   return picked.length > 0 ? punctuate(`${lead}${picked.join(", ")}`) : base;
 }
 
+const BOLD_LINE = /^\*\*((?:(?!\*\*).)+)\*\*$/;
+const HEADING_LINE = /^(#{1,6})\s+(.+?)\s*$/;
+const HORIZONTAL_RULE = /^(?:[-*_]\s*){3,}$/;
+
+function cleanInline(text) {
+  const codeSpans = [];
+  const masked = String(text ?? "").replace(/`([^`\n]+)`/g, (_, code) => {
+    const token = `\u0000${codeSpans.length}\u0000`;
+    codeSpans.push(code);
+    return token;
+  });
+  const stripped = masked
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\*\*((?:(?!\*\*).)+)\*\*/g, "$1")
+    .replace(/(^|[^\p{L}\p{N}_])__((?:(?!__).)+)__(?=[^\p{L}\p{N}_]|$)/gu, "$1$2")
+    .replace(/\*([^*\n]+)\*/g, "$1")
+    .replace(/(^|[^\p{L}\p{N}_])_([^_\n]+)_(?=[^\p{L}\p{N}_]|$)/gu, "$1$2");
+  return stripped
+    .replace(/\u0000(\d+)\u0000/g, (_, idx) => codeSpans[Number(idx)])
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function cleanAnswerText(entries) {
+  return entries
+    .map((entry) =>
+      entry.code
+        ? entry.text.replace(/\s+/g, " ").trim()
+        : cleanInline(entry.text.replace(/^>\s?/, "").replace(/^\s*[-*+]\s+/, "")),
+    )
+    .filter(Boolean)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function extractFaq(body) {
+  const lines = String(body ?? "").replace(/\r\n/g, "\n").split("\n");
+  const items = [];
+  let current = null;
+  let inFence = false;
+
+  const flush = () => {
+    if (!current) return;
+    const a = cleanAnswerText(current.lines);
+    if (current.q && a) items.push({ q: current.q, a });
+    current = null;
+  };
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (/^```/.test(trimmed)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) {
+      if (current && trimmed) current.lines.push({ code: true, text: trimmed });
+      continue;
+    }
+
+    const heading = trimmed.match(HEADING_LINE);
+    if (heading) {
+      flush();
+      const depth = heading[1].length;
+      const text = cleanInline(heading[2]);
+      if ((depth === 2 || depth === 3) && text.endsWith("?")) {
+        current = { q: text, lines: [] };
+      }
+      continue;
+    }
+
+    const bold = trimmed.match(BOLD_LINE);
+    if (bold) {
+      flush();
+      const text = cleanInline(bold[1]);
+      if (text.endsWith("?")) current = { q: text, lines: [] };
+      continue;
+    }
+
+    if (current && trimmed && !HORIZONTAL_RULE.test(trimmed)) {
+      current.lines.push({ code: false, text: trimmed });
+    }
+  }
+
+  flush();
+  return items;
+}
+
 export function askedOn(body, locale = "en") {
   const normalized = stripCodeFences(String(body ?? "").replace(/\r\n/g, "\n"));
   const matches = [...normalized.matchAll(/^(?:\*\*([^*\n]+\?)\*\*|#{2,3}\s+([^#\n]+\?))\s*$/gm)];

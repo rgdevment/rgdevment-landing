@@ -19,7 +19,6 @@ const t = newsWords(product, locale);
 const trail: [string, string][] = [[cap(product.name), ""], [t.short, NEWS_PATH[locale]]];
 const stories = await storiesOf(product);
 const blog = {
-  "@context": "https://schema.org",
   "@type": "Blog",
   name: t.title,
   description: t.meta,

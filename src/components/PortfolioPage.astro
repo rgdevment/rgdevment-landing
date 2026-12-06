@@ -7,7 +7,7 @@ import { APPS, github, level, ownLanguages, type App } from "../content/github";
 import { IN_TODAYS_APPS, LANGUAGES_ALSO, LANGUAGES_I_WORK_IN, PORTFOLIO } from "../content/portfolio";
 import { PRODUCTS, cap, iconAlt, words } from "../content/products";
 import { homeOf } from "../hosts";
-import { AUTHOR, PERSON_ID, canonical, href, type Locale } from "../site";
+import { AUTHOR, PERSON_ID, WEBSITE_ID, canonical, href, type Locale } from "../site";
 
 interface Props {
   locale: Locale;
@@ -97,12 +97,12 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undef
 const terminalWidth = Math.max(...apps.map((one) => (one.version ?? "").length));
 
 const schema = {
-  "@context": "https://schema.org",
   "@type": "ProfilePage",
   name: say.title,
   description: say.description,
   url: canonical(locale),
   inLanguage: locale,
+  isPartOf: { "@id": WEBSITE_ID },
   mainEntity: { "@id": PERSON_ID },
 };
 ---

@@ -42,14 +42,13 @@ const hasDocs = (await docsOf(product.slug, locale)).length > 0;
 
 const schema = [
   {
-    "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: t.title,
     description: t.seoDescription ?? t.description,
     inLanguage: locale,
     datePublished: guide.published,
     dateModified: lastChanged(guide),
-    author: { "@id": PERSON_ID, "@type": "Person", name: AUTHOR.name },
+    author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
     isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: canonical(locale, t.slug),
@@ -57,8 +56,9 @@ const schema = [
     about: appRef(product),
   },
   {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntity: t.faq.map((one) => ({
       "@type": "Question",
       name: one.q,

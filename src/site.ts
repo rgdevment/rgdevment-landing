@@ -73,7 +73,6 @@ export function longDate(date: string, locale: Locale): string {
 
 export function crumbs(locale: Locale, trail: [string, string][]) {
   return {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: withHome(locale, trail).map(([name, path], at) => ({
       "@type": "ListItem",

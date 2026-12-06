@@ -5,9 +5,10 @@ import DocNav from "./DocNav.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { bySection, type Doc, docPath, docsOf } from "../content/docs";
+import { readingStats } from "../content/news";
 import { PRODUCTS, cap, cardOf, inkOf, iconAlt } from "../content/products";
-import { AUTHOR, DOMAIN, HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
-import { describe } from "../../scripts/wiki-meta.mjs";
+import { DOMAIN, HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
+import { describe, extractFaq } from "../../scripts/wiki-meta.mjs";
 
 interface Props {
   doc: Doc;
@@ -73,15 +74,20 @@ const language = words && { eyebrow: say.reference, label: words.title, href: wo
 const promote = words && (!data.page || ["Documents", "Documentos"].includes(data.section));
 
 const card = cardOf(product, locale);
+const wordCount = readingStats(doc.body).words;
+const isFaq = data.page === "faq" || data.page === "preguntas-frecuentes";
+const faqItems = isFaq ? extractFaq(doc.body) : [];
 const schema = [
   {
-    "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: heading,
     description: metaDescription,
+    articleSection: data.section || say.docs,
+    wordCount,
     inLanguage: locale,
+    datePublished: data.updated,
     dateModified: data.updated,
-    author: { "@id": PERSON_ID, "@type": "Person", name: AUTHOR.name },
+    author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
     isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: canonical(locale, path),
@@ -89,6 +95,20 @@ const schema = [
     ...(card ? { image: new URL(card.src, DOMAIN).toString() } : {}),
     ...(promote ? { mentions: { "@type": "TechArticle", headline: words.title, url: words.url, inLanguage: locale } } : {}),
   },
+  ...(faqItems.length > 0
+    ? [
+        {
+          "@type": "FAQPage",
+          inLanguage: locale,
+          isPartOf: { "@id": WEBSITE_ID },
+          mainEntity: faqItems.map((one) => ({
+            "@type": "Question",
+            name: one.q,
+            acceptedAnswer: { "@type": "Answer", text: one.a },
+          })),
+        },
+      ]
+    : []),
   crumbs(locale, trail),
 ];
 ---

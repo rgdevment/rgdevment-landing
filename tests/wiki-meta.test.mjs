@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { describe as suite, it } from "node:test";
-import { askedOn, clip, describe, leadDescription, plainText } from "../scripts/wiki-meta.mjs";
+import { askedOn, clip, describe, extractFaq, leadDescription, plainText } from "../scripts/wiki-meta.mjs";
 
 suite("wiki metadata helpers", () => {
   it("extracts FAQ questions formatted in bold", () => {
@@ -215,5 +217,67 @@ suite("wiki metadata helpers", () => {
 
     const prose = "The whole window works from the keyboard.\n\n| A | B |\n| :-- | :-- |\n| 1 | 2 |";
     assert.equal(leadDescription(prose, "en"), "The whole window works from the keyboard.");
+  });
+
+  it("extracts Q&A pairs from bold and heading questions without bleeding across non-question boundaries", () => {
+    const body = [
+      "## The basics",
+      "",
+      "**Is Tisty free?**",
+      "Yes, under [AGPL-3.0](https://example.com) with **no account** and `x86_64` builds.",
+      "",
+      "Second paragraph of the same answer.",
+      "",
+      "**My agent stopped seeing Tisty.**",
+      "This troubleshooting note should not bleed into the previous answer.",
+      "",
+      "### Can I export my tasks?",
+      "Use `jq`:",
+      "```sh",
+      "cat store/*/*.tisty",
+      "```",
+      "Or create a zip backup.",
+      "",
+      "## Sync",
+      "",
+      "## Can I sync with WebDAV?",
+      "Yes, over `https://` with **very *important* __settings__**.",
+      "",
+      "---",
+    ].join("\n");
+
+    const faq = extractFaq(body);
+    assert.equal(faq.length, 3);
+    assert.deepEqual(faq[0], {
+      q: "Is Tisty free?",
+      a: "Yes, under AGPL-3.0 with no account and x86_64 builds. Second paragraph of the same answer.",
+    });
+    assert.equal(faq[1].q, "Can I export my tasks?");
+    assert.ok(faq[1].a.includes("cat store/*/*.tisty"));
+    assert.ok(faq[1].a.includes("Or create a zip backup."));
+    assert.ok(!faq[0].a.includes("troubleshooting"));
+    assert.deepEqual(faq[2], { q: "Can I sync with WebDAV?", a: "Yes, over https:// with very important settings." });
+  });
+
+  it("extracts Q&A pairs from all 6 real wiki FAQ files", () => {
+    const files = [
+      ".wikis/out/tisty/en/faq.md",
+      ".wikis/out/tisty/es/preguntas-frecuentes.md",
+      ".wikis/out/tabear/en/faq.md",
+      ".wikis/out/tabear/es/preguntas-frecuentes.md",
+      ".wikis/out/copanda/en/faq.md",
+      ".wikis/out/copanda/es/preguntas-frecuentes.md",
+    ];
+    for (const file of files) {
+      const raw = fs.readFileSync(path.resolve(file), "utf8");
+      const body = raw.replace(/^---[\s\S]*?---\s*/, "");
+      const faq = extractFaq(body);
+      assert.ok(faq.length >= 15, `${file}: expected >= 15 FAQ items, got ${faq.length}`);
+      for (const item of faq) {
+        assert.ok(item.q.endsWith("?"), `${file}: question does not end with ?: ${item.q}`);
+        assert.ok(item.a.length > 0, `${file}: empty answer for ${item.q}`);
+        assert.ok(!item.a.includes("]("), `${file}: unstripped markdown link in answer for ${item.q}`);
+      }
+    }
   });
 });

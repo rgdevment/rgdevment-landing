@@ -8,7 +8,7 @@ import { COMPARE_PATH, comparisonOf, tally } from "../content/compare";
 import { GUIDES, written } from "../content/guides";
 import { PRODUCTS, cap, inkOf } from "../content/products";
 import { versusOf, versusPath } from "../content/versus";
-import { HOME_PRODUCT, appRef, canonical, crumbs, href, type Locale } from "../site";
+import { HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
 
 interface Props {
   locale: Locale;
@@ -49,19 +49,28 @@ const extraCopy = es
   schema={[
     crumbs(locale, trail),
     {
-      "@context": "https://schema.org",
       "@type": "WebPage",
       url: canonical(locale, path),
       name: t.title,
       description: t.meta,
+      inLanguage: locale,
+      dateModified: compared.updated,
+      isPartOf: { "@id": WEBSITE_ID },
+      author: { "@id": PERSON_ID },
       about: appRef(product),
-      mentions: others.map((one) => ({ "@type": "SoftwareApplication", name: one.name, url: one.url })),
+      mentions: others.map((one) => ({
+        "@type": "SoftwareApplication",
+        name: one.name,
+        applicationCategory: "UtilitiesApplication",
+        url: one.url,
+      })),
     },
     ...(t.faq
       ? [
           {
-            "@context": "https://schema.org",
             "@type": "FAQPage",
+            inLanguage: locale,
+            isPartOf: { "@id": WEBSITE_ID },
             mainEntity: t.faq.items.map((one) => ({ "@type": "Question", name: one.q, acceptedAnswer: { "@type": "Answer", text: one.a } })),
           },
         ]

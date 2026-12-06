@@ -51,6 +51,44 @@ function extractSitemapPaths(xml, domain) {
     .map((u) => u.slice(prefix.length) || "/");
 }
 
+function hasNestedContext(value) {
+  if (!value || typeof value !== "object") return false;
+  if (Array.isArray(value)) return value.some(hasNestedContext);
+  if ("@context" in value) return true;
+  return Object.values(value).some(hasNestedContext);
+}
+
+function parseJsonLd(html) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  const nodes = [];
+  const errors = [];
+  if (blocks.length !== 1) {
+    errors.push(`expected 1 JSON-LD script block, found ${blocks.length}`);
+  }
+  for (const m of blocks) {
+    try {
+      const obj = JSON.parse(m[1]);
+      if (Array.isArray(obj["@graph"])) {
+        if (obj["@context"] !== "https://schema.org") {
+          errors.push(`JSON-LD @graph root missing @context "https://schema.org"`);
+        }
+        for (const node of obj["@graph"]) {
+          if (node && typeof node === "object") {
+            if (hasNestedContext(node)) errors.push(`nested JSON-LD @graph node (${node["@type"] ?? "unknown"}) still carries @context`);
+            nodes.push(node);
+          }
+        }
+      } else {
+        errors.push("JSON-LD block must use a single @graph array");
+        nodes.push(obj);
+      }
+    } catch (e) {
+      errors.push(`invalid JSON-LD (${e.message})`);
+    }
+  }
+  return { nodes, errors };
+}
+
 const failures = [];
 const summary = [];
 const socialImages = [];
@@ -324,6 +362,9 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
       if (roles && typed[2].trim() !== roles[0]) failures.push(`[${site.name}] ${route}: typed role starts as "${typed[2]}", not "${roles[0]}"`);
     }
 
+    const { nodes: ldNodes, errors: ldParseErrors } = parseJsonLd(html);
+    for (const err of ldParseErrors) failures.push(`[${site.name}] ${route}: ${err}`);
+
     if (!is404) {
       const meta = (kind, name) => html.match(new RegExp(`<meta ${kind}="${name}" content="([^"]*)"`, "i"))?.[1];
       for (const name of ["og:title", "og:description", "og:image", "og:image:alt", "og:locale"]) {
@@ -351,19 +392,25 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
         }
       }
 
-      const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)].flatMap((m) => {
-        try {
-          return [JSON.parse(m[1])];
-        } catch {
-          return [];
-        }
-      });
-      if (!graphs.some((one) => one["@type"] === "WebSite" && one.url && one.name)) failures.push(`[${site.name}] ${route}: no WebSite in JSON-LD`);
-      const person = graphs.find((one) => one["@type"] === "Person");
+      const website = ldNodes.find((one) => one["@type"] === "WebSite");
+      if (!website?.url || !website?.name || !website?.description) {
+        failures.push(`[${site.name}] ${route}: WebSite in JSON-LD missing url, name, or description`);
+      } else if ((site.name === "tabear" || site.name === "copanda") && !website.alternateName) {
+        failures.push(`[${site.name}] ${route}: WebSite in JSON-LD missing alternateName`);
+      }
+
+      const person = ldNodes.find((one) => one["@type"] === "Person");
       if (!person?.name) {
         failures.push(`[${site.name}] ${route}: no Person in JSON-LD`);
       } else if (!Array.isArray(person.sameAs) || !person.sameAs.length || !person.sameAs.every((one) => /^https:\/\/[^/]+\.[a-z]{2,}\//i.test(one))) {
         failures.push(`[${site.name}] ${route}: Person.sameAs must list real https profile URLs`);
+      }
+
+      if (route === "/docs/faq/" || route === "/es/ayuda/preguntas-frecuentes/") {
+        const faqNode = ldNodes.find((one) => one["@type"] === "FAQPage");
+        if (!faqNode || !Array.isArray(faqNode.mainEntity) || faqNode.mainEntity.length === 0) {
+          failures.push(`[${site.name}] ${route}: FAQ doc page missing non-empty FAQPage JSON-LD`);
+        }
       }
     }
 
@@ -424,20 +471,46 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
       }
     }
 
-    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
-      try {
-        const obj = JSON.parse(m[1]);
-        if (obj["@type"] === "SoftwareApplication" && route === "/es/" && !String(obj.url).endsWith("/es/")) {
+    for (const obj of ldNodes) {
+      if (obj["@type"] === "SoftwareApplication") {
+        if (route === "/es/" && !String(obj.url).endsWith("/es/")) {
           failures.push(`[${site.name}] ${route}: SoftwareApplication.url=${obj.url} should end with /es/`);
         }
-        if (obj.about?.["@id"] && !obj.about?.["@type"]) {
-          failures.push(`[${site.name}] ${route}: unresolved about @id without @type`);
+        if (!Array.isArray(obj.featureList) || !obj.featureList.length) {
+          failures.push(`[${site.name}] ${route}: SoftwareApplication missing featureList`);
         }
-        if (obj["@type"] === "BlogPosting" && (!obj.dateModified || !obj.isPartOf || !obj.wordCount || !obj.timeRequired)) {
+        if (!obj.keywords || !obj.softwareRequirements || !obj.releaseNotes) {
+          failures.push(`[${site.name}] ${route}: SoftwareApplication missing keywords, softwareRequirements, or releaseNotes`);
+        } else if (String(obj.releaseNotes).endsWith("/es/novedades/")) {
+          failures.push(`[${site.name}] ${route}: SoftwareApplication.releaseNotes should point to canonical /changelog/, not noindex mirror`);
+        }
+        const shots = Array.isArray(obj.screenshot) ? obj.screenshot : obj.screenshot ? [obj.screenshot] : [];
+        if (!shots.length || !shots.every((s) => s && typeof s === "object" && s["@type"] === "ImageObject" && s.contentUrl && s.width > 0 && s.height > 0)) {
+          failures.push(`[${site.name}] ${route}: SoftwareApplication.screenshot must be ImageObject(s) with contentUrl, width, and height`);
+        }
+      }
+      if (obj.about?.["@id"] && !obj.about?.["@type"]) {
+        failures.push(`[${site.name}] ${route}: unresolved about @id without @type`);
+      }
+      if (obj["@type"] === "BlogPosting") {
+        if (!obj.dateModified || !obj.isPartOf || !obj.wordCount || !obj.timeRequired) {
           failures.push(`[${site.name}] ${route}: BlogPosting missing dateModified, isPartOf, wordCount, or timeRequired`);
         }
-      } catch (e) {
-        failures.push(`[${site.name}] ${route}: invalid JSON-LD (${e.message})`);
+        if (obj.video) {
+          if (obj.video["@type"] !== "VideoObject" || obj.video.encodingFormat !== "video/mp4" || !/^PT(?=\d)(?:\d+H)?(?:\d+M)?(?:\d+S)?$/.test(String(obj.video.duration ?? ""))) {
+            failures.push(`[${site.name}] ${route}: BlogPosting.video missing valid encodingFormat or ISO-8601 duration`);
+          }
+        }
+      }
+      if (obj["@type"] === "FAQPage") {
+        if (!obj.inLanguage || !obj.isPartOf || !Array.isArray(obj.mainEntity) || !obj.mainEntity.length) {
+          failures.push(`[${site.name}] ${route}: FAQPage missing inLanguage, isPartOf, or mainEntity`);
+        }
+      }
+      if (obj["@type"] === "TechArticle" && (route.startsWith("/docs/") || route.startsWith("/es/ayuda/"))) {
+        if (!obj.wordCount || !obj.articleSection || !obj.datePublished || !obj.dateModified) {
+          failures.push(`[${site.name}] ${route}: Doc TechArticle missing wordCount, articleSection, datePublished, or dateModified`);
+        }
       }
     }
 

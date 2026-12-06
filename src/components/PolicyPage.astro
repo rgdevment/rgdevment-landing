@@ -7,7 +7,8 @@ import Layout from "../layouts/Layout.astro";
 import { PRODUCTS, cap } from "../content/products";
 import { privacyPath } from "../content/privacy";
 import { termsPath } from "../content/terms";
-import { crumbs, type Locale } from "../site";
+import { WEBSITE_ID, appRef, canonical, crumbs, type Locale } from "../site";
+import { parsePolicyUpdated, toIsoDate } from "../../scripts/dates.mjs";
 
 interface Props {
   policy: CollectionEntry<"privacy"> | CollectionEntry<"terms">;
@@ -48,6 +49,20 @@ const trail: [string, string][] = [
   [cap(product.name), product.slug],
   [say.crumb, path],
 ];
+const modified = toIsoDate(policy.data.updated) ?? parsePolicyUpdated(policy.body);
+const schema = [
+  crumbs(locale, trail),
+  {
+    "@type": "WebPage",
+    url: canonical(locale, path),
+    name: say.seo,
+    description: say.lede,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: appRef(product),
+    ...(modified ? { dateModified: modified } : {}),
+  },
+];
 ---
 
 <Layout
@@ -58,7 +73,7 @@ const trail: [string, string][] = [
   path={path}
   paths={paths}
   here={product.slug}
-  schema={crumbs(locale, trail)}
+  schema={schema}
 >
   <div class="shell pt-10 sm:pt-14">
     <Crumbs locale={locale} trail={trail} />

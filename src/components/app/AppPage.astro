@@ -1,9 +1,11 @@
 ---
+import sharp from "sharp";
 import Layout from "../../layouts/Layout.astro";
+import { changelogUrl, hasChangelog } from "../../content/changelog";
 import { docPath } from "../../content/docs";
 import { cap, cardOf, shotSrc } from "../../content/products";
 import { variantsOf } from "../../screens";
-import { DOMAIN, HOME_PRODUCT, PERSON_ID, appId, canonical, crumbs } from "../../site";
+import { DOMAIN, HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appId, canonical, crumbs } from "../../site";
 import type { App } from "./context";
 
 interface Props {
@@ -12,44 +14,73 @@ interface Props {
 
 const { product, locale, t, path, store, releases, licence, release, docs } = Astro.props.app;
 const shot = shotSrc(product, locale);
+const features = t.groups ? t.groups.flatMap((group) => group.points) : t.what;
+const orLater = locale === "es" ? "o posterior" : "or later";
+const osMinimums = product.requires ?? product.systemRequirements;
+const requirements = osMinimums
+  ? `${osMinimums.windows} ${orLater}, ${osMinimums.macos} ${orLater}`
+  : undefined;
 
 const screenshot = t.screens
-  ? t.screens.map((one) => ({
-      "@type": "ImageObject",
-      contentUrl: new URL(variantsOf(one.image, "webp").at(-1)!.path, DOMAIN).toString(),
-      name: one.title,
-      caption: one.alt,
-      inLanguage: locale,
-    }))
-  : shot && new URL(shot, DOMAIN).toString();
+  ? await Promise.all(
+      t.screens.map(async (one) => {
+        const best = variantsOf(one.image, "webp").at(-1)!.path;
+        const { width, height } = await sharp(`./public${best}`).metadata();
+        return {
+          "@type": "ImageObject",
+          contentUrl: new URL(best, DOMAIN).toString(),
+          ...(width ? { width } : {}),
+          ...(height ? { height } : {}),
+          name: one.title,
+          caption: one.alt,
+          inLanguage: locale,
+        };
+      }),
+    )
+  : product.shot && shot
+    ? {
+        "@type": "ImageObject",
+        contentUrl: new URL(shot, DOMAIN).toString(),
+        width: product.shot.width,
+        height: product.shot.height,
+        caption: product.shot[locale],
+        inLanguage: locale,
+      }
+    : undefined;
+
+const sameAs = [
+  ...new Set([
+    product.repo,
+    ...(store ? [store] : []),
+    ...(product.cask ? [`https://github.com/rgdevment/homebrew-tap/blob/main/Casks/${product.cask}.rb`] : []),
+    ...(product.signals?.producthunt ? [product.signals.producthunt.url] : []),
+    ...(product.signals?.alternativeto ? [product.signals.alternativeto] : []),
+    ...(product.listings ?? []).map(([, url]) => url),
+  ]),
+];
 
 const schema = [
   {
-    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": appId(product.slug),
     name: cap(product.name),
     ...(product.formerName ? { alternateName: product.formerName } : {}),
     description: t.meta,
     ...(t.keywords ? { keywords: t.keywords.join(", ") } : {}),
-    ...(t.groups ? { featureList: t.groups.flatMap((group) => group.points) } : {}),
+    ...(features?.length ? { featureList: features } : {}),
     applicationCategory: "UtilitiesApplication",
     applicationSubCategory: product.subCategory,
     operatingSystem: product.platforms.join(", "),
+    ...(requirements ? { softwareRequirements: requirements } : {}),
     url: canonical(locale, path),
     inLanguage: ["en", "es"],
     image: new URL(product.icon, DOMAIN).toString(),
     ...(screenshot ? { screenshot } : {}),
     downloadUrl: releases,
+    ...(hasChangelog(product.slug) ? { releaseNotes: changelogUrl(product, "en") } : {}),
     ...(release ? { softwareVersion: release.version, dateModified: release.date } : {}),
     ...(store ? { installUrl: store } : {}),
-    sameAs: [
-      product.repo,
-      ...(store ? [store] : []),
-      ...(product.signals?.producthunt ? [product.signals.producthunt.url] : []),
-      ...(product.signals?.alternativeto ? [product.signals.alternativeto] : []),
-      ...(product.listings ?? []).map(([, url]) => url),
-    ],
+    sameAs,
     license: licence,
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -60,8 +91,9 @@ const schema = [
     },
   },
   {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntity: t.faq.map((one) => ({
       "@type": "Question",
       name: one.q,

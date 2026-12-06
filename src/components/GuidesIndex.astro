@@ -5,7 +5,7 @@ import Layout from "../layouts/Layout.astro";
 import { docPath } from "../content/docs";
 import { GUIDES, written } from "../content/guides";
 import { PRODUCTS, cap, words, iconAlt } from "../content/products";
-import { canonical, crumbs, href, type Locale } from "../site";
+import { WEBSITE_ID, canonical, crumbs, href, type Locale } from "../site";
 
 interface Props {
   locale: Locale;
@@ -46,12 +46,12 @@ const groups = PRODUCTS.map((product) => ({
 
 const schema = [
   {
-    "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: say.seo,
     description: say.description,
     url: canonical(locale, path),
     inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
     hasPart: GUIDES.map((one) => ({
       "@type": "TechArticle",
       headline: written(one, locale).title,
