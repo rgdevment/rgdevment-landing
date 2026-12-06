@@ -4,6 +4,7 @@ import { PRODUCTS, type Product, cap } from "./products";
 import { everyRelease, type Published } from "./releases";
 import { rss } from "../rss";
 import { canonical, type Locale } from "../site";
+import { normalizeOwnHttps } from "../../scripts/llms-helpers.mjs";
 
 export const CHANGELOG_PATH: Record<Locale, string> = { en: "changelog", es: "novedades" };
 export const FEED = "changelog.xml";
@@ -12,7 +13,7 @@ const SHOWN = 30;
 /// Before these versions the notes were written for whoever built the app, not for whoever uses it.
 const SINCE: Record<string, number> = { tisty: 1, tabear: 2, copanda: 3 };
 
-export type Note = { product: Product; version: string; date: string; url: string; headline?: string; html: string };
+export type Note = { product: Product; version: string; date: string; url: string; headline?: string; html: string; markdown: string };
 
 type Words = {
   title: string;
@@ -110,8 +111,8 @@ function split(product: Product, version: string, body: string): { headline?: st
 async function note(product: Product, release: Published, version: string): Promise<Note> {
   const { headline, text } = split(product, version, release.body);
   const { code } = await (await processor).render(text);
-  const httpsHtml = code.replace(/http:\/\/((?:www\.)?(?:tisty|tabear|copanda)\.app|rgment\.dev)/gi, "https://$1");
-  return { product, version, date: release.date, url: release.url, headline, html: httpsHtml };
+  const httpsHtml = normalizeOwnHttps(code);
+  return { product, version, date: release.date, url: release.url, headline, html: httpsHtml, markdown: normalizeOwnHttps(text) };
 }
 
 const written = new Map<string, Promise<Note[]>>();

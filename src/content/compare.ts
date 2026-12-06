@@ -30,7 +30,8 @@ export function tally(words: Words): string {
     .replace("{total}", String(rows.length));
 }
 
-export function namesOthers(comparison: Comparison): string {
+export function namesOthers(comparison: Comparison, locale: Locale = "en"): string {
   const names = comparison.rivals.slice(1).map((one) => one.name);
-  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  const joiner = locale === "es" ? " y " : " and ";
+  return `${names.slice(0, -1).join(", ")}${joiner}${names.at(-1)}`;
 }

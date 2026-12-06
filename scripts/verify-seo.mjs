@@ -2,6 +2,7 @@ import fs from "node:fs";
 import sharp from "sharp";
 import path from "node:path";
 import { isCalendarDate } from "./dates.mjs";
+import { estimateTokens, extractUrlsFromLlms, findLlmsMarkupIssues } from "./llms-helpers.mjs";
 
 const ROOT = process.cwd();
 const SITES = [
@@ -158,6 +159,17 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
     const blockOf = (route) => (headerBlocks.get(route) ?? []).join("\n");
     if (/^X-Robots-Tag:\s*noindex/im.test(blockOf("/llms.txt"))) {
       failures.push(`[${site.name}] /llms.txt must not send X-Robots-Tag: noindex`);
+    }
+    if (/^X-Robots-Tag:\s*noindex/im.test(blockOf("/es/llms.txt"))) {
+      failures.push(`[${site.name}] /es/llms.txt must not send X-Robots-Tag: noindex`);
+    }
+    if (!/^Content-Type:\s*text\/plain;\s*charset=utf-8$/im.test(blockOf("/es/llms.txt"))) {
+      failures.push(`[${site.name}] _headers /es/llms.txt must send Content-Type: text/plain; charset=utf-8`);
+    }
+    for (const htmlRoute of ["/", "/*/"]) {
+      if (!/^Link:\s*<\/llms\.txt>;\s*rel="alternate";\s*type="text\/plain"$/im.test(blockOf(htmlRoute))) {
+        failures.push(`[${site.name}] _headers ${htmlRoute} must send Link: </llms.txt>; rel="alternate"; type="text/plain"`);
+      }
     }
     if (!/^Strict-Transport-Security:[^\r\n]*includeSubDomains/im.test(blockOf("/*"))) {
       failures.push(`[${site.name}] _headers /* Strict-Transport-Security must include includeSubDomains`);
@@ -343,6 +355,9 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
     }
     if (!html.includes('rel="apple-touch-icon" href="/apple-touch-icon.png"')) {
       failures.push(`[${site.name}] ${route}: missing <link rel="apple-touch-icon" href="/apple-touch-icon.png">`);
+    }
+    if (!/<link rel="alternate" type="text\/plain"[^>]*href="\/llms\.txt"/i.test(html) || !/<link rel="alternate" type="text\/plain"[^>]*href="\/es\/llms\.txt"/i.test(html)) {
+      failures.push(`[${site.name}] ${route}: missing <link rel="alternate" type="text/plain"> discovery for /llms.txt and /es/llms.txt`);
     }
 
     const robots = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1]?.trim() ?? "";
@@ -630,8 +645,85 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute } of builtSites.values
     }
   }
 
-  const llms = path.join(distDir, "llms.txt");
-  if (!fs.existsSync(llms) || !fs.readFileSync(llms, "utf8").includes(site.domain)) failures.push(`[${site.name}] llms.txt is missing or does not name ${site.domain}`);
+  const llmsFiles = ["llms.txt", "es/llms.txt", "llms-full.txt"];
+  for (const relFile of llmsFiles) {
+    const fullPath = path.join(distDir, relFile);
+    if (!fs.existsSync(fullPath)) {
+      failures.push(`[${site.name}] missing ${relFile}`);
+      continue;
+    }
+    const content = fs.readFileSync(fullPath, "utf8");
+    if (!content.includes(site.domain)) {
+      failures.push(`[${site.name}] ${relFile} does not name ${site.domain}`);
+    }
+    const badLlmsHttp = content.match(/http:\/\/(?:www\.)?(?:tisty|tabear|copanda)\.app|http:\/\/rgment\.dev/gi);
+    if (badLlmsHttp) {
+      failures.push(`[${site.name}] ${relFile} contains insecure own-domain link ${badLlmsHttp[0]}`);
+    }
+    for (const issue of findLlmsMarkupIssues(content)) {
+      failures.push(`[${site.name}] ${relFile}: ${issue}`);
+    }
+    for (const rawUrl of extractUrlsFromLlms(content)) {
+      let target = null;
+      let pathAndTail = null;
+      if (rawUrl.startsWith("/")) {
+        target = builtSites.get(site.domain.replace(/\/$/, ""));
+        pathAndTail = rawUrl;
+      } else {
+        for (const [domain, entry] of builtSites) {
+          if (rawUrl === domain || rawUrl.startsWith(`${domain}/`)) {
+            target = entry;
+            pathAndTail = rawUrl.slice(domain.length) || "/";
+            break;
+          }
+        }
+      }
+      if (!target || !pathAndTail) continue;
+      const cleanPath = pathAndTail.split("#")[0].split("?")[0] || "/";
+      if (target.redirectSources?.has(cleanPath) || target.redirectSources?.has(cleanPath.replace(/\/$/, ""))) {
+        failures.push(`[${site.name}] ${relFile}: URL ${rawUrl} goes through a redirect`);
+      } else if (!target.htmlByRoute.has(cleanPath) && !target.fileSet.has(cleanPath)) {
+        failures.push(`[${site.name}] ${relFile}: broken URL ${rawUrl}`);
+      }
+    }
+  }
+  const llmsEnPath = path.join(distDir, "llms.txt");
+  const llmsEsPath = path.join(distDir, "es", "llms.txt");
+  const llmsFullPath = path.join(distDir, "llms-full.txt");
+  if (fs.existsSync(llmsEnPath) && fs.existsSync(llmsEsPath)) {
+    const llmsEn = fs.readFileSync(llmsEnPath, "utf8");
+    const llmsEs = fs.readFileSync(llmsEsPath, "utf8");
+    if (!llmsEn.includes(`${site.domain}/es/llms.txt`)) {
+      failures.push(`[${site.name}] llms.txt missing link to ${site.domain}/es/llms.txt`);
+    }
+    if (!llmsEs.includes(`${site.domain}/llms.txt`)) {
+      failures.push(`[${site.name}] es/llms.txt missing link to ${site.domain}/llms.txt`);
+    }
+    if (site.name === "tisty") {
+      for (const [label, body] of [["llms.txt", llmsEn], ["es/llms.txt", llmsEs]]) {
+        const tokens = estimateTokens(body);
+        if (body.length >= 11500 || tokens >= 2900) {
+          failures.push(`[${site.name}] ${label} too large (${body.length} chars, ~${tokens} tokens; expected < 11500 chars / < 2900 tokens)`);
+        }
+      }
+    }
+    if (site.allowDocsAssets) {
+      if (!/- Requires /.test(llmsEn)) failures.push(`[${site.name}] llms.txt missing OS requirements (- Requires ...)`);
+      if (!/- Requiere /.test(llmsEs)) failures.push(`[${site.name}] es/llms.txt missing OS requirements (- Requiere ...)`);
+      if (/^- (?:Microsoft Store|Direct download|Descarga directa):\s*https?:\/\//m.test(llmsEn) || /^- (?:Microsoft Store|Direct download|Descarga directa):\s*https?:\/\//m.test(llmsEs)) {
+        failures.push(`[${site.name}] llms.txt / es/llms.txt still uses bare URLs in Install links`);
+      }
+      if (fs.existsSync(llmsFullPath)) {
+        const llmsFull = fs.readFileSync(llmsFullPath, "utf8");
+        if (!llmsFull.includes(`Source: ${site.domain}/pricing/`)) {
+          failures.push(`[${site.name}] llms-full.txt missing pricing section`);
+        }
+        if (!llmsFull.includes(`Source: ${site.domain}/privacy/`)) {
+          failures.push(`[${site.name}] llms-full.txt missing privacy section`);
+        }
+      }
+    }
+  }
   const feeds = files.filter((file) => file.endsWith(".xml") && !file.endsWith("sitemap.xml"));
   for (const feed of feeds) {
     const xml = fs.readFileSync(feed, "utf8");

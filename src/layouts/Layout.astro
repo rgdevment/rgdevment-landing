@@ -216,6 +216,8 @@ const say = es
     }
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" hreflang={locale} title={es ? `Resumen de ${brand} para asistentes (llms.txt)` : `${owner ? cap(brand) : brand} summary for assistants (llms.txt)`} href={es ? "/es/llms.txt" : "/llms.txt"} />
+    <link rel="alternate" type="text/plain" hreflang={there} title={es ? `${owner ? cap(brand) : brand} summary for assistants (llms.txt)` : `Resumen de ${brand} para asistentes (llms.txt)`} href={es ? "/llms.txt" : "/es/llms.txt"} />
     {told && <link rel="alternate" type="application/rss+xml" title={es ? `Noticias de ${brand}` : `${cap(brand)} news`} href={`/${NEWS_FEED[locale]}`} />}
     {(!owner || hasChangelog(owner.slug)) && <link rel="alternate" type="application/rss+xml" title={es ? `Novedades de ${brand}` : `What's new in ${brand}`} href={`/${FEED}`} />}
     <meta name="generator" content={Astro.generator} />

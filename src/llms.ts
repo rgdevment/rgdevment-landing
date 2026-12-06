@@ -1,55 +1,79 @@
+import { getCollection } from "astro:content";
 import text from "./llms.txt?raw";
+import textEs from "./llms-es.txt?raw";
 import { docPath, docsOf } from "./content/docs";
 import { lastChanged, type Guide } from "./content/guide";
 import { GUIDES, written } from "./content/guides";
-import { PRODUCTS, type Product, brewSteps, cap, releasesUrl, storeUrl } from "./content/products";
+import { PRODUCTS, type Product, brewSteps, cap, releasesUrl, storeUrl, words } from "./content/products";
 import { privacyPath } from "./content/privacy";
-import { CHANGELOG_PATH, FEED, hasChangelog } from "./content/changelog";
+import { CHANGELOG_PATH, FEED, hasChangelog, notesOf } from "./content/changelog";
 import { COMPARE_PATH, comparisonOf, namesOthers } from "./content/compare";
-import { versusOf, versusPath } from "./content/versus";
-import { NEWS_FEED, NEWS_PATH, hasNews } from "./content/news";
+import { versusOf, versusPath, versusRows } from "./content/versus";
+import { NEWS_FEED, NEWS_PATH, hasNews, storiesOf, storyPath } from "./content/news";
 import { installers, latestRelease, megabytes } from "./content/releases";
 import { MAIN, homeOf, relocate } from "./hosts";
 import { AUTHOR, DOMAIN, HOME_PRODUCT, canonical, type Locale } from "./site";
+import { absolutizeMarkdownLinks, cleanMarkdownForLlms } from "../scripts/llms-helpers.mjs";
 
 const CREDIT = "Mario Hidalgo (rgdevment)";
 
 const TEXT = { "Content-Type": "text/plain; charset=utf-8" };
 
-const LINK = /(?<!!\[[^\]]*)\]\((\/[^)\s]*)\)/g;
-const IMAGE = /(!\[[^\]]*\]\()(\/[^)\s]*\))/g;
-
 // The help is written with the main site's paths, which only the rendered pages rewrite.
 function absolute(body: string): string {
-  return body
-    .replace(LINK, (_, url: string) => {
-      const to = relocate(url, HOME_PRODUCT);
-      return `](${to.startsWith("/") ? `${DOMAIN}${to}` : to})`;
-    })
-    .replace(IMAGE, `$1${DOMAIN}$2`);
+  return absolutizeMarkdownLinks(body, (url: string) => relocate(url, HOME_PRODUCT), DOMAIN);
 }
 
 function owner(): Product {
   return PRODUCTS.find((one) => one.slug === HOME_PRODUCT)!;
 }
 
-async function install(product: Product): Promise<string[]> {
+function sourceLink(name: string, url: string, total: number): string {
+  if (total <= 1) return `- [${name}](${url})`;
+  const label = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return `- ${name}: [${label}](${url})`;
+}
+
+async function install(product: Product, locale: Locale = "en"): Promise<string[]> {
+  const es = locale === "es";
   const store = storeUrl(product);
-  const release = product.requires ? await latestRelease(product) : null;
+  const release = await latestRelease(product);
+  const req = product.requires ?? product.systemRequirements;
   const kit = installers(release);
   const direct = [
-    kit.win && `Windows installer (.exe, ${megabytes(kit.win, "en")}): ${kit.win.url}`,
-    kit.macArm && `macOS on Apple Silicon (.dmg, ${megabytes(kit.macArm, "en")}): ${kit.macArm.url}`,
-    kit.macIntel && `macOS on Intel (.dmg, ${megabytes(kit.macIntel, "en")}): ${kit.macIntel.url}`,
-  ].filter(Boolean);
+    kit.win &&
+      `[${es ? "Instalador para Windows" : "Windows installer"} (.exe, ${megabytes(kit.win, locale)})](${kit.win.url})`,
+    kit.macArm &&
+      `[${es ? "macOS en Apple Silicon" : "macOS on Apple Silicon"} (.dmg, ${megabytes(kit.macArm, locale)})](${kit.macArm.url})`,
+    kit.macIntel &&
+      `[${es ? "macOS en Intel" : "macOS on Intel"} (.dmg, ${megabytes(kit.macIntel, locale)})](${kit.macIntel.url})`,
+  ].filter(Boolean) as string[];
+  const latestNote = release ? ` (${es ? "última versión" : "latest"}: [v${release.version}](${release.url}))` : "";
   return [
-    ...(store ? [`- Microsoft Store: ${store}`] : []),
+    ...(store ? [`- [Microsoft Store](${store})`] : []),
     ...(product.winget ? [`- winget: \`winget install ${product.winget}\``] : []),
     ...(product.cask ? [`- Homebrew: \`${brewSteps(product).join(" && ")}\``] : []),
-    `- Direct download: ${releasesUrl(product)}`,
+    `- [${es ? "Descarga directa" : "Direct download"}](${releasesUrl(product)})${latestNote}`,
     ...(release ? direct.map((one) => `  - v${release.version}, ${one}`) : []),
-    ...(product.requires ? [`- Requires ${product.requires.windows} or later, or ${product.requires.macos} or later.`] : []),
+    ...(req
+      ? [
+          es
+            ? `- Requiere ${req.windows} o posterior, o ${req.macos} o posterior.`
+            : `- Requires ${req.windows} or later, or ${req.macos} or later.`,
+        ]
+      : []),
   ];
+}
+
+function whatItDoes(product: Product, locale: Locale, compact: boolean): string[] {
+  const t = words(product, locale);
+  if (t.groups?.length) {
+    if (compact) {
+      return t.groups.map((group) => `- **${group.title}:** ${group.points[0]}`);
+    }
+    return t.groups.flatMap((group) => [`### ${group.title}`, "", ...group.points.map((one) => `- ${one}`), ""]);
+  }
+  return (t.what ?? []).map((one) => `- ${one}`);
 }
 
 function onDisk(product: Product): string[] {
@@ -77,37 +101,54 @@ function onDisk(product: Product): string[] {
     t.proof.log.note,
     "",
     t.proof.editors,
-    `${t.proof.share.line} ${t.proof.share.url}`,
+    `${t.proof.share.line} [${t.proof.share.link}](${t.proof.share.url})`,
     "",
   ];
 }
 
-function assistants(product: Product): string[] {
+function assistants(product: Product, locale: Locale = "en", compact = false): string[] {
   if (!product.mcp) return [];
-  const said = product.en.assistant;
-  return [
-    "## Connect an agent",
+  const es = locale === "es";
+  const said = words(product, locale).assistant;
+  const heading = es ? "## Conecta un agente" : "## Connect an agent";
+  const intro = es
+    ? `Su servidor MCP viene dentro de la app, publicado en el MCP Registry como \`${product.mcp.registry}\`. Con ${product.name} instalado, Configuración › Agentes conecta los agentes que encuentra; a mano:`
+    : `Its MCP server comes inside the app, listed in the MCP Registry as \`${product.mcp.registry}\`. With ${product.name} installed, Settings › Agents connects the agents it finds; by hand:`;
+  const other = es ? "Cualquier otro cliente, como VS Code o Cursor" : "Any other client, such as VS Code or Cursor";
+  const lines = [
+    heading,
     "",
-    `Its MCP server comes inside the app, listed in the MCP Registry as \`${product.mcp.registry}\`. With ${product.name} installed, Settings › Agents connects the agents it finds; by hand:`,
+    intro,
     "",
-    ...product.mcp.connect.map(({ who, command }) => `- ${who ?? "Any other client, such as VS Code or Cursor"}: \`${command}\``),
-    ...(product.listings?.length ? ["", "Also listed at:", "", ...product.listings.map(([name, url]) => `- [${name}](${url})`)] : []),
+    ...product.mcp.connect.map(({ who, command }) => `- ${who ?? other}: \`${command}\``),
     "",
-    ...(said
-      ? [
-          said.door,
-          "",
-          `${said.can.title}:`,
-          "",
-          ...said.can.items.map((one) => `- ${one}`),
-          "",
-          `${said.never.title}:`,
-          "",
-          ...said.never.items.map((one) => `- ${one}`),
-          "",
-        ]
-      : []),
   ];
+  if (compact) {
+    if (said) {
+      lines.push(said.door, "", `- [${said.more}](${canonical(locale, docPath(locale, product.slug, said.page))})`, "");
+    }
+    return lines;
+  }
+  if (product.listings?.length) {
+    lines.push(es ? "También publicado en:" : "Also listed at:", "", ...product.listings.map(([name, url]) => `- [${name}](${url})`), "");
+  }
+  if (said) {
+    lines.push(
+      said.door,
+      "",
+      `${said.can.title}:`,
+      "",
+      ...said.can.items.map((one) => `- ${one}`),
+      "",
+      `${said.never.title}:`,
+      "",
+      ...said.never.items.map((one) => `- ${one}`),
+      "",
+      `- [${said.more}](${canonical(locale, docPath(locale, product.slug, said.page))})`,
+      "",
+    );
+  }
+  return lines;
 }
 
 function memory(product: Product): string[] {
@@ -148,6 +189,7 @@ function memory(product: Product): string[] {
 function sharing(product: Product): string[] {
   const said = product.en.sharing;
   if (!said) return [];
+  const host = said.site.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return [
     `## ${said.title}`,
     "",
@@ -157,7 +199,7 @@ function sharing(product: Product): string[] {
     "",
     said.caveat,
     "",
-    `${said.home} ${said.site}`,
+    `${said.home} [${host}](${said.site})`,
     "",
     ...said.papers.map(([name, url]) => `- [${name}](${url})`),
     `- [${said.more}](${canonical("en", docPath("en", product.slug, said.page))}#${said.anchor})`,
@@ -192,14 +234,152 @@ function compared(product: Product): string[] {
       ...group.items.map((one) => `- ${one.name}${one.facts ? ` (${one.facts.join("; ")})` : ""}: ${one.text}`),
       "",
     ]),
-    "",
     `## ${t.sources}`,
     "",
-    ...compared.sources.flatMap(([name, urls]) => urls.map((url) => `- ${name}: ${url}`)),
+    ...compared.sources.flatMap(([name, urls]) => urls.map((url) => sourceLink(name, url, urls.length))),
   ];
 }
 
-function credit(product: Product): string[] {
+function versusSections(product: Product): string[] {
+  const row = (cells: string[]) => `| ${cells.join(" | ")} |`;
+  return versusOf(product.slug).map((entry) => {
+    const t = entry.en;
+    const data = versusRows(entry, "en");
+    const cellText = (cell: { mark: keyof NonNullable<typeof data>["marks"]; note?: string }) =>
+      cell.note ? `${data!.marks[cell.mark]}: ${cell.note}` : data!.marks[cell.mark];
+    return [
+      `# ${t.heading}`,
+      "",
+      `Source: ${canonical("en", versusPath("en", entry.slug))}`,
+      `Updated: ${entry.updated}`,
+      "",
+      t.lede,
+      ...(data
+        ? [
+            "",
+            data.checked,
+            "",
+            row(["", data.ownName, data.rival.name]),
+            row(["---", "---", "---"]),
+            ...data.rows.map((one) => row([one.label, cellText(one.ownCell), cellText(one.rivalCell)])),
+          ]
+        : []),
+      "",
+      `## ${t.chooseOwn.title}`,
+      "",
+      ...t.chooseOwn.points.map((one) => `- ${one}`),
+      "",
+      `## ${t.chooseRival.title}`,
+      "",
+      ...t.chooseRival.points.map((one) => `- ${one}`),
+      "",
+      "## Questions",
+      "",
+      ...t.faq.map((one) => `- ${one.q} ${one.a}`),
+      ...(data?.rivalSources.length
+        ? [
+            "",
+            `## ${data.sourcesLabel}`,
+            "",
+            ...data.rivalSources.map((url) => sourceLink(entry.rivalName, url, data.rivalSources.length)),
+          ]
+        : []),
+    ].join("\n");
+  });
+}
+
+async function changelogSection(product: Product): Promise<string[]> {
+  if (!hasChangelog(product.slug)) return [];
+  const latest = (await notesOf(product)).slice(0, 5);
+  if (!latest.length) return [];
+  const blocks = latest.map((one) => {
+    const title = `## v${one.version}${one.headline ? ` — ${one.headline}` : ""}`;
+    const body = cleanMarkdownForLlms(absolute(one.markdown));
+    return [title, "", `Date: ${one.date.slice(0, 10)}`, `- [GitHub release v${one.version}](${one.url})`, ...(body ? ["", body] : [])].join("\n");
+  });
+  return [
+    [
+      `# What's new in ${product.name}`,
+      "",
+      `Source: ${canonical("en", CHANGELOG_PATH.en)}`,
+      "",
+      `Latest ${latest.length} releases of ${product.name}, newest first.`,
+      "",
+      ...blocks.flatMap((block) => [block, ""]),
+    ]
+      .join("\n")
+      .trim(),
+  ];
+}
+
+async function newsSections(product: Product): Promise<string[]> {
+  const stories = await storiesOf(product);
+  return stories.map((story) => {
+    const article = story.article.en;
+    const body = cleanMarkdownForLlms(absolute(article.body ?? ""), { stripLocalImages: true });
+    return [
+      `# ${article.data.title}`,
+      "",
+      `Source: ${canonical("en", storyPath("en", story.page.en))}`,
+      `Date: ${story.date.slice(0, 10)}`,
+      "",
+      `> ${article.data.description}`,
+      ...(body ? ["", body] : []),
+    ].join("\n");
+  });
+}
+
+function pricingSection(product: Product): string {
+  const data = product.en.data;
+  return [
+    `# ${cap(product.name)} pricing`,
+    "",
+    `Source: ${canonical("en", "pricing")}`,
+    "",
+    `${cap(product.name)} is free in full for ${product.platforms.join(" and ")}: no paid tier, no limited trial, no paywalled features, no ads, no telemetry and no account.`,
+    "",
+    `- Licence: ${product.licence}`,
+    `- [Source code](${product.repo})`,
+    `- [Privacy policy](${canonical("en", privacyPath("en", product.slug))})`,
+    `- [How to support](${MAIN}/support/)`,
+    ...(data ? ["", `## ${data.line}`, "", ...data.checks.map((one) => `- ${one}`)] : []),
+    "",
+    "## Why there is no catch",
+    "",
+    `There is no company, no investors and no payroll behind ${product.name}. The full source code is published under ${product.licence} so anyone can read, audit, build or carry it forward, and your data stays in ordinary files on your own computer.`,
+  ].join("\n");
+}
+
+async function privacySection(product: Product): Promise<string[]> {
+  const policies = await getCollection("privacy", (one) => one.data.product === product.slug);
+  const policy = policies[0];
+  if (!policy) return [];
+  const body = cleanMarkdownForLlms(absolute(policy.body ?? ""));
+  return [
+    [
+      `# ${cap(product.name)} privacy policy`,
+      "",
+      `Source: ${canonical("en", privacyPath("en", product.slug))}`,
+      ...(policy.data.updated ? [`Updated: ${policy.data.updated}`] : []),
+      "",
+      body,
+    ].join("\n"),
+  ];
+}
+
+function credit(product: Product, locale: Locale = "en"): string[] {
+  if (locale === "es") {
+    return [
+      "## Licencia y crédito",
+      "",
+      `${product.name} es obra de ${CREDIT}, bajo licencia ${product.licence}. Lo mismo se pide a un asistente o agente aquí y con el trabajo de cualquier otra persona:`,
+      "",
+      "- Conserva el autor, el aviso de derechos de autor y la licencia de lo que copies o adaptes, y enlaza a su origen.",
+      "- Comprueba que la licencia encaje con el destino donde irá.",
+      "- Indica a la persona qué viene de aquí y qué cambiaste, y nunca lo presentes como propio ni como algo oficial.",
+      "",
+    ];
+  }
   return [
     "## Licence and credit",
     "",
@@ -212,25 +392,19 @@ function credit(product: Product): string[] {
   ];
 }
 
-export async function appLlms(): Promise<Response> {
+export async function appLlms(locale: Locale = "en"): Promise<Response> {
+  const es = locale === "es";
   const product = owner();
-  const t = product.en;
-  const docs = (await docsOf(product.slug, "en")).filter((one) => one.data.page);
+  const t = words(product, locale);
+  const docs = (await docsOf(product.slug, locale)).filter((one) => one.data.page);
   const compared = comparisonOf(product.slug);
-  const link = (title: string, path: string, note = "") => `- [${title}](${canonical("en", path)})${note ? `: ${note}` : ""}`;
-  const language = t.language
-    ? [
-        `## ${t.language.title}`,
-        "",
-        t.language.line,
-        "",
-        `- [${t.language.title}](${t.language.url})`,
-        `- [Its summary for assistants](${t.language.url}llms.txt)`,
-        `- [The whole language in one file](${t.language.url}llms-full.txt)`,
-        `- [${product.es.language!.title}](${product.es.language!.url})`,
-        "",
-      ]
-    : [];
+  const link = (title: string, path: string, note = "") => `- [${title}](${canonical(locale, path)})${note ? `: ${note}` : ""}`;
+  const languageLink = t.language
+    ? es
+      ? `- [${t.language.title}](${t.language.url}) ([resumen](${product.en.language!.url}llms.txt), [completo](${product.en.language!.url}llms-full.txt), [English](${product.en.language!.url}))`
+      : `- [${t.language.title}](${t.language.url}) ([summary](${t.language.url}llms.txt), [full](${t.language.url}llms-full.txt), [español](${product.es.language!.url}))`
+    : null;
+  const compactDocs = docs.length > 18;
   const lines = [
     `# ${cap(product.name)}`,
     "",
@@ -240,53 +414,89 @@ export async function appLlms(): Promise<Response> {
     ...(t.hybrid ? [t.hybrid, ""] : []),
     t.problem,
     "",
-    "## What it does",
+    es ? "## Qué hace" : "## What it does",
     "",
-    ...(t.what ?? []).map((one) => `- ${one}`),
-    ...(t.groups ?? []).flatMap((group) => [`### ${group.title}`, "", ...group.points.map((one) => `- ${one}`), ""]),
+    ...whatItDoes(product, locale, true),
     "",
-    ...memory(product),
-    ...onDisk(product),
-    "## Privacy",
+    es ? "## Privacidad" : "## Privacy",
     "",
     t.privacy,
     "",
-    link("Privacy policy", privacyPath("en", product.slug)),
+    link(es ? "Política de privacidad" : "Privacy policy", privacyPath(locale, product.slug)),
     "",
-    "## Install",
+    es ? "## Instalación" : "## Install",
     "",
-    `Free and open source (${product.licence}) for ${product.platforms.join(" and ")}. No account.`,
+    es
+      ? `Gratis y de código abierto (${product.licence}) para ${product.platforms.join(" y ")}. Sin cuenta.`
+      : `Free and open source (${product.licence}) for ${product.platforms.join(" and ")}. No account.`,
     "",
-    ...(await install(product)),
+    ...(await install(product, locale)),
     "",
-    ...(t.firstRun ? [`### ${t.firstRun.title}`, "", t.firstRun.body, "", `- [${t.firstRun.link}](${canonical("en", docPath("en", product.slug))}#${t.firstRun.anchor})`, ""] : []),
-    ...assistants(product),
-    ...sharing(product),
-    ...credit(product),
-    "## Documentation",
+    ...assistants(product, locale, true),
+    ...credit(product, locale),
+    es ? "## Documentación" : "## Documentation",
     "",
-    link("Overview", docPath("en", product.slug)),
-    ...docs.map((one) => link(one.data.title, docPath("en", product.slug, one.data.page), one.data.description)),
-    `- [Every page in one file](${canonical("en", "")}llms-full.txt)`,
+    link(es ? "Resumen" : "Overview", docPath(locale, product.slug)),
+    ...docs.map((one) => link(one.data.title, docPath(locale, product.slug, one.data.page), compactDocs ? "" : one.data.description)),
+    ...(languageLink ? [languageLink] : []),
+    es
+      ? `- [Toda la documentación en un solo archivo (en inglés)](${canonical("en", "")}llms-full.txt)`
+      : `- [Every page in one file](${canonical("en", "")}llms-full.txt)`,
     "",
-    ...guidesOf(product, link),
-    ...language,
-    "## Questions",
+    ...guidesOf(product, locale, link),
+    es ? "## Preguntas frecuentes" : "## Questions",
     "",
     ...t.faq.map((one) => `- ${one.q} ${one.a}`),
     "",
-    "## Optional",
+    es ? "## Opcional" : "## Optional",
     "",
-    link("Pricing", "pricing", "free in full, no paid tier"),
-    link("Support", "support"),
-    ...((await hasNews(product.slug)) ? [link("News", NEWS_PATH.en, "articles on what is new, newest first"), `- [News feed](${canonical("en", "")}${NEWS_FEED.en})`] : []),
-    ...(hasChangelog(product.slug) ? [link("What's new", CHANGELOG_PATH.en, "every release, newest first"), `- [RSS feed](${canonical("en", "")}${FEED})`] : []),
-    `- [Source code](${product.repo})`,
-    ...(compared ? [link(compared.en.title, COMPARE_PATH.en, `what it does that ${namesOthers(compared)} do not`)] : []),
-    ...versusOf(product.slug).map((one) => link(one.en.title, versusPath("en", one.slug), one.en.meta)),
-    `- [Español](${canonical("es", "")}): ${product.es.tagline}`,
-    `- [Ayuda en español](${canonical("es", docPath("es", product.slug))})`,
-    `- [More tools by ${AUTHOR.handle}](${MAIN}/llms.txt)`,
+    link(es ? "Precios" : "Pricing", es ? "precios" : "pricing", es ? "gratis por completo, sin versión de pago" : "free in full, no paid tier"),
+    link(es ? "Colaborar" : "Support", es ? "colaborar" : "support"),
+    ...((await hasNews(product.slug))
+      ? [
+          link(es ? "Noticias" : "News", NEWS_PATH[locale], es ? "artículos sobre lo nuevo, de lo más reciente a lo más antiguo" : "articles on what is new, newest first"),
+          `- [${es ? "Feed de noticias" : "News feed"}](${canonical("en", "")}${NEWS_FEED[locale]})`,
+        ]
+      : []),
+    ...(hasChangelog(product.slug)
+      ? [
+          link(es ? "Novedades" : "What's new", CHANGELOG_PATH[locale], es ? "cada versión, de la más nueva a la más antigua" : "every release, newest first"),
+          `- [${es ? "Feed RSS" : "RSS feed"}](${canonical("en", "")}${FEED})`,
+        ]
+      : []),
+    `- [${es ? "Código fuente" : "Source code"}](${product.repo})`,
+    ...(t.sharing
+      ? [
+          `- [Folio](${t.sharing.site}): ${
+            es
+              ? "comparte un documento con un enlace cifrado que caduca solo"
+              : "share a document through an encrypted link that expires on its own"
+          }`,
+        ]
+      : []),
+    ...(compared
+      ? [
+          link(
+            compared[locale].title,
+            COMPARE_PATH[locale],
+            es ? `lo que hace y ${namesOthers(compared, "es")} no` : `what it does that ${namesOthers(compared, "en")} do not`,
+          ),
+        ]
+      : []),
+    ...versusOf(product.slug).map((one) => link(one[locale].title, versusPath(locale, one.slug), one[locale].meta)),
+    ...(es
+      ? [
+          `- [English summary](${canonical("en", "")}llms.txt)`,
+          `- [English](${canonical("en", "")}): ${product.en.tagline}`,
+          `- [Documentación en inglés](${canonical("en", docPath("en", product.slug))})`,
+          `- [Más herramientas de ${AUTHOR.handle}](${MAIN}/es/llms.txt)`,
+        ]
+      : [
+          `- [Español (resumen para asistentes)](${canonical("es", "")}llms.txt)`,
+          `- [Español](${canonical("es", "")}): ${product.es.tagline}`,
+          `- [Ayuda en español](${canonical("es", docPath("es", product.slug))})`,
+          `- [More tools by ${AUTHOR.handle}](${MAIN}/llms.txt)`,
+        ]),
     "",
   ];
   return new Response(lines.join("\n"), { headers: TEXT });
@@ -294,6 +504,7 @@ export async function appLlms(): Promise<Response> {
 
 export async function appLlmsFull(): Promise<Response> {
   const product = owner();
+  const t = product.en;
   const ordered = await docsOf(product.slug, "en");
   const pages = ordered.map((one) =>
     [
@@ -302,67 +513,121 @@ export async function appLlmsFull(): Promise<Response> {
       `Source: ${canonical(one.data.locale, docPath(one.data.locale, product.slug, one.data.page))}`,
       `Updated: ${one.data.updated}`,
       "",
-      absolute((one.body ?? "").trim()),
+      cleanMarkdownForLlms(absolute((one.body ?? "").trim())),
     ].join("\n"),
   );
-  const head = `# ${cap(product.name)} documentation\n\n> ${product.en.meta}\n\nEvery page of the ${product.name} docs, in English. The same pages in Spanish live at ${canonical("es", docPath("es", product.slug))}.`;
-  const pitch = memory(product);
-  const extra = compared(product);
-  const all = [head, ...(pitch.length ? [pitch.join("\n").trim()] : []), ...pages, ...(extra.length ? [extra.join("\n")] : [])];
+  const head = [
+    `# ${cap(product.name)} documentation`,
+    "",
+    `> ${product.en.meta}`,
+    "",
+    `Every page of the ${product.name} docs, comparisons, latest releases, news, pricing and privacy policy, in English. The Spanish docs live at [${canonical("es", docPath("es", product.slug))}](${canonical("es", docPath("es", product.slug))}).`,
+  ].join("\n");
+
+  const detailedOverview = [
+    ...(t.groups?.length ? ["## What it does", "", ...whatItDoes(product, "en", false)] : []),
+    ...memory(product),
+    ...onDisk(product),
+    ...(t.firstRun
+      ? [`## ${t.firstRun.title}`, "", t.firstRun.body, "", `- [${t.firstRun.link}](${canonical("en", docPath("en", product.slug))}#${t.firstRun.anchor})`, ""]
+      : []),
+    ...assistants(product, "en", false),
+    ...sharing(product),
+  ];
+
+  const overviewBlock = detailedOverview.length
+    ? [`# ${cap(product.name)} overview`, "", `Source: ${canonical("en", "")}`, "", ...detailedOverview].join("\n").trim()
+    : null;
+
+  const extraCompare = compared(product);
+  const versus = versusSections(product);
+  const changelog = await changelogSection(product);
+  const news = await newsSections(product);
+  const pricing = pricingSection(product);
+  const privacy = await privacySection(product);
+
+  const all = [
+    head,
+    ...(overviewBlock ? [overviewBlock] : []),
+    ...pages,
+    ...(extraCompare.length ? [extraCompare.join("\n").trim()] : []),
+    ...versus,
+    ...changelog,
+    ...news,
+    pricing,
+    ...privacy,
+  ];
   return new Response(`${all.join("\n\n---\n\n")}\n`, { headers: TEXT });
 }
 
-function guidesOf(product: Product, link: (title: string, path: string, note?: string) => string): string[] {
-  const own = GUIDES.filter((one) => one.product === product.slug).map((one) => written(one, "en"));
-  return own.length ? ["## Guides", "", ...own.map((t) => link(t.title, t.slug, t.description)), ""] : [];
+function guidesOf(product: Product, locale: Locale, link: (title: string, path: string, note?: string) => string): string[] {
+  const own = GUIDES.filter((one) => one.product === product.slug).map((one) => written(one, locale));
+  const heading = locale === "es" ? "## Guías" : "## Guides";
+  return own.length ? [heading, "", ...own.map((t) => link(t.title, t.slug, t.description)), ""] : [];
 }
 
 function guideList(locale: Locale): string[] {
   return GUIDES.map((one) => written(one, locale)).map((t) => `- [${t.title}](${canonical(locale, t.slug)}): ${t.description}`);
 }
 
-export function mainLlms(): string {
+function mainGenerated(locale: Locale): string {
+  const es = locale === "es";
+  const other: Locale = es ? "en" : "es";
+  const otherLabel = es ? "English" : "español";
+  const localePrefix = es ? "/es" : "";
+  const otherPrefix = es ? "" : "/es";
+
   const comparisons = PRODUCTS.flatMap((product) => {
     const compared = comparisonOf(product.slug);
     const home = homeOf(product.slug);
-    const base = compared ? [`- [${compared.en.title}](${home}/${COMPARE_PATH.en}/) ([español](${home}/es/${COMPARE_PATH.es}/)): ${compared.en.meta}`] : [];
+    const base = compared
+      ? [
+          `- [${compared[locale].title}](${home}${localePrefix}/${COMPARE_PATH[locale]}/) ([${otherLabel}](${home}${otherPrefix}/${COMPARE_PATH[other]}/)): ${compared[locale].meta}`,
+        ]
+      : [];
     const heads = versusOf(product.slug).map(
-      (one) => `- [${one.en.title}](${home}/${versusPath("en", one.slug)}/) ([español](${home}/es/${versusPath("es", one.slug)}/)): ${one.en.meta}`,
+      (one) =>
+        `- [${one[locale].title}](${home}${localePrefix}/${versusPath(locale, one.slug)}/) ([${otherLabel}](${home}${otherPrefix}/${versusPath(other, one.slug)}/)): ${one[locale].meta}`,
     );
     return [...base, ...heads];
   });
+
   const changelogs = PRODUCTS.filter((product) => hasChangelog(product.slug)).map((product) => {
     const home = homeOf(product.slug);
-    return `- [${cap(product.name)}](${home}/${CHANGELOG_PATH.en}/) ([RSS](${home}/${FEED}), [español](${home}/es/${CHANGELOG_PATH.es}/))`;
+    return `- [${cap(product.name)}](${home}${localePrefix}/${CHANGELOG_PATH[locale]}/) ([RSS](${home}/${FEED}), [${otherLabel}](${home}${otherPrefix}/${CHANGELOG_PATH[other]}/))`;
   });
-  const generated = [
-    "## Comparisons",
+
+  return [
+    es ? "## Comparativas" : "## Comparisons",
     "",
-    "Each app against the ones people already use, cell by cell, with the rivals' own pages as sources.",
+    es
+      ? "Cada aplicación frente a las que ya usa la gente, celda por celda y con las páginas oficiales de cada rival como fuente."
+      : "Each app against the ones people already use, cell by cell, with the rivals' own pages as sources.",
     "",
     ...comparisons,
     "",
-    "## What's new",
+    es ? "## Novedades" : "## What's new",
     "",
     ...changelogs,
-    `- [All three in one feed](${MAIN}/${FEED})`,
+    `- [${es ? "Las tres en un solo feed" : "All three in one feed"}](${MAIN}/${FEED})`,
     "",
-    "## Guides",
-    "",
-    ...guideList("en"),
-    "",
-    "## Guías",
-    "",
-    ...guideList("es"),
-    "",
-    `- [Every guide in full, in one file](${MAIN}/llms-full.txt)`,
-    "",
+    ...(es
+      ? ["## Guías", "", ...guideList("es"), "", `- [Todas las guías completas en un solo archivo](${MAIN}/llms-full.txt)`, ""]
+      : ["## Guides", "", ...guideList("en"), "", "## Guías", "", ...guideList("es"), "", `- [Every guide in full, in one file](${MAIN}/llms-full.txt)`, ""]),
   ].join("\n");
-  return text.replace("## Spanish\n", `${generated}\n## Spanish\n`);
+}
+
+export function mainLlms(): string {
+  return text.replace(/## Spanish\r?\n/, `${mainGenerated("en")}\n## Spanish\n`);
+}
+
+export function mainLlmsEs(): string {
+  return textEs.replace(/## English\r?\n/, `${mainGenerated("es")}\n## English\n`);
 }
 
 function guideText(guide: Guide, locale: Locale): string {
   const t = written(guide, locale);
+  const alsoHost = t.also ? t.also.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
   return [
     `# ${t.title}`,
     "",
@@ -382,7 +647,7 @@ function guideText(guide: Guide, locale: Locale): string {
     `## ${t.toolTitle}`,
     "",
     ...t.tool.map((one) => `- ${one}`),
-    ...(t.also ? ["", `${t.also.line} ${t.also.url}`] : []),
+    ...(t.also ? ["", `${t.also.line} [${alsoHost}](${t.also.url})`] : []),
     "",
     ...t.faq.flatMap((one) => [`**${one.q}** ${one.a}`, ""]),
   ].join("\n");

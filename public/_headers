@@ -7,9 +7,11 @@
 
 /
   Cache-Control: public, max-age=300, s-maxage=86400
+  Link: </llms.txt>; rel="alternate"; type="text/plain"
 
 /*/
   Cache-Control: public, max-age=300, s-maxage=86400
+  Link: </llms.txt>; rel="alternate"; type="text/plain"
 
 /pagefind/pagefind-ui.js
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
@@ -54,6 +56,10 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
 /llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, s-maxage=3600
+
+/es/llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300, s-maxage=3600
 
