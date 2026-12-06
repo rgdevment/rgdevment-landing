@@ -16,6 +16,7 @@ export interface Versus {
   product: string;
   slug: string;
   rivalName: string;
+  updated: string;
   en: VersusCopy;
   es: VersusCopy;
 }
@@ -25,6 +26,7 @@ export const VERSUS: Versus[] = [
     product: "tisty",
     slug: "obsidian",
     rivalName: "Obsidian",
+    updated: "2026-11-26",
     en: {
       title: "Tisty vs Obsidian: local Markdown, tasks and AI MCP memory",
       heading: "Tisty vs Obsidian",
@@ -106,6 +108,7 @@ export const VERSUS: Versus[] = [
     product: "tabear",
     slug: "velja",
     rivalName: "Velja",
+    updated: "2026-12-03",
     en: {
       title: "Tabear vs Velja: browser picker for Windows and macOS",
       heading: "Tabear vs Velja",

@@ -4,6 +4,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSyn
 import { basename, extname, join } from "node:path";
 import sharp from "sharp";
 import { APPS } from "./apps.mjs";
+import { parsePolicyUpdated } from "./dates.mjs";
 
 const CACHE = ".wikis/src";
 const OUT = ".wikis/out";
@@ -293,7 +294,8 @@ function syncPolicy({ repo, product }, { file, dir, fallback, route }) {
   const body = raw
     .replace(/^\uFEFF?#\s+.+\n/, "")
     .replace(/\]\(([^)\s:#]+)(#[^)]*)?\)/g, (_, linked, hash = "") => `](${blob}${linked}${hash})`);
-  const meta = { product, title: titleOf(raw, fallback), source: `${blob}${file}` };
+  const updated = parsePolicyUpdated(raw);
+  const meta = { product, title: titleOf(raw, fallback), source: `${blob}${file}`, ...(updated ? { updated } : {}) };
   writeFileSync(join(dir, `${product}.md`), `---\n${JSON.stringify(meta, null, 2)}\n---\n${body}`);
   console.log(`${route}: ${repo} → /${product}/${route}/`);
 }

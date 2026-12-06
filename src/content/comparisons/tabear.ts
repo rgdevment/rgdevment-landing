@@ -408,4 +408,4 @@ const ES: Words = {
   back: "Descargar tabear",
 };
 
-export const TABEAR: Comparison = { rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
+export const TABEAR: Comparison = { updated: "2026-11-26", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };

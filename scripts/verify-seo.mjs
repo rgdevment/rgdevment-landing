@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import sharp from "sharp";
 import path from "node:path";
+import { isCalendarDate } from "./dates.mjs";
 
 const ROOT = process.cwd();
 const SITES = [
@@ -96,28 +97,115 @@ for (const { site, distDir, files, htmlFiles, htmlByRoute, fileSet } of builtSit
   // _headers checks (T-15)
   const headersPath = path.join(distDir, "_headers");
   if (fs.existsSync(headersPath)) {
-    const headers = fs.readFileSync(headersPath, "utf8");
-    const llmsBlock = headers.match(/^\/llms\.txt\r?\n([\s\S]*?)(?:\r?\n\r?\n|$)/m)?.[1] ?? "";
-    if (/X-Robots-Tag:\s*noindex/i.test(llmsBlock)) {
+    const headerBlocks = new Map();
+    let currentRoute = null;
+    for (const line of fs.readFileSync(headersPath, "utf8").split(/\r?\n/)) {
+      if (!line.trim() || line.trim().startsWith("#")) continue;
+      if (!/^\s/.test(line)) {
+        currentRoute = line.trim();
+        if (!headerBlocks.has(currentRoute)) headerBlocks.set(currentRoute, []);
+        continue;
+      }
+      if (currentRoute) headerBlocks.get(currentRoute).push(line.trim());
+    }
+    const blockOf = (route) => (headerBlocks.get(route) ?? []).join("\n");
+    if (/^X-Robots-Tag:\s*noindex/im.test(blockOf("/llms.txt"))) {
       failures.push(`[${site.name}] /llms.txt must not send X-Robots-Tag: noindex`);
+    }
+    if (!/^Strict-Transport-Security:[^\r\n]*includeSubDomains/im.test(blockOf("/*"))) {
+      failures.push(`[${site.name}] _headers /* Strict-Transport-Security must include includeSubDomains`);
+    }
+    for (const errRoute of ["/404", "/404.html"]) {
+      if (!/^X-Robots-Tag:\s*noindex$/im.test(blockOf(errRoute))) {
+        failures.push(`[${site.name}] _headers ${errRoute} must send X-Robots-Tag: noindex`);
+      }
+    }
+    for (const feedRoute of ["/changelog.xml", "/news.xml", "/es/noticias.xml"]) {
+      if (!/^Content-Type:\s*application\/rss\+xml;\s*charset=utf-8$/im.test(blockOf(feedRoute))) {
+        failures.push(`[${site.name}] _headers ${feedRoute} must send Content-Type: application/rss+xml; charset=utf-8`);
+      }
+    }
+    if (!/^Content-Type:\s*text\/plain;\s*charset=utf-8$/im.test(blockOf("/.well-known/security.txt"))) {
+      failures.push(`[${site.name}] _headers /.well-known/security.txt must send Content-Type: text/plain; charset=utf-8`);
     }
   }
 
   // _redirects vs sitemap.xml checks (T-02)
   const redirectsPath = path.join(distDir, "_redirects");
   const sitemapPath = path.join(distDir, "sitemap.xml");
-  if (fs.existsSync(redirectsPath) && fs.existsSync(sitemapPath)) {
-    const { sources, temporary } = parseRedirectSources(fs.readFileSync(redirectsPath, "utf8"));
-    for (const line of temporary) {
-      failures.push(`[${site.name}] temporary 302 redirect in _redirects: ${line}`);
-    }
-    const sitemapPaths = extractSitemapPaths(fs.readFileSync(sitemapPath, "utf8"), site.domain);
-    for (const p of sitemapPaths) {
-      if (sources.has(p) || sources.has(p.replace(/\/$/, ""))) {
-        failures.push(`[${site.name}] sitemap.xml URL is also redirected in _redirects: ${p}`);
+  if (!fs.existsSync(sitemapPath)) {
+    failures.push(`[${site.name}] missing sitemap.xml`);
+  } else {
+    const sitemapXml = fs.readFileSync(sitemapPath, "utf8");
+    for (const [, block] of sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim() ?? "(unknown)";
+      const lastmod = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.trim() ?? "";
+      if (!isCalendarDate(lastmod)) {
+        failures.push(`[${site.name}] sitemap.xml URL missing valid YYYY-MM-DD <lastmod>: ${loc}`);
       }
-      if (!htmlByRoute.has(p)) {
-        failures.push(`[${site.name}] sitemap.xml URL does not match a built HTML route: ${p}`);
+    }
+    if (fs.existsSync(redirectsPath)) {
+      const { sources, temporary } = parseRedirectSources(fs.readFileSync(redirectsPath, "utf8"));
+      for (const line of temporary) {
+        failures.push(`[${site.name}] temporary 302 redirect in _redirects: ${line}`);
+      }
+      const sitemapPaths = extractSitemapPaths(sitemapXml, site.domain);
+      for (const p of sitemapPaths) {
+        if (sources.has(p) || sources.has(p.replace(/\/$/, ""))) {
+          failures.push(`[${site.name}] sitemap.xml URL is also redirected in _redirects: ${p}`);
+        }
+        if (!htmlByRoute.has(p)) {
+          failures.push(`[${site.name}] sitemap.xml URL does not match a built HTML route: ${p}`);
+        }
+      }
+    }
+  }
+
+  const securityTxt = path.join(distDir, ".well-known", "security.txt");
+  if (!fs.existsSync(securityTxt)) {
+    failures.push(`[${site.name}] missing .well-known/security.txt`);
+  } else {
+    const sec = fs.readFileSync(securityTxt, "utf8");
+    if (!/^Contact:\s+\S+/m.test(sec) || !/^Expires:\s+\d{4}-\d{2}-\d{2}T/m.test(sec)) {
+      failures.push(`[${site.name}] .well-known/security.txt missing required RFC 9116 Contact or Expires`);
+    }
+  }
+
+  const robotsPath = path.join(distDir, "robots.txt");
+  if (!fs.existsSync(robotsPath)) {
+    failures.push(`[${site.name}] missing robots.txt`);
+  } else {
+    const robotsGroups = new Map();
+    let currentAgent = null;
+    for (const rawLine of fs.readFileSync(robotsPath, "utf8").split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      const agent = line.match(/^User-agent:\s*(\S+)$/i)?.[1];
+      if (agent) {
+        currentAgent = agent;
+        if (!robotsGroups.has(agent)) robotsGroups.set(agent, []);
+        continue;
+      }
+      if (/^Sitemap:/i.test(line)) {
+        currentAgent = null;
+        continue;
+      }
+      if (currentAgent) robotsGroups.get(currentAgent).push(line);
+    }
+    for (const bot of ["*", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "PerplexityBot", "Applebot"]) {
+      const rules = robotsGroups.get(bot);
+      if (!rules) {
+        failures.push(`[${site.name}] robots.txt missing explicit User-agent: ${bot}`);
+        continue;
+      }
+      if (!rules.some((r) => /^Allow:\s*\/$/i.test(r))) {
+        failures.push(`[${site.name}] robots.txt group ${bot} must include Allow: /`);
+      }
+      const disallowsPagefind = rules.some((r) => /^Disallow:\s*\/pagefind\/$/i.test(r));
+      if (site.allowDocsAssets && !disallowsPagefind) {
+        failures.push(`[${site.name}] robots.txt group ${bot} must include Disallow: /pagefind/`);
+      } else if (!site.allowDocsAssets && disallowsPagefind) {
+        failures.push(`[${site.name}] robots.txt group ${bot} must not include Disallow: /pagefind/ on ${site.name}`);
       }
     }
   }

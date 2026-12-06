@@ -3,7 +3,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 /
   Cache-Control: public, max-age=300, s-maxage=86400
@@ -65,14 +65,33 @@
 /robots.txt
   Cache-Control: public, max-age=300, s-maxage=3600
 
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, s-maxage=3600
+
 /favicon.ico
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
 /*.gif
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
+/404
+  X-Robots-Tag: noindex
+
+/404.html
+  X-Robots-Tag: noindex
+
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
+
+/changelog.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+/news.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+/es/noticias.xml
+  Content-Type: application/rss+xml; charset=utf-8
 
 /*.xml
   Cache-Control: public, max-age=300, s-maxage=3600

@@ -473,4 +473,4 @@ const ES: Words = {
   back: "Descargar Tisty",
 };
 
-export const TISTY: Comparison = { rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
+export const TISTY: Comparison = { updated: "2026-11-08", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };

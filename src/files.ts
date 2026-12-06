@@ -2,8 +2,12 @@ import sharp from "sharp";
 import { DOMAIN, HOME_PRODUCT, LOCALES, type Locale } from "./site";
 import { PRODUCTS, type Product, cap, shotSrc } from "./content/products";
 
+const AI_SEARCH_BOTS = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "PerplexityBot", "Applebot"];
+
 export function robots(): Response {
-  return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${DOMAIN}/sitemap.xml\n`, {
+  const rules = HOME_PRODUCT ? ["Allow: /", "Disallow: /pagefind/"] : ["Allow: /"];
+  const groups = ["*", ...AI_SEARCH_BOTS].map((agent) => [`User-agent: ${agent}`, ...rules].join("\n"));
+  return new Response(`${groups.join("\n\n")}\n\nSitemap: ${DOMAIN}/sitemap.xml\n`, {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

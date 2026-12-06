@@ -1,6 +1,7 @@
 import { glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
+import { isCalendarDate } from "../scripts/dates.mjs";
 
 const docs = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./.wikis/out" }),
@@ -22,6 +23,7 @@ const policy = z.object({
   title: z.string(),
   product: z.string(),
   source: z.url(),
+  updated: z.string().refine(isCalendarDate, "expected a valid YYYY-MM-DD date").optional(),
 });
 
 const privacy = defineCollection({

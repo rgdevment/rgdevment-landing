@@ -333,4 +333,4 @@ const ES: Words = {
   back: "Descargar CoPanda",
 };
 
-export const COPANDA: Comparison = { rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
+export const COPANDA: Comparison = { updated: "2026-11-10", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
