@@ -38,7 +38,6 @@ export type Screen = {
 };
 
 export type Film = {
-  video: string;
   title: string;
   lede: string;
   label: string;
