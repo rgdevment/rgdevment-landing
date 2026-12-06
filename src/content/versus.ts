@@ -192,6 +192,7 @@ export const VERSUS: Versus[] = [
     product: "copanda",
     slug: "ditto",
     rivalName: "Ditto",
+    updated: "2026-12-06",
     en: {
       title: "CoPanda vs Ditto: clipboard manager for Windows and macOS",
       heading: "CoPanda vs Ditto",
@@ -273,6 +274,7 @@ export const VERSUS: Versus[] = [
     product: "copanda",
     slug: "maccy",
     rivalName: "Maccy",
+    updated: "2026-12-06",
     en: {
       title: "CoPanda vs Maccy: open source clipboard managers compared",
       heading: "CoPanda vs Maccy",
@@ -354,6 +356,7 @@ export const VERSUS: Versus[] = [
     product: "copanda",
     slug: "copyq",
     rivalName: "CopyQ",
+    updated: "2026-12-06",
     en: {
       title: "CoPanda vs CopyQ: open source clipboard managers compared",
       heading: "CoPanda vs CopyQ",
