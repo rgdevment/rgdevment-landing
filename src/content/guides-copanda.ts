@@ -245,6 +245,8 @@ export const COPANDA_GUIDES: Guide[] = [
       title: "Extraer texto de capturas en el portapapeles con OCR local",
       description:
         "Cómo copiar texto desde capturas con las herramientas nativas de Windows y macOS, y cómo buscar dentro de cualquier captura guardada en tu portapapeles sin nube.",
+      seoDescription:
+        "Cómo copiar texto de capturas con las herramientas nativas de Windows y macOS, y cómo buscar dentro de tus capturas en el portapapeles sin nube.",
       lede: "Haces una captura de un error, una boleta o una presentación, la pegas en un chat y una hora después necesitas el código que salía en esa imagen. Windows y macOS leen texto en pantalla, pero ninguno te deja buscar dentro de tus capturas pasadas.",
       nativeTitle: "Primero, lo que ya traen Windows y macOS",
       nativeSteps: [

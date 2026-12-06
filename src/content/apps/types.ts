@@ -142,6 +142,8 @@ export type Product = {
   formerName?: string;
   storeId?: string;
   requires?: { windows: string; macos: string };
+  /// OS minimums for JSON-LD softwareRequirements when the page layout does not render `requires`.
+  systemRequirements?: { windows: string; macos: string };
   signals?: { producthunt?: { url: string; post: string; badge?: boolean }; alternativeto?: string };
   winget?: string;
   cask?: string;

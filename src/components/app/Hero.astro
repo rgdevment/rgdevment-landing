@@ -4,7 +4,7 @@ import Icon from "../Icon.astro";
 import ProductHunt from "../ProductHunt.astro";
 import Shot from "../Shot.astro";
 import { changelogUrl, hasChangelog } from "../../content/changelog";
-import { cap, iconAlt } from "../../content/products";
+import { cap } from "../../content/products";
 import { megabytes, releaseDate } from "../../content/releases";
 import { href } from "../../site";
 import type { App } from "./context";
@@ -52,7 +52,8 @@ const say = {
       <slot name="mark">
         <img
           src={product.icon}
-          alt={iconAlt(product, locale)}
+          alt=""
+          aria-hidden="true"
           width="96"
           height="96"
           class={`mx-auto h-20 w-20 ${ICON_SHADOW} sm:h-24 sm:w-24`}

@@ -1,12 +1,14 @@
 import { glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
+import { isCalendarDate } from "../scripts/dates.mjs";
 
 const docs = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./.wikis/out" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    seoDescription: z.string().optional(),
     product: z.string(),
     locale: z.enum(["en", "es"]),
     page: z.string(),
@@ -22,6 +24,7 @@ const policy = z.object({
   title: z.string(),
   product: z.string(),
   source: z.url(),
+  updated: z.string().refine(isCalendarDate, "expected a valid YYYY-MM-DD date").optional(),
 });
 
 const privacy = defineCollection({
@@ -41,6 +44,7 @@ const news = defineCollection({
       .object({
         title: z.string(),
         description: z.string().max(170),
+        seoDescription: z.string().max(160).optional(),
         date: z.coerce.date().optional(),
         release: z.string().regex(/^\d+\.\d+\.\d+$/).optional(),
         page: z.string().regex(/^[a-z0-9-]+$/).optional(),

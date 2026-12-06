@@ -28,6 +28,7 @@ Built from each project's own help pages, in English and Spanish.
 
 ## Spanish
 
+- [Español (resumen para asistentes)](https://rgment.dev/es/llms.txt)
 - [Inicio](https://rgment.dev/es/)
 - [Tisty](https://www.tisty.app/es/)
 - [Tabear](https://www.tabear.app/es/)

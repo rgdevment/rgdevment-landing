@@ -1,0 +1,9 @@
+Contact: https://github.com/rgdevment/rgdevment-landing/security/advisories/new
+Contact: mailto:github@apirest.cl
+Expires: 2027-12-06T00:00:00Z
+Preferred-Languages: en, es
+Policy: https://github.com/rgdevment/rgdevment-landing/blob/main/SECURITY.md
+Canonical: https://rgment.dev/.well-known/security.txt
+Canonical: https://www.tisty.app/.well-known/security.txt
+Canonical: https://www.tabear.app/.well-known/security.txt
+Canonical: https://www.copanda.app/.well-known/security.txt

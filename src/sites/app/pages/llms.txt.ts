@@ -1,3 +1,3 @@
 import { appLlms } from "../../../llms";
 
-export const GET = appLlms;
+export const GET = () => appLlms("en");

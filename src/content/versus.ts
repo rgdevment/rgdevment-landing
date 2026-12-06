@@ -6,6 +6,7 @@ export interface VersusCopy {
   heading: string;
   short: string;
   meta: string;
+  seoMeta?: string;
   lede: string;
   chooseOwn: { title: string; points: string[] };
   chooseRival: { title: string; points: string[] };
@@ -16,6 +17,7 @@ export interface Versus {
   product: string;
   slug: string;
   rivalName: string;
+  updated: string;
   en: VersusCopy;
   es: VersusCopy;
 }
@@ -25,6 +27,7 @@ export const VERSUS: Versus[] = [
     product: "tisty",
     slug: "obsidian",
     rivalName: "Obsidian",
+    updated: "2026-11-26",
     en: {
       title: "Tisty vs Obsidian: local Markdown, tasks and AI MCP memory",
       heading: "Tisty vs Obsidian",
@@ -106,11 +109,13 @@ export const VERSUS: Versus[] = [
     product: "tabear",
     slug: "velja",
     rivalName: "Velja",
+    updated: "2026-12-03",
     en: {
       title: "Tabear vs Velja: browser picker for Windows and macOS",
       heading: "Tabear vs Velja",
       short: "Tabear vs Velja",
       meta: "Side-by-side comparison of tabear and Velja: Windows and macOS support, open source GPL-3.0 licence, source-app rules, SafeLinks unwrapping and Chromium profiles.",
+      seoMeta: "Compare tabear and Velja side by side: Windows and macOS support, open source GPL-3.0 licence, source-app rules, SafeLinks unwrapping and Chromium profiles.",
       lede: "Both apps intercept clicks so you can choose a browser or apply automatic routing rules by website and source app. The biggest split is platform and openness: Velja is a polished macOS-only closed-source app (requiring macOS 26+), whereas tabear runs on both Windows 10/11 and macOS 13+, is free and open source under GPL-3.0, and requires no account or telemetry.",
       chooseOwn: {
         title: "Choose tabear if…",
@@ -187,6 +192,7 @@ export const VERSUS: Versus[] = [
     product: "copanda",
     slug: "ditto",
     rivalName: "Ditto",
+    updated: "2026-12-06",
     en: {
       title: "CoPanda vs Ditto: clipboard manager for Windows and macOS",
       heading: "CoPanda vs Ditto",
@@ -268,6 +274,7 @@ export const VERSUS: Versus[] = [
     product: "copanda",
     slug: "maccy",
     rivalName: "Maccy",
+    updated: "2026-12-06",
     en: {
       title: "CoPanda vs Maccy: open source clipboard managers compared",
       heading: "CoPanda vs Maccy",
@@ -349,6 +356,7 @@ export const VERSUS: Versus[] = [
     product: "copanda",
     slug: "copyq",
     rivalName: "CopyQ",
+    updated: "2026-12-06",
     en: {
       title: "CoPanda vs CopyQ: open source clipboard managers compared",
       heading: "CoPanda vs CopyQ",

@@ -444,6 +444,8 @@ export const TISTY_GUIDES: Guide[] = [
       title: "Sincronizar CLAUDE.md, AGENTS.md y skills entre agentes de IA",
       description:
         "Cómo intentan muchos desarrolladores mantener CLAUDE.md, AGENTS.md y skills sincronizados entre herramientas, dónde fallan los symlinks y una forma local más segura.",
+      seoDescription:
+        "Cómo mantener CLAUDE.md, AGENTS.md y skills sincronizados entre herramientas, dónde fallan los symlinks y una alternativa local más segura.",
       lede: "Si usas Claude Code, Codex, GitHub Copilot y Cursor en el mismo equipo, pronto acabas manteniendo las mismas reglas en cuatro archivos ocultos. Cambias una preferencia en ~/.claude/CLAUDE.md y los demás agentes siguen aplicando la versión del mes pasado.",
       nativeTitle: "Lo que suele probarse primero",
       nativeSteps: [

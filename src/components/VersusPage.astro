@@ -8,7 +8,9 @@ import { COMPARE_PATH, comparisonOf } from "../content/compare";
 import { GUIDES, written } from "../content/guides";
 import { PRODUCTS, cap, inkOf } from "../content/products";
 import { versusEntry, versusPath, versusRows } from "../content/versus";
-import { HOME_PRODUCT, appRef, canonical, crumbs, href, type Locale } from "../site";
+import { versusCard } from "../og";
+import { HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
+import { newestDate } from "../sitemap";
 
 interface Props {
   locale: Locale;
@@ -37,6 +39,7 @@ const tint = "bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]";
 const priced = (own?: string) => (own ? href(locale, own) : undefined);
 const guides = GUIDES.filter((one) => one.product === product.slug);
 
+const modified = newestDate(entry.updated, compared.updated);
 const say = es
   ? {
       fullTable: `Ver comparativa completa de ${product.name}`,
@@ -56,23 +59,35 @@ const say = es
 
 <Layout
   title={t.title}
-  description={t.meta}
+  description={t.seoMeta ?? t.meta}
+  image={versusCard(entry.slug, locale)}
   locale={locale}
   paths={paths}
   schema={[
     crumbs(locale, trail),
     {
-      "@context": "https://schema.org",
       "@type": "WebPage",
       url: canonical(locale, path),
       name: t.title,
-      description: t.meta,
+      description: t.seoMeta ?? t.meta,
+      inLanguage: locale,
+      dateModified: modified,
+      isPartOf: { "@id": WEBSITE_ID },
+      author: { "@id": PERSON_ID },
       about: appRef(product),
-      mentions: [{ "@type": "SoftwareApplication", name: data.rival.name, url: data.rival.url }],
+      mentions: [
+        {
+          "@type": "SoftwareApplication",
+          name: data.rival.name,
+          applicationCategory: "UtilitiesApplication",
+          url: data.rival.url,
+        },
+      ],
     },
     {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
+      inLanguage: locale,
+      isPartOf: { "@id": WEBSITE_ID },
       mainEntity: t.faq.map((one) => ({
         "@type": "Question",
         name: one.q,

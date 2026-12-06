@@ -1,0 +1,45 @@
+# rgment
+
+> Programas de escritorio gratuitos y de código abierto para Windows y macOS, creados por Mario Hidalgo (rgdevment). Sin cuenta, sin telemetría, sin servidor y sin versión de pago. Todo lo que guarda cada uno se queda en tu propio disco.
+
+Lema: software por convicción, no por suscripción.
+
+## Herramientas
+
+- [Tisty](https://www.tisty.app/es/): Memoria de trabajo compartida y contexto local para ti y tu agente de IA: tú ves el conjunto, tu agente cada detalle. Funciona igual de bien para una sola persona, sin agente conectado. Notas, documentos y tareas en Markdown local, archivo completo de tareas terminadas, tablas, diagramas Mermaid dibujados a mano, historial de versiones, Brainsty (red local sin IA), sincronización con tu propia nube (cifrada si quieres con 24 palabras) y servidor MCP local tras una puerta que abres y cierras. Windows y macOS. AGPL-3.0-only.
+- [Tabear](https://www.tabear.app/es/): Antes se llamaba LinkUnbound. Elige con qué navegador se abre cada enlace. Se registra como navegador predeterminado en Windows y macOS; una regla puede ir por el sitio, un perfil de navegador o la aplicación de origen. Desenvuelve SafeLinks de Microsoft. GPL-3.0-only.
+- [CoPanda](https://www.copanda.app/es/): Antes se llamaba CopyPaste. Gestor de portapapeles con historial local buscable, OCR local en capturas y transformaciones Pegar como… (JSON, colores HEX/RGB/HSL, texto sin formato). Nunca guarda lo que un gestor de contraseñas marca como secreto. Windows y macOS. GPL-3.0-only.
+- [Folio](https://tisty.cl/es/): Comparte un documento de Tisty mediante un enlace cifrado: la llave viaja en el enlace y el servidor nunca la recibe. Quien lee no necesita cuenta. Servicio en beta, código fuente disponible bajo FSL-1.1-ALv2.
+
+## Documentación
+
+Construida a partir de la ayuda propia de cada proyecto, en español y en inglés.
+
+- [Ayuda de Tisty](https://www.tisty.app/es/ayuda/): instalación, editor Markdown, diagramas, tareas, ideas y lluvia de ideas, archivo, sincronización y copias de seguridad, servidor MCP y sus herramientas.
+- [Markdown de Tisty](https://markdown.tisty.app/es/): cada elemento que entiende un documento de Tisty, CommonMark y las extensiones de GitHub más las propias de Tisty, una página por cada uno ([resumen](https://markdown.tisty.app/llms.txt), [completo](https://markdown.tisty.app/llms-full.txt), [English](https://markdown.tisty.app/)).
+- [Ayuda de tabear](https://www.tabear.app/es/ayuda/): instalación, el selector, reglas, navegadores y perfiles, enlaces desde otras apps, solución de problemas.
+- [Ayuda de CoPanda](https://www.copanda.app/es/ayuda/): instalación, el panel, tipos de contenido, pegar como, respaldo y migración, solución de problemas.
+- Resumen para asistentes de cada app en español y toda su documentación en un archivo: [Tisty](https://www.tisty.app/es/llms.txt) ([completo en inglés](https://www.tisty.app/llms-full.txt)), [tabear](https://www.tabear.app/es/llms.txt) ([completo en inglés](https://www.tabear.app/llms-full.txt)), [CoPanda](https://www.copanda.app/es/llms.txt) ([completo en inglés](https://www.copanda.app/llms-full.txt)).
+
+## Precios y colaboración
+
+- [Precios](https://rgment.dev/es/precios/): Todos los programas son gratis por completo. Sin versión de pago, sin prueba limitada, sin funciones detrás de un muro y sin cuenta. Por qué no hay truco: sin empresa, sin inversores, sin nómina.
+- [Colaborar](https://rgment.dev/es/colaborar/): Formas de ayudar que no cuestan dinero (una estrella, una valoración en la Store, recomendarlo cuando alguien pregunta, avisar si algo falla) y, después de esas, patrocinar.
+
+## English
+
+- [English summary](https://rgment.dev/llms.txt)
+- [Home](https://rgment.dev/)
+- [Tisty](https://www.tisty.app/)
+- [Tabear](https://www.tabear.app/)
+- [CoPanda](https://www.copanda.app/)
+- [Guides](https://rgment.dev/guides/)
+- [Tisty docs](https://www.tisty.app/docs/)
+- [Tabear docs](https://www.tabear.app/docs/)
+- [CoPanda docs](https://www.copanda.app/docs/)
+- [Pricing](https://rgment.dev/pricing/)
+- [Support](https://rgment.dev/support/)
+
+## Código
+
+- [GitHub](https://github.com/rgdevment)

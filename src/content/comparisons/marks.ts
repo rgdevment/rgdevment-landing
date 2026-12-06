@@ -25,6 +25,7 @@ export type Words = {
 
 /// The first rival is always the product itself, and every row gives one cell per rival in that order.
 export type Comparison = {
+  updated: string;
   rivals: { name: string; url: string }[];
   sources: [string, string[]][];
   en: Words;

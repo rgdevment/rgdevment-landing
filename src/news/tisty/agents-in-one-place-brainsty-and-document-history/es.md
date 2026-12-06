@@ -1,6 +1,7 @@
 ---
 title: "Tisty 1.49: tus agentes en un solo lugar, Brainsty e historial"
 description: "La carpeta Agentes sincroniza las reglas de tus agentes de IA, Brainsty une lo que guardas en una red que tu agente también lee, y cada documento guarda su historial."
+seoDescription: "La carpeta Agentes sincroniza reglas de tus agentes de IA, Brainsty une tus notas en una red que tu agente lee, y cada documento guarda su historial."
 release: "1.49.0"
 page: tisty-1-49-agentes-brainsty-e-historial
 cover: ./ficha-agentes.webp
