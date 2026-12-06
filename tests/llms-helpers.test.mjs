@@ -127,10 +127,18 @@ describe("llms-helpers", () => {
     ]);
   });
 
-  it("detects malformed links, raw HTML, HTML comments, and local relative images outside code", () => {
+  it("detects malformed links, raw HTML, HTML comments, local relative images, and bare list URLs outside code", () => {
     assert.ok(findLlmsMarkupIssues("Broken [Install](https://www.tisty.app/docs/)).").length > 0);
     assert.ok(findLlmsMarkupIssues("Has <div>raw</div> html").length > 0);
     assert.ok(findLlmsMarkupIssues("Has <!-- comment -->").length > 0);
     assert.ok(findLlmsMarkupIssues("Has ![img](./local.webp)").length > 0);
+    assert.ok(findLlmsMarkupIssues("- Direct download: https://www.tisty.app/download/").some((m) => /bare URL in list item/.test(m)));
+    assert.ok(findLlmsMarkupIssues("- https://www.tisty.app/docs/").some((m) => /bare URL in list item/.test(m)));
+    assert.deepEqual(
+      findLlmsMarkupIssues(
+        "- [Docs](https://www.tisty.app/docs/)\n- [![Badge](https://www.tisty.app/badge.svg)](https://www.tisty.app/)\n- CLI: `gemini extensions install https://github.com/rgdevment/mcp-plugins`",
+      ),
+      [],
+    );
   });
 });

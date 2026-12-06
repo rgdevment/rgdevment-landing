@@ -192,6 +192,18 @@ export function findLlmsMarkupIssues(text) {
   if (localImg) issues.push(`local relative image: ${localImg[0]}`);
 
   for (const line of prose.split("\n")) {
+    if (/^\s*[-*+]\s+/.test(line)) {
+      let withoutLinks = line;
+      for (;;) {
+        const next = withoutLinks.replace(/!?\[[^[\]]*\]\([^)\r\n]*\)/g, "");
+        if (next === withoutLinks) break;
+        withoutLinks = next;
+      }
+      const bareUrl = withoutLinks.match(/https?:\/\/\S+/i);
+      if (bareUrl) {
+        issues.push(`bare URL in list item: ${bareUrl[0]}`);
+      }
+    }
     if (!/\]\((?:https?:\/\/|\/)/.test(line)) continue;
     let depth = 0;
     for (const ch of line) {
