@@ -15,6 +15,7 @@ export const APPS = [
   {
     product: "tabear",
     repo: "LinkUnbound",
+    help: "docs/help",
     assets: {
       "tabear-social.png": "resources/assets/store/screenshots/en/01-picker.png",
       "tabear-social-es.png": "resources/assets/store/screenshots/es/01-selector.png",
@@ -26,6 +27,7 @@ export const APPS = [
   {
     product: "copanda",
     repo: "CopyPaste",
+    help: "docs/help",
     assets: {
       "copanda-social.png": "resources/screens/3.2/en-1-hero.png",
       "copanda-social-es.png": "resources/screens/3.2/es-1-hero.png",
