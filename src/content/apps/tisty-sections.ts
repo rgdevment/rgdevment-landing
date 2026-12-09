@@ -492,7 +492,7 @@ export const SCREENS_EN: Screen[] = [
     image: "/tisty-screen-en-10-agents",
     label: "Agents",
     title: "Your agents' rules, in one place",
-    text: "The Agents folder brings the rules, skills and memory of Claude, Codex, Copilot and Gemini into Tisty as documents. Bring copies them; Bring and sync also writes what you change back to each agent, with a backup first.",
+    text: "The Agents folder brings the rules, skills and memory of Claude, Codex, Copilot, Gemini and Cursor into Tisty as documents. Bring copies them; Bring and sync also writes what you change back to each agent, with a backup first.",
     alt: "Tisty's window «Your agents, in one place»: what it found for Claude, Codex and Copilot, and the buttons Bring and Bring and sync",
   },
   {
@@ -551,7 +551,7 @@ export const SCREENS_ES: Screen[] = [
     image: "/tisty-screen-es-10-agentes",
     label: "Agentes",
     title: "Las reglas de tus agentes, en un solo lugar",
-    text: "La carpeta Agentes trae a Tisty las reglas, skills y memoria de Claude, Codex, Copilot y Gemini como documentos. Traer las copia; Traer y sincronizar además lleva a cada agente lo que cambies, con un respaldo antes.",
+    text: "La carpeta Agentes trae a Tisty las reglas, skills y memoria de Claude, Codex, Copilot, Gemini y Cursor como documentos. Traer las copia; Traer y sincronizar además lleva a cada agente lo que cambies, con un respaldo antes.",
     alt: "La ventana de Tisty «Tus agentes, en un solo lugar»: lo que encontró de Claude, Codex y Copilot, y los botones Traer y Traer y sincronizar",
   },
   {
