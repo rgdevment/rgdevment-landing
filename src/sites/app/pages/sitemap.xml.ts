@@ -72,7 +72,7 @@ export const GET: APIRoute = async () => {
     ...(hasChangelog(product)
       ? [{ en: CHANGELOG_PATH.en, es: CHANGELOG_PATH.es, priority: "0.5", lastmod: releasedOn, textIn: "en" as const }]
       : []),
-    ...(comparison ? [{ en: COMPARE_PATH.en, es: COMPARE_PATH.es, priority: "0.6", lastmod: comparison.updated }] : []),
+    ...(comparison ? [{ en: COMPARE_PATH.en, es: COMPARE_PATH.es, priority: "0.6", lastmod: newestDate(comparison.updated, comparison.memory?.updated) }] : []),
     ...versusOf(product).map((one) => ({
       en: versusPath("en", one.slug),
       es: versusPath("es", one.slug),

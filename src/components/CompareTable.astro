@@ -1,0 +1,61 @@
+---
+import Verdict from "./Verdict.astro";
+import type { Mark, Row } from "../content/comparisons/marks";
+import { href, type Locale } from "../site";
+
+interface Props {
+  locale: Locale;
+  label: string;
+  rivals: { name: string }[];
+  rows: Row[];
+  marks: Record<Mark, string>;
+  ink: string;
+  /// Narrower columns, so a table with more rivals still fits a laptop screen without scrolling sideways.
+  narrow?: boolean;
+}
+
+const { locale, label, rivals, rows, marks, ink, narrow = false } = Astro.props;
+const tint = "bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]";
+const priced = (own?: string) => (own ? href(locale, own) : undefined);
+---
+
+<div role="region" class="mt-10 md:overflow-x-auto md:rounded-3xl md:border md:border-line md:bg-surface" tabindex="0" aria-label={label}>
+  <table class="compare-table w-full border-collapse text-left text-sm" role="table">
+    <caption class="sr-only">{label}</caption>
+    <thead class="sr-only md:not-sr-only" role="rowgroup">
+      <tr class="border-b border-line" role="row">
+        <td class="sticky left-0 z-10 min-w-[11rem] bg-surface p-4" role="cell"></td>
+        {
+          rivals.map((one, at) => (
+            <th scope="col" role="columnheader" class:list={["p-4 text-base font-semibold text-fg", narrow ? "min-w-[7.75rem]" : "min-w-[9.5rem]", { [tint]: at === 0 }]}>
+              {one.name}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {
+        rows.map((row) => (
+          <tr class="compare-row md:border-b md:border-line md:last:border-0" role="row">
+            <th scope="row" role="rowheader" class="compare-rowhead font-medium text-fg md:sticky md:left-0 md:z-10 md:min-w-[11rem] md:bg-surface md:p-4 md:align-top">
+              {row.label}
+            </th>
+            {row.cells.map((cell, at) => (
+              <td
+                role="cell"
+                data-label={rivals[at].name}
+                class:list={["compare-cell break-words md:p-4 md:align-top", narrow ? "md:min-w-[7.75rem]" : "md:min-w-[9.5rem]", { [tint]: at === 0, "compare-own": at === 0 }]}
+              >
+                <div class="min-w-0">
+                  <Verdict cell={cell} label={marks[cell.mark]} ink={at === 0 ? ink : undefined} to={at === 0 ? priced(row.own) : undefined} />
+                  {cell.note && <span class="mt-1 block text-[13px] leading-snug text-muted">{cell.note}</span>}
+                </div>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

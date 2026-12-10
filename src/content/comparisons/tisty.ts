@@ -10,6 +10,15 @@ const RIVALS = [
   { name: "Joplin", url: "https://joplinapp.org" },
 ];
 
+const MEMORY_RIVALS = [
+  { name: "Tisty", url: "https://github.com/rgdevment/Tisty" },
+  { name: "Basic Memory", url: "https://github.com/basicmachines-co/basic-memory" },
+  { name: "claude-mem", url: "https://github.com/thedotmack/claude-mem" },
+  { name: "ai-memory", url: "https://github.com/akitaonrails/ai-memory" },
+  { name: "Beads", url: "https://github.com/gastownhall/beads" },
+  { name: "Backlog.md", url: "https://github.com/MrLesk/Backlog.md" },
+];
+
 const SOURCES: [string, string[]][] = [
   [
     "Notion",
@@ -105,13 +114,70 @@ const SOURCES: [string, string[]][] = [
       "https://joplinapp.org/download/",
     ],
   ],
+  [
+    "Basic Memory",
+    [
+      "https://github.com/basicmachines-co/basic-memory",
+      "https://github.com/basicmachines-co/basic-memory/blob/main/LICENSE",
+      "https://github.com/basicmachines-co/basic-memory/blob/main/docs/semantic-search.md",
+      "https://github.com/basicmachines-co/basic-memory/blob/main/plugins/claude-code/README.md",
+      "https://docs.basicmemory.com/reference/mcp-tools-reference",
+      "https://docs.basicmemory.com/local/local-install",
+      "https://basicmemory.com/pricing",
+    ],
+  ],
+  [
+    "claude-mem",
+    [
+      "https://github.com/thedotmack/claude-mem",
+      "https://github.com/thedotmack/claude-mem/blob/main/LICENSE",
+      "https://docs.claude-mem.ai/installation",
+      "https://docs.claude-mem.ai/architecture/hooks",
+      "https://docs.claude-mem.ai/architecture/database",
+      "https://docs.claude-mem.ai/telemetry",
+      "https://docs.claude-mem.ai/cloud-sync",
+      "https://cmem.ai",
+    ],
+  ],
+  [
+    "ai-memory",
+    [
+      "https://github.com/akitaonrails/ai-memory/blob/v3.7.4/README.md",
+      "https://github.com/akitaonrails/ai-memory/blob/v3.7.4/LICENSE",
+      "https://github.com/akitaonrails/ai-memory/blob/v3.7.4/docs/usage.md",
+      "https://github.com/akitaonrails/ai-memory/blob/v3.7.4/docs/programmatic-memory.md",
+      "https://github.com/akitaonrails/ai-memory/blob/v3.7.4/docs/install.md",
+      "https://github.com/akitaonrails/ai-memory/blob/v3.7.4/docs/support-matrix.md",
+      "https://aimemory.sh",
+    ],
+  ],
+  [
+    "Beads",
+    [
+      "https://github.com/gastownhall/beads",
+      "https://github.com/gastownhall/beads/blob/main/LICENSE",
+      "https://github.com/gastownhall/beads/blob/main/docs/multi-agent/coordination.md",
+      "https://github.com/gastownhall/beads/blob/main/docs/integrations/mcp-server.md",
+      "https://github.com/gastownhall/beads/blob/main/docs/reference/faq.md",
+      "https://github.com/gastownhall/beads/blob/main/docs/community-tools.md",
+    ],
+  ],
+  [
+    "Backlog.md",
+    [
+      "https://github.com/MrLesk/Backlog.md/blob/v1.57.4/README.md",
+      "https://github.com/MrLesk/Backlog.md/blob/v1.57.4/CLI-INSTRUCTIONS.md",
+      "https://github.com/MrLesk/Backlog.md/blob/v1.57.4/ADVANCED-CONFIG.md",
+      "https://github.com/MrLesk/Backlog.md/blob/v1.57.4/LICENSE",
+    ],
+  ],
 ];
 
 const EN: Words = {
   title: "Tisty vs Notion, Obsidian, Todoist: notes, tasks, AI memory",
   heading: "How Tisty differs from Notion, Craft, Todoist, Logseq, Obsidian and Joplin",
   short: "How Tisty differs",
-  meta: "Local notes, tasks and AI agent memory, compared with Notion, Obsidian, Todoist, Logseq, Craft and Joplin: what Tisty does that they do not, with sources.",
+  meta: "Local notes, tasks and AI agent memory vs Notion, Obsidian, Todoist, Logseq, Joplin, Basic Memory, claude-mem, ai-memory, Beads and Backlog.md, with sources.",
   lede: "A finished task is kept, not ticked off. Tisty keeps tasks and documents in one store and one search on your own disk, and a finished task goes to the archive whole, with everything it gathered. Private and secure from the start: no account, no telemetry, and what leaves your disk can go end-to-end encrypted. And it is the working memory you share with your AI agent, over a local MCP server: you see the whole, your agent every detail. Here is what it does that the apps you may already know do not, and where they are stronger.",
   only: "{only} of these {total} only Tisty does in full",
   checked: "Checked on 8 November 2026 against each project's own pages, listed at the foot. A no means its own pages do not offer it. These change, so go and look.",
@@ -235,9 +301,108 @@ const EN: Words = {
       cells: [no(), no(), no(), yes(), yes(), yes(), yes()],
     },
   ],
+  memory: {
+    title: "Memory for your agent: Basic Memory, claude-mem, ai-memory, Beads and Backlog.md",
+    lede: "Look for memory for your AI agent and these are the tools you find. Each answers a different need: Basic Memory is a Markdown knowledge base your agent writes, claude-mem records each session on its own, ai-memory is a server you run where one agent hands its work to the next, and Beads and Backlog.md track tasks inside a code repository. Tisty is the desktop app where you and your agent keep tasks and documents together.",
+    checked: "Checked on 10 December 2026 against each project's own pages, listed at the foot; ai-memory as of its 3.7.4 release and Backlog.md as of 1.57.4. A no means its own pages do not offer it.",
+    rows: [
+      {
+        label: "On your machine, with no account",
+        cells: [
+          yes(),
+          yes("Cloud, which is optional, needs one"),
+          part("Stored on your machine; a model you choose, through your plan or a key, condenses each session"), yes("A server you run, on this machine or another"),
+          yes(),
+          yes(),
+        ],
+      },
+      {
+        label: "Serves your agent over MCP",
+        cells: [yes("Built in, with no network"), yes(), yes("Search tools; it captures through hooks"), yes("Plus hooks, in more than twenty agents"), yes("With beads-mcp; its bd command comes first"), yes("Optional; its CLI comes first")],
+      },
+      {
+        label: "Searches by meaning, not only by words",
+        cells: [no("By words and a word list, never by a model"), yes("Local embeddings, on by default"), yes("Chroma, beside keyword search"), part("Vectors are optional; by default it searches words, entities and links"), no("Text search"), no("Fuzzy search")],
+      },
+      {
+        label: "Writes down what the agent did, on its own",
+        cells: [
+          part("Hooks bring it its open tasks and hand the turn back once if it noted nothing; the agent writes"),
+          part("Its Claude Code plugin saves a checkpoint before compaction"),
+          yes("Hooks capture each tool call; a model condenses them"), yes("Hooks capture prompts and tool calls, with no model by default"),
+          no("Its hooks bring context; the agent files issues"),
+          no(),
+        ],
+      },
+      {
+        label: "Several agents claim work without taking the same task",
+        cells: [no(), no(), no(), part("A handoff from one agent to the next is claimed exactly once"), yes("An atomic claim with a lease: the first one wins"), part("Assignees, and task state across branches")],
+      },
+      {
+        label: "Tasks and documents in one place",
+        cells: [yes("One store and one search, the archive included"), part("Notes; a task is a note with a schema"), no("Observations and session summaries"), part("Wiki pages and handoffs; no task list"), part("Issues with notes, and project memories"), yes("Tasks, docs and decisions")],
+      },
+      {
+        label: "A finished task kept whole",
+        cells: [
+          yes("To the archive with its steps, journal and files, and search finds it"),
+          part("A task is a note, and stays one"),
+          no("It keeps observations, not tasks"), no("Session pages and handoffs, not tasks"),
+          part("Closed in place; old ones can be summarised, or deleted by bd gc"),
+          part("Stays in Git; archived, it is read-only"),
+        ],
+      },
+      {
+        label: "The agent never deletes your work",
+        cells: [
+          yes("It never closes or deletes a task, or deletes a document"),
+          no("It can delete notes; a read-only mode turns off all writing"),
+          no("Its pages make no such promise"), no("It can delete a page; git keeps a checkpoint to bring it back"),
+          no("bd gc deletes issues closed 90 days ago or more"),
+          no("It can delete a task once archived"),
+        ],
+      },
+      {
+        label: "Your memory as files you read without the tool",
+        cells: [yes("Markdown and a log you can read"), yes("Markdown, with a SQLite index"), no("SQLite and Chroma"), yes("Markdown in a git-backed wiki; the index rebuilds from it"), part("A Dolt database, exported to JSONL"), yes("Markdown")],
+      },
+      {
+        label: "Kept in the repository, next to the code",
+        cells: [
+          no("Outside it on purpose: one memory across projects, branches and machines"),
+          part("Any folder, ~/basic-memory by default"),
+          no("In your home folder"), no("In the server's data folder, one wiki per project"),
+          yes("In .beads, synced through the git remote"),
+          yes("Markdown in the repository, versioned with Git"),
+        ],
+      },
+      {
+        label: "A desktop app with a window for you",
+        cells: [yes(), part("No local app; Obsidian opens the same folder"), part("A web viewer on your machine"), part("A macOS menu bar app for the server, and an opt-in web view"), no("A command line; the apps are community projects"), part("A board in the terminal and in the browser")],
+      },
+      {
+        label: "Free, with no paid tier",
+        cells: [yes(), no("Cloud, from $19 a month"), no("Cloud Sync and the hosted model are paid"), yes("Team features included; you run the server"), part("Free; its pages name a hosted Beads Cloud, with no price"), yes()],
+      },
+      {
+        label: "No telemetry",
+        cells: [
+          yes("It only checks for a new version, sending nothing"),
+          no("Anonymous Cloud events, which can be turned off"),
+          no("Anonymous, on by default, and can be turned off"), yes("Its pages name none, and its plugins say so"),
+          no("Anonymous command counts, on by default, and can be turned off"),
+          yes(),
+        ],
+      },
+      {
+        label: "Windows, macOS and Linux",
+        cells: [no("Windows and macOS"), yes(), yes(), part("Windows through WSL2; native Windows is experimental"), yes("FreeBSD too"), yes()],
+      },
+    ],
+  },
   stronger: {
     title: "Where the others are stronger",
-    lede: "Each of them does something better than Tisty, and it is worth saying which: the free ones that keep your notes on your disk first, then the ones with paid plans that keep them in their cloud.",
+    lede: "Each of them does something better than Tisty, and it is worth saying which: the free ones that keep your notes on your disk first, then the ones with paid plans that keep them in their cloud, then the tools that give your agent a memory.",
     groups: [
       {
         title: "Free, on your disk",
@@ -258,10 +423,21 @@ const EN: Words = {
         ],
       },
       {
+        title: "Memory for your agent",
+        label: "What it does better than Tisty",
+        items: [
+          { name: "Basic Memory", facts: ["Open source · AGPL-3.0", "Free; Cloud is paid", "On your disk", "Windows, macOS, Linux"], text: "Finds notes by meaning, with embeddings that run on your machine, and the same Markdown opens in Obsidian. Its paid Cloud adds the web and the phone." },
+          { name: "claude-mem", facts: ["Open source · Apache-2.0", "Free; Pro is paid", "On your disk", "Windows, macOS, Linux"], text: "Writes down what the agent does on its own, through hooks, without the agent having to remember, and finds it again by meaning." },
+          { name: "ai-memory", facts: ["Open source · MIT", "Free", "On a server you run", "macOS, Linux, Windows via WSL2"], text: "Hands a session from one agent vendor to the next, Claude Code to Codex, with a handoff claimed exactly once, and one server you run gives a whole team the same memory, with sign-in and an audit log." },
+          { name: "Beads", facts: ["Open source · MIT", "Free", "In your repository", "Windows, macOS, Linux"], text: "Lets several agents share the work of one repository: a claim is atomic, carries a lease, and the first one wins." },
+          { name: "Backlog.md", facts: ["Open source · MIT", "Free", "In your repository", "Windows, macOS, Linux"], text: "Keeps tasks, docs and decisions as Markdown in the repository, next to the code and versioned with it, with a board in the terminal and in the browser." },
+        ],
+      },
+      {
         title: "And where Tisty falls short",
         label: "What it lacks",
         items: [
-          { name: "Tisty", facts: ["Open source · AGPL-3.0", "Free, no paid tier", "On your disk, no account", "Windows, macOS"], text: "Has no phone app and no Linux build, nobody edits a document with you live, and tasks from another app have to be typed again." },
+          { name: "Tisty", facts: ["Open source · AGPL-3.0", "Free, no paid tier", "On your disk, no account", "Windows, macOS"], text: "Has no phone app and no Linux build, nobody edits a document with you live, it finds by words and not by meaning, and tasks from another app have to be typed again." },
         ],
       },
     ],
@@ -283,6 +459,7 @@ const EN: Words = {
       { q: "Is Tisty a memory for AI coding agents?", a: "Yes. Tisty is a local app for notes, documents and tasks whose built-in MCP server gives GitHub Copilot, Claude Code, Codex or Cursor memory and context between sessions: the agent asks what changed, reads a long document by its outline and one section, and files its work as tasks you review and close." },
       { q: "Does Tisty have AI built in?", a: "No, and it sends nothing to a model. It keeps a memory you share with the agent you already use, over MCP on your own machine; what that agent reads goes wherever that agent goes, so pair it with one you trust." },
       { q: "Which AI agents work with Tisty?", a: "Any agent that speaks MCP. GitHub Copilot in VS Code, Claude Code, Codex, Cursor and Gemini CLI connect with one line, and Settings › Agents in Tisty connects the ones it finds on your computer." },
+      { q: "How is Tisty different from Basic Memory, claude-mem, ai-memory, Beads or Backlog.md?", a: "Tisty is a desktop app where you and your agent share tasks and documents, and a finished task is kept whole in the archive. Basic Memory and claude-mem search by meaning, claude-mem and ai-memory record each session on their own, and ai-memory hands work from one agent to another on a server a team can share; Beads and Backlog.md keep tasks inside the code repository, and Beads lets several agents claim work. The table above says where each one is stronger." },
       { q: "Does it replace CLAUDE.md, AGENTS.md or a memory-bank folder?", a: "It sits beside them. Instructions that rarely change stay in your repository; progress, decisions, what was ruled out and what is left go in Tisty, dated, searchable and read a section at a time." },
     ],
   },
@@ -294,7 +471,7 @@ const ES: Words = {
   title: "Tisty vs Notion, Obsidian, Todoist: notas y memoria para IA",
   heading: "En qué se diferencia Tisty de Notion, Craft, Todoist, Logseq, Obsidian y Joplin",
   short: "En qué se diferencia Tisty",
-  meta: "Notas, tareas y memoria local para ti y tu agente de IA, frente a Notion, Obsidian, Todoist, Logseq, Craft y Joplin: lo que Tisty hace y ellas no, con fuentes.",
+  meta: "Notas, tareas y memoria local para tu agente de IA, frente a Notion, Obsidian, Todoist, Logseq, Joplin, Basic Memory, claude-mem, ai-memory, Beads y Backlog.md.",
   lede: "Una tarea terminada se guarda, no se tacha. Tisty guarda tareas y documentos en un mismo lugar y una misma búsqueda, en tu propio disco, y una tarea terminada pasa entera al archivo, con todo lo que reunió. Privado y seguro desde el principio: sin cuenta, sin telemetría, y lo que sale de tu disco puede ir cifrado de extremo a extremo. Y es la memoria de trabajo que compartes con tu agente de IA, por un servidor MCP local: tú ves el conjunto, tu agente cada detalle. Aquí está lo que hace y que las apps que quizá ya conoces no hacen, y dónde ellas son más fuertes.",
   only: "{only} de estas {total} solo Tisty las hace por completo",
   checked: "Revisado el 8 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
@@ -418,9 +595,108 @@ const ES: Words = {
       cells: [no(), no(), no(), yes(), yes(), yes(), yes()],
     },
   ],
+  memory: {
+    title: "Memoria para tu agente: Basic Memory, claude-mem, ai-memory, Beads y Backlog.md",
+    lede: "Si buscas memoria para tu agente de IA, estas son las herramientas que encuentras. Cada una responde a otra necesidad: Basic Memory es una base de conocimiento en Markdown que tu agente escribe, claude-mem anota cada sesión por sí solo, ai-memory es un servidor que tú corres donde un agente le pasa su trabajo al siguiente, y Beads y Backlog.md llevan las tareas dentro de un repositorio de código. Tisty es la app de escritorio donde tú y tu agente guardan tareas y documentos juntos.",
+    checked: "Revisado el 10 de diciembre de 2026 en las páginas de cada proyecto, enlazadas al pie; ai-memory según su versión 3.7.4 y Backlog.md según la 1.57.4. Un no quiere decir que sus propias páginas no lo ofrecen.",
+    rows: [
+      {
+        label: "En tu equipo, sin cuenta",
+        cells: [
+          yes(),
+          yes("Cloud, que es opcional, pide una"),
+          part("Se guarda en tu equipo; un modelo que eliges, con tu plan o una clave, resume cada sesión"), yes("Un servidor que tú corres, en este equipo o en otro"),
+          yes(),
+          yes(),
+        ],
+      },
+      {
+        label: "Atiende a tu agente por MCP",
+        cells: [yes("Incluido y sin red"), yes(), yes("Herramientas de búsqueda; captura por hooks"), yes("Además de hooks, en más de veinte agentes"), yes("Con beads-mcp; su comando bd va primero"), yes("Opcional; su CLI va primero")],
+      },
+      {
+        label: "Busca por significado, no solo por palabras",
+        cells: [no("Por palabras y una lista de palabras, nunca con un modelo"), yes("Embeddings locales, activos por defecto"), yes("Chroma, junto a la búsqueda por palabras"), part("Los vectores son opcionales; por defecto busca palabras, entidades y enlaces"), no("Búsqueda de texto"), no("Búsqueda aproximada")],
+      },
+      {
+        label: "Anota por sí solo lo que hizo el agente",
+        cells: [
+          part("Los hooks le traen sus tareas abiertas y le devuelven el turno una vez si no anotó nada; escribe el agente"),
+          part("Su plugin para Claude Code guarda un punto de control antes de compactar"),
+          yes("Los hooks capturan cada llamada a una herramienta; un modelo las resume"), yes("Los hooks capturan prompts y llamadas a herramientas, sin modelo por defecto"),
+          no("Sus hooks traen contexto; el agente crea los issues"),
+          no(),
+        ],
+      },
+      {
+        label: "Varios agentes toman trabajo sin quedarse con la misma tarea",
+        cells: [no(), no(), no(), part("Un relevo de un agente al siguiente se toma una sola vez"), yes("Tomar una tarea es atómico y tiene plazo: gana el primero"), part("Responsables, y el estado de las tareas entre ramas")],
+      },
+      {
+        label: "Tareas y documentos en un mismo lugar",
+        cells: [yes("Un mismo lugar y una misma búsqueda, el archivo incluido"), part("Notas; una tarea es una nota con un esquema"), no("Observaciones y resúmenes de sesión"), part("Páginas de wiki y relevos; sin lista de tareas"), part("Issues con notas, y memorias del proyecto"), yes("Tareas, documentos y decisiones")],
+      },
+      {
+        label: "Una tarea terminada se guarda entera",
+        cells: [
+          yes("Al archivo con sus pasos, bitácora y archivos, y la búsqueda la encuentra"),
+          part("Una tarea es una nota, y sigue ahí"),
+          no("Guarda observaciones, no tareas"), no("Páginas de sesión y relevos, no tareas"),
+          part("Se cierra donde está; las viejas se pueden resumir, o borrar con bd gc"),
+          part("Queda en Git; archivada, es de solo lectura"),
+        ],
+      },
+      {
+        label: "El agente nunca borra tu trabajo",
+        cells: [
+          yes("Nunca cierra ni borra una tarea, ni borra un documento"),
+          no("Puede borrar notas; un modo de solo lectura apaga toda escritura"),
+          no("Sus páginas no lo prometen"), no("Puede borrar una página; git guarda un punto para recuperarla"),
+          no("bd gc borra los issues cerrados hace 90 días o más"),
+          no("Puede borrar una tarea ya archivada"),
+        ],
+      },
+      {
+        label: "Tu memoria en archivos que se leen sin la herramienta",
+        cells: [yes("Markdown y un registro legible"), yes("Markdown, con un índice SQLite"), no("SQLite y Chroma"), yes("Markdown en una wiki con git; el índice se rehace desde ahí"), part("Una base de datos Dolt, exportada a JSONL"), yes("Markdown")],
+      },
+      {
+        label: "Vive en el repositorio, junto al código",
+        cells: [
+          no("Fuera de él a propósito: una memoria para proyectos, ramas y equipos"),
+          part("Cualquier carpeta, ~/basic-memory por defecto"),
+          no("En tu carpeta personal"), no("En la carpeta de datos del servidor, una wiki por proyecto"),
+          yes("En .beads, sincronizado por el remoto de git"),
+          yes("Markdown en el repositorio, versionado con Git"),
+        ],
+      },
+      {
+        label: "Una app de escritorio con una ventana para ti",
+        cells: [yes(), part("Sin app local; Obsidian abre la misma carpeta"), part("Un visor web en tu equipo"), part("Una app de barra de menú en macOS para el servidor, y una vista web opcional"), no("Una línea de comandos; las apps son de la comunidad"), part("Un tablero en la terminal y en el navegador")],
+      },
+      {
+        label: "Gratis, sin versión de pago",
+        cells: [yes(), no("Cloud, desde 19 USD al mes"), no("Cloud Sync y el modelo alojado son de pago"), yes("Con lo de equipo incluido; el servidor lo corres tú"), part("Gratis; sus páginas nombran un Beads Cloud alojado, sin precio"), yes()],
+      },
+      {
+        label: "Sin telemetría",
+        cells: [
+          yes("Solo busca si hay versión nueva, sin enviar nada"),
+          no("Eventos anónimos de Cloud, que se pueden apagar"),
+          no("Anónima, activa por defecto, y se puede apagar"), yes("Sus páginas no nombran ninguna, y sus plugins lo dicen"),
+          no("Conteos anónimos de comandos, activos por defecto, y se pueden apagar"),
+          yes(),
+        ],
+      },
+      {
+        label: "Windows, macOS y Linux",
+        cells: [no("Windows y macOS"), yes(), yes(), part("Windows por WSL2; en Windows nativo es experimental"), yes("También FreeBSD"), yes()],
+      },
+    ],
+  },
   stronger: {
     title: "Dónde los otros son más fuertes",
-    lede: "Cada uno hace algo mejor que Tisty, y vale la pena decir qué: primero los gratuitos que guardan tus notas en tu disco, después los que tienen planes de pago y las guardan en su nube.",
+    lede: "Cada uno hace algo mejor que Tisty, y vale la pena decir qué: primero los gratuitos que guardan tus notas en tu disco, después los que tienen planes de pago y las guardan en su nube, y al final las herramientas que le dan memoria a tu agente.",
     groups: [
       {
         title: "Gratis y en tu disco",
@@ -441,10 +717,21 @@ const ES: Words = {
         ],
       },
       {
+        title: "Memoria para tu agente",
+        label: "Lo que hace mejor que Tisty",
+        items: [
+          { name: "Basic Memory", facts: ["Código abierto · AGPL-3.0", "Gratis; Cloud es de pago", "En tu disco", "Windows, macOS, Linux"], text: "Encuentra notas por su significado, con embeddings que corren en tu equipo, y el mismo Markdown se abre en Obsidian. Su Cloud de pago suma la web y el teléfono." },
+          { name: "claude-mem", facts: ["Código abierto · Apache-2.0", "Gratis; Pro es de pago", "En tu disco", "Windows, macOS, Linux"], text: "Anota por sí solo lo que hace el agente, con hooks, sin que el agente tenga que acordarse, y lo vuelve a encontrar por su significado." },
+          { name: "ai-memory", facts: ["Código abierto · MIT", "Gratis", "En un servidor que tú corres", "macOS, Linux, Windows por WSL2"], text: "Pasa una sesión de un agente de una marca al de otra, de Claude Code a Codex, con un relevo que se toma una sola vez, y un solo servidor que tú corres le da a todo un equipo la misma memoria, con acceso por usuario y registro de auditoría." },
+          { name: "Beads", facts: ["Código abierto · MIT", "Gratis", "En tu repositorio", "Windows, macOS, Linux"], text: "Deja que varios agentes se repartan el trabajo de un repositorio: tomar una tarea es atómico, tiene plazo y gana el primero." },
+          { name: "Backlog.md", facts: ["Código abierto · MIT", "Gratis", "En tu repositorio", "Windows, macOS, Linux"], text: "Guarda tareas, documentos y decisiones en Markdown dentro del repositorio, junto al código y versionados con él, con un tablero en la terminal y en el navegador." },
+        ],
+      },
+      {
         title: "Y donde Tisty se queda corto",
         label: "Lo que le falta",
         items: [
-          { name: "Tisty", facts: ["Código abierto · AGPL-3.0", "Gratis, sin versión de pago", "En tu disco, sin cuenta", "Windows, macOS"], text: "No tiene app para el teléfono ni versión para Linux, nadie edita un documento contigo en vivo, y las tareas de otra app hay que escribirlas de nuevo." },
+          { name: "Tisty", facts: ["Código abierto · AGPL-3.0", "Gratis, sin versión de pago", "En tu disco, sin cuenta", "Windows, macOS"], text: "No tiene app para el teléfono ni versión para Linux, nadie edita un documento contigo en vivo, busca por palabras y no por significado, y las tareas de otra app hay que escribirlas de nuevo." },
         ],
       },
     ],
@@ -466,6 +753,7 @@ const ES: Words = {
       { q: "¿Tisty sirve como memoria para agentes de IA de programación?", a: "Sí. Tisty es una app local de notas, documentos y tareas cuyo servidor MCP integrado les da a GitHub Copilot, Claude Code, Codex o Cursor memoria y contexto entre sesiones: el agente pregunta qué cambió, lee un documento largo por su índice y una sección, y anota su trabajo como tareas que tú revisas y cierras." },
       { q: "¿Tisty trae IA integrada?", a: "No, y no le envía nada a ningún modelo. Guarda una memoria que compartes con el agente que ya usas, por MCP y en tu propio equipo; lo que ese agente lee va adonde va ese agente, así que úsalo con uno en el que confíes." },
       { q: "¿Qué agentes de IA funcionan con Tisty?", a: "Cualquiera que hable MCP. GitHub Copilot en VS Code, Claude Code, Codex, Cursor y Gemini CLI se conectan con una línea, y Configuración › Agentes en Tisty conecta los que encuentra en tu equipo." },
+      { q: "¿En qué se diferencia Tisty de Basic Memory, claude-mem, ai-memory, Beads o Backlog.md?", a: "Tisty es una app de escritorio donde tú y tu agente comparten tareas y documentos, y una tarea terminada se guarda entera en el archivo. Basic Memory y claude-mem buscan por significado, claude-mem y ai-memory anotan cada sesión por sí solos, y ai-memory pasa el trabajo de un agente a otro en un servidor que un equipo puede compartir; Beads y Backlog.md guardan las tareas dentro del repositorio de código, y Beads deja que varios agentes se repartan el trabajo. La tabla de arriba dice dónde es más fuerte cada uno." },
       { q: "¿Reemplaza a CLAUDE.md, AGENTS.md o una carpeta memory-bank?", a: "Va al lado. Las instrucciones que casi no cambian siguen en tu repositorio; el avance, las decisiones, lo descartado y lo que falta van en Tisty, con fecha, buscables y leídos una sección a la vez." },
     ],
   },
@@ -473,4 +761,11 @@ const ES: Words = {
   back: "Descargar Tisty",
 };
 
-export const TISTY: Comparison = { updated: "2026-11-08", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
+export const TISTY: Comparison = {
+  updated: "2026-11-08",
+  rivals: RIVALS,
+  sources: SOURCES,
+  memory: { updated: "2026-12-10", rivals: MEMORY_RIVALS },
+  en: EN,
+  es: ES,
+};
