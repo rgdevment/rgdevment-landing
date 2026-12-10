@@ -2,6 +2,8 @@ export type Mark = "yes" | "part" | "no" | "soon";
 
 export type Cell = { mark: Mark; note?: string };
 
+export type Row = { label: string; cells: Cell[]; own?: string };
+
 export type Words = {
   title: string;
   heading: string;
@@ -11,7 +13,9 @@ export type Words = {
   only: string;
   checked: string;
   marks: Record<Mark, string>;
-  rows: { label: string; cells: Cell[]; own?: string }[];
+  rows: Row[];
+  /// A second table, with its own rivals, for tools that answer a different need than the first.
+  memory?: { title: string; lede: string; checked: string; rows: Row[] };
   stronger: {
     title: string;
     lede: string;
@@ -28,6 +32,8 @@ export type Comparison = {
   updated: string;
   rivals: { name: string; url: string }[];
   sources: [string, string[]][];
+  /// The rivals of the second table, the product first again, and the day its rows were checked.
+  memory?: { updated: string; rivals: { name: string; url: string }[] };
   en: Words;
   es: Words;
 };

@@ -7,7 +7,7 @@ import { GUIDES, written } from "./content/guides";
 import { PRODUCTS, type Product, brewSteps, cap, releasesUrl, storeUrl, words } from "./content/products";
 import { privacyPath } from "./content/privacy";
 import { CHANGELOG_PATH, FEED, hasChangelog, notesOf } from "./content/changelog";
-import { COMPARE_PATH, comparisonOf, namesOthers } from "./content/compare";
+import { COMPARE_PATH, comparisonOf, namesOthers, type Row } from "./content/compare";
 import { versusOf, versusPath, versusRows } from "./content/versus";
 import { NEWS_FEED, NEWS_PATH, hasNews, storiesOf, storyPath } from "./content/news";
 import { installers, latestRelease, megabytes } from "./content/releases";
@@ -212,6 +212,11 @@ function compared(product: Product): string[] {
   if (!compared) return [];
   const t = compared.en;
   const row = (cells: string[]) => `| ${cells.join(" | ")} |`;
+  const table = (rivals: { name: string }[], rows: Row[]) => [
+    row(["", ...rivals.map((one) => one.name)]),
+    row(["---", ...rivals.map(() => "---")]),
+    ...rows.map((one) => row([one.label, ...one.cells.map(({ mark, note }) => (note ? `${t.marks[mark]}: ${note}` : t.marks[mark]))])),
+  ];
   return [
     `# ${t.heading}`,
     "",
@@ -221,11 +226,12 @@ function compared(product: Product): string[] {
     "",
     t.checked,
     "",
-    row(["", ...compared.rivals.map((one) => one.name)]),
-    row(["---", ...compared.rivals.map(() => "---")]),
-    ...t.rows.map((one) => row([one.label, ...one.cells.map(({ mark, note }) => (note ? `${t.marks[mark]}: ${note}` : t.marks[mark]))])),
+    ...table(compared.rivals, t.rows),
     "",
     ...(t.agent ? [`## ${t.agent.title}`, "", ...t.agent.body.flatMap((one) => [one, ""]), `- [${t.agent.link.label}](${t.agent.link.url})`, ""] : []),
+    ...(compared.memory && t.memory
+      ? [`## ${t.memory.title}`, "", t.memory.lede, "", t.memory.checked, "", ...table(compared.memory.rivals, t.memory.rows), ""]
+      : []),
     ...(t.faq ? [`## ${t.faq.title}`, "", ...t.faq.items.map((one) => `- ${one.q} ${one.a}`), ""] : []),
     `## ${t.stronger.title}`,
     "",

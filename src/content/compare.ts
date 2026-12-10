@@ -4,7 +4,7 @@ import { COPANDA } from "./comparisons/copanda";
 import { TABEAR } from "./comparisons/tabear";
 import { TISTY } from "./comparisons/tisty";
 
-export type { Cell, Comparison, Mark, Words } from "./comparisons/marks";
+export type { Cell, Comparison, Mark, Row, Words } from "./comparisons/marks";
 
 export const COMPARE_PATH: Record<Locale, string> = { en: "compare", es: "comparar" };
 
