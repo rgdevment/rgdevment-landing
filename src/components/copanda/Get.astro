@@ -16,6 +16,7 @@ const { app, home } = Astro.props;
 const { product, locale, store, releases, kit } = app;
 const words = home.start;
 const brew = brewSteps(product);
+const winget = product.winget && `winget install ${product.winget}`;
 const ROUTE = `${PANEL} grid content-start gap-3.5 p-6`;
 const HEAD = "flex items-center gap-2.5 text-lg font-semibold text-fg";
 ---
@@ -32,6 +33,16 @@ const HEAD = "flex items-center gap-2.5 text-lg font-semibold text-fg";
           <h3 class={HEAD}><Icon name="windows" class="h-[18px] w-[18px]" />{words.store}</h3>
           <p>{words.storeBody}</p>
           <a class="btn-primary h-12 justify-self-start px-5" href={store} rel="noopener"><Icon name="store" class="h-4 w-4" />{words.storeGo}</a>
+          {
+            winget && (
+              <div class="flex items-start gap-3 rounded-2xl border border-line bg-sunken px-4 py-3 font-mono text-[13px] text-fg">
+                <code class="grid min-w-0 flex-1 gap-1 overflow-x-auto"><span class="whitespace-nowrap"><span class={`select-none ${LIFT}`}>&gt; </span>{winget}</span></code>
+                <button type="button" class="copy shrink-0 rounded-lg p-1.5 text-muted transition hover:text-fg" data-copy={winget} aria-label={words.copyOne} data-done={words.copied}>
+                  <Icon name="copy" class="h-4 w-4" />
+                </button>
+              </div>
+            )
+          }
           {kit.win && <a class="text-[13px] text-muted underline decoration-muted underline-offset-4 transition hover:text-fg" href={kit.win.url}>{words.installer} .exe · {megabytes(kit.win, locale)}</a>}
         </div>
       )

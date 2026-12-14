@@ -21,6 +21,7 @@ const words = home.story;
 const mac = product.requires ? kit.macArm?.url : undefined;
 const notes = release && (hasChangelog(product.slug) ? changelogUrl(product, locale, release.version) : release.url);
 const ways = [
+  product.winget && ["winget", "#install"],
   product.cask && ["Homebrew", "#install"],
   store && ["Microsoft Store", store],
 ].filter((one): one is [string, string] => Boolean(one));
