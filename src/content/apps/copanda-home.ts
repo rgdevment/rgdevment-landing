@@ -80,7 +80,7 @@ export type CopandaHome = {
   };
   essence: { mascot: string };
   data: { eyebrow: string; title: Split; policy: string };
-  start: { eyebrow: string; title: Split; lede: string; store: string; storeBody: string; storeGo: string; installer: string; brew: string; brewBody: string; releases: string; releasesBody: string; releasesGo: string; copy: string; copied: string };
+  start: { eyebrow: string; title: Split; lede: string; store: string; storeBody: string; storeGo: string; installer: string; brew: string; brewBody: string; releases: string; releasesBody: string; releasesGo: string; copy: string; copyOne: string; copied: string };
   manual: { eyebrow: string; title: string; all: string };
   closing: { title: Split; line: string };
 };
@@ -228,6 +228,7 @@ export const HOME_EN: CopandaHome = {
     releasesBody: "Direct download for Windows and macOS.",
     releasesGo: "See the releases",
     copy: "Copy the commands",
+    copyOne: "Copy the command",
     copied: "Copied",
   },
   manual: { eyebrow: "Documentation", title: "Everything CoPanda does, step by step.", all: "All the docs" },
@@ -364,6 +365,7 @@ export const HOME_ES: CopandaHome = {
     releasesBody: "Descarga directa para Windows y macOS.",
     releasesGo: "Ver las versiones",
     copy: "Copiar los comandos",
+    copyOne: "Copiar el comando",
     copied: "Copiado",
   },
   manual: { eyebrow: "Documentación", title: "Todo lo que hace CoPanda, paso a paso.", all: "Toda la documentación" },
