@@ -43,6 +43,23 @@ export function brewSteps(product: Product): string[] {
   return product.cask ? [`brew tap ${TAP}`, `brew trust ${TAP}`, `brew install --cask ${product.cask}`] : [];
 }
 
+/// The command a person types: the short name, which winget resolves to the one package.
+export function wingetCommand(product: Product): string | null {
+  return product.winget ? `winget install ${product.winget}` : null;
+}
+
+/// The same install pinned to the exact package id, for scripts and agents that must not match anything else.
+export function wingetExact(product: Product): string | null {
+  return product.wingetId ? `winget install --id ${product.wingetId} -e` : null;
+}
+
+/// The package's manifests in winget-pkgs, laid out as manifests/<first letter>/<publisher>/<name>.
+export function wingetManifestUrl(product: Product): string | null {
+  if (!product.wingetId) return null;
+  const path = product.wingetId.split(".").join("/");
+  return `https://github.com/microsoft/winget-pkgs/tree/master/manifests/${product.wingetId[0].toLowerCase()}/${path}`;
+}
+
 export function storeUrl(product: Product): string | null {
   return product.storeId ? `https://apps.microsoft.com/detail/${product.storeId.toLowerCase()}` : null;
 }

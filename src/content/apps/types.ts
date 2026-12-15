@@ -145,7 +145,10 @@ export type Product = {
   /// OS minimums for JSON-LD softwareRequirements when the page layout does not render `requires`.
   systemRequirements?: { windows: string; macos: string };
   signals?: { producthunt?: { url: string; post: string; badge?: boolean }; alternativeto?: string };
+  /** The short name winget resolves to this package (its moniker or its name). */
   winget?: string;
+  /** The exact winget package id, for `--id <id> -e` and the manifest in winget-pkgs. */
+  wingetId?: string;
   cask?: string;
   /** Directories and registries with a page of their own for it. */
   listings?: [string, string][];

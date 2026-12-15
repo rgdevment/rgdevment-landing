@@ -1,6 +1,6 @@
 ---
 import Icon from "../Icon.astro";
-import { brewSteps } from "../../content/products";
+import { brewSteps, wingetCommand } from "../../content/products";
 import { href } from "../../site";
 import type { App } from "./context";
 import { GO, GO_ARROW, SECTION, TILE } from "./tokens";
@@ -11,6 +11,7 @@ interface Props {
 
 const { product, locale, es, t, store, releases, docIndex } = Astro.props.app;
 const brew = brewSteps(product);
+const winget = wingetCommand(product);
 
 const say = {
   install: es ? "Cómo se instala" : "How to install it",
@@ -76,7 +77,7 @@ const say = {
     }
 
     {
-      product.winget && (
+      winget && (
         <div class="card p-5">
           <div class="flex items-center gap-4">
             <span class={TILE}>
@@ -89,12 +90,12 @@ const say = {
           </div>
           <div class="mt-4 flex items-center gap-2 rounded-2xl bg-night py-2.5 pr-2 pl-4">
             <code class="flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px] text-stone-100">
-              <span class="select-none text-stone-400">$ </span>winget install {product.winget}
+              <span class="select-none text-stone-400">$ </span>{winget}
             </code>
             <button
               type="button"
               class="copy shrink-0 rounded-lg p-1.5 text-stone-400 transition hover:bg-night-soft hover:text-white"
-              data-copy={`winget install ${product.winget}`}
+              data-copy={winget}
               aria-label={say.copy}
               data-done={say.copied}
             >

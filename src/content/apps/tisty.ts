@@ -31,7 +31,8 @@ export const TISTY: Product = {
     producthunt: { url: "https://www.producthunt.com/products/tisty", post: "1290086", badge: false },
     alternativeto: "https://alternativeto.net/software/tisty/about/",
   },
-  winget: "rgdevment.Tisty",
+  winget: "tisty",
+  wingetId: "rgdevment.Tisty",
   cask: "tisty",
   listings: [
     ["GitHub MCP Registry", "https://github.com/mcp/rgdevment/tisty"],

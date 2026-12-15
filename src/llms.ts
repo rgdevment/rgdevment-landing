@@ -4,7 +4,7 @@ import textEs from "./llms-es.txt?raw";
 import { docPath, docsOf } from "./content/docs";
 import { lastChanged, type Guide } from "./content/guide";
 import { GUIDES, written } from "./content/guides";
-import { PRODUCTS, type Product, brewSteps, cap, releasesUrl, storeUrl, words } from "./content/products";
+import { PRODUCTS, type Product, brewSteps, cap, releasesUrl, storeUrl, wingetCommand, wingetExact, words } from "./content/products";
 import { privacyPath } from "./content/privacy";
 import { CHANGELOG_PATH, FEED, hasChangelog, notesOf } from "./content/changelog";
 import { COMPARE_PATH, comparisonOf, namesOthers, type Row } from "./content/compare";
@@ -48,10 +48,12 @@ async function install(product: Product, locale: Locale = "en"): Promise<string[
     kit.macIntel &&
       `[${es ? "macOS en Intel" : "macOS on Intel"} (.dmg, ${megabytes(kit.macIntel, locale)})](${kit.macIntel.url})`,
   ].filter(Boolean) as string[];
+  const winget = wingetCommand(product);
+  const exact = wingetExact(product);
   const latestNote = release ? ` (${es ? "última versión" : "latest"}: [v${release.version}](${release.url}))` : "";
   return [
     ...(store ? [`- [Microsoft Store](${store})`] : []),
-    ...(product.winget ? [`- winget: \`winget install ${product.winget}\``] : []),
+    ...(winget ? [`- winget: \`${winget}\`${exact ? ` (${es ? "id exacto" : "exact id"}: \`${exact}\`)` : ""}`] : []),
     ...(product.cask ? [`- Homebrew: \`${brewSteps(product).join(" && ")}\``] : []),
     `- [${es ? "Descarga directa" : "Direct download"}](${releasesUrl(product)})${latestNote}`,
     ...(release ? direct.map((one) => `  - v${release.version}, ${one}`) : []),
