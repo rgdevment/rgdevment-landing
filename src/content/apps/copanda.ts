@@ -14,7 +14,8 @@ export const COPANDA: Product = {
     alternativeto: "https://alternativeto.net/software/copanda/about/",
   },
   cask: "copanda",
-  winget: "rgdevment.CoPanda",
+  winget: "copanda",
+  wingetId: "rgdevment.CoPanda",
   shot: {
     src: "/copanda-social.png",
     srcEs: "/copanda-social-es.png",

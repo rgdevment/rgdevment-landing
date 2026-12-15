@@ -13,7 +13,8 @@ export const TABEAR: Product = {
   signals: {
     alternativeto: "https://alternativeto.net/software/linkunbound/about/",
   },
-  winget: "rgdevment.LinkUnbound",
+  winget: "tabear",
+  wingetId: "rgdevment.LinkUnbound",
   cask: "tabear",
   shot: {
     src: "/tabear-social.png",

@@ -3,7 +3,7 @@ import Icon from "../Icon.astro";
 import Title from "./Title.astro";
 import type { App } from "../app/context";
 import type { CopandaHome } from "../../content/apps/copanda-home";
-import { brewSteps } from "../../content/products";
+import { brewSteps, wingetCommand } from "../../content/products";
 import { megabytes } from "../../content/releases";
 import { BLOCK, LEDE, LIFT, PANEL } from "./home";
 
@@ -16,7 +16,7 @@ const { app, home } = Astro.props;
 const { product, locale, store, releases, kit } = app;
 const words = home.start;
 const brew = brewSteps(product);
-const winget = product.winget && `winget install ${product.winget}`;
+const winget = wingetCommand(product);
 const ROUTE = `${PANEL} grid content-start gap-3.5 p-6`;
 const HEAD = "flex items-center gap-2.5 text-lg font-semibold text-fg";
 ---
