@@ -89,7 +89,7 @@ const site: Record<string, unknown>[] = [
     description: AUTHOR.about,
     knowsAbout: AUTHOR.knows,
     alumniOf: { "@type": "CollegeOrUniversity", name: AUTHOR.alumniOf },
-    sameAs: [AUTHOR.github, AUTHOR.x, AUTHOR.linkedin, AUTHOR.coffee],
+    sameAs: [AUTHOR.github, AUTHOR.x, AUTHOR.bluesky, AUTHOR.mastodon, AUTHOR.reddit, AUTHOR.coffee],
   },
 ];
 const extra = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
@@ -97,6 +97,14 @@ const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [...site, ...extra].map(({ "@context": _, ...node }) => node),
 }).replace(/</g, "\\u003c");
+
+const socials = [
+  { icon: "github", href: AUTHOR.github, label: `GitHub (${AUTHOR.handle})` },
+  { icon: "x", href: AUTHOR.x, label: `X (@${AUTHOR.handle})` },
+  { icon: "bluesky", href: AUTHOR.bluesky, label: `Bluesky (@${new URL(AUTHOR.bluesky).pathname.split("/").pop()})` },
+  { icon: "mastodon", href: AUTHOR.mastodon, label: `Mastodon (@${AUTHOR.handle}@mastodon.social)` },
+  { icon: "reddit", href: AUTHOR.reddit, label: `Reddit (u/${AUTHOR.handle})` },
+] as const;
 
 const say = es
   ? {
@@ -284,14 +292,17 @@ const say = es
           <a href={owner ? mainHref(locale) : href(locale)} class="inline-block" aria-label={es ? "rgment, inicio" : "rgment, home"}><Logo class="h-6 w-auto" /></a>
           <p class="mt-4 max-w-sm text-lg text-fg">{say.motto}</p>
           <p class="mt-2 max-w-sm text-sm text-muted">{promise ?? say.promise}</p>
-          <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
-            <a class="inline-flex items-center gap-2 transition-colors hover:text-fg" href={AUTHOR.github} rel="noopener">
-              <Icon name="github" class="h-4 w-4" />
-              github.com/{AUTHOR.handle}
-            </a>
-            <a class="underline decoration-line underline-offset-4 transition-colors hover:text-fg" href={AUTHOR.linkedin} rel="noopener">LinkedIn</a>
-            <a class="underline decoration-line underline-offset-4 transition-colors hover:text-fg" href={AUTHOR.x} rel="noopener">X (@{AUTHOR.handle})</a>
-          </div>
+          <ul class="-ml-2 mt-4 flex flex-wrap items-center gap-1 text-muted" aria-label={es ? "Redes de Mario Hidalgo" : "Mario Hidalgo elsewhere"}>
+            {
+              socials.map((one) => (
+                <li>
+                  <a class="grid h-8 w-8 place-items-center rounded-full transition-colors hover:text-fg" href={one.href} rel="me noopener" aria-label={one.label} title={one.label}>
+                    <Icon name={one.icon} class="h-4 w-4" />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
         </div>
 
         <nav aria-label={say.footer} class="grid gap-12 sm:col-span-2 sm:grid-cols-2">

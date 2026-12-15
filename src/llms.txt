@@ -43,3 +43,7 @@ Built from each project's own help pages, in English and Spanish.
 ## Source
 
 - [GitHub](https://github.com/rgdevment)
+- [X](https://x.com/rgdevment)
+- [Bluesky](https://bsky.app/profile/rgment.dev)
+- [Mastodon](https://mastodon.social/@rgdevment)
+- [Reddit](https://www.reddit.com/user/rgdevment/)
