@@ -9,7 +9,7 @@ import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import remarkMath from 'remark-math';
 import sharp from 'sharp';
 import { PRODUCTS as CATALOG } from './src/content/products.ts';
-import { HOMES, MAIN, homeOf, redirects, relocate, renamed } from './src/hosts.ts';
+import { HOMES, MAIN, homeOf, redirects, relocate, renamed, updates } from './src/hosts.ts';
 import { contentSecurityPolicy } from './scripts/csp.mjs';
 import { buildRoutesJson, writeMarkdownPages } from './scripts/markdown-for-agents.mjs';
 
@@ -344,7 +344,7 @@ export function ownFiles(product = null) {
           (async () =>
             writeFileSync(at('apple-touch-icon.png'), await sharp(`./public${icon}`).resize(180, 180).png({ compressionLevel: 9 }).toBuffer()))(),
         ]);
-        writeFileSync(at('_redirects'), renamed({ '/en/': '/', ...SUPPORT_MOVED, ...HELP_MOVED[product], ...TOPIC_GONE[product], ...newsMoved(product) }));
+        writeFileSync(at('_redirects'), updates(product) + renamed({ '/en/': '/', ...SUPPORT_MOVED, ...HELP_MOVED[product], ...TOPIC_GONE[product], ...newsMoved(product) }));
         emitMarkdownAndRoutes();
       },
     },

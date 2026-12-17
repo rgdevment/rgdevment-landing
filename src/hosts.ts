@@ -49,10 +49,30 @@ export function renamed(more: Record<string, string> = {}): string {
     .concat("\n");
 }
 
+/// The GitHub repository that holds each product's signed update feed on its `manifest` branch.
+/// A repository rename is fixed by editing the line of that product, and nothing else.
+export const REPOS: Record<string, string> = { tisty: "Tisty", tabear: "LinkUnbound", copanda: "CopyPaste" };
+
+const FEEDS = "https://raw.githubusercontent.com/rgdevment";
+
+/// Where a product's update files really live.
+export function feedOf(product: string): string {
+  return `${FEEDS}/${REPOS[product]}/manifest`;
+}
+
+/// Fixed update addresses the apps ask first; a 302, so nothing stores the redirect and a rename needs no cache purge.
+/// A product's own site serves `/update/*`; the main site serves `/update/<product>/*` and never goes through the product's domain,
+/// because it is the fallback when that domain is lost.
+export function updates(product: string | null): string {
+  const own = (name: string, from: string) => `${from} ${feedOf(name)}/:splat 302`;
+  if (product) return `${own(product, "/update/*")}\n`;
+  return Object.keys(REPOS).map((name) => own(name, `/update/${name}/*`)).join("\n").concat("\n");
+}
+
 /// Cloudflare Pages rules sending the main site's old pages of each moved product to its domain.
 export function redirects(): string {
   const formers = Object.entries(FORMER).map(([old, product]) => [homeOf(product), old]);
-  return [...Object.entries(HOMES), ...formers]
+  return updates(null) + [...Object.entries(HOMES), ...formers]
     .flatMap(([domain, product]) => [
       `/${product} ${domain}/ 301`,
       `/${product}/* ${domain}/:splat 301`,

@@ -130,7 +130,7 @@ export function parseRedirectSources(text) {
     if (!line || line.startsWith("#")) continue;
     const [from, , code = "301"] = line.split(/\s+/);
     if (from && !from.includes("*")) sources.add(from);
-    if (code === "302") temporary.push(line);
+    if (code === "302" && !from.startsWith("/update/")) temporary.push(line);
   }
   return { sources, temporary };
 }
