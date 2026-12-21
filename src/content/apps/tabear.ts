@@ -7,9 +7,17 @@ export const TABEAR: Product = {
   formerName: "LinkUnbound",
   repo: "https://github.com/rgdevment/LinkUnbound",
   licence: "GPL-3.0-only",
-  platforms: ["Windows", "macOS"],
+  platforms: ["Windows", "macOS", "Linux"],
+  languages: ["en", "es"],
   storeId: "9N9F7C8Q43KC",
-  systemRequirements: { windows: "Windows 10", macos: "macOS 13" },
+  systemRequirements: {
+    windows: "Windows 10",
+    macos: "macOS 13",
+    linux: {
+      en: "Ubuntu 24.04 or later, Debian 13 or Fedora, with GNOME or KDE Plasma",
+      es: "Ubuntu 24.04 o posterior, Debian 13 o Fedora, con GNOME o KDE Plasma",
+    },
+  },
   signals: {
     alternativeto: "https://alternativeto.net/software/linkunbound/about/",
   },
@@ -29,23 +37,23 @@ export const TABEAR: Product = {
   icon: "/icons/tabear.png",
   mascot: "/tabear-head.svg",
   en: {
-    category: "Browser picker for Windows and macOS",
+    category: "Browser picker for Windows, macOS and Linux",
     shortKind: "Browser picker & link router",
-    title: "Tabear: browser picker for Windows and macOS",
+    title: "Tabear: browser picker for Windows, macOS and Linux",
     tagline: "Choose which browser opens every link.",
     formerly: "Formerly LinkUnbound. The same app and the same rules, with a name of its own.",
     mascot: {
       title: "A bear that looks after your links.",
       body: "Steady and calm, tabear stands between the link and the browser, so every link opens where you decide.",
     },
-    meta: "Free, open source browser picker for Windows and macOS (formerly LinkUnbound): pick the browser or profile for every link, with source-app rules.",
+    meta: "Free, open source browser picker for Windows, macOS and Linux (formerly LinkUnbound): pick the browser or profile for every link, with rules by app.",
     problem:
       "A link from Teams opens in Edge. One from Slack lands wherever Windows decided last. You keep three browsers and four profiles, and nobody asks you which one you meant.",
     start: {
       title: "How a link lands where you want",
       steps: [
-        { title: "Set tabear as default", body: "Install on Windows or macOS. Every link clicked in Slack, Teams, Outlook or a PDF passes through it." },
-        { title: "Pick with keys 1 to 9", body: "A compact picker opens beside your cursor showing every installed browser and Chromium profile." },
+        { title: "Set tabear as default", body: "Install on Windows, macOS or Linux. Every link clicked in Slack, Teams, Outlook or a PDF passes through it." },
+        { title: "Pick with keys 1 to 9", body: "A compact picker opens beside your cursor showing every installed browser and its profiles." },
         { title: "Turn repeats into rules", body: "Route by site, source app or profile, with Microsoft SafeLinks unwrapped before rules run." },
       ],
     },
@@ -100,7 +108,7 @@ export const TABEAR: Product = {
       },
       {
         q: "Does it work with browser profiles?",
-        a: "Yes. Installed browsers and their Chromium profiles are detected on their own, and a rule can send a link to one profile rather than just to the browser.",
+        a: "Yes. Installed browsers and their profiles, in Chromium browsers and in Firefox, are detected on their own, and a rule can send a link to one profile rather than just to the browser.",
       },
       {
         q: "What does it cost?",
@@ -108,7 +116,7 @@ export const TABEAR: Product = {
       },
       {
         q: "How is it different from Switchbar, Finicky or Velja?",
-        a: "It is one app for Windows and macOS, a rule can follow the app a link came from, and SafeLinks are unwrapped before any rule, all free and open source. Each of the others is stronger at something, and the comparison says where.",
+        a: "It is one app for Windows, macOS and Linux (beta), a rule can follow the app a link came from, and SafeLinks are unwrapped before any rule, all free and open source. Each of the others is stronger at something, and the comparison says where.",
         link: { label: "See how it differs", path: "compare" },
       },
     ],
@@ -119,8 +127,10 @@ export const TABEAR: Product = {
       "default browser switcher",
       "Windows browser picker",
       "macOS browser picker",
+      "Linux browser picker",
       "browser profiles",
       "Chromium profiles",
+      "Firefox profiles",
       "source app rules",
       "Microsoft SafeLinks unwrapper",
       "Teams links browser",
@@ -133,23 +143,23 @@ export const TABEAR: Product = {
     ],
   },
   es: {
-    category: "Selector de navegador para Windows y macOS",
+    category: "Selector de navegador para Windows, macOS y Linux",
     shortKind: "Selector de navegador",
-    title: "Tabear: selector de navegador para Windows y macOS",
+    title: "Tabear: selector de navegador para Windows, macOS y Linux",
     tagline: "Elige con qué navegador se abre cada enlace.",
     formerly: "Antes se llamaba LinkUnbound. La misma aplicación y las mismas reglas, con un nombre propio.",
     mascot: {
       title: "Un oso que cuida tus enlaces.",
       body: "Firme y tranquilo, tabear se para entre el enlace y el navegador, para que cada enlace se abra donde tú decides.",
     },
-    meta: "Selector de navegador gratis y libre para Windows y macOS (antes LinkUnbound): elige el navegador o perfil para cada enlace, con reglas automáticas.",
+    meta: "Selector de navegador gratis y libre para Windows, macOS y Linux (antes LinkUnbound): elige el navegador o perfil para cada enlace, con reglas.",
     problem:
       "Un enlace de Teams se abre en Edge. Uno de Slack, donde Windows decidiera la última vez. Tienes tres navegadores y cuatro perfiles, y a ti no te pregunta nadie.",
     start: {
       title: "Cómo llega cada enlace donde corresponde",
       steps: [
-        { title: "Pon tabear como predeterminado", body: "Instálalo en Windows o macOS. Todo enlace que pulses en Slack, Teams, Outlook o un PDF pasa por él." },
-        { title: "Elige con las teclas 1 a 9", body: "Aparece un selector discreto junto al cursor con tus navegadores instalados y perfiles de Chromium." },
+        { title: "Pon tabear como predeterminado", body: "Instálalo en Windows, macOS o Linux. Todo enlace que pulses en Slack, Teams, Outlook o un PDF pasa por él." },
+        { title: "Elige con las teclas 1 a 9", body: "Aparece un selector discreto junto al cursor con tus navegadores instalados y sus perfiles." },
         { title: "Convierte lo repetido en reglas", body: "Enruta por sitio, app de origen o perfil, desenvolviendo SafeLinks de Microsoft antes de aplicar cada regla." },
       ],
     },
@@ -204,7 +214,7 @@ export const TABEAR: Product = {
       },
       {
         q: "¿Funciona con los perfiles del navegador?",
-        a: "Sí. Detecta solo los navegadores instalados y sus perfiles de Chromium, y una regla puede mandar el enlace a un perfil concreto, no solo al navegador.",
+        a: "Sí. Detecta solo los navegadores instalados y sus perfiles, en los Chromium y en Firefox, y una regla puede mandar el enlace a un perfil concreto, no solo al navegador.",
       },
       {
         q: "¿Cuánto cuesta?",
@@ -212,7 +222,7 @@ export const TABEAR: Product = {
       },
       {
         q: "¿En qué se diferencia de Switchbar, Finicky o Velja?",
-        a: "Es una sola app para Windows y macOS, una regla puede seguir a la app de la que vino el enlace y los SafeLinks se desenvuelven antes de cualquier regla, todo gratis y de código abierto. Cada uno de los otros es más fuerte en algo, y la comparación dice dónde.",
+        a: "Es una sola app para Windows, macOS y Linux (beta), una regla puede seguir a la app de la que vino el enlace y los SafeLinks se desenvuelven antes de cualquier regla, todo gratis y de código abierto. Cada uno de los otros es más fuerte en algo, y la comparación dice dónde.",
         link: { label: "Ver en qué se diferencia", path: "comparar" },
       },
     ],
@@ -222,8 +232,10 @@ export const TABEAR: Product = {
       "elegir navegador predeterminado",
       "selector de navegador Windows",
       "selector de navegador macOS",
+      "selector de navegador Linux",
       "perfiles de navegador",
       "perfiles de Chromium",
+      "perfiles de Firefox",
       "reglas por aplicación de origen",
       "limpiar Microsoft SafeLinks",
       "enlaces de Teams en otro navegador",

@@ -3,7 +3,8 @@ import type { Locale } from "../site";
 
 export type Asset = { name: string; size: number; url: string };
 export type Release = { product: Product; version: string; date: string; url: string; assets: Asset[] };
-export type Installers = { win?: Asset; macArm?: Asset; macIntel?: Asset };
+export type Installers = { win?: Asset; macArm?: Asset; macIntel?: Asset; linux: LinuxPackage[] };
+export type LinuxPackage = { kind: "deb" | "rpm"; arch: "x86_64" | "aarch64"; asset: Asset };
 
 const RECENT_DAYS = 21;
 const asked = new Map<string, Promise<Release | null>>();
@@ -95,6 +96,12 @@ export function installers(release: Release | null): Installers {
     win: find(/installer-.*-windows-x86_64\.exe$/),
     macArm: find(/installer-.*-macos-aarch64\.dmg$/),
     macIntel: find(/installer-.*-macos-x86_64\.dmg$/),
+    linux: (["deb", "rpm"] as const).flatMap((kind) =>
+      (["x86_64", "aarch64"] as const).flatMap((arch) => {
+        const asset = release?.assets.find((one) => one.name.endsWith(`-linux-${arch}.${kind}`));
+        return asset ? [{ kind, arch, asset }] : [];
+      }),
+    ),
   };
 }
 

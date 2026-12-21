@@ -109,14 +109,14 @@ export const VERSUS: Versus[] = [
     product: "tabear",
     slug: "velja",
     rivalName: "Velja",
-    updated: "2026-12-03",
+    updated: "2026-12-21",
     en: {
-      title: "Tabear vs Velja: browser picker for Windows and macOS",
+      title: "Tabear vs Velja: browser picker for Windows, Mac and Linux",
       heading: "Tabear vs Velja",
       short: "Tabear vs Velja",
-      meta: "Side-by-side comparison of tabear and Velja: Windows and macOS support, open source GPL-3.0 licence, source-app rules, SafeLinks unwrapping and Chromium profiles.",
-      seoMeta: "Compare tabear and Velja side by side: Windows and macOS support, open source GPL-3.0 licence, source-app rules, SafeLinks unwrapping and Chromium profiles.",
-      lede: "Both apps intercept clicks so you can choose a browser or apply automatic routing rules by website and source app. The biggest split is platform and openness: Velja is a polished macOS-only closed-source app (requiring macOS 26+), whereas tabear runs on both Windows 10/11 and macOS 13+, is free and open source under GPL-3.0, and requires no account or telemetry.",
+      meta: "Side-by-side comparison of tabear and Velja: Windows, macOS and Linux, open source GPL-3.0 licence, source-app rules, SafeLinks and browser profiles.",
+      seoMeta: "Compare tabear and Velja side by side: Windows, macOS and Linux, open source GPL-3.0 licence, source-app rules, SafeLinks and browser profiles.",
+      lede: "Both apps intercept clicks so you can choose a browser or apply automatic routing rules by website and source app. The biggest split is platform and openness: Velja is a polished macOS-only closed-source app (requiring macOS 26+), whereas tabear runs on Windows 10/11, macOS 13+ and Linux (in beta), is free and open source under GPL-3.0, and requires no account or telemetry.",
       chooseOwn: {
         title: "Choose tabear if…",
         points: [
@@ -137,7 +137,7 @@ export const VERSUS: Versus[] = [
       faq: [
         {
           q: "Is Velja available for Windows?",
-          a: "No. Velja is macOS-only and currently requires macOS 26 or later. tabear works on both Windows 10/11 and macOS 13 or later.",
+          a: "No. Velja is macOS-only and currently requires macOS 26 or later. tabear works on Windows 10/11 and macOS 13 or later, and on Linux in beta.",
         },
         {
           q: "Do both tabear and Velja route links by the app they came from?",
@@ -150,11 +150,11 @@ export const VERSUS: Versus[] = [
       ],
     },
     es: {
-      title: "Tabear vs Velja: selector de navegador Windows y macOS",
+      title: "Tabear vs Velja: navegador en Windows, macOS y Linux",
       heading: "Tabear frente a Velja",
       short: "Tabear vs Velja",
-      meta: "Comparativa directa entre tabear y Velja: soporte para Windows y macOS, código abierto GPL-3.0, reglas por app origen, SafeLinks y perfiles de navegador.",
-      lede: "Ambas apps interceptan los enlaces para elegir navegador o aplicar reglas automáticas según el sitio y la app de origen. La mayor diferencia está en plataforma y apertura: Velja es solo para macOS (versión 26+) y de código cerrado, mientras que tabear funciona en Windows 10/11 y macOS 13+, es gratis y de código abierto bajo GPL-3.0, sin cuenta ni telemetría.",
+      meta: "Comparativa directa entre tabear y Velja: Windows, macOS y Linux, código abierto GPL-3.0, reglas por app origen, SafeLinks y perfiles de navegador.",
+      lede: "Ambas apps interceptan los enlaces para elegir navegador o aplicar reglas automáticas según el sitio y la app de origen. La mayor diferencia está en plataforma y apertura: Velja es solo para macOS (versión 26+) y de código cerrado, mientras que tabear funciona en Windows 10/11, macOS 13+ y Linux (en beta), es gratis y de código abierto bajo GPL-3.0, sin cuenta ni telemetría.",
       chooseOwn: {
         title: "Elige tabear si…",
         points: [
@@ -175,7 +175,7 @@ export const VERSUS: Versus[] = [
       faq: [
         {
           q: "¿Existe Velja para Windows?",
-          a: "No. Velja es exclusivo de macOS (actualmente requiere macOS 26 o posterior). tabear funciona en Windows 10/11 y macOS 13 o posterior.",
+          a: "No. Velja es exclusivo de macOS (actualmente requiere macOS 26 o posterior). tabear funciona en Windows 10/11 y macOS 13 o posterior, y en Linux en beta.",
         },
         {
           q: "¿Ambas permiten crear reglas según la app donde hiciste clic?",

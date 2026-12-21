@@ -32,6 +32,7 @@ const ways = [
   product.winget && ["winget", "#install"],
   product.cask && ["Homebrew", "#install"],
   store && ["Microsoft Store", store],
+  kit.linux.length > 0 && [home.getLinux, "#install-linux"],
 ].filter((one): one is [string, string] => Boolean(one));
 const SMALL = "underline decoration-muted/60 underline-offset-[3px] transition hover:text-fg";
 ---

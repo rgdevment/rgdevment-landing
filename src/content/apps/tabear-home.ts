@@ -18,6 +18,7 @@ export type TabearHome = {
   docs: string;
   getWin: string;
   getMac: string;
+  getLinux: string;
   repo: string;
   free: string;
   noAccount: string;
@@ -81,7 +82,7 @@ export type TabearHome = {
   };
   essence: { mascot: string };
   data: { eyebrow: string; title: Split; policy: string; nothing: string; nevers: string[] };
-  get: { eyebrow: string; title: Split; win: string; mac: string; releases: string; direct: string; copy: string; copied: string; start: string };
+  get: { eyebrow: string; title: Split; win: string; mac: string; beta: string; releases: string; direct: string; copy: string; copied: string; start: string };
   help: { eyebrow: string; title: Split; lede: string; pages: string; all: string };
   closing: { title: Split; line: string };
 };
@@ -102,6 +103,7 @@ export const HOME_EN: TabearHome = {
   docs: "Documentation",
   getWin: "Download for Windows",
   getMac: "Download for macOS",
+  getLinux: "Linux (beta)",
   repo: "Source code on GitHub",
   free: "Free and open source",
   noAccount: "No tabear account",
@@ -164,7 +166,7 @@ export const HOME_EN: TabearHome = {
     parts: { title: "By part of the URL", body: "Two companies on one site, two browsers: a rule can look at how a link starts, how it ends or what it contains.", new: "New in 2.16" },
     browsers: {
       title: "Browsers and profiles, found on their own",
-      body: "It detects the installed browsers, the ones from the Microsoft Store too, and their Chromium profiles.",
+      body: "It detects the installed browsers, the ones from the Microsoft Store too, and the profiles of Chromium browsers and Firefox.",
       profiles: [["Google Chrome", "2 profiles"], ["Mozilla Firefox", ""], ["Vivaldi", "1 profile"]],
     },
     safe: { title: "SafeLinks, unwrapped", body: "Before any rule is matched, so a rule sees the real address instead of the redirect." },
@@ -202,6 +204,7 @@ export const HOME_EN: TabearHome = {
     title: { lead: "Your way.", lift: "None of them asks for an account." },
     win: "Windows",
     mac: "macOS",
+    beta: "Beta",
     releases: "GitHub Releases",
     direct: "Every installer, direct download",
     copy: "Copy",
@@ -215,7 +218,7 @@ export const HOME_EN: TabearHome = {
     pages: "Every page of the docs",
     all: "All the docs",
   },
-  closing: { title: { lead: "Choose which browser opens", lift: "every link." }, line: "Free and open source, for Windows and macOS. No account and no telemetry." },
+  closing: { title: { lead: "Choose which browser opens", lift: "every link." }, line: "Free and open source, for Windows, macOS and Linux (beta). No account and no telemetry." },
 };
 
 export const HOME_ES: TabearHome = {
@@ -227,6 +230,7 @@ export const HOME_ES: TabearHome = {
   docs: "Ayuda",
   getWin: "Descargar para Windows",
   getMac: "Descargar para macOS",
+  getLinux: "Linux (beta)",
   repo: "Código fuente en GitHub",
   free: "Gratis y de código abierto",
   noAccount: "Sin cuenta de tabear",
@@ -289,7 +293,7 @@ export const HOME_ES: TabearHome = {
     parts: { title: "Por parte de la URL", body: "Dos empresas en el mismo sitio, dos navegadores: una regla mira cómo empieza, cómo termina o qué contiene el enlace.", new: "Nuevo en 2.16" },
     browsers: {
       title: "Navegadores y perfiles, solos",
-      body: "Detecta los navegadores instalados, también los de la Microsoft Store, y sus perfiles de Chromium.",
+      body: "Detecta los navegadores instalados, también los de la Microsoft Store, y los perfiles de los Chromium y de Firefox.",
       profiles: [["Google Chrome", "2 perfiles"], ["Mozilla Firefox", ""], ["Vivaldi", "1 perfil"]],
     },
     safe: { title: "SafeLinks desenvueltos", body: "Antes de comparar ninguna regla, así que la regla ve la dirección real y no el redirector." },
@@ -327,6 +331,7 @@ export const HOME_ES: TabearHome = {
     title: { lead: "Como prefieras.", lift: "Ninguna vía pide cuenta." },
     win: "Windows",
     mac: "macOS",
+    beta: "Beta",
     releases: "GitHub Releases",
     direct: "Cada instalador, en descarga directa",
     copy: "Copiar",
@@ -340,5 +345,5 @@ export const HOME_ES: TabearHome = {
     pages: "Todas las páginas de la ayuda",
     all: "Toda la ayuda",
   },
-  closing: { title: { lead: "Elige con qué navegador se abre", lift: "cada enlace." }, line: "Gratis y de código abierto, para Windows y macOS. Sin cuenta y sin telemetría." },
+  closing: { title: { lead: "Elige con qué navegador se abre", lift: "cada enlace." }, line: "Gratis y de código abierto, para Windows, macOS y Linux (beta). Sin cuenta y sin telemetría." },
 };

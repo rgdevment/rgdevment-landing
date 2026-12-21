@@ -5,7 +5,7 @@ import type { App } from "../app/context";
 import type { TabearHome } from "../../content/apps/tabear-home";
 import { docPath } from "../../content/docs";
 import { brewSteps, wingetCommand } from "../../content/products";
-import { megabytes } from "../../content/releases";
+import { megabytes, type LinuxPackage } from "../../content/releases";
 import { href } from "../../site";
 import { BLOCK, CODE, CODE_TEXT, LIFT } from "./home";
 
@@ -19,6 +19,14 @@ const { product, locale, es, store, releases, kit, docs } = app;
 const words = home.get;
 const brew = brewSteps(product);
 const winget = wingetCommand(product);
+const linuxNeeds = product.systemRequirements?.linux?.[locale];
+const linuxFor: [LinuxPackage["kind"], string, string][] = [
+  ["deb", "Ubuntu, Debian", "sudo apt install"],
+  ["rpm", "Fedora", "sudo dnf install"],
+];
+const packages = linuxFor
+  .map(([kind, distro, command]) => ({ kind, distro, command, builds: kit.linux.filter((one) => one.kind === kind) }))
+  .filter((one) => one.builds.length > 0);
 const orLater = es ? "o posterior" : "or later";
 const firstSteps = docs.find((one) => ["first-steps", "primeros-pasos"].includes(one.data.page));
 const OS = "min-w-0 rounded-3xl border border-line p-6 sm:p-7";
@@ -78,6 +86,36 @@ const COPY = "copy shrink-0 rounded-lg p-1.5 text-muted transition hover:text-fg
       }
       {kit.macIntel && <p class={`mt-3 ${SMALL}`}>Intel: <a class={LINK} href={kit.macIntel.url}>.dmg · {megabytes(kit.macIntel, locale)}</a></p>}
     </div>
+    {
+      packages.length > 0 && (
+        <div id="install-linux" class={`${OS} scroll-mt-24 md:col-span-2`}>
+          <h3 class="flex items-center gap-2.5 text-lg font-semibold text-fg">
+            <Icon name="linux" class="h-4 w-4" />Linux<span class="chip py-0.5 text-xs">{words.beta}</span>
+          </h3>
+          {linuxNeeds && <p class={`mt-1 ${SMALL}`}>{linuxNeeds}</p>}
+          <div class="mt-4 grid gap-4 md:grid-cols-2">
+            {packages.map(({ kind, distro, command, builds }) => {
+              const line = `${command} ./${builds[0].asset.name}`;
+              return (
+                <div class="min-w-0">
+                  <p class={SMALL}>
+                    {distro}: {builds.map(({ arch, asset }, at) => (
+                      <>{at > 0 && " · "}<a class={LINK} href={asset.url}>.{kind} {arch} · {megabytes(asset, locale)}</a></>
+                    ))}
+                  </p>
+                  <div class={`mt-2 ${CODE}`}>
+                    <code class={CODE_TEXT}><span class={`select-none ${LIFT}`}>$ </span>{line}</code>
+                    <button type="button" class={COPY} data-copy={line} aria-label={words.copy} data-done={words.copied}>
+                      <Icon name="copy" class="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )
+    }
   </div>
   <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
     <a class="inline-flex items-center gap-2 font-semibold text-fg hover:underline" href={releases} rel="noopener">

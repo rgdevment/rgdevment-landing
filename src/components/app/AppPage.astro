@@ -3,7 +3,7 @@ import sharp from "sharp";
 import Layout from "../../layouts/Layout.astro";
 import { changelogUrl, hasChangelog } from "../../content/changelog";
 import { docPath } from "../../content/docs";
-import { cap, cardOf, shotSrc, wingetManifestUrl } from "../../content/products";
+import { cap, cardOf, requirementsOf, shotSrc, wingetManifestUrl } from "../../content/products";
 import { variantsOf } from "../../screens";
 import { DOMAIN, HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appId, canonical, crumbs } from "../../site";
 import type { App } from "./context";
@@ -15,11 +15,7 @@ interface Props {
 const { product, locale, t, path, store, releases, licence, release, docs } = Astro.props.app;
 const shot = shotSrc(product, locale);
 const features = t.groups ? t.groups.flatMap((group) => group.points) : t.what;
-const orLater = locale === "es" ? "o posterior" : "or later";
-const osMinimums = product.requires ?? product.systemRequirements;
-const requirements = osMinimums
-  ? `${osMinimums.windows} ${orLater}, ${osMinimums.macos} ${orLater}`
-  : undefined;
+const requirements = requirementsOf(product, locale).join(", ");
 
 const screenshot = t.screens
   ? await Promise.all(
@@ -74,7 +70,7 @@ const schema = [
     operatingSystem: product.platforms.join(", "),
     ...(requirements ? { softwareRequirements: requirements } : {}),
     url: canonical(locale, path),
-    inLanguage: ["en", "es"],
+    inLanguage: product.languages,
     image: new URL(product.icon, DOMAIN).toString(),
     ...(screenshot ? { screenshot } : {}),
     downloadUrl: releases,

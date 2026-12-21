@@ -4,7 +4,7 @@ import textEs from "./llms-es.txt?raw";
 import { docPath, docsOf } from "./content/docs";
 import { lastChanged, type Guide } from "./content/guide";
 import { GUIDES, written } from "./content/guides";
-import { PRODUCTS, type Product, brewSteps, cap, releasesUrl, storeUrl, wingetCommand, wingetExact, words } from "./content/products";
+import { PRODUCTS, type Product, brewSteps, cap, platformsText, releasesUrl, requirementsOf, storeUrl, wingetCommand, wingetExact, words } from "./content/products";
 import { privacyPath } from "./content/privacy";
 import { CHANGELOG_PATH, FEED, hasChangelog, notesOf } from "./content/changelog";
 import { COMPARE_PATH, comparisonOf, namesOthers, type Row } from "./content/compare";
@@ -38,7 +38,7 @@ async function install(product: Product, locale: Locale = "en"): Promise<string[
   const es = locale === "es";
   const store = storeUrl(product);
   const release = await latestRelease(product);
-  const req = product.requires ?? product.systemRequirements;
+  const needs = requirementsOf(product, locale).join(es ? ", o " : ", or ");
   const kit = installers(release);
   const direct = [
     kit.win &&
@@ -47,6 +47,7 @@ async function install(product: Product, locale: Locale = "en"): Promise<string[
       `[${es ? "macOS en Apple Silicon" : "macOS on Apple Silicon"} (.dmg, ${megabytes(kit.macArm, locale)})](${kit.macArm.url})`,
     kit.macIntel &&
       `[${es ? "macOS en Intel" : "macOS on Intel"} (.dmg, ${megabytes(kit.macIntel, locale)})](${kit.macIntel.url})`,
+    ...kit.linux.map(({ kind, arch, asset }) => `[Linux ${arch}, beta (.${kind}, ${megabytes(asset, locale)})](${asset.url})`),
   ].filter(Boolean) as string[];
   const winget = wingetCommand(product);
   const exact = wingetExact(product);
@@ -57,13 +58,7 @@ async function install(product: Product, locale: Locale = "en"): Promise<string[
     ...(product.cask ? [`- Homebrew: \`${brewSteps(product).join(" && ")}\``] : []),
     `- [${es ? "Descarga directa" : "Direct download"}](${releasesUrl(product)})${latestNote}`,
     ...(release ? direct.map((one) => `  - v${release.version}, ${one}`) : []),
-    ...(req
-      ? [
-          es
-            ? `- Requiere ${req.windows} o posterior, o ${req.macos} o posterior.`
-            : `- Requires ${req.windows} or later, or ${req.macos} or later.`,
-        ]
-      : []),
+    ...(needs ? [`- ${es ? "Requiere" : "Requires"} ${needs}.`] : []),
   ];
 }
 
@@ -344,7 +339,7 @@ function pricingSection(product: Product): string {
     "",
     `Source: ${canonical("en", "pricing")}`,
     "",
-    `${cap(product.name)} is free in full for ${product.platforms.join(" and ")}: no paid tier, no limited trial, no paywalled features, no ads, no telemetry and no account.`,
+    `${cap(product.name)} is free in full for ${platformsText(product, "en")}: no paid tier, no limited trial, no paywalled features, no ads, no telemetry and no account.`,
     "",
     `- Licence: ${product.licence}`,
     `- [Source code](${product.repo})`,
@@ -435,8 +430,8 @@ export async function appLlms(locale: Locale = "en"): Promise<Response> {
     es ? "## Instalación" : "## Install",
     "",
     es
-      ? `Gratis y de código abierto (${product.licence}) para ${product.platforms.join(" y ")}. Sin cuenta.`
-      : `Free and open source (${product.licence}) for ${product.platforms.join(" and ")}. No account.`,
+      ? `Gratis y de código abierto (${product.licence}) para ${platformsText(product, locale)}. Sin cuenta.`
+      : `Free and open source (${product.licence}) for ${platformsText(product, locale)}. No account.`,
     "",
     ...(await install(product, locale)),
     "",

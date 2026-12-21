@@ -8,6 +8,7 @@ export const COPANDA: Product = {
   repo: "https://github.com/rgdevment/CopyPaste",
   licence: "GPL-3.0-only",
   platforms: ["Windows", "macOS"],
+  languages: ["en", "es", "zh-Hans", "zh-Hant"],
   storeId: "9NBJRZF3K856",
   systemRequirements: { windows: "Windows 10 (1809)", macos: "macOS 13.3" },
   signals: {

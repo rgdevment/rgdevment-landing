@@ -14,6 +14,21 @@ export function cap(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
+/// "Windows, macOS and Linux" in either language; British English leaves out the comma before "and".
+export function platformsText(product: Pick<Product, "platforms">, locale: Locale): string {
+  return new Intl.ListFormat(locale === "es" ? "es" : "en-GB", { type: "conjunction" }).format(product.platforms);
+}
+
+/// The minimum the app needs on each system.
+export function requirementsOf(product: Product, locale: Locale): string[] {
+  const es = locale === "es";
+  const minimums = product.requires ?? product.systemRequirements;
+  if (!minimums) return [];
+  const later = es ? "o posterior" : "or later";
+  const linux = product.systemRequirements?.linux?.[locale];
+  return [`${minimums.windows} ${later}`, `${minimums.macos} ${later}`, ...(linux ? [`Linux ${es ? "en" : "in"} beta (${linux})`] : [])];
+}
+
 export function inkOf(product: Product): string {
   return `--ink: ${product.accent}; --ink-dark: ${product.accentDark}`;
 }

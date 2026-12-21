@@ -188,7 +188,7 @@ const say = {
         {
           product.platforms.map((one) => (
             <li class="chip">
-              <Icon name={one === "Windows" ? "windows" : "apple"} class="h-3.5 w-3.5" />
+              <Icon name={one === "Windows" ? "windows" : one === "Linux" ? "linux" : "apple"} class="h-3.5 w-3.5" />
               {one}
             </li>
           ))

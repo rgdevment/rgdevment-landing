@@ -4,7 +4,7 @@ import { renderOgCardPng } from "../scripts/og-card.mjs";
 import { describe } from "../scripts/wiki-meta.mjs";
 import { comparisonOf } from "./content/compare";
 import { GUIDES, written } from "./content/guides";
-import { PRODUCTS, type Product, cap, shotSrc } from "./content/products";
+import { PRODUCTS, type Product, cap, platformsText, shotSrc } from "./content/products";
 import { versusOf } from "./content/versus";
 import { homeOf } from "./hosts";
 import { compareCardSlug, docCardSlug, guideCardSlug, guidesIndexCardSlug, pricingCardSlug, versusCardSlug } from "./og";
@@ -74,10 +74,12 @@ type GeneratedCard = {
 };
 type CardProps = ShotCard | GeneratedCard;
 
-const FOOTER_NOTE: Record<Locale, string> = {
-  en: "Free & open source · Windows & macOS",
-  es: "Gratis y código abierto · Windows y macOS",
-};
+const EVERY_APP: Pick<Product, "platforms"> = { platforms: ["Windows", "macOS"] };
+
+function footerNote(locale: Locale, product: Pick<Product, "platforms"> = EVERY_APP): string {
+  const on = platformsText(product, locale);
+  return locale === "es" ? `Gratis y código abierto · ${on}` : `Free & open source · ${on.replace(" and ", " & ")}`;
+}
 
 export async function cardRoutes(): Promise<{ params: { card: string }; props: CardProps }[]> {
   const host = new URL(DOMAIN).host.replace(/^www\./, "");
@@ -103,7 +105,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
             ? `${owner.name} es gratis por completo: sin versión de pago, sin prueba limitada, sin funciones bloqueadas y sin cuenta.`
             : `${owner.name} is free in full: no paid tier, no trial, no feature behind a wall and no account.`,
           domain: host,
-          footerNote: FOOTER_NOTE[locale],
+          footerNote: footerNote(locale, owner),
           accent: owner.accentDark,
           iconPath: `./public${owner.icon}`,
         },
@@ -119,7 +121,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
             ? "Todas las aplicaciones son gratuitas: sin versión de pago, sin prueba limitada y sin funciones guardadas detrás de un muro."
             : "Every application here is free: no paid tier, no limited trial, and nothing kept behind a wall.",
           domain: host,
-          footerNote: FOOTER_NOTE[locale],
+          footerNote: footerNote(locale),
           accent: "#f97c3d",
           iconPath: "./public/icon-192.png",
         },
@@ -134,7 +136,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
             ? "Cada guía empieza por el ajuste que tu sistema o la propia aplicación ya traen; después viene lo que ese ajuste no resuelve."
             : "Each guide starts with the setting your system or the application already carries. What it does not fix comes after.",
           domain: host,
-          footerNote: FOOTER_NOTE[locale],
+          footerNote: footerNote(locale),
           accent: "#f97c3d",
           iconPath: "./public/icon-192.png",
         },
@@ -156,7 +158,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
             title: t.title,
             subtitle: t.seoDescription ?? t.description,
             domain: host,
-            footerNote: FOOTER_NOTE[locale],
+            footerNote: footerNote(locale, product),
             accent: product.accentDark,
             iconPath: `./public${product.icon}`,
           },
@@ -175,7 +177,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
             title: compared[locale].heading,
             subtitle: compared[locale].meta,
             domain: host,
-            footerNote: FOOTER_NOTE[locale],
+            footerNote: footerNote(locale, owner),
             accent: owner.accentDark,
             iconPath: `./public${owner.icon}`,
           },
@@ -191,7 +193,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
               title: versus[locale].heading,
               subtitle: versus[locale].seoMeta ?? versus[locale].meta,
               domain: host,
-              footerNote: FOOTER_NOTE[locale],
+              footerNote: footerNote(locale, owner),
               accent: owner.accentDark,
               iconPath: `./public${owner.icon}`,
             },
@@ -225,7 +227,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
         title: heading,
         subtitle,
         domain: host,
-        footerNote: FOOTER_NOTE[locale],
+        footerNote: footerNote(locale, product),
         accent: product.accentDark,
         iconPath: `./public${product.icon}`,
       },
