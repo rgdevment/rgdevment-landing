@@ -5,7 +5,7 @@ import { lastChanged } from "../content/guide";
 import { GUIDES } from "../content/guides";
 import { PORTFOLIO } from "../content/portfolio";
 import { privacyPath } from "../content/privacy";
-import { PRODUCTS, cap } from "../content/products";
+import { PRODUCTS } from "../content/products";
 import { homeOf } from "../hosts";
 import { guideCard, guidesIndexCard, pricingCard } from "../og";
 import { AUTHOR, type Locale } from "../site";
@@ -28,7 +28,7 @@ function homeImages(locale: Locale): SitemapImage[] {
       const product = PRODUCTS.find((one) => one.slug === app)!;
       return {
         loc: `/${app}-social${es ? "-es" : ""}-1280.webp`,
-        title: cap(product.name),
+        title: product.name,
         caption: PORTFOLIO[locale].projects.shotAlt[app],
       };
     }),

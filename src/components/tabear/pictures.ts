@@ -11,7 +11,7 @@ export type Picture = {
   fallback: string;
 };
 
-// tabear's captures exist only in its dark look, so each screen is one picture, not a light and a dark one.
+// TaBear's captures exist only in its dark look, so each screen is one picture, not a light and a dark one.
 export async function pictureOf(image: string, alt: string): Promise<Picture> {
   const webp = variantsOf(image, "webp");
   if (!webp.length) throw new Error(`${image} has no webp variants in public/`);

@@ -1,6 +1,6 @@
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
-import { PRODUCTS, type Product, cap } from "./products";
+import { PRODUCTS, type Product } from "./products";
 import { everyRelease, type Published } from "./releases";
 import { rss } from "../rss";
 import { canonical, type Locale } from "../site";
@@ -30,7 +30,7 @@ type Words = {
 const WORDS: Record<Locale, (name: string) => Words> = {
   en: (name) => ({
     title: `What's new in ${name}`,
-    seo: `${cap(name)} changelog and release notes`,
+    seo: `${name} changelog and release notes`,
     short: "What's new",
     meta: `Every ${name} release, newest first: what each version changed for you, from its release notes.`,
     lede: `What each version of ${name} changed, newest first, as its release notes tell it.`,
@@ -140,7 +140,7 @@ export function feed(title: string, page: string, self: string, description: str
   return rss(
     { title, page, self, description, language: "en" },
     notes.map((one) => ({
-      title: `${cap(one.product.name)} ${one.version}${one.headline ? ` — ${one.headline}` : ""}`,
+      title: `${one.product.name} ${one.version}${one.headline ? ` — ${one.headline}` : ""}`,
       link: changelogUrl(one.product, "en", one.version),
       guid: one.url,
       date: one.date,

@@ -6,7 +6,7 @@ import Icon from "../components/Icon.astro";
 import Logo from "../components/Logo.astro";
 import Nav from "../components/Nav.astro";
 import ProductNav from "../components/ProductNav.astro";
-import { PRODUCTS, cap, cardOf, words } from "../content/products";
+import { PRODUCTS, cardOf, words } from "../content/products";
 import { PORTFOLIO } from "../content/portfolio";
 import { CHANGELOG_PATH, FEED, hasChangelog } from "../content/changelog";
 import { COMPARE_PATH, comparisonOf } from "../content/compare";
@@ -71,7 +71,7 @@ const site: Record<string, unknown>[] = [
   {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
-    name: cap(brand),
+    name: owner?.name ?? "Rgment",
     ...(owner?.formerName ? { alternateName: owner.formerName } : {}),
     description: owner ? words(owner, locale).meta : PORTFOLIO[locale].description,
     url: `${DOMAIN}/`,
@@ -172,7 +172,7 @@ const say = es
     {paired && <link rel="alternate" hreflang="x-default" href={canonical("en", at("en"))} />}
 
     <meta property="og:type" content={published || modified ? "article" : "website"} />
-    <meta property="og:site_name" content={owner?.slug === "tabear" ? cap(brand) : brand} />
+    <meta property="og:site_name" content={brand} />
     {!noindex && <meta property="og:url" content={url} />}
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
@@ -224,10 +224,10 @@ const say = es
     }
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <link rel="alternate" type="text/plain" hreflang={locale} title={es ? `Resumen de ${brand} para asistentes (llms.txt)` : `${owner ? cap(brand) : brand} summary for assistants (llms.txt)`} href={es ? "/es/llms.txt" : "/llms.txt"} />
-    <link rel="alternate" type="text/plain" hreflang={there} title={es ? `${owner ? cap(brand) : brand} summary for assistants (llms.txt)` : `Resumen de ${brand} para asistentes (llms.txt)`} href={es ? "/llms.txt" : "/es/llms.txt"} />
+    <link rel="alternate" type="text/plain" hreflang={locale} title={es ? `Resumen de ${brand} para asistentes (llms.txt)` : `${brand} summary for assistants (llms.txt)`} href={es ? "/es/llms.txt" : "/llms.txt"} />
+    <link rel="alternate" type="text/plain" hreflang={there} title={es ? `${brand} summary for assistants (llms.txt)` : `Resumen de ${brand} para asistentes (llms.txt)`} href={es ? "/llms.txt" : "/es/llms.txt"} />
     {!noindex && !mirror && <link rel="alternate" type="text/markdown" href={`${canonical(locale, at(locale))}index.md`} />}
-    {told && <link rel="alternate" type="application/rss+xml" title={es ? `Noticias de ${brand}` : `${cap(brand)} news`} href={`/${NEWS_FEED[locale]}`} />}
+    {told && <link rel="alternate" type="application/rss+xml" title={es ? `Noticias de ${brand}` : `${brand} news`} href={`/${NEWS_FEED[locale]}`} />}
     {(!owner || hasChangelog(owner.slug)) && <link rel="alternate" type="application/rss+xml" title={es ? `Novedades de ${brand}` : `What's new in ${brand}`} href={`/${FEED}`} />}
     <meta name="generator" content={Astro.generator} />
 

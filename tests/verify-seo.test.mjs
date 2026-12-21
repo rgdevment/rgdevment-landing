@@ -1069,7 +1069,7 @@ describe("verify-seo: end-to-end synthetic build directory (icons & OG image dim
       buildHtml({
         site: TABEAR,
         route: "/",
-        title: "tabear — choose the right browser for every link",
+        title: "TaBear — choose the right browser for every link",
         description: "Open every link in the right browser and profile on Windows, macOS and Linux with fast local rules.",
         graph: [baseWebsite(TABEAR), basePerson(), baseSoftwareApp(TABEAR, "en")],
       }),
@@ -1080,7 +1080,7 @@ describe("verify-seo: end-to-end synthetic build directory (icons & OG image dim
         site: TABEAR,
         route: "/es/",
         lang: "es",
-        title: "tabear — elige el navegador correcto para cada enlace",
+        title: "TaBear — elige el navegador correcto para cada enlace",
         description: "Abre cada enlace en el navegador y perfil correcto en Windows, macOS y Linux con reglas locales rápidas.",
         graph: [baseWebsite(TABEAR), basePerson(), baseSoftwareApp(TABEAR, "es")],
       }),
@@ -1090,8 +1090,8 @@ describe("verify-seo: end-to-end synthetic build directory (icons & OG image dim
       buildHtml({
         site: TABEAR,
         route: "/docs/faq/",
-        title: "FAQ · tabear documentation",
-        description: "Answers to common questions about browser profiles, routing rules, installation and privacy in tabear.",
+        title: "FAQ · TaBear documentation",
+        description: "Answers to common questions about browser profiles, routing rules, installation and privacy in TaBear.",
         graph: faqGraphEn,
       }),
     );
@@ -1101,8 +1101,8 @@ describe("verify-seo: end-to-end synthetic build directory (icons & OG image dim
         site: TABEAR,
         route: "/es/ayuda/preguntas-frecuentes/",
         lang: "es",
-        title: "Preguntas frecuentes · Documentación de tabear",
-        description: "Respuestas a preguntas frecuentes sobre perfiles de navegador, reglas de enrutamiento e instalación de tabear.",
+        title: "Preguntas frecuentes · Documentación de TaBear",
+        description: "Respuestas a preguntas frecuentes sobre perfiles de navegador, reglas de enrutamiento e instalación de TaBear.",
         graph: faqGraphEs,
       }),
     );
@@ -1111,8 +1111,8 @@ describe("verify-seo: end-to-end synthetic build directory (icons & OG image dim
       buildHtml({
         site: TABEAR,
         route: "/pricing/",
-        title: "Pricing — tabear desktop browser picker",
-        description: "tabear is completely free and open source for personal and work computers on Windows, macOS and Linux.",
+        title: "Pricing — TaBear desktop browser picker",
+        description: "TaBear is completely free and open source for personal and work computers on Windows, macOS and Linux.",
         graph: [baseWebsite(TABEAR), basePerson()],
       }),
     );
@@ -1121,8 +1121,8 @@ describe("verify-seo: end-to-end synthetic build directory (icons & OG image dim
       buildHtml({
         site: TABEAR,
         route: "/privacy/",
-        title: "Privacy — tabear stays local on your computer",
-        description: "tabear routes links locally on your device without telemetry, tracking servers or cloud accounts.",
+        title: "Privacy — TaBear stays local on your computer",
+        description: "TaBear routes links locally on your device without telemetry, tracking servers or cloud accounts.",
         graph: [baseWebsite(TABEAR), basePerson()],
       }),
     );
@@ -1132,17 +1132,17 @@ describe("verify-seo: end-to-end synthetic build directory (icons & OG image dim
     );
     fs.writeFileSync(
       path.join(dist, "llms.txt"),
-      `# tabear\n- Requires Windows 10+\n- [Home](${TABEAR.domain}/)\n- [Spanish](${TABEAR.domain}/es/llms.txt)\n`,
+      `# TaBear\n- Requires Windows 10+\n- [Home](${TABEAR.domain}/)\n- [Spanish](${TABEAR.domain}/es/llms.txt)\n`,
     );
     fs.writeFileSync(
       path.join(dist, "es", "llms.txt"),
-      `# tabear\n- Requiere Windows 10+\n- [Inicio](${TABEAR.domain}/es/)\n- [English](${TABEAR.domain}/llms.txt)\n`,
+      `# TaBear\n- Requiere Windows 10+\n- [Inicio](${TABEAR.domain}/es/)\n- [English](${TABEAR.domain}/llms.txt)\n`,
     );
     fs.writeFileSync(
       path.join(dist, "llms-full.txt"),
-      `# tabear Full\nSource: ${TABEAR.domain}/pricing/\nSource: ${TABEAR.domain}/privacy/\n`,
+      `# TaBear Full\nSource: ${TABEAR.domain}/pricing/\nSource: ${TABEAR.domain}/privacy/\n`,
     );
-    const longFiller = "tabear routes every link locally on your computer across Windows, macOS, and Linux without accounts.";
+    const longFiller = "TaBear routes every link locally on your computer across Windows, macOS, and Linux without accounts.";
     fs.writeFileSync(path.join(dist, "index.md"), validMarkdownFile("tabear", longFiller));
     fs.writeFileSync(path.join(dist, "es", "index.md"), validMarkdownFile("tabear", longFiller));
     fs.writeFileSync(path.join(dist, "docs", "faq", "index.md"), validMarkdownFile("FAQ", longFiller));

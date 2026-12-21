@@ -10,7 +10,7 @@ import { askedOn, describe, leadDescription } from "./wiki-meta.mjs";
 
 export { askedOn, describe, leadDescription };
 
-const PRODUCT_NAMES = { tisty: "Tisty", tabear: "tabear", copanda: "CoPanda" };
+const PRODUCT_NAMES = { tisty: "Tisty", tabear: "TaBear", copanda: "CoPanda" };
 
 const CACHE = ".wikis/src";
 const OUT = ".wikis/out";

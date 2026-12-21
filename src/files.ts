@@ -4,7 +4,7 @@ import { renderOgCardPng } from "../scripts/og-card.mjs";
 import { describe } from "../scripts/wiki-meta.mjs";
 import { comparisonOf } from "./content/compare";
 import { GUIDES, written } from "./content/guides";
-import { PRODUCTS, type Product, cap, platformsText, shotSrc } from "./content/products";
+import { PRODUCTS, type Product, platformsText, shotSrc } from "./content/products";
 import { versusOf } from "./content/versus";
 import { homeOf } from "./hosts";
 import { compareCardSlug, docCardSlug, guideCardSlug, guidesIndexCardSlug, pricingCardSlug, versusCardSlug } from "./og";
@@ -34,7 +34,7 @@ function app() {
   const product = PRODUCTS.find((one) => one.slug === HOME_PRODUCT);
   if (!product) return STUDIO;
   return {
-    name: cap(product.name),
+    name: product.name,
     description: product.en.meta,
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -99,8 +99,8 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
         params: { card: pricingCardSlug(locale) },
         props: {
           kind: "generated",
-          eyebrow: `${cap(owner.name)} · ${es ? "Precios" : "Pricing"}`,
-          title: es ? `${cap(owner.name)} es gratis, sin letra pequeña.` : `${cap(owner.name)} is free, with no small print.`,
+          eyebrow: `${owner.name} · ${es ? "Precios" : "Pricing"}`,
+          title: es ? `${owner.name} es gratis, sin letra pequeña.` : `${owner.name} is free, with no small print.`,
           subtitle: es
             ? `${owner.name} es gratis por completo: sin versión de pago, sin prueba limitada, sin funciones bloqueadas y sin cuenta.`
             : `${owner.name} is free in full: no paid tier, no trial, no feature behind a wall and no account.`,
@@ -154,7 +154,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
           params: { card: guideCardSlug(guide.id, locale) },
           props: {
             kind: "generated",
-            eyebrow: `${cap(product.name)} · ${es ? "Guía" : "Guide"}`,
+            eyebrow: `${product.name} · ${es ? "Guía" : "Guide"}`,
             title: t.title,
             subtitle: t.seoDescription ?? t.description,
             domain: host,
@@ -173,7 +173,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
           params: { card: compareCardSlug(locale) },
           props: {
             kind: "generated",
-            eyebrow: `${cap(owner.name)} · ${compared[locale].short}`,
+            eyebrow: `${owner.name} · ${compared[locale].short}`,
             title: compared[locale].heading,
             subtitle: compared[locale].meta,
             domain: host,
@@ -189,7 +189,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
             params: { card: versusCardSlug(versus.slug, locale) },
             props: {
               kind: "generated",
-              eyebrow: `${cap(owner.name)} · ${compared[locale].short}`,
+              eyebrow: `${owner.name} · ${compared[locale].short}`,
               title: versus[locale].heading,
               subtitle: versus[locale].seoMeta ?? versus[locale].meta,
               domain: host,
@@ -209,7 +209,7 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
     const es = locale === "es";
     const product = PRODUCTS.find((one) => one.slug === doc.data.product);
     if (!product) continue;
-    const heading = doc.data.page ? doc.data.title : es ? `Ayuda de ${product.name}` : `${cap(product.name)} documentation`;
+    const heading = doc.data.page ? doc.data.title : es ? `Ayuda de ${product.name}` : `${product.name} documentation`;
     const subtitle =
       doc.data.seoDescription ||
       describe(doc.body ?? "", locale, { title: heading, product: product.name, section: doc.data.section }) ||
@@ -217,8 +217,8 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
       heading;
     const eyebrow =
       doc.data.page && doc.data.section
-        ? `${cap(product.name)} · ${doc.data.section}`
-        : `${cap(product.name)} · ${es ? "Ayuda" : "Docs"}`;
+        ? `${product.name} · ${doc.data.section}`
+        : `${product.name} · ${es ? "Ayuda" : "Docs"}`;
     routes.push({
       params: { card: docCardSlug(product.slug, doc.data.page, locale) },
       props: {

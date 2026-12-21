@@ -1,15 +1,15 @@
 ---
-title: "Elige el navegador según parte de la URL — tabear 2.16"
+title: "Elige el navegador según parte de la URL — TaBear 2.16"
 description: "Dos empresas en un mismo sitio, dos navegadores: las reglas ya miran cómo empieza, termina o qué contiene un enlace, y los navegadores de la Store salen solos."
 release: "2.16.0"
 page: reglas-por-parte-de-la-url
 cover: ./reglas.webp
-shows: "Pantalla de reglas de tabear con reglas para Teams, Slack y varios sitios, cada una hacia su navegador y perfil, junto a la frase Configúralo una vez, no elijas dos veces"
+shows: "Pantalla de reglas de TaBear con reglas para Teams, Slack y varios sitios, cada una hacia su navegador y perfil, junto a la frase Configúralo una vez, no elijas dos veces"
 ---
 
-Trabajas con dos empresas y las dos guardan su código en GitHub. Los enlaces a github.com/acme-corp van en tu navegador de trabajo. Los de github.com/contoso van en Firefox, donde tienes abierta la cuenta de ese cliente. Para tabear, hasta hoy, los dos eran lo mismo: github.com.
+Trabajas con dos empresas y las dos guardan su código en GitHub. Los enlaces a github.com/acme-corp van en tu navegador de trabajo. Los de github.com/contoso van en Firefox, donde tienes abierta la cuenta de ese cliente. Para TaBear, hasta hoy, los dos eran lo mismo: github.com.
 
-Así que el selector preguntaba cada vez, y de vez en cuando elegías el que no era. Alguien describió justo esto [en GitHub](https://github.com/rgdevment/LinkUnbound/issues/178), y fue el empujón que necesitaba para tabear 2.16.
+Así que el selector preguntaba cada vez, y de vez en cuando elegías el que no era. Alguien describió justo esto [en GitHub](https://github.com/rgdevment/LinkUnbound/issues/178), y fue el empujón que necesitaba para TaBear 2.16.
 
 **Lo esencial:**
 
@@ -17,7 +17,7 @@ Así que el selector preguntaba cada vez, y de vez en cuando elegías el que no 
 - **Los navegadores de la Microsoft Store aparecen solos,** con su ícono y su ventana privada.
 - **Una sola lista de navegadores,** en el orden en que salen en el selector, y uno que agregaste tú puede ir primero.
 
-¿Llegas recién? tabear es un selector de navegador pequeño y gratis para Windows y macOS que te pregunta dónde abrir cada enlace, o sigue tus reglas para no tener que preguntar. [Así funciona](/es/).
+¿Llegas recién? TaBear es un selector de navegador pequeño y gratis para Windows y macOS que te pregunta dónde abrir cada enlace, o sigue tus reglas para no tener que preguntar. [Así funciona](/es/).
 
 ## Manda una parte de un sitio a su propio navegador
 
@@ -42,7 +42,7 @@ No hay expresiones regulares. Tres opciones simples cubren lo que la gente pidi�
 
 ## Si dos reglas coinciden, gana la más precisa
 
-Con más tipos de regla, a veces dos van a coincidir con el mismo enlace. tabear lo resuelve como lo harías tú: gana la regla que dice más sobre el enlace.
+Con más tipos de regla, a veces dos van a coincidir con el mismo enlace. TaBear lo resuelve como lo harías tú: gana la regla que dice más sobre el enlace.
 
 - Una regla atada a una aplicación, como todo lo que viene de Teams, sigue ganándole a cualquier regla de dirección.
 - Después va una URL exacta, luego los tres tipos nuevos, luego un subdominio y al final un sitio entero o un tipo de archivo.
@@ -58,25 +58,25 @@ Las opciones que no tienen sentido para un enlace quedan en gris. Y el selector 
 
 ## Los navegadores de la Microsoft Store aparecen solos
 
-Si instalaste Firefox desde la Microsoft Store, tabear no lo veía. Para tenerlo en el selector había que buscar una ruta larga dentro de una carpeta oculta de Windows, agregarlo a mano y después elegir su ícono tú mismo. Alguien [lo preguntó](https://github.com/rgdevment/LinkUnbound/issues/176), y con razón: nadie debería tener que saber que esa carpeta existe.
+Si instalaste Firefox desde la Microsoft Store, TaBear no lo veía. Para tenerlo en el selector había que buscar una ruta larga dentro de una carpeta oculta de Windows, agregarlo a mano y después elegir su ícono tú mismo. Alguien [lo preguntó](https://github.com/rgdevment/LinkUnbound/issues/176), y con razón: nadie debería tener que saber que esa carpeta existe.
 
-Ahora los navegadores instalados desde la Store aparecen entre los detectados, con su propio ícono y su ventana privada. Si ya habías agregado uno a mano, no sale dos veces: tabear lo reconoce y conserva tu entrada.
+Ahora los navegadores instalados desde la Store aparecen entre los detectados, con su propio ícono y su ventana privada. Si ya habías agregado uno a mano, no sale dos veces: TaBear lo reconoce y conserva tu entrada.
 
-![Ajustes de tabear, página Navegadores, con los navegadores instalados Google Chrome, Mozilla Firefox y Vivaldi, sus perfiles y su ventana privada, sobre el formulario para agregar un navegador a mano](./navegadores.webp "Ajustes › Navegadores: cada navegador instalado se detecta solo, con sus perfiles y su ventana privada")
+![Ajustes de TaBear, página Navegadores, con los navegadores instalados Google Chrome, Mozilla Firefox y Vivaldi, sus perfiles y su ventana privada, sobre el formulario para agregar un navegador a mano](./navegadores.webp "Ajustes › Navegadores: cada navegador instalado se detecta solo, con sus perfiles y su ventana privada")
 
 ## Una sola lista de navegadores, en el orden del selector
 
-La misma pregunta tenía una segunda mitad. Los ajustes separaban los navegadores que encontraba tabear de los que agregabas tú, así que uno tuyo nunca podía quedar por encima de los detectados.
+La misma pregunta tenía una segunda mitad. Los ajustes separaban los navegadores que encontraba TaBear de los que agregabas tú, así que uno tuyo nunca podía quedar por encima de los detectados.
 
 Ahora hay una sola lista, **En el selector, en este orden**, y lo que ves ahí es exactamente lo que muestra el selector. Los que agregaste lo dicen, y puedes llevar cualquiera al primer lugar con las flechas o arrastrándolo, para que tu favorito tenga el primer puesto y la tecla 1. Hay más sobre navegadores y perfiles en la [guía de navegadores](/es/ayuda/navegadores-y-perfiles/).
 
 ## Pequeñas mejoras que vas a notar hoy
 
-En un Mac, el Dock y el Finder ahora también muestran el ícono nuevo de tabear, el que llegó con [el nombre nuevo en la 2.15](/es/novedades/#v2.15.0). La misma app, las mismas reglas y ahora la misma cara en todas partes.
+En un Mac, el Dock y el Finder ahora también muestran el ícono nuevo de TaBear, el que llegó con [el nombre nuevo en la 2.15](/es/novedades/#v2.15.0). La misma app, las mismas reglas y ahora la misma cara en todas partes.
 
-## Consigue tabear 2.16
+## Consigue TaBear 2.16
 
-tabear es gratis y de código abierto bajo la licencia GPL-3.0, para Windows y macOS, sin cuenta, sin publicidad y sin telemetría. Tus reglas viven en un archivo pequeño en tu propio equipo.
+TaBear es gratis y de código abierto bajo la licencia GPL-3.0, para Windows y macOS, sin cuenta, sin publicidad y sin telemetría. Tus reglas viven en un archivo pequeño en tu propio equipo.
 
 Si ya lo usas, el selector te va a mostrar una franja que dice que la versión nueva está lista: pulsa **Actualizar** y se reinicia solo un momento después. Las copias de la Microsoft Store se actualizan desde la Store. Si llegas recién, [instálalo aquí](/es/#install) y mándale un enlace.
 

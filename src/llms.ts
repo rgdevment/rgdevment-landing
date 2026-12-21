@@ -4,7 +4,7 @@ import textEs from "./llms-es.txt?raw";
 import { docPath, docsOf } from "./content/docs";
 import { lastChanged, type Guide } from "./content/guide";
 import { GUIDES, written } from "./content/guides";
-import { PRODUCTS, type Product, brewSteps, cap, platformsText, releasesUrl, requirementsOf, storeUrl, wingetCommand, wingetExact, words } from "./content/products";
+import { PRODUCTS, type Product, brewSteps, platformsText, releasesUrl, requirementsOf, storeUrl, wingetCommand, wingetExact, words } from "./content/products";
 import { privacyPath } from "./content/privacy";
 import { CHANGELOG_PATH, FEED, hasChangelog, notesOf } from "./content/changelog";
 import { COMPARE_PATH, comparisonOf, namesOthers, type Row } from "./content/compare";
@@ -335,11 +335,11 @@ async function newsSections(product: Product): Promise<string[]> {
 function pricingSection(product: Product): string {
   const data = product.en.data;
   return [
-    `# ${cap(product.name)} pricing`,
+    `# ${product.name} pricing`,
     "",
     `Source: ${canonical("en", "pricing")}`,
     "",
-    `${cap(product.name)} is free in full for ${platformsText(product, "en")}: no paid tier, no limited trial, no paywalled features, no ads, no telemetry and no account.`,
+    `${product.name} is free in full for ${platformsText(product, "en")}: no paid tier, no limited trial, no paywalled features, no ads, no telemetry and no account.`,
     "",
     `- Licence: ${product.licence}`,
     `- [Source code](${product.repo})`,
@@ -360,7 +360,7 @@ async function privacySection(product: Product): Promise<string[]> {
   const body = cleanMarkdownForLlms(absolute(policy.body ?? ""));
   return [
     [
-      `# ${cap(product.name)} privacy policy`,
+      `# ${product.name} privacy policy`,
       "",
       `Source: ${canonical("en", privacyPath("en", product.slug))}`,
       ...(policy.data.updated ? [`Updated: ${policy.data.updated}`] : []),
@@ -409,7 +409,7 @@ export async function appLlms(locale: Locale = "en"): Promise<Response> {
     : null;
   const compactDocs = docs.length > 18;
   const lines = [
-    `# ${cap(product.name)}`,
+    `# ${product.name}`,
     "",
     `> ${t.meta}`,
     "",
@@ -520,7 +520,7 @@ export async function appLlmsFull(): Promise<Response> {
     ].join("\n"),
   );
   const head = [
-    `# ${cap(product.name)} documentation`,
+    `# ${product.name} documentation`,
     "",
     `> ${product.en.meta}`,
     "",
@@ -539,7 +539,7 @@ export async function appLlmsFull(): Promise<Response> {
   ];
 
   const overviewBlock = detailedOverview.length
-    ? [`# ${cap(product.name)} overview`, "", `Source: ${canonical("en", "")}`, "", ...detailedOverview].join("\n").trim()
+    ? [`# ${product.name} overview`, "", `Source: ${canonical("en", "")}`, "", ...detailedOverview].join("\n").trim()
     : null;
 
   const extraCompare = compared(product);
@@ -597,7 +597,7 @@ function mainGenerated(locale: Locale): string {
 
   const changelogs = PRODUCTS.filter((product) => hasChangelog(product.slug)).map((product) => {
     const home = homeOf(product.slug);
-    return `- [${cap(product.name)}](${home}${localePrefix}/${CHANGELOG_PATH[locale]}/) ([RSS](${home}/${FEED}), [${otherLabel}](${home}${otherPrefix}/${CHANGELOG_PATH[other]}/))`;
+    return `- [${product.name}](${home}${localePrefix}/${CHANGELOG_PATH[locale]}/) ([RSS](${home}/${FEED}), [${otherLabel}](${home}${otherPrefix}/${CHANGELOG_PATH[other]}/))`;
   });
 
   return [
