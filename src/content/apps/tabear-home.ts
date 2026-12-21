@@ -197,7 +197,7 @@ export const HOME_EN: TabearHome = {
     title: { lead: "Your rules and your links", lift: "stay on this computer." },
     policy: "Read the privacy policy",
     nothing: "Nothing to hand to anyone",
-    nevers: ["No account", "No ads", "No telemetry", "No server"],
+    nevers: ["No account", "No ads", "No telemetry", "No server with your data"],
   },
   get: {
     eyebrow: "Install it",
@@ -324,7 +324,7 @@ export const HOME_ES: TabearHome = {
     title: { lead: "Tus reglas y tus enlaces", lift: "se quedan en este equipo." },
     policy: "Leer la política de privacidad",
     nothing: "Nada que entregar a nadie",
-    nevers: ["Sin cuenta", "Sin publicidad", "Sin telemetría", "Sin servidor"],
+    nevers: ["Sin cuenta", "Sin publicidad", "Sin telemetría", "Sin servidor con tus datos"],
   },
   get: {
     eyebrow: "Instálalo",
