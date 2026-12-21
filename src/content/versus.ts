@@ -120,10 +120,10 @@ export const VERSUS: Versus[] = [
       chooseOwn: {
         title: "Choose tabear if…",
         points: [
-          "You work on Windows 10/11, or switch between a Windows PC and a Mac and want the same browser picker and rules on both.",
+          "You work on Windows 10/11, or switch between Windows, a Mac and Linux, and want the same browser picker and rules on all of them.",
           "You run macOS 13, 14 or 15 and cannot install macOS 26 required by recent Velja releases.",
           "You want open source software (GPL-3.0) whose code you can audit before making it your default browser.",
-          "You want a free cursor-side picker driven by number keys 1 to 9 (with no paid tier) and source-app rules across both Windows and macOS.",
+          "You want a free cursor-side picker driven by number keys 1 to 9 (with no paid tier) and source-app rules on Windows, macOS and Linux.",
         ],
       },
       chooseRival: {
@@ -131,7 +131,7 @@ export const VERSUS: Versus[] = [
         points: [
           "You only use macOS 26 or newer and want deep macOS-native integrations such as Shortcuts actions and menu bar utilities.",
           "You rely on Velja's native support for routing directly into desktop web apps (like Figma or Zoom) alongside browsers.",
-          "You do not need Windows support or open source code.",
+          "You do not need Windows or Linux support, or open source code.",
         ],
       },
       faq: [
@@ -150,7 +150,7 @@ export const VERSUS: Versus[] = [
       ],
     },
     es: {
-      title: "Tabear vs Velja: navegador en Windows, macOS y Linux",
+      title: "Tabear vs Velja: selector para Windows, macOS y Linux",
       heading: "Tabear frente a Velja",
       short: "Tabear vs Velja",
       meta: "Comparativa directa entre tabear y Velja: Windows, macOS y Linux, código abierto GPL-3.0, reglas por app origen, SafeLinks y perfiles de navegador.",
@@ -158,10 +158,10 @@ export const VERSUS: Versus[] = [
       chooseOwn: {
         title: "Elige tabear si…",
         points: [
-          "Trabajas en Windows 10/11 o alternas entre Windows y Mac y quieres el mismo selector y reglas en ambos equipos.",
+          "Trabajas en Windows 10/11 o alternas entre Windows, Mac y Linux, y quieres el mismo selector y las mismas reglas en todos.",
           "Usas macOS 13, 14 o 15 y no puedes instalar macOS 26 como piden las versiones recientes de Velja.",
           "Prefieres software libre (GPL-3.0) cuyo código cualquiera puede revisar antes de ponerlo como navegador predeterminado.",
-          "Quieres un selector gratis junto al cursor controlado con las teclas 1 a 9 (sin plan de pago) y reglas por app de origen en Windows y macOS.",
+          "Quieres un selector gratis junto al cursor controlado con las teclas 1 a 9 (sin plan de pago) y reglas por app de origen en Windows, macOS y Linux.",
         ],
       },
       chooseRival: {
@@ -169,7 +169,7 @@ export const VERSUS: Versus[] = [
         points: [
           "Solo usas macOS 26 o posterior y valoras integraciones exclusivas de macOS como Atajos (Shortcuts) y barra de menús.",
           "Necesitas abrir enlaces directamente en apps nativas de macOS además de navegadores.",
-          "No necesitas soporte para Windows ni código abierto.",
+          "No necesitas soporte para Windows o Linux ni código abierto.",
         ],
       },
       faq: [

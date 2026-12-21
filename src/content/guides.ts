@@ -10,6 +10,7 @@ const TABEAR_GUIDES: Guide[] = [
     id: "teams-links",
     product: "tabear",
     published: "2026-09-24",
+    updated: "2026-12-21",
     en: {
       slug: "guides/open-teams-links-in-another-browser",
       title: "Open Teams links in a different browser (Windows and macOS)",
@@ -113,7 +114,7 @@ const TABEAR_GUIDES: Guide[] = [
     id: "outlook-links",
     product: "tabear",
     published: "2026-09-24",
-    updated: "2026-11-26",
+    updated: "2026-12-21",
     en: {
       slug: "guides/open-outlook-links-in-chrome-or-firefox",
       title: "Open Outlook links in Chrome or Firefox instead of Edge",
@@ -207,7 +208,7 @@ const TABEAR_GUIDES: Guide[] = [
     id: "chrome-profile",
     product: "tabear",
     published: "2026-09-24",
-    updated: "2026-11-08",
+    updated: "2026-12-21",
     en: {
       slug: "guides/send-work-links-to-a-chrome-profile",
       title: "Open links in a specific Chrome profile, work or personal",
@@ -293,6 +294,7 @@ const TABEAR_GUIDES: Guide[] = [
     id: "browserosaurus",
     product: "tabear",
     published: "2026-09-24",
+    updated: "2026-12-21",
     en: {
       slug: "guides/browserosaurus-alternative",
       title: "A Browserosaurus alternative that is still maintained",
@@ -384,6 +386,7 @@ const TABEAR_GUIDES: Guide[] = [
     id: "unwrap-safelinks",
     product: "tabear",
     published: "2026-11-26",
+    updated: "2026-12-21",
     en: {
       slug: "guides/unwrap-microsoft-safelinks-before-opening-browser",
       title: "Unwrap Microsoft SafeLinks before opening your browser",

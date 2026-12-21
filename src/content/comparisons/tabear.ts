@@ -86,7 +86,7 @@ const EN: Words = {
   meta: "Free, open source browser picker for Windows, macOS and Linux vs Browserosaurus, OpenWith, Finicky, Velja, Choosy, Switchbar, Browser Tamer and BrowserPicker.",
   lede: "One app for Windows, macOS and Linux (in beta) that asks which browser and profile should open each link, or remembers it for you. A rule matches the site, the profile or the app the link came from, and you set it from the settings, with no file to write. Free, open source, with no account and no telemetry. Here is what it does that other browser pickers do not, and where they are stronger.",
   only: "Yes in {own} of these {total}; the closest of the others, in {best}",
-  checked: "Checked on 26 November 2026 against each project's own pages, listed at the foot. A no means its own pages do not offer it. These change, so go and look.",
+  checked: "Checked on 26 November 2026 against each project's own pages, listed at the foot. Browser Tamer's repository has since gone: its licence, telemetry and updates are as it told them that day, and the rest is on its author's page. A no means its own pages do not offer it. These change, so go and look.",
   marks: { yes: "Yes", part: "Partly", no: "No", soon: "Soon" },
   rows: [
     {
@@ -249,7 +249,7 @@ const ES: Words = {
   meta: "Selector de navegador gratis y libre para Windows, macOS y Linux vs Browserosaurus, OpenWith, Finicky, Velja, Choosy, Switchbar, Browser Tamer y BrowserPicker.",
   lede: "Una sola app para Windows, macOS y Linux (en beta) que te pregunta qué navegador y qué perfil abren cada enlace, o lo recuerda por ti. Una regla se fija en el sitio, en el perfil o en la app de la que vino el enlace, y la armas desde la configuración, sin escribir ningún archivo. Gratis, de código abierto, sin cuenta y sin telemetría. Aquí está lo que hace y que otros selectores de navegador no, y dónde ellos son más fuertes.",
   only: "Sí en {own} de estas {total}; el más cercano de los otros, en {best}",
-  checked: "Revisado el 26 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
+  checked: "Revisado el 26 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie. El repositorio de Browser Tamer ya no está: su licencia, telemetría y actualizaciones quedan como las contaba ese día, y el resto está en la página de su autor. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
   marks: { yes: "Sí", part: "En parte", no: "No", soon: "Pronto" },
   rows: [
     {
