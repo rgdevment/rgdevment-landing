@@ -48,6 +48,17 @@ function rehypePlainEmails() {
   return walk;
 }
 
+// A table wider than a phone scrolls in its own box instead of pushing the whole page sideways.
+function rehypeWideTables() {
+  const walk = (node) => {
+    node.children = node.children?.map((child) => {
+      walk(child);
+      return child.tagName === 'table' ? element('div', ['overflow-x-auto'], [child]) : child;
+    });
+  };
+  return walk;
+}
+
 const CALLOUT = {
   en: { NOTE: 'Note', TIP: 'Tip', IMPORTANT: 'Important', WARNING: 'Warning', CAUTION: 'Caution' },
   es: { NOTE: 'Nota', TIP: 'Consejo', IMPORTANT: 'Importante', WARNING: 'Atención', CAUTION: 'Cuidado' },
@@ -219,6 +230,7 @@ export function shared({ product = null } = {}) {
           rehypeKatex,
           rehypeRelocate(product),
           rehypePlainEmails,
+          rehypeWideTables,
           rehypeImages,
           rehypeHeadingIds,
           rehypeHeadingIdsTrimmed,
