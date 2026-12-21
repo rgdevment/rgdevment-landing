@@ -6,7 +6,7 @@ import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { bySection, type Doc, docPath, docsOf } from "../content/docs";
 import { readingStats } from "../content/news";
-import { PRODUCTS, cap, inkOf } from "../content/products";
+import { PRODUCTS, inkOf } from "../content/products";
 import { docCard } from "../og";
 import { DOMAIN, HOME_PRODUCT, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, type Locale } from "../site";
 import { describe, extractFaq } from "../../scripts/wiki-meta.mjs";
@@ -33,7 +33,7 @@ const sections = bySection(siblings);
 const say = {
   docs: es ? "Ayuda" : "Docs",
   overview: es ? "Inicio" : "Overview",
-  title: es ? `Ayuda de ${product.name}` : `${cap(product.name)} documentation`,
+  title: es ? `Ayuda de ${product.name}` : `${product.name} documentation`,
   toc: es ? "En esta página" : "On this page",
   edit: es ? "Editar en GitHub" : "Edit on GitHub",
   prev: es ? "Anterior" : "Previous",
@@ -55,14 +55,14 @@ const title = data.page
   ? `${data.title} · ${es ? `Documentación de ${product.name}` : `${product.name} documentation`}`
   : es
     ? `Documentación de ${product.name}: guías y referencia`
-    : `${cap(product.name)} documentation: guides and reference`;
+    : `${product.name} documentation: guides and reference`;
 const metaDescription =
   data.seoDescription ||
   describe(doc.body ?? "", locale, { title: heading, product: product.name, section: data.section }) ||
   data.description ||
   heading;
 const trail: [string, string][] = [
-  [cap(product.name), product.slug],
+  [product.name, product.slug],
   [say.docs, index],
   ...(data.page ? [[data.title, path] as [string, string]] : []),
 ];

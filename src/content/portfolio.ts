@@ -78,7 +78,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
   es: {
     title: "Mario Hidalgo · Desarrollador Fullstack en Chile",
     description:
-      "Portafolio de Mario Hidalgo (rgdevment), desarrollador Fullstack en Chile: Tisty, tabear y CoPanda, proyectos de código abierto, stack y actividad en GitHub.",
+      "Portafolio de Mario Hidalgo (rgdevment), desarrollador Fullstack en Chile: Tisty, TaBear y CoPanda, proyectos de código abierto, stack y actividad en GitHub.",
     skip: "Ir al contenido",
     nav: { about: "Sobre mí", projects: "Proyectos", stack: "Stack", activity: "Actividad", contact: "Contacto", home: "Inicio", menu: "Menú", onPage: "En esta página" },
     hire: "Trabajemos juntos",
@@ -135,7 +135,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       archived: "Archivado",
       shotAlt: {
         tisty: "Tisty con tareas y documentos en la misma ventana",
-        tabear: "tabear preguntando con qué navegador abrir un enlace",
+        tabear: "TaBear preguntando con qué navegador abrir un enlace",
         copanda: "CoPanda mostrando el historial del portapapeles",
       },
     },
@@ -192,7 +192,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
   en: {
     title: "Mario Hidalgo · Full-stack developer in Chile",
     description:
-      "Portfolio of Mario Hidalgo (rgdevment), a full-stack developer in Chile: Tisty, tabear and CoPanda, other open source projects, stack and GitHub activity.",
+      "Portfolio of Mario Hidalgo (rgdevment), a full-stack developer in Chile: Tisty, TaBear and CoPanda, other open source projects, stack and GitHub activity.",
     skip: "Skip to content",
     nav: { about: "About", projects: "Projects", stack: "Stack", activity: "Activity", contact: "Contact", home: "Home", menu: "Menu", onPage: "On this page" },
     hire: "Work with me",
@@ -249,7 +249,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
       archived: "Archived",
       shotAlt: {
         tisty: "Tisty with tasks and documents in the same window",
-        tabear: "tabear asking which browser should open a link",
+        tabear: "TaBear asking which browser should open a link",
         copanda: "CoPanda showing the clipboard history",
       },
     },

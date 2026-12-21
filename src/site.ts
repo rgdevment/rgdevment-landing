@@ -1,5 +1,4 @@
 import { HOMES, MAIN, relocate } from "./hosts";
-import { cap } from "./content/products";
 
 export const DOMAIN = (import.meta.env.SITE ?? MAIN).replace(/\/$/, "");
 export const HOME_PRODUCT: string | null = HOMES[DOMAIN] ?? null;
@@ -19,7 +18,7 @@ export const AUTHOR = {
   coffee: "https://buymeacoffee.com/rgdevment",
   avatar: "https://rgment.dev/avatar-mario.webp",
   role: "Full-stack developer",
-  about: "Full-stack developer in Chile working across backend, web and desktop, and building Tisty, tabear and CoPanda, free and open source desktop apps for Windows and macOS.",
+  about: "Full-stack developer in Chile working across backend, web and desktop, and building Tisty, TaBear and CoPanda, free and open source desktop apps for Windows and macOS.",
   knows: ["Full-stack development", "Software architecture", "Rust", "Java", "Node.js", "Go", "C++", "Kotlin", "Desktop applications", "Model Context Protocol"],
   alumniOf: "La Salle, Universitat Ramon Llull",
 };
@@ -53,7 +52,7 @@ export function appRef(product: { slug: string; name: string; subCategory?: stri
   return {
     "@id": appId(product.slug),
     "@type": "SoftwareApplication",
-    name: cap(product.name),
+    name: product.name,
     applicationCategory: "UtilitiesApplication",
     ...(product.subCategory ? { applicationSubCategory: product.subCategory } : {}),
     url: canonical("en", product.slug),

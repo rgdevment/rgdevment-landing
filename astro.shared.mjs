@@ -36,6 +36,18 @@ function rehypeRelocate(product) {
   return () => walk;
 }
 
+// Cloudflare rewrites addresses into /cdn-cgi/l/email-protection links that crawlers report as 404; these comments tell it to leave them.
+function rehypePlainEmails() {
+  const walk = (node) => {
+    node.children = node.children?.flatMap((child) => {
+      walk(child);
+      const mail = child.tagName === 'a' && String(child.properties?.href).startsWith('mailto:');
+      return mail ? [{ type: 'comment', value: 'email_off' }, child, { type: 'comment', value: '/email_off' }] : [child];
+    });
+  };
+  return walk;
+}
+
 const CALLOUT = {
   en: { NOTE: 'Note', TIP: 'Tip', IMPORTANT: 'Important', WARNING: 'Warning', CAUTION: 'Caution' },
   es: { NOTE: 'Nota', TIP: 'Consejo', IMPORTANT: 'Importante', WARNING: 'Atención', CAUTION: 'Cuidado' },
@@ -206,6 +218,7 @@ export function shared({ product = null } = {}) {
           rehypeFigures,
           rehypeKatex,
           rehypeRelocate(product),
+          rehypePlainEmails,
           rehypeImages,
           rehypeHeadingIds,
           rehypeHeadingIdsTrimmed,

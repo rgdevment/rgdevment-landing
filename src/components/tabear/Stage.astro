@@ -8,7 +8,6 @@ import Window from "./Window.astro";
 import type { App } from "../app/context";
 import type { TabearHome } from "../../content/apps/tabear-home";
 import { changelogUrl, hasChangelog } from "../../content/changelog";
-import { cap } from "../../content/products";
 import { SCREEN_SIZES } from "../../screens";
 import { href } from "../../site";
 import { FIELD, FLOAT, FLOAT_ICON, FLOAT_LABEL, KEYCAP, KIND, LIFT, ROW } from "./home";
@@ -24,7 +23,7 @@ const { product, locale, t, store, release, kit, docs, docIndex } = app;
 const mac = kit.macArm;
 
 const screen = t.screens?.find((one) => one.image === home.heroScreen);
-if (!screen) throw new Error(`Stage: no screen ${home.heroScreen} in tabear's screens`);
+if (!screen) throw new Error(`Stage: no screen ${home.heroScreen} in TaBear's screens`);
 const picture = await pictureOf(screen.image, screen.alt);
 
 const notes = release && (hasChangelog(product.slug) ? changelogUrl(product, locale, release.version) : release.url);
@@ -32,6 +31,7 @@ const ways = [
   product.winget && ["winget", "#install"],
   product.cask && ["Homebrew", "#install"],
   store && ["Microsoft Store", store],
+  kit.linux.length > 0 && [home.getLinux, "#install-linux"],
 ].filter((one): one is [string, string] => Boolean(one));
 const SMALL = "underline decoration-muted/60 underline-offset-[3px] transition hover:text-fg";
 ---
@@ -51,7 +51,7 @@ const SMALL = "underline decoration-muted/60 underline-offset-[3px] transition h
     <h1 class="mt-6 max-w-5xl">
       <span class="block text-fg">
         <TabearWordmark class="mx-auto h-[clamp(2.4rem,5vw,3.4rem)] w-auto" />
-        <span class="sr-only">{cap(product.name)}: </span>
+        <span class="sr-only">{product.name}: </span>
       </span>
       <span class="mt-2.5 mb-5 block text-[15px] font-semibold text-muted">{t.category}<span class="sr-only">. </span></span>
       <span class="block text-balance text-[clamp(2.25rem,6.4vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.045em] text-fg">

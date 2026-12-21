@@ -1,4 +1,4 @@
-// What tabear's home says beyond its product file: the words of each section, in English and Spanish.
+// What TaBear's home says beyond its product file: the words of each section, in English and Spanish.
 // The picker and the rules use the app's own labels (locales/*/shell/picker.json and app/settings.json in 2.16).
 
 export type Split = { lead: string; lift: string };
@@ -18,6 +18,7 @@ export type TabearHome = {
   docs: string;
   getWin: string;
   getMac: string;
+  getLinux: string;
   repo: string;
   free: string;
   noAccount: string;
@@ -81,7 +82,7 @@ export type TabearHome = {
   };
   essence: { mascot: string };
   data: { eyebrow: string; title: Split; policy: string; nothing: string; nevers: string[] };
-  get: { eyebrow: string; title: Split; win: string; mac: string; releases: string; direct: string; copy: string; copied: string; start: string };
+  get: { eyebrow: string; title: Split; win: string; mac: string; beta: string; releases: string; direct: string; copy: string; copied: string; start: string };
   help: { eyebrow: string; title: Split; lede: string; pages: string; all: string };
   closing: { title: Split; line: string };
 };
@@ -96,19 +97,20 @@ export const PARTS: [string, string, string] = [LINK, "files.example.org/q3-repo
 export const HOME_EN: TabearHome = {
   heroScreen: "/tabear-screen-en-rules",
   tagline: { lead: "Choose which browser opens", lift: "every link." },
-  sub: "A link from Teams opens in Edge; one from Slack, wherever Windows decided last. tabear asks you beside the cursor, or follows your rules so it doesn't have to ask.",
+  sub: "A link from Teams opens in Edge; one from Slack, wherever Windows decided last. TaBear asks you beside the cursor, or follows your rules so it doesn't have to ask.",
   notes: "Release notes",
   ways: "every way to install it",
   docs: "Documentation",
   getWin: "Download for Windows",
   getMac: "Download for macOS",
+  getLinux: "Linux (beta)",
   repo: "Source code on GitHub",
   free: "Free and open source",
-  noAccount: "No tabear account",
+  noAccount: "No TaBear account",
   noTelemetry: "No telemetry",
   kinds: { from: "From", prefix: "Starts with", suffix: "Ends with", contains: "Contains", host: "Subdomain", site: "Site" },
   picker: {
-    label: "tabear's picker beside a github.com link that came from Slack, with Google Chrome, Mozilla Firefox and Vivaldi on keys 1, 2 and 3",
+    label: "TaBear's picker beside a github.com link that came from Slack, with Google Chrome, Mozilla Firefox and Vivaldi on keys 1, 2 and 3",
     from: "From Slack",
     link: LINK,
     choices: [
@@ -148,11 +150,11 @@ export const HOME_EN: TabearHome = {
       `The next link under ${PREFIX} opens there without asking`,
     ],
     keys: ["Click", "", "More", "3", ""],
-    label: "A link opened from Slack goes through tabear's picker, and the choice becomes a rule",
+    label: "A link opened from Slack goes through TaBear's picker, and the choice becomes a rule",
   },
   steps: { eyebrow: "In three steps", title: { lead: "How a link lands", lift: "where you want." }, mouse: "or with the mouse", links: ["Any link from Teams", "figma.com/design/…"] },
   does: {
-    eyebrow: "What tabear does",
+    eyebrow: "What TaBear does",
     title: { lead: "Decide once.", lift: "Never choose twice." },
     lede: "If a rule covers the link, it opens straight away. If not, the picker asks, and from the picker itself you can remember the answer.",
     compare: "How it differs from Browserosaurus, Finicky, Velja and others",
@@ -164,7 +166,7 @@ export const HOME_EN: TabearHome = {
     parts: { title: "By part of the URL", body: "Two companies on one site, two browsers: a rule can look at how a link starts, how it ends or what it contains.", new: "New in 2.16" },
     browsers: {
       title: "Browsers and profiles, found on their own",
-      body: "It detects the installed browsers, the ones from the Microsoft Store too, and their Chromium profiles.",
+      body: "It detects the installed browsers, the ones from the Microsoft Store too, and the profiles of Chromium browsers and Firefox.",
       profiles: [["Google Chrome", "2 profiles"], ["Mozilla Firefox", ""], ["Vivaldi", "1 profile"]],
     },
     safe: { title: "SafeLinks, unwrapped", body: "Before any rule is matched, so a rule sees the real address instead of the redirect." },
@@ -175,7 +177,7 @@ export const HOME_EN: TabearHome = {
   band: {
     eyebrow: "When two rules match",
     title: { lead: "The one that says more", lift: "about the link wins." },
-    lede: "tabear settles it the way you would by hand, in this order:",
+    lede: "TaBear settles it the way you would by hand, in this order:",
     ladder: [
       { title: "The app it came from", body: "A «From» rule for Teams or Slack beats any address." },
       { title: "The exact URL", body: "One page, such as docs.google.com/spreadsheets." },
@@ -186,22 +188,23 @@ export const HOME_EN: TabearHome = {
     verdict: "It opens in Vivaldi · Work. The rest of github.com follows its own rule.",
     edge: {
       title: "Do Teams and Outlook still open Edge?",
-      body: "Both carry a setting of their own: in Teams, Settings › Files and links; in classic Outlook, File › Options › Advanced. After that, their links reach tabear like any other app's.",
+      body: "Both carry a setting of their own: in Teams, Settings › Files and links; in classic Outlook, File › Options › Advanced. After that, their links reach TaBear like any other app's.",
     },
   },
-  essence: { mascot: "tabear's mascot: a deep blue bear with a steady, calm look" },
+  essence: { mascot: "TaBear's mascot: a deep blue bear with a steady, calm look" },
   data: {
     eyebrow: "Privacy",
     title: { lead: "Your rules and your links", lift: "stay on this computer." },
     policy: "Read the privacy policy",
     nothing: "Nothing to hand to anyone",
-    nevers: ["No account", "No ads", "No telemetry", "No server"],
+    nevers: ["No account", "No ads", "No telemetry", "No server with your data"],
   },
   get: {
     eyebrow: "Install it",
     title: { lead: "Your way.", lift: "None of them asks for an account." },
     win: "Windows",
     mac: "macOS",
+    beta: "Beta",
     releases: "GitHub Releases",
     direct: "Every installer, direct download",
     copy: "Copy",
@@ -215,25 +218,26 @@ export const HOME_EN: TabearHome = {
     pages: "Every page of the docs",
     all: "All the docs",
   },
-  closing: { title: { lead: "Choose which browser opens", lift: "every link." }, line: "Free and open source, for Windows and macOS. No account and no telemetry." },
+  closing: { title: { lead: "Choose which browser opens", lift: "every link." }, line: "Free and open source, for Windows, macOS and Linux (beta). No account and no telemetry." },
 };
 
 export const HOME_ES: TabearHome = {
   heroScreen: "/tabear-screen-es-rules",
   tagline: { lead: "Elige con qué navegador se abre", lift: "cada enlace." },
-  sub: "Un enlace de Teams se abre en Edge; uno de Slack, donde Windows decidiera la última vez. tabear te pregunta junto al cursor, o sigue tus reglas para no tener que preguntarte.",
+  sub: "Un enlace de Teams se abre en Edge; uno de Slack, donde Windows decidiera la última vez. TaBear te pregunta junto al cursor, o sigue tus reglas para no tener que preguntarte.",
   notes: "Notas de la versión",
   ways: "todas las formas de instalarlo",
   docs: "Ayuda",
   getWin: "Descargar para Windows",
   getMac: "Descargar para macOS",
+  getLinux: "Linux (beta)",
   repo: "Código fuente en GitHub",
   free: "Gratis y de código abierto",
-  noAccount: "Sin cuenta de tabear",
+  noAccount: "Sin cuenta de TaBear",
   noTelemetry: "Sin telemetría",
   kinds: { from: "Desde", prefix: "Empieza con", suffix: "Termina con", contains: "Contiene", host: "Subdominio", site: "Sitio" },
   picker: {
-    label: "El selector de tabear junto a un enlace de github.com que viene de Slack, con Google Chrome, Mozilla Firefox y Vivaldi en las teclas 1, 2 y 3",
+    label: "El selector de TaBear junto a un enlace de github.com que viene de Slack, con Google Chrome, Mozilla Firefox y Vivaldi en las teclas 1, 2 y 3",
     from: "Desde Slack",
     link: LINK,
     choices: [
@@ -273,11 +277,11 @@ export const HOME_ES: TabearHome = {
       `El siguiente enlace de ${PREFIX} se abre ahí sin preguntar`,
     ],
     keys: ["Clic", "", "Más", "3", ""],
-    label: "Un enlace abierto desde Slack pasa por el selector de tabear, y la elección se vuelve una regla",
+    label: "Un enlace abierto desde Slack pasa por el selector de TaBear, y la elección se vuelve una regla",
   },
   steps: { eyebrow: "En tres pasos", title: { lead: "Cómo llega cada enlace", lift: "donde corresponde." }, mouse: "o con el ratón", links: ["Cualquier enlace desde Teams", "figma.com/design/…"] },
   does: {
-    eyebrow: "Qué hace tabear",
+    eyebrow: "Qué hace TaBear",
     title: { lead: "Lo decides una vez.", lift: "No vuelves a elegir." },
     lede: "Si una regla cubre el enlace, se abre directamente. Si no, el selector te pregunta, y desde el mismo selector puedes recordar la respuesta.",
     compare: "En qué se diferencia de Browserosaurus, Finicky, Velja y otros",
@@ -289,7 +293,7 @@ export const HOME_ES: TabearHome = {
     parts: { title: "Por parte de la URL", body: "Dos empresas en el mismo sitio, dos navegadores: una regla mira cómo empieza, cómo termina o qué contiene el enlace.", new: "Nuevo en 2.16" },
     browsers: {
       title: "Navegadores y perfiles, solos",
-      body: "Detecta los navegadores instalados, también los de la Microsoft Store, y sus perfiles de Chromium.",
+      body: "Detecta los navegadores instalados, también los de la Microsoft Store, y los perfiles de los Chromium y de Firefox.",
       profiles: [["Google Chrome", "2 perfiles"], ["Mozilla Firefox", ""], ["Vivaldi", "1 perfil"]],
     },
     safe: { title: "SafeLinks desenvueltos", body: "Antes de comparar ninguna regla, así que la regla ve la dirección real y no el redirector." },
@@ -300,7 +304,7 @@ export const HOME_ES: TabearHome = {
   band: {
     eyebrow: "Cuando dos reglas coinciden",
     title: { lead: "Gana la que", lift: "dice más del enlace." },
-    lede: "tabear lo resuelve como lo harías tú a mano, en este orden:",
+    lede: "TaBear lo resuelve como lo harías tú a mano, en este orden:",
     ladder: [
       { title: "La app de origen", body: "Una regla «Desde» Teams o Slack gana a cualquier dirección." },
       { title: "La URL exacta", body: "Una página concreta, como docs.google.com/spreadsheets." },
@@ -311,22 +315,23 @@ export const HOME_ES: TabearHome = {
     verdict: "Se abre en Vivaldi · Trabajo. El resto de github.com sigue su propia regla.",
     edge: {
       title: "¿Teams y Outlook siguen abriendo Edge?",
-      body: "Los dos tienen un ajuste propio: en Teams, Configuración › Archivos y enlaces; en el Outlook clásico, Archivo › Opciones › Avanzado. Con eso, sus enlaces llegan a tabear como los de cualquier otra app.",
+      body: "Los dos tienen un ajuste propio: en Teams, Configuración › Archivos y enlaces; en el Outlook clásico, Archivo › Opciones › Avanzado. Con eso, sus enlaces llegan a TaBear como los de cualquier otra app.",
     },
   },
-  essence: { mascot: "La mascota de tabear: un oso azul profundo de mirada firme y calmada" },
+  essence: { mascot: "La mascota de TaBear: un oso azul profundo de mirada firme y calmada" },
   data: {
     eyebrow: "Privacidad",
     title: { lead: "Tus reglas y tus enlaces", lift: "se quedan en este equipo." },
     policy: "Leer la política de privacidad",
     nothing: "Nada que entregar a nadie",
-    nevers: ["Sin cuenta", "Sin publicidad", "Sin telemetría", "Sin servidor"],
+    nevers: ["Sin cuenta", "Sin publicidad", "Sin telemetría", "Sin servidor con tus datos"],
   },
   get: {
     eyebrow: "Instálalo",
     title: { lead: "Como prefieras.", lift: "Ninguna vía pide cuenta." },
     win: "Windows",
     mac: "macOS",
+    beta: "Beta",
     releases: "GitHub Releases",
     direct: "Cada instalador, en descarga directa",
     copy: "Copiar",
@@ -340,5 +345,5 @@ export const HOME_ES: TabearHome = {
     pages: "Todas las páginas de la ayuda",
     all: "Toda la ayuda",
   },
-  closing: { title: { lead: "Elige con qué navegador se abre", lift: "cada enlace." }, line: "Gratis y de código abierto, para Windows y macOS. Sin cuenta y sin telemetría." },
+  closing: { title: { lead: "Elige con qué navegador se abre", lift: "cada enlace." }, line: "Gratis y de código abierto, para Windows, macOS y Linux (beta). Sin cuenta y sin telemetría." },
 };

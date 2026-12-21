@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import { PRODUCTS, type Product, cap } from "./products";
+import { PRODUCTS, type Product, platformsText } from "./products";
 import { everyRelease } from "./releases";
 import { escaped, rss } from "../rss";
 import { DOMAIN, HOME_PRODUCT, LOCALES, canonical, type Locale } from "../site";
@@ -31,10 +31,10 @@ type Words = {
   pause: string;
 };
 
-const WORDS: Record<Locale, (name: string) => Words> = {
-  en: (name) => ({
-    title: `${cap(name)} news`,
-    seo: `${cap(name)} news and releases for Windows and macOS`,
+const WORDS: Record<Locale, (name: string, platforms: string) => Words> = {
+  en: (name, platforms) => ({
+    title: `${name} news`,
+    seo: `${name} news and releases for ${platforms}`,
     short: "News",
     meta: `What is new in ${name}, told for the people who use it, newest first.`,
     lede: `What is new in ${name}, told for the people who use it.`,
@@ -46,9 +46,9 @@ const WORDS: Record<Locale, (name: string) => Words> = {
     play: "Play the video",
     pause: "Pause the video",
   }),
-  es: (name) => ({
+  es: (name, platforms) => ({
     title: `Noticias de ${name}`,
-    seo: `Noticias y lanzamientos de ${name} para Windows y macOS`,
+    seo: `Noticias y lanzamientos de ${name} para ${platforms}`,
     short: "Noticias",
     meta: `Lo nuevo de ${name}, contado para quien lo usa, de lo más reciente a lo más antiguo.`,
     lede: `Lo nuevo de ${name}, contado para quien lo usa.`,
@@ -63,7 +63,7 @@ const WORDS: Record<Locale, (name: string) => Words> = {
 };
 
 export function newsWords(product: Product, locale: Locale): Words {
-  return WORDS[locale](product.name);
+  return WORDS[locale](product.name, platformsText(product, locale));
 }
 
 export function storyPath(locale: Locale, page: string): string {

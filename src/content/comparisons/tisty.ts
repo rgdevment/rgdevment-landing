@@ -60,7 +60,7 @@ const SOURCES: [string, string[]][] = [
       "https://www.todoist.com/security",
       "https://www.todoist.com/help/account-and-billing/account/set-up-your-todoist-account-N6PSTd4CH",
       "https://www.todoist.com/privacy",
-      "https://github.com/Doist/todoist-mcp",
+      "https://github.com/todoist/todoist-mcp",
       "https://www.todoist.com/help/todoist/features/collaborate-with-friends-or-family-in-todoist-tzkGUy",
       "https://www.todoist.com/pricing",
       "https://www.todoist.com/downloads",

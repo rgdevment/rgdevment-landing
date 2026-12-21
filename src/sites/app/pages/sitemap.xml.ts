@@ -5,7 +5,7 @@ import { CHANGELOG_PATH, hasChangelog } from "../../../content/changelog";
 import { COMPARE_PATH, comparisonOf } from "../../../content/compare";
 import { github, type App } from "../../../content/github";
 import { privacyPath } from "../../../content/privacy";
-import { PRODUCTS, type Product, cap, shotSrc } from "../../../content/products";
+import { PRODUCTS, type Product, shotSrc } from "../../../content/products";
 import { latestRelease } from "../../../content/releases";
 import { termsPath } from "../../../content/terms";
 import { versusOf, versusPath } from "../../../content/versus";
@@ -23,7 +23,7 @@ function homeImages(owner: Product, locale: Locale): SitemapImage[] {
   const images: SitemapImage[] = [];
   const shot = shotSrc(owner, locale);
   if (shot && owner.shot) {
-    images.push({ loc: shot, title: cap(owner.name), caption: owner.shot[locale] });
+    images.push({ loc: shot, title: owner.name, caption: owner.shot[locale] });
   }
   if (owner.slug === "copanda") {
     const slides = (locale === "es" ? COPANDA_HOME_ES : COPANDA_HOME_EN).screens.slides;

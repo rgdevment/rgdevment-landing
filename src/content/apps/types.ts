@@ -1,3 +1,5 @@
+import type { Locale } from "../../site";
+
 export type JourneyStep = {
   label: string;
   body: string;
@@ -139,11 +141,13 @@ export type Product = {
   repo: string;
   licence: string;
   platforms: string[];
+  /// The languages its own window speaks, as BCP 47 tags: the folders of `locales/` in its repo.
+  languages: string[];
   formerName?: string;
   storeId?: string;
   requires?: { windows: string; macos: string };
   /// OS minimums for JSON-LD softwareRequirements when the page layout does not render `requires`.
-  systemRequirements?: { windows: string; macos: string };
+  systemRequirements?: { windows: string; macos: string; linux?: Record<Locale, string> };
   signals?: { producthunt?: { url: string; post: string; badge?: boolean }; alternativeto?: string };
   /** The short name winget resolves to this package (its moniker or its name). */
   winget?: string;

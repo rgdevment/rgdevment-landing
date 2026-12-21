@@ -25,6 +25,7 @@ export const TISTY: Product = {
   repo: "https://github.com/rgdevment/Tisty",
   licence: "AGPL-3.0-only",
   platforms: ["Windows", "macOS"],
+  languages: ["en", "es", "fr"],
   storeId: "9PGVWXD8X93N",
   requires: { windows: "Windows 10 (1809)", macos: "macOS 13.3" },
   signals: {

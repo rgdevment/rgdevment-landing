@@ -8,7 +8,7 @@ import GetIt from "./GetIt.astro";
 import Layout from "../layouts/Layout.astro";
 import { versioned } from "../versioned";
 import { NEWS_PATH, homeProduct, newsWords, readingStats, readingTimeLabel, storiesOf, storyPath } from "../content/news";
-import { cap, cardOf } from "../content/products";
+import { cardOf } from "../content/products";
 import { DOMAIN, PERSON_ID, WEBSITE_ID, appRef, canonical, crumbs, href, longDate, type Locale } from "../site";
 import { mp4IsoDuration } from "../../scripts/mp4-duration.mjs";
 
@@ -32,7 +32,7 @@ const stats = readingStats(article.body);
 const readTime = readingTimeLabel(stats.minutes, locale);
 const toc = headings.filter((one) => one.depth === 2);
 const paths = { en: storyPath("en", story.page.en), es: storyPath("es", story.page.es) };
-const trail: [string, string][] = [[cap(product.name), ""], [t.short, NEWS_PATH[locale]], [title, paths[locale]]];
+const trail: [string, string][] = [[product.name, ""], [t.short, NEWS_PATH[locale]], [title, paths[locale]]];
 const shared = cover && (await getImage({ src: cover, width: 1200, height: 630, fit: "cover", position: "top", format: "jpg" }));
 const poster = video && versioned(`${video}-poster.webp`);
 const posterMeta = !shared && video ? await sharp(`./public${video}-poster.webp`).metadata() : undefined;

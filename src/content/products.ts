@@ -9,9 +9,19 @@ export type * from "./apps/types";
 /// The catalogue only lists the apps, in the order every page shows them; what each app says lives in its own file under `apps/`.
 export const PRODUCTS: Product[] = [TISTY, TABEAR, COPANDA];
 
-/// Product names are lower-case in running text; at the start of a title or heading they take a capital.
-export function cap(name: string): string {
-  return name.charAt(0).toUpperCase() + name.slice(1);
+/// "Windows, macOS and Linux" in either language; British English leaves out the comma before "and".
+export function platformsText(product: Pick<Product, "platforms">, locale: Locale): string {
+  return new Intl.ListFormat(locale === "es" ? "es" : "en-GB", { type: "conjunction" }).format(product.platforms);
+}
+
+/// The minimum the app needs on each system.
+export function requirementsOf(product: Product, locale: Locale): string[] {
+  const es = locale === "es";
+  const minimums = product.requires ?? product.systemRequirements;
+  if (!minimums) return [];
+  const later = es ? "o posterior" : "or later";
+  const linux = product.systemRequirements?.linux?.[locale];
+  return [`${minimums.windows} ${later}`, `${minimums.macos} ${later}`, ...(linux ? [`Linux ${es ? "en" : "in"} beta (${linux})`] : [])];
 }
 
 export function inkOf(product: Product): string {

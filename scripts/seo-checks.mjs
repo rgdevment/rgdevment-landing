@@ -33,10 +33,10 @@ export const SITES = [
     allowDocsAssets: true,
     alternateName: "LinkUnbound",
     docSuffix: {
-      en: " · tabear documentation",
-      es: " · Documentación de tabear",
-      enIndex: "Tabear documentation",
-      esIndex: "Documentación de tabear",
+      en: " · TaBear documentation",
+      es: " · Documentación de TaBear",
+      enIndex: "TaBear documentation",
+      esIndex: "Documentación de TaBear",
     },
   },
   {
