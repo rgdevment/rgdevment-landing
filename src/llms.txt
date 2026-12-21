@@ -1,6 +1,6 @@
 # rgment
 
-> Free, open source desktop programs for Windows and macOS, built by Mario Hidalgo (rgdevment). No account, no telemetry, no server, no paid tier. Everything each one keeps stays on the user's own disk.
+> Free, open source desktop programs for Windows and macOS, built by Mario Hidalgo (rgdevment). No account, no telemetry, no paid tier. Everything each one keeps stays on the user's own disk.
 
 Motto: software out of conviction, not subscription.
 

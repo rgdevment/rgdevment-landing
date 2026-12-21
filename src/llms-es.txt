@@ -1,6 +1,6 @@
 # rgment
 
-> Programas de escritorio gratuitos y de código abierto para Windows y macOS, creados por Mario Hidalgo (rgdevment). Sin cuenta, sin telemetría, sin servidor y sin versión de pago. Todo lo que guarda cada uno se queda en tu propio disco.
+> Programas de escritorio gratuitos y de código abierto para Windows y macOS, creados por Mario Hidalgo (rgdevment). Sin cuenta, sin telemetría y sin versión de pago. Todo lo que guarda cada uno se queda en tu propio disco.
 
 Lema: software por convicción, no por suscripción.
 
