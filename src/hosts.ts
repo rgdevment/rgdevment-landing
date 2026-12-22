@@ -69,10 +69,19 @@ export function updates(product: string | null): string {
   return Object.keys(REPOS).map((name) => own(name, `/update/${name}/*`)).join("\n").concat("\n");
 }
 
+/// Where the address printed at the foot of every ART annex leads. A 302, because `/art` will later be a page of its own.
+export const ART_TERMS = "https://github.com/rgdevment/ai-reciprocity-terms";
+
+export const ART_PATHS = ["/art", "/art/"];
+
+function artTerms(): string {
+  return ART_PATHS.map((from) => `${from} ${ART_TERMS} 302\n`).join("");
+}
+
 /// Cloudflare Pages rules sending the main site's old pages of each moved product to its domain.
 export function redirects(): string {
   const formers = Object.entries(FORMER).map(([old, product]) => [homeOf(product), old]);
-  return updates(null) + [...Object.entries(HOMES), ...formers]
+  return updates(null) + artTerms() + [...Object.entries(HOMES), ...formers]
     .flatMap(([domain, product]) => [
       `/${product} ${domain}/ 301`,
       `/${product}/* ${domain}/:splat 301`,
