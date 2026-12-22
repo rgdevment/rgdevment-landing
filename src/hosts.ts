@@ -69,19 +69,36 @@ export function updates(product: string | null): string {
   return Object.keys(REPOS).map((name) => own(name, `/update/${name}/*`)).join("\n").concat("\n");
 }
 
-/// Where the address printed at the foot of every ART annex leads. A 302, because `/art` will later be a page of its own.
-export const ART_TERMS = "https://github.com/rgdevment/ai-reciprocity-terms";
+/// The GitHub repository of the ART annexes and the release `/art/<license>` downloads; a new owner or version is edited here only.
+export const ART_REPO = "rgdevment/ai-reciprocity-terms";
+export const ART_RELEASE = "v1.0.0";
 
-export const ART_PATHS = ["/art", "/art/"];
+const ART_LICENSES: Record<string, string> = { agpl: "AGPL-3.0", gpl: "GPL-3.0", mit: "MIT" };
 
-function artTerms(): string {
-  return ART_PATHS.map((from) => `${from} ${ART_TERMS} 302\n`).join("");
+function artAnnex(license: string): string {
+  const terms = ART_RELEASE.slice(1).split(".").slice(0, 2).join(".");
+  return `https://raw.githubusercontent.com/${ART_REPO}/${ART_RELEASE}/annexes/ART-${terms}-${license}.md`;
+}
+
+/// Addresses printed in the annexes and typed in commands. All 302: `/art` will later be a page of its own.
+export const ART_REDIRECTS: Record<string, string> = Object.fromEntries(
+  [
+    ["/art", `https://github.com/${ART_REPO}`],
+    ...Object.entries(ART_LICENSES).map(([name, license]) => [`/art/${name}`, artAnnex(license)]),
+  ].flatMap(([from, to]) => [
+    [from, to],
+    [`${from}/`, to],
+  ]),
+);
+
+function artRules(): string {
+  return Object.entries(ART_REDIRECTS).map(([from, to]) => `${from} ${to} 302\n`).join("");
 }
 
 /// Cloudflare Pages rules sending the main site's old pages of each moved product to its domain.
 export function redirects(): string {
   const formers = Object.entries(FORMER).map(([old, product]) => [homeOf(product), old]);
-  return updates(null) + artTerms() + [...Object.entries(HOMES), ...formers]
+  return updates(null) + artRules() + [...Object.entries(HOMES), ...formers]
     .flatMap(([domain, product]) => [
       `/${product} ${domain}/ 301`,
       `/${product}/* ${domain}/:splat 301`,
