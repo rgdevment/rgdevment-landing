@@ -1,4 +1,3 @@
-import { linuxPackage } from "./linux-package";
 import { PRODUCTS, type Product } from "./products";
 import type { Locale } from "../site";
 
@@ -99,7 +98,7 @@ export function installers(release: Release | null): Installers {
     macIntel: find(/installer-.*-macos-x86_64\.dmg$/),
     linux: (["deb", "rpm"] as const).flatMap((kind) =>
       (["x86_64", "aarch64"] as const).flatMap((arch) => {
-        const asset = find(linuxPackage(arch, kind));
+        const asset = release?.assets.find((one) => one.name.endsWith(`-linux-${arch}.${kind}`));
         return asset ? [{ kind, arch, asset }] : [];
       }),
     ),
