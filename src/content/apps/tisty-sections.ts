@@ -365,7 +365,7 @@ export const ASSISTANT_ES: Assistant = {
   page: "que-puede-hacer-un-agente",
 };
 
-const FOLIO_PAPERS = "https://github.com/rgdevment/Folio-by-Tisty/blob/main/docs/";
+const FOLIO_PAPERS = "https://github.com/rgment-dev/Folio-by-Tisty/blob/main/docs/";
 
 export const SHARING_EN: Sharing = {
   title: "Share what you know with Folio",

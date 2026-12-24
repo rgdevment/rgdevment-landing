@@ -1,7 +1,7 @@
 import { type Comparison, type Words, no, part, yes } from "./marks";
 
 const RIVALS = [
-  { name: "Tisty", url: "https://github.com/rgdevment/Tisty" },
+  { name: "Tisty", url: "https://github.com/rgment-dev/Tisty" },
   { name: "Notion", url: "https://www.notion.com" },
   { name: "Craft", url: "https://www.craft.do" },
   { name: "Todoist", url: "https://www.todoist.com" },
@@ -11,7 +11,7 @@ const RIVALS = [
 ];
 
 const MEMORY_RIVALS = [
-  { name: "Tisty", url: "https://github.com/rgdevment/Tisty" },
+  { name: "Tisty", url: "https://github.com/rgment-dev/Tisty" },
   { name: "Basic Memory", url: "https://github.com/basicmachines-co/basic-memory" },
   { name: "claude-mem", url: "https://github.com/thedotmack/claude-mem" },
   { name: "ai-memory", url: "https://github.com/akitaonrails/ai-memory" },

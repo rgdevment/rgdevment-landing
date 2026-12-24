@@ -23,6 +23,9 @@ export const AUTHOR = {
   alumniOf: "La Salle, Universitat Ramon Llull",
 };
 
+/// The GitHub account name is read from the profile address; `handle` is the name everywhere else.
+export const GITHUB_LOGIN = new URL(AUTHOR.github).pathname.slice(1);
+
 /// The English pages live at the root and Spanish under /es/, so a path is built once here
 /// rather than in every template that needs to point at its twin.
 function local(locale: Locale, path: string): string {

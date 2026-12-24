@@ -506,7 +506,7 @@ export const TISTY_GUIDES: Guide[] = [
         },
         {
           title: "Or add the MCP command directly",
-          body: "In Claude Code run /plugin install tisty --marketplace rgdevment/mcp-plugins; in Gemini CLI run gemini extensions install https://github.com/rgdevment/mcp-plugins; in Cursor or VS Code add npx -y tisty-mcp.",
+          body: "In Claude Code run /plugin install tisty --marketplace rgment-dev/mcp-plugins; in Gemini CLI run gemini extensions install https://github.com/rgment-dev/mcp-plugins; in Cursor or VS Code add npx -y tisty-mcp.",
         },
       ],
       gapTitle: "What to check before trusting any MCP memory server",
@@ -551,7 +551,7 @@ export const TISTY_GUIDES: Guide[] = [
         },
         {
           title: "O añade el comando MCP a mano",
-          body: "En Claude Code usa /plugin install tisty --marketplace rgdevment/mcp-plugins; en Gemini CLI usa gemini extensions install https://github.com/rgdevment/mcp-plugins; en Cursor o VS Code añade npx -y tisty-mcp.",
+          body: "En Claude Code usa /plugin install tisty --marketplace rgment-dev/mcp-plugins; en Gemini CLI usa gemini extensions install https://github.com/rgment-dev/mcp-plugins; en Cursor o VS Code añade npx -y tisty-mcp.",
         },
       ],
       gapTitle: "Qué revisar antes de conectar cualquier memoria MCP",

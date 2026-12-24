@@ -173,7 +173,7 @@ const icons = ["star", "store", "heart", "code"] as const;
             <li>
               <a class="chip transition hover:border-fg/25" href={one.repo} rel="noopener">
                 <Icon name="github" class="h-3.5 w-3.5" />
-                rgdevment/{one.repo.split("/").pop()}
+                {new URL(one.repo).pathname.slice(1)}
               </a>
             </li>
           ))

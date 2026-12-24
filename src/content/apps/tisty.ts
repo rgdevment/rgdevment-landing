@@ -22,7 +22,7 @@ export const TISTY: Product = {
   slug: "tisty",
   name: "Tisty",
   subCategory: "Note-taking, Task Management & Local MCP Memory",
-  repo: "https://github.com/rgdevment/Tisty",
+  repo: "https://github.com/rgment-dev/Tisty",
   licence: "AGPL-3.0-only",
   platforms: ["Windows", "macOS"],
   languages: ["en", "es", "fr"],
@@ -38,7 +38,7 @@ export const TISTY: Product = {
   listings: [
     ["GitHub MCP Registry", "https://github.com/mcp/rgdevment/tisty"],
     ["npm", "https://www.npmjs.com/package/tisty-mcp"],
-    ["Glama", "https://glama.ai/mcp/servers/rgdevment/Tisty"],
+    ["Glama", "https://glama.ai/mcp/servers/rgment-dev/Tisty"],
     ["MCP Market", "https://mcpmarket.com/server/tisty"],
     ["M8ven", "https://m8ven.ai/mcp/rgdevment/tisty"],
     ["SaaSHub", "https://www.saashub.com/tisty-alternatives"],
@@ -46,8 +46,8 @@ export const TISTY: Product = {
   mcp: {
     registry: "io.github.rgdevment/tisty",
     connect: [
-      { who: "Claude Code", command: "/plugin install tisty --marketplace rgdevment/mcp-plugins" },
-      { who: "Gemini CLI", command: "gemini extensions install https://github.com/rgdevment/mcp-plugins" },
+      { who: "Claude Code", command: "/plugin install tisty --marketplace rgment-dev/mcp-plugins" },
+      { who: "Gemini CLI", command: "gemini extensions install https://github.com/rgment-dev/mcp-plugins" },
       { command: "npx -y tisty-mcp" },
     ],
   },

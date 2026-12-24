@@ -136,7 +136,7 @@ describe("llms-helpers", () => {
     assert.ok(findLlmsMarkupIssues("- https://www.tisty.app/docs/").some((m) => /bare URL in list item/.test(m)));
     assert.deepEqual(
       findLlmsMarkupIssues(
-        "- [Docs](https://www.tisty.app/docs/)\n- [![Badge](https://www.tisty.app/badge.svg)](https://www.tisty.app/)\n- CLI: `gemini extensions install https://github.com/rgdevment/mcp-plugins`",
+        "- [Docs](https://www.tisty.app/docs/)\n- [![Badge](https://www.tisty.app/badge.svg)](https://www.tisty.app/)\n- CLI: `gemini extensions install https://github.com/rgment-dev/mcp-plugins`",
       ),
       [],
     );
