@@ -25,7 +25,8 @@ export type CopandaHome = {
   repo: string;
   free: string;
   noAccount: string;
-  noTelemetry: string;
+  noAds: string;
+  review: { lead: string; title: string; url: string };
   story: {
     label: string;
     file: string;
@@ -110,7 +111,8 @@ export const HOME_EN: CopandaHome = {
   repo: "Source code on GitHub",
   free: "Free and open source",
   noAccount: "No CoPanda account",
-  noTelemetry: "No telemetry",
+  noAds: "No ads",
+  review: { lead: "Reviewed by MakeUseOf:", title: "Windows clipboard history forgets too much, so I replaced it", url: "https://www.makeuseof.com/windows-clipboard-history-forgets-too-much-so-i-replaced-it/" },
   story: {
     label: "CoPanda at work: Ctrl+Alt+V opens the panel, #color finds #1E90FF, and Paste as… pastes it as rgb(30, 144, 255) in a stylesheet",
     file: "styles.css",
@@ -247,7 +249,8 @@ export const HOME_ES: CopandaHome = {
   repo: "Código fuente en GitHub",
   free: "Gratis y de código abierto",
   noAccount: "Sin cuenta de CoPanda",
-  noTelemetry: "Sin telemetría",
+  noAds: "Sin anuncios",
+  review: { lead: "Reseña de MakeUseOf:", title: "Windows clipboard history forgets too much, so I replaced it", url: "https://www.makeuseof.com/windows-clipboard-history-forgets-too-much-so-i-replaced-it/" },
   story: {
     label: "CoPanda en acción: Ctrl+Alt+V abre el panel, #color encuentra #1E90FF y Pegar como… lo pega como rgb(30, 144, 255) en una hoja de estilos",
     file: "estilos.css",
