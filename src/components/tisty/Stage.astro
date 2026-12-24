@@ -29,6 +29,7 @@ const shown = (kind: string) => later?.shows.find(([one]) => one === kind)?.[1];
 const notes = release && (hasChangelog(product.slug) ? changelogUrl(product, locale, release.version) : release.url);
 const ways = [
   product.winget && ["winget", "#install"],
+  kit.macIntel && [locale === "es" ? "Mac con Intel" : "Mac with Intel", kit.macIntel.url],
   product.cask && ["Homebrew", "#install"],
   store && ["Microsoft Store", store],
 ].filter((one): one is [string, string] => Boolean(one));
