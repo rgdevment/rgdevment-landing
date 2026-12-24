@@ -234,7 +234,7 @@ export const HOME_EN: CopandaHome = {
     copied: "Copied",
   },
   manual: { eyebrow: "Documentation", title: "Everything CoPanda does, step by step.", all: "All the docs" },
-  closing: { title: { lead: "Everything you copied,", lift: "still there." }, line: "Free and open source, for Windows and macOS. No account and no telemetry." },
+  closing: { title: { lead: "Everything you copied,", lift: "still there." }, line: "Free and open source, for Windows and macOS. No account and no ads." },
 };
 
 export const HOME_ES: CopandaHome = {
@@ -372,5 +372,5 @@ export const HOME_ES: CopandaHome = {
     copied: "Copiado",
   },
   manual: { eyebrow: "Documentación", title: "Todo lo que hace CoPanda, paso a paso.", all: "Toda la documentación" },
-  closing: { title: { lead: "Todo lo que copiaste,", lift: "sigue ahí." }, line: "Gratis y de código abierto, para Windows y macOS. Sin cuenta y sin telemetría." },
+  closing: { title: { lead: "Todo lo que copiaste,", lift: "sigue ahí." }, line: "Gratis y de código abierto, para Windows y macOS. Sin cuenta ni anuncios." },
 };

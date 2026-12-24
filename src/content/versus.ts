@@ -116,7 +116,7 @@ export const VERSUS: Versus[] = [
       short: "TaBear vs Velja",
       meta: "Side-by-side comparison of TaBear and Velja: Windows, macOS and Linux, open source GPL-3.0 licence, source-app rules, SafeLinks and browser profiles.",
       seoMeta: "Compare TaBear and Velja side by side: Windows, macOS and Linux, open source GPL-3.0 licence, source-app rules, SafeLinks and browser profiles.",
-      lede: "Both apps intercept clicks so you can choose a browser or apply automatic routing rules by website and source app. The biggest split is platform and openness: Velja is a polished macOS-only closed-source app (requiring macOS 26+), whereas TaBear runs on Windows 10/11, macOS 13+ and Linux (in beta), is free and open source under GPL-3.0, and requires no account or telemetry.",
+      lede: "Both apps intercept clicks so you can choose a browser or apply automatic routing rules by website and source app. The biggest split is platform and openness: Velja is a polished macOS-only closed-source app (requiring macOS 26+), whereas TaBear runs on Windows 10/11, macOS 13+ and Linux (in beta), is free and open source under GPL-3.0, and requires no account.",
       chooseOwn: {
         title: "Choose TaBear if…",
         points: [
@@ -154,7 +154,7 @@ export const VERSUS: Versus[] = [
       heading: "TaBear frente a Velja",
       short: "TaBear vs Velja",
       meta: "Comparativa directa entre TaBear y Velja: Windows, macOS y Linux, código abierto GPL-3.0, reglas por app origen, SafeLinks y perfiles de navegador.",
-      lede: "Ambas apps interceptan los enlaces para elegir navegador o aplicar reglas automáticas según el sitio y la app de origen. La mayor diferencia está en plataforma y apertura: Velja es solo para macOS (versión 26+) y de código cerrado, mientras que TaBear funciona en Windows 10/11, macOS 13+ y Linux (en beta), es gratis y de código abierto bajo GPL-3.0, sin cuenta ni telemetría.",
+      lede: "Ambas apps interceptan los enlaces para elegir navegador o aplicar reglas automáticas según el sitio y la app de origen. La mayor diferencia está en plataforma y apertura: Velja es solo para macOS (versión 26+) y de código cerrado, mientras que TaBear funciona en Windows 10/11, macOS 13+ y Linux (en beta), es gratis y de código abierto bajo GPL-3.0, y no pide cuenta.",
       chooseOwn: {
         title: "Elige TaBear si…",
         points: [
@@ -198,7 +198,7 @@ export const VERSUS: Versus[] = [
       heading: "CoPanda vs Ditto",
       short: "CoPanda vs Ditto",
       meta: "Cell-by-cell comparison of CoPanda and Ditto: Windows and macOS support, offline image OCR, fifteen kind filters, Markdown and JSON paste, and privacy.",
-      lede: "Both are free, open source GPL-3.0 clipboard managers with no telemetry and file export/import. They split on platform and built-in tools: Ditto is Windows-only with network clip sharing, groups and scripting, while CoPanda runs on Windows 10/11 and macOS 13.3+ with offline image OCR, fifteen kind filters and Paste as… formats such as Markdown, formatted JSON and colour notations.",
+      lede: "Both are free, open source GPL-3.0 clipboard managers with file export/import. They split on platform and built-in tools: Ditto is Windows-only with network clip sharing, groups and scripting, while CoPanda runs on Windows 10/11 and macOS 13.3+ with offline image OCR, fifteen kind filters and Paste as… formats such as Markdown, formatted JSON and colour notations.",
       chooseOwn: {
         title: "Choose CoPanda if…",
         points: [
@@ -236,7 +236,7 @@ export const VERSUS: Versus[] = [
       heading: "CoPanda frente a Ditto",
       short: "CoPanda vs Ditto",
       meta: "Comparativa directa entre CoPanda y Ditto: soporte en Windows y macOS, OCR local en imágenes, filtros por tipo, pegado en Markdown o JSON y privacidad.",
-      lede: "Ambos son gestores de portapapeles gratis, de código abierto bajo GPL-3.0, sin telemetría y con exportación e importación en archivo. Se diferencian en plataforma y funciones integradas: Ditto es solo para Windows y destaca por enviar recortes en red, grupos y scripts, mientras que CoPanda funciona en Windows 10/11 y macOS 13.3+ con OCR local en imágenes, quince filtros por tipo y pegado en formatos como Markdown, JSON formateado o colores.",
+      lede: "Ambos son gestores de portapapeles gratis, de código abierto bajo GPL-3.0 y con exportación e importación en archivo. Se diferencian en plataforma y funciones integradas: Ditto es solo para Windows y destaca por enviar recortes en red, grupos y scripts, mientras que CoPanda funciona en Windows 10/11 y macOS 13.3+ con OCR local en imágenes, quince filtros por tipo y pegado en formatos como Markdown, JSON formateado o colores.",
       chooseOwn: {
         title: "Elige CoPanda si…",
         points: [
@@ -362,7 +362,7 @@ export const VERSUS: Versus[] = [
       heading: "CoPanda vs CopyQ",
       short: "CoPanda vs CopyQ",
       meta: "Cell-by-cell comparison of CoPanda and CopyQ: Windows, macOS and Linux support, offline history OCR, built-in kind filters, Paste as… and scripting.",
-      lede: "Both are free, open source GPL-3.0 clipboard managers with no telemetry, password-manager secret filtering and file export/import. CopyQ also runs on Linux and is scriptable from end to end with tabs, a command line, automatic commands and optional encryption, while CoPanda focuses on out-of-the-box ergonomics on Windows and macOS: offline OCR across your image history, fifteen kind filters and built-in Paste as… conversions without writing commands.",
+      lede: "Both are free, open source GPL-3.0 clipboard managers with password-manager secret filtering and file export/import. CopyQ also runs on Linux and is scriptable from end to end with tabs, a command line, automatic commands and optional encryption, while CoPanda focuses on out-of-the-box ergonomics on Windows and macOS: offline OCR across your image history, fifteen kind filters and built-in Paste as… conversions without writing commands.",
       chooseOwn: {
         title: "Choose CoPanda if…",
         points: [
@@ -400,7 +400,7 @@ export const VERSUS: Versus[] = [
       heading: "CoPanda frente a CopyQ",
       short: "CoPanda vs CopyQ",
       meta: "Comparativa directa entre CoPanda y CopyQ: Windows, macOS y Linux, OCR local en el historial, filtros por tipo, Pegar como… y automatización con scripts.",
-      lede: "Ambos son gestores de portapapeles gratis, de código abierto bajo GPL-3.0, sin telemetría, que ignoran secretos de gestores de contraseñas y exportan el historial en archivo. CopyQ funciona además en Linux y se programa de punta a punta con línea de comandos, pestañas, comandos automáticos y cifrado opcional, mientras que CoPanda apuesta por tener todo listo en Windows y macOS: OCR local sobre las imágenes del historial, quince filtros por tipo y conversiones al pegar sin configurar comandos.",
+      lede: "Ambos son gestores de portapapeles gratis, de código abierto bajo GPL-3.0, que ignoran secretos de gestores de contraseñas y exportan el historial en archivo. CopyQ funciona además en Linux y se programa de punta a punta con línea de comandos, pestañas, comandos automáticos y cifrado opcional, mientras que CoPanda apuesta por tener todo listo en Windows y macOS: OCR local sobre las imágenes del historial, quince filtros por tipo y conversiones al pegar sin configurar comandos.",
       chooseOwn: {
         title: "Elige CoPanda si…",
         points: [

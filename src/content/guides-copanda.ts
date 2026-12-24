@@ -235,7 +235,7 @@ export const COPANDA_GUIDES: Guide[] = [
         "CoPanda runs offline OCR locally on screenshots you copy, so typing a word from an image finds that screenshot in your history immediately.",
         "Extract and paste the recognized text as plain text in one step, without uploading screenshots to any cloud service.",
         "Pair it with Paste as… to format or minify JSON, convert HEX/RGB/HSL colors or change text case on the fly.",
-        "Free and open source under GPL-3.0 for Windows and macOS, with no account and no telemetry.",
+        "Free and open source under GPL-3.0 for Windows and macOS, with no account and no ads.",
       ],
       faq: [
         {
@@ -278,7 +278,7 @@ export const COPANDA_GUIDES: Guide[] = [
         "CoPanda ejecuta OCR 100 % local sobre las capturas que copias, así que escribir una palabra de la imagen encuentra esa captura en tu historial al instante.",
         "Extrae y pega el texto reconocido como texto plano en un paso, sin subir tus imágenes a ninguna nube.",
         "Combínalo con Pegar como… para formatear o minificar JSON, convertir colores HEX/RGB/HSL o cambiar mayúsculas al pegar.",
-        "Gratuito y de código abierto bajo GPL-3.0 para Windows y macOS, sin cuenta y sin telemetría.",
+        "Gratuito y de código abierto bajo GPL-3.0 para Windows y macOS, sin cuenta ni anuncios.",
       ],
       faq: [
         {
@@ -324,7 +324,7 @@ export const COPANDA_GUIDES: Guide[] = [
         "CoPanda runs natively on both Windows and macOS under GPL-3.0 with the same search, filters and portable backup file.",
         "It automatically ignores secrets marked by 1Password, Bitwarden and other desktop password managers.",
         "Includes offline OCR for screenshots and Paste as… transforms for developers and designers.",
-        "Free, open source, local-first, with no account and no telemetry.",
+        "Free, open source, local-first, with no account and no ads.",
       ],
       faq: [
         {
@@ -365,7 +365,7 @@ export const COPANDA_GUIDES: Guide[] = [
         "CoPanda corre en Windows y macOS bajo licencia GPL-3.0 con la misma búsqueda, los mismos filtros y copias de seguridad portables.",
         "Ignora automáticamente lo que 1Password, Bitwarden y otros gestores de escritorio marcan como secreto.",
         "Incluye OCR offline sobre capturas y Pegar como… para desarrollo y diseño.",
-        "Gratis, de código abierto, 100 % local, sin cuenta y sin telemetría.",
+        "Gratis, de código abierto, 100 % local, sin cuenta ni anuncios.",
       ],
       faq: [
         {

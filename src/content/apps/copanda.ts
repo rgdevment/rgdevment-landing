@@ -57,7 +57,7 @@ export const COPANDA: Product = {
       "History, images and settings stay on your computer, and the history and its images can be exported and imported as a backup file whenever you want.",
     ],
     privacy:
-      "Everything is stored locally under your user profile. No cloud, no sync, no tracking.",
+      "Everything is stored locally under your user profile. No cloud and no sync.",
     data: {
       line: "Your history stays on this computer.",
       checks: [
@@ -133,7 +133,7 @@ export const COPANDA: Product = {
       "El historial, las imágenes y los ajustes se quedan en tu equipo, y el historial con sus imágenes se exporta o importa como copia de seguridad cuando quieras.",
     ],
     privacy:
-      "Todo se guarda localmente en tu perfil de usuario. Sin nube, sin sincronización y sin rastreo.",
+      "Todo se guarda localmente en tu perfil de usuario. Sin nube y sin sincronización.",
     data: {
       line: "Tu historial se queda en este equipo.",
       checks: [
