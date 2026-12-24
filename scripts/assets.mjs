@@ -5,7 +5,7 @@ import { APPS } from "./apps.mjs";
 
 function fetchRaw(repo, path) {
   try {
-    return execFileSync("curl", ["-fsSL", `https://raw.githubusercontent.com/rgdevment/${repo}/main/${path}`], { maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
+    return execFileSync("curl", ["-fsSL", `https://raw.githubusercontent.com/rgment-dev/${repo}/main/${path}`], { maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
   } catch {
     return null;
   }

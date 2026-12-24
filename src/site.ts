@@ -10,7 +10,7 @@ export const DEFAULT_LOCALE: Locale = "en";
 export const AUTHOR = {
   name: "Mario Hidalgo",
   handle: "rgdevment",
-  github: "https://github.com/rgdevment",
+  github: "https://github.com/rgment-dev",
   x: "https://x.com/rgdevment",
   bluesky: "https://bsky.app/profile/rgment.dev",
   mastodon: "https://mastodon.social/@rgdevment",

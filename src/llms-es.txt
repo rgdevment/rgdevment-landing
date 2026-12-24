@@ -42,7 +42,7 @@ Construida a partir de la ayuda propia de cada proyecto, en español y en inglé
 
 ## Código
 
-- [GitHub](https://github.com/rgdevment)
+- [GitHub](https://github.com/rgment-dev)
 - [X](https://x.com/rgdevment)
 - [Bluesky](https://bsky.app/profile/rgment.dev)
 - [Mastodon](https://mastodon.social/@rgdevment)

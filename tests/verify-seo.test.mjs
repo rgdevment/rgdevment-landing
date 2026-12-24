@@ -39,7 +39,7 @@ function basePerson() {
   return {
     "@type": "Person",
     name: "Mario Hidalgo",
-    sameAs: ["https://github.com/rgdevment"],
+    sameAs: ["https://github.com/rgment-dev"],
   };
 }
 

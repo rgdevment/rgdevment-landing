@@ -430,7 +430,7 @@ const schema = {
         <ul class="space-y-2.5">
           <li>
             <a class="flex items-center gap-3 rounded-2xl border border-night-line bg-night-soft px-4 py-3.5 transition-colors hover:border-stone-600" href={AUTHOR.github} rel="noopener">
-              <span class="flex-1 text-white">GitHub</span><span class="text-sm text-stone-400">@{AUTHOR.handle}</span>
+              <span class="flex-1 text-white">GitHub</span><span class="text-sm text-stone-400">@{AUTHOR.github.split("/").pop()}</span>
             </a>
           </li>
           <li>

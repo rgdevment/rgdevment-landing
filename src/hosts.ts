@@ -70,7 +70,7 @@ export function updates(product: string | null): string {
 }
 
 /// The GitHub repository of the ART annexes and the release `/art/<license>` downloads; a new owner or version is edited here only.
-export const ART_REPO = "rgdevment/ai-reciprocity-terms";
+export const ART_REPO = "rgment-dev/ai-reciprocity-terms";
 export const ART_RELEASE = "v1.0.0";
 
 const ART_LICENSES: Record<string, string> = { agpl: "AGPL-3.0", gpl: "GPL-3.0", mit: "MIT" };
