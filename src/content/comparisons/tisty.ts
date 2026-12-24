@@ -331,12 +331,12 @@ const EN: Words = {
           part("Its Claude Code plugin saves a checkpoint before compaction"),
           yes("Hooks capture each tool call; a model condenses them"), yes("Hooks capture prompts and tool calls, with no model by default"),
           no("Its hooks bring context; the agent files issues"),
-          no(),
+          no("It logs status changes and ticked boxes, not who made them; the agent writes the rest"),
         ],
       },
       {
         label: "Several agents claim work without taking the same task",
-        cells: [part("One session leads each task; taking it over is told, and the others note on their step"), no(), no(), part("A handoff from one agent to the next is claimed exactly once"), yes("An atomic claim with a lease: the first one wins"), part("It warns before one takes over an assigned task")],
+        cells: [part("One session leads each task; taking it over is announced, and the others note on their step"), no(), no(), part("A handoff from one agent to the next is claimed exactly once"), yes("An atomic claim with a lease: the first one wins"), part("It stops and asks to confirm before one takes over an assigned task")],
       },
       {
         label: "Tasks and documents in one place",
@@ -408,8 +408,8 @@ const EN: Words = {
         title: "Free, on your disk",
         label: "What it does better than Tisty",
         items: [
-          { name: "Logseq", facts: ["Open source · AGPL-3.0", "Free", "On your disk", "Windows, macOS, Linux, iOS"], text: "An outliner built on linking blocks, and it runs on Linux and on phones." },
-          { name: "Joplin", facts: ["Open source · AGPL-3.0", "Free", "On your disk", "Windows, macOS, Linux, Android, iOS"], text: "On every system, Linux, phones and the terminal included, with end-to-end encrypted sync to a cloud you choose." },
+          { name: "Logseq", facts: ["Open source · AGPL-3.0", "Free; Sync is paid", "On your disk", "Windows, macOS, Linux, iOS"], text: "An outliner built on linking blocks, and it runs on Linux and on phones." },
+          { name: "Joplin", facts: ["Open source · AGPL-3.0", "Free; Joplin Cloud is paid", "On your disk", "Windows, macOS, Linux, Android, iOS"], text: "On every system, Linux, phones and the terminal included, with end-to-end encrypted sync to a cloud you choose." },
           { name: "Obsidian", facts: ["Closed source", "Free; Sync and Publish are paid", "On your disk", "Windows, macOS, Linux, iOS, Android"], text: "A notebook with thousands of community plugins, and apps for Linux, iOS and Android. If plugins are how you work, it is hard to beat." },
         ],
       },
@@ -625,12 +625,12 @@ const ES: Words = {
           part("Su plugin para Claude Code guarda un punto de control antes de compactar"),
           yes("Los hooks capturan cada llamada a una herramienta; un modelo las resume"), yes("Los hooks capturan prompts y llamadas a herramientas, sin modelo por defecto"),
           no("Sus hooks traen contexto; el agente crea los issues"),
-          no(),
+          no("Registra los cambios de estado y las casillas marcadas, no quién los hizo; el resto lo escribe el agente"),
         ],
       },
       {
         label: "Varios agentes toman trabajo sin quedarse con la misma tarea",
-        cells: [part("Una sesión lleva cada tarea; tomarla se avisa, y las demás anotan en su paso"), no(), no(), part("Un relevo de un agente al siguiente se toma una sola vez"), yes("Tomar una tarea es atómico y tiene plazo: gana el primero"), part("Avisa antes de tomar una tarea ya asignada")],
+        cells: [part("Una sesión lleva cada tarea; tomarla se avisa, y las demás anotan en su paso"), no(), no(), part("Un relevo de un agente al siguiente se toma una sola vez"), yes("Tomar una tarea es atómico y tiene plazo: gana el primero"), part("Se detiene y pide confirmar antes de tomar una tarea ya asignada")],
       },
       {
         label: "Tareas y documentos en un mismo lugar",
@@ -702,8 +702,8 @@ const ES: Words = {
         title: "Gratis y en tu disco",
         label: "Lo que hace mejor que Tisty",
         items: [
-          { name: "Logseq", facts: ["Código abierto · AGPL-3.0", "Gratis", "En tu disco", "Windows, macOS, Linux, iOS"], text: "Un esquematizador hecho para enlazar bloques, y funciona en Linux y en el teléfono." },
-          { name: "Joplin", facts: ["Código abierto · AGPL-3.0", "Gratis", "En tu disco", "Windows, macOS, Linux, Android, iOS"], text: "En todos los sistemas, Linux, el teléfono y la terminal incluidos, con sincronización cifrada de extremo a extremo a la nube que elijas." },
+          { name: "Logseq", facts: ["Código abierto · AGPL-3.0", "Gratis; Sync se paga", "En tu disco", "Windows, macOS, Linux, iOS"], text: "Un esquematizador hecho para enlazar bloques, y funciona en Linux y en el teléfono." },
+          { name: "Joplin", facts: ["Código abierto · AGPL-3.0", "Gratis; Joplin Cloud se paga", "En tu disco", "Windows, macOS, Linux, Android, iOS"], text: "En todos los sistemas, Linux, el teléfono y la terminal incluidos, con sincronización cifrada de extremo a extremo a la nube que elijas." },
           { name: "Obsidian", facts: ["Código cerrado", "Gratis; Sync y Publish se pagan", "En tu disco", "Windows, macOS, Linux, iOS, Android"], text: "Un cuaderno con miles de plugins de la comunidad y apps para Linux, iOS y Android. Si trabajas a punta de plugins, cuesta superarlo." },
         ],
       },
