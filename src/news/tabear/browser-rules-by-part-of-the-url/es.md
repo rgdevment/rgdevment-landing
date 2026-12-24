@@ -76,7 +76,7 @@ En un Mac, el Dock y el Finder ahora también muestran el ícono nuevo de TaBear
 
 ## Consigue TaBear 2.16
 
-TaBear es gratis y de código abierto bajo la licencia GPL-3.0, para Windows y macOS, sin cuenta, sin publicidad y sin telemetría. Tus reglas viven en un archivo pequeño en tu propio equipo.
+TaBear es gratis y de código abierto bajo la licencia GPL-3.0, para Windows y macOS, sin cuenta ni publicidad. Tus reglas viven en un archivo pequeño en tu propio equipo.
 
 Si ya lo usas, el selector te va a mostrar una franja que dice que la versión nueva está lista: pulsa **Actualizar** y se reinicia solo un momento después. Las copias de la Microsoft Store se actualizan desde la Store. Si llegas recién, [instálalo aquí](/es/#install) y mándale un enlace.
 

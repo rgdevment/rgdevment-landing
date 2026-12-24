@@ -75,7 +75,7 @@ On a Mac, the Dock and Finder now show TaBear's new icon too, the one that arriv
 
 ## Get TaBear 2.16
 
-TaBear is free and open source under the GPL-3.0 licence, for Windows and macOS, with no account, no ads and no telemetry. Your rules live in a small file on your own computer.
+TaBear is free and open source under the GPL-3.0 licence, for Windows and macOS, with no account and no ads. Your rules live in a small file on your own computer.
 
 If you already use it, the picker will show a strip saying the new version is ready: press **Update** and it restarts on its own a moment later. Copies from the Microsoft Store update through the Store. If you are new, [install it here](/#install) and send a link its way.
 

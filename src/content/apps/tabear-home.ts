@@ -22,7 +22,7 @@ export type TabearHome = {
   repo: string;
   free: string;
   noAccount: string;
-  noTelemetry: string;
+  noAds: string;
   kinds: Kinds;
   picker: {
     label: string;
@@ -107,7 +107,7 @@ export const HOME_EN: TabearHome = {
   repo: "Source code on GitHub",
   free: "Free and open source",
   noAccount: "No TaBear account",
-  noTelemetry: "No telemetry",
+  noAds: "No ads",
   kinds: { from: "From", prefix: "Starts with", suffix: "Ends with", contains: "Contains", host: "Subdomain", site: "Site" },
   picker: {
     label: "TaBear's picker beside a github.com link that came from Slack, with Google Chrome, Mozilla Firefox and Vivaldi on keys 1, 2 and 3",
@@ -188,7 +188,7 @@ export const HOME_EN: TabearHome = {
     verdict: "It opens in Vivaldi · Work. The rest of github.com follows its own rule.",
     edge: {
       title: "Do Teams and Outlook still open Edge?",
-      body: "Both carry a setting of their own: in Teams, Settings › Files and links; in classic Outlook, File › Options › Advanced. After that, their links reach TaBear like any other app's.",
+      body: "Both carry a setting of their own: in Teams, Settings › Files and links; in the new Outlook, Settings › General › Files and links; in classic Outlook, File › Options › Advanced. After that, their links reach TaBear like any other app's.",
     },
   },
   essence: { mascot: "TaBear's mascot: a deep blue bear with a steady, calm look" },
@@ -197,7 +197,7 @@ export const HOME_EN: TabearHome = {
     title: { lead: "Your rules and your links", lift: "stay on this computer." },
     policy: "Read the privacy policy",
     nothing: "Nothing to hand to anyone",
-    nevers: ["No account", "No ads", "No telemetry", "No server with your data"],
+    nevers: ["No account", "No ads", "No subscription", "No server with your data"],
   },
   get: {
     eyebrow: "Install it",
@@ -218,7 +218,7 @@ export const HOME_EN: TabearHome = {
     pages: "Every page of the docs",
     all: "All the docs",
   },
-  closing: { title: { lead: "Choose which browser opens", lift: "every link." }, line: "Free and open source, for Windows, macOS and Linux (beta). No account and no telemetry." },
+  closing: { title: { lead: "Choose which browser opens", lift: "every link." }, line: "Free and open source, for Windows, macOS and Linux (beta). No account and no ads." },
 };
 
 export const HOME_ES: TabearHome = {
@@ -234,7 +234,7 @@ export const HOME_ES: TabearHome = {
   repo: "Código fuente en GitHub",
   free: "Gratis y de código abierto",
   noAccount: "Sin cuenta de TaBear",
-  noTelemetry: "Sin telemetría",
+  noAds: "Sin anuncios",
   kinds: { from: "Desde", prefix: "Empieza con", suffix: "Termina con", contains: "Contiene", host: "Subdominio", site: "Sitio" },
   picker: {
     label: "El selector de TaBear junto a un enlace de github.com que viene de Slack, con Google Chrome, Mozilla Firefox y Vivaldi en las teclas 1, 2 y 3",
@@ -315,7 +315,7 @@ export const HOME_ES: TabearHome = {
     verdict: "Se abre en Vivaldi · Trabajo. El resto de github.com sigue su propia regla.",
     edge: {
       title: "¿Teams y Outlook siguen abriendo Edge?",
-      body: "Los dos tienen un ajuste propio: en Teams, Configuración › Archivos y enlaces; en el Outlook clásico, Archivo › Opciones › Avanzado. Con eso, sus enlaces llegan a TaBear como los de cualquier otra app.",
+      body: "Los dos tienen un ajuste propio: en Teams, Configuración › Archivos y vínculos; en el nuevo Outlook, Configuración › General › Archivos y vínculos; en el Outlook clásico, Archivo › Opciones › Avanzado. Con eso, sus enlaces llegan a TaBear como los de cualquier otra app.",
     },
   },
   essence: { mascot: "La mascota de TaBear: un oso azul profundo de mirada firme y calmada" },
@@ -324,7 +324,7 @@ export const HOME_ES: TabearHome = {
     title: { lead: "Tus reglas y tus enlaces", lift: "se quedan en este equipo." },
     policy: "Leer la política de privacidad",
     nothing: "Nada que entregar a nadie",
-    nevers: ["Sin cuenta", "Sin publicidad", "Sin telemetría", "Sin servidor con tus datos"],
+    nevers: ["Sin cuenta", "Sin publicidad", "Sin suscripción", "Sin servidor con tus datos"],
   },
   get: {
     eyebrow: "Instálalo",
@@ -345,5 +345,5 @@ export const HOME_ES: TabearHome = {
     pages: "Todas las páginas de la ayuda",
     all: "Toda la ayuda",
   },
-  closing: { title: { lead: "Elige con qué navegador se abre", lift: "cada enlace." }, line: "Gratis y de código abierto, para Windows, macOS y Linux (beta). Sin cuenta y sin telemetría." },
+  closing: { title: { lead: "Elige con qué navegador se abre", lift: "cada enlace." }, line: "Gratis y de código abierto, para Windows, macOS y Linux (beta). Sin cuenta ni anuncios." },
 };

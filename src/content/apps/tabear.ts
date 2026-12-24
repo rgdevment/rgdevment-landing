@@ -64,13 +64,13 @@ export const TABEAR: Product = {
       "Microsoft SafeLinks are unwrapped before any rule is matched, so a rule sees the real address instead of the redirect.",
     ],
     privacy:
-      "No account, no ads, no telemetry, no server that receives your data. Your rules and the links you open never leave the machine.",
+      "No server receives your data. Your rules and the links you open never leave the machine.",
     data: {
       line: "Your rules and your links stay on this computer.",
       checks: [
         "Rules and settings stay on this computer",
         "The links you open are never sent anywhere",
-        "No telemetry, no ads",
+        "No ads, no subscription",
         "No account to create",
       ],
     },
@@ -78,9 +78,9 @@ export const TABEAR: Product = {
       {
         image: "/tabear-screen-en-picker",
         label: "The picker",
-        title: "A list or tiles",
+        title: "Six looks, the same keys",
         text: "Press 1, 2 or 3 to choose and hold Shift to open privately. Remember it for this time, for the site or for the app.",
-        alt: "TaBear's picker in its two looks, a list and tiles, beside a github.com link that came from Slack, with Google Chrome, Mozilla Firefox and Vivaldi on keys 1, 2 and 3",
+        alt: "Two of the six looks of TaBear's picker, a list and tiles, beside a github.com link that came from Slack, with Google Chrome, Mozilla Firefox and Vivaldi on keys 1, 2 and 3",
       },
       {
         image: "/tabear-screen-en-rules",
@@ -104,7 +104,7 @@ export const TABEAR: Product = {
       },
       {
         q: "Why do Teams and Outlook still open Edge?",
-        a: "Both carry a setting of their own that hands links to your default browser, and that is the first thing to change: in Teams under Settings, Files and links; in classic Outlook under File, Options, Advanced. After that their links reach TaBear like anybody else's. What is left is a channel of Microsoft's own that hands some links straight to Edge, which Windows 11 does not let another application stand in the middle of.",
+        a: "Both carry a setting of their own that hands links to your default browser, and that is the first thing to change: in Teams under Settings, Files and links; in the new Outlook under Settings, General, Files and links; in classic Outlook under File, Options, Advanced. After that their links reach TaBear like anybody else's. What is left is a channel of Microsoft's own that hands some links straight to Edge, which Windows 11 does not let another application stand in the middle of.",
       },
       {
         q: "Does it work with browser profiles?",
@@ -170,13 +170,13 @@ export const TABEAR: Product = {
       "Los SafeLinks de Microsoft se desenvuelven antes de comparar ninguna regla, así que la regla ve la dirección real y no el redirector.",
     ],
     privacy:
-      "Sin cuenta, sin publicidad, sin telemetría y sin un servidor que reciba tus datos. Tus reglas y los enlaces que abres no salen de este equipo.",
+      "Ningún servidor recibe tus datos. Tus reglas y los enlaces que abres no salen de este equipo.",
     data: {
       line: "Tus reglas y tus enlaces se quedan en este equipo.",
       checks: [
         "Las reglas y los ajustes se quedan en este equipo",
         "Los enlaces que abres no se envían a ninguna parte",
-        "Sin telemetría ni anuncios",
+        "Sin anuncios ni suscripción",
         "Sin cuenta que crear",
       ],
     },
@@ -184,9 +184,9 @@ export const TABEAR: Product = {
       {
         image: "/tabear-screen-es-picker",
         label: "El selector",
-        title: "En lista o en mosaicos",
+        title: "Seis aspectos, las mismas teclas",
         text: "Pulsa 1, 2 o 3 para elegir y mantén Mayús para abrir en privado. Recuérdalo para esta vez, para el sitio o para la app.",
-        alt: "El selector de TaBear en sus dos formas, lista y mosaicos, junto a un enlace de github.com que viene de Slack, con Google Chrome, Mozilla Firefox y Vivaldi en las teclas 1, 2 y 3",
+        alt: "Dos de los seis aspectos del selector de TaBear, lista y mosaicos, junto a un enlace de github.com que viene de Slack, con Google Chrome, Mozilla Firefox y Vivaldi en las teclas 1, 2 y 3",
       },
       {
         image: "/tabear-screen-es-rules",
@@ -210,7 +210,7 @@ export const TABEAR: Product = {
       },
       {
         q: "¿Por qué Teams y Outlook siguen abriendo Edge?",
-        a: "Los dos tienen un ajuste propio que entrega los enlaces a tu navegador predeterminado, y es lo primero que conviene cambiar: en Teams, en Configuración, Archivos y enlaces; en el Outlook clásico, en Archivo, Opciones, Avanzado. Con eso hecho, sus enlaces llegan a TaBear como los de cualquier otra aplicación. Lo que queda es un canal propio de Microsoft que entrega algunos enlaces directamente a Edge, y Windows 11 no deja que otra aplicación se ponga en medio.",
+        a: "Los dos tienen un ajuste propio que entrega los enlaces a tu navegador predeterminado, y es lo primero que conviene cambiar: en Teams, en Configuración, Archivos y vínculos; en el nuevo Outlook, en Configuración, General, Archivos y vínculos; en el Outlook clásico, en Archivo, Opciones, Avanzado. Con eso hecho, sus enlaces llegan a TaBear como los de cualquier otra aplicación. Lo que queda es un canal propio de Microsoft que entrega algunos enlaces directamente a Edge, y Windows 11 no deja que otra aplicación se ponga en medio.",
       },
       {
         q: "¿Funciona con los perfiles del navegador?",

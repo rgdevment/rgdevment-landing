@@ -10,45 +10,50 @@ const TABEAR_GUIDES: Guide[] = [
     id: "teams-links",
     product: "tabear",
     published: "2026-09-24",
-    updated: "2026-12-21",
+    updated: "2026-12-24",
     en: {
       slug: "guides/open-teams-links-in-another-browser",
       title: "Open Teams links in a different browser (Windows and macOS)",
+      seoTitle: "Open Teams links in Chrome or Firefox instead of Edge",
       description:
-        "Microsoft Teams sends every link to Edge. Change the setting Teams already carries, and then decide what to do about the links that ignore it.",
-      lede: "Teams hands links to Edge whatever your default browser is. There is a setting for that, and it is the first thing to try — it costs nothing and solves it for most people.",
+        "On Windows, Microsoft Teams opens web links in Edge. Change the setting Teams already carries, and then decide what to do about the links that ignore it.",
+      seoDescription:
+        "Changed the Teams setting and links still open in Edge? What the setting fixes, what it does not, and how to send only Teams links to another browser.",
+      lede: "On Windows, Teams opens web links in Edge even if your default browser is another one. To change it, go to Settings, Files and links, Link open preference, and pick your default browser. Microsoft made this change only on Windows 10 and 11, so a Mac is not affected.",
       nativeTitle: "First, the setting Teams already has",
       nativeSteps: [
         {
           title: "Open the Teams settings",
-          body: "Click your picture at the top right, then Settings.",
+          body: "Click Settings and more, next to your profile picture, then Settings.",
         },
         {
           title: "Go to Files and links",
-          body: "Older builds call this section Files. Microsoft moves it around, so if the name does not match, look for the entry mentioning links.",
+          body: "It is in the list on the left. If you cannot find it, type «links» in the search box of the settings.",
         },
         {
           title: "Set links to open in your default browser",
-          body: "The option is usually called Link open preference, with Microsoft Edge and Default browser as the choices. Pick the default browser.",
+          body: "Under Link open preference, change Microsoft Edge to Default browser. Outlook for Windows shares this choice: change it in one and it changes in the other.",
         },
       ],
       gapTitle: "What that does not fix",
       gap: [
+        "If you cannot change the option, your organisation may have fixed the browser with a policy. Only its administrator can change that, and while it is fixed to Edge no browser picker receives those links.",
         "Some links still go straight to Edge down a channel of Microsoft's own that skips the default browser. Windows 11 does not allow another application to stand in the middle of it, so no tool can intercept those.",
         "Your default browser is still one browser. If you want work links in one and everything else in another, the setting does not help: it hands everything to the same place.",
-        "Links from Teams arrive wrapped in SafeLinks, so what your browser receives is a Microsoft redirect rather than the address you were sent.",
+        "If your organisation uses Microsoft's Safe Links, a click in Teams can go through a Microsoft checking page first, so your browser receives that page's address and not the one you were sent.",
       ],
-      toolTitle: "Choosing per link instead",
+      toolTitle: "Only Teams in one browser, the rest in another",
       tool: [
-        "TaBear makes itself the default browser and then asks you, or applies a rule you set earlier.",
+        "Leave Teams on Default browser and make TaBear the default browser of your computer. From then on it asks you where each link goes, or applies a rule you set earlier.",
         "A rule can match the application a link came from, so everything Teams opens goes to one browser while the rest of your links go to another.",
         "SafeLinks are unwrapped before any rule is matched, so the rule sees the real destination and so do you.",
-        "It is free and open source, for Windows, macOS and Linux (beta), with no account and no telemetry.",
+        "It is free and open source, for Windows, macOS and Linux (beta), with no account and no ads.",
       ],
+      also: { line: "Download it for Windows, macOS or Linux (beta):", url: "https://www.tabear.app/#download" },
       faq: [
         {
           q: "Why does Teams open Edge even though Chrome is my default browser?",
-          a: "Teams carries its own preference for where links open, and it ships set to Edge. Changing it under Settings, Files and links makes it respect the system default. Some links still bypass it through a channel only Edge answers to.",
+          a: "On Windows, Teams has its own preference for where links open, and Microsoft ships it set to Edge. Changing it under Settings, Files and links makes it follow the system default. Some links still bypass it through a channel only Edge answers to.",
         },
         {
           q: "Can I send only Teams links to one browser and keep the rest in another?",
@@ -56,48 +61,53 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "What is a SafeLink?",
-          a: "Microsoft rewrites links in Teams and Outlook so they pass through its own checking service first. The address your browser receives is that redirect, not the original, which is why rules based on the site often fail to match.",
+          a: "It is Microsoft's link check, for organisations with Defender for Office 365 and for Outlook.com mailboxes with Microsoft 365 Personal or Family. In Outlook it usually rewrites the links inside the email. In Teams the message keeps the original link and the check happens when you click. Either way, your browser may receive a Microsoft address first, which is why rules based on the site can fail.",
         },
       ],
     },
     es: {
       slug: "guias/abrir-enlaces-de-teams-en-otro-navegador",
       title: "Abrir enlaces de Teams en otro navegador (Windows y macOS)",
+      seoTitle: "Abrir enlaces de Teams en Chrome o Firefox, no en Edge",
       description:
-        "Microsoft Teams manda todos los enlaces a Edge. Cambia el ajuste que Teams ya trae y decide después qué hacer con los enlaces que no lo respetan.",
-      lede: "Teams entrega los enlaces a Edge sea cual sea tu navegador predeterminado. Hay un ajuste para eso, y es lo primero que conviene probar: no cuesta nada y a la mayoría le basta.",
+        "En Windows, Microsoft Teams abre los enlaces en Edge. Cambia el ajuste que Teams ya trae y decide después qué hacer con los enlaces que no lo respetan.",
+      seoDescription:
+        "¿Cambiaste el ajuste de Teams y los enlaces siguen abriéndose en Edge? Qué arregla, qué no, y cómo mandar solo los de Teams a otro navegador.",
+      lede: "En Windows, Teams abre los enlaces en Edge aunque tu navegador predeterminado sea otro. Para cambiarlo, entra en Configuración, Archivos y vínculos, busca la preferencia de apertura de vínculos y elige el navegador predeterminado. Microsoft hizo este cambio solo en Windows 10 y 11, así que un Mac no se ve afectado.",
       nativeTitle: "Primero, el ajuste que Teams ya tiene",
       nativeSteps: [
         {
           title: "Abre la configuración de Teams",
-          body: "Pulsa tu foto arriba a la derecha y entra en Configuración.",
+          body: "Pulsa Configuración y más, junto a tu foto de perfil, y luego Configuración.",
         },
         {
-          title: "Entra en Archivos y enlaces",
-          body: "En versiones anteriores la sección se llama solo Archivos. Microsoft la cambia de sitio, así que si el nombre no coincide busca la entrada que hable de enlaces.",
+          title: "Entra en Archivos y vínculos",
+          body: "Está en la lista de la izquierda. Si no la encuentras, escribe «vínculos» en el buscador de la configuración.",
         },
         {
           title: "Elige que los enlaces se abran en tu navegador predeterminado",
-          body: "La opción suele llamarse Preferencia de apertura de enlaces, con Microsoft Edge y Navegador predeterminado como alternativas. Elige la segunda.",
+          body: "En la preferencia de apertura de vínculos, cambia Microsoft Edge por el navegador predeterminado (puede decir «explorador»). Outlook para Windows comparte esta elección: si la cambias en uno, cambia en el otro.",
         },
       ],
       gapTitle: "Lo que eso no arregla",
       gap: [
+        "Si no puedes cambiar la opción, puede que tu organización haya fijado el navegador con una directiva. Solo su administrador puede cambiarla, y mientras esté fijada en Edge ningún selector de navegador recibe esos enlaces.",
         "Algunos enlaces siguen yendo directos a Edge por un canal propio de Microsoft que se salta el navegador predeterminado. Windows 11 no deja que otra aplicación se ponga en medio, así que ninguna herramienta puede interceptarlos.",
         "Tu navegador predeterminado sigue siendo uno solo. Si quieres lo del trabajo en uno y lo demás en otro, el ajuste no ayuda: lo manda todo al mismo sitio.",
-        "Los enlaces de Teams llegan envueltos en SafeLinks, así que lo que recibe tu navegador es un redirector de Microsoft y no la dirección que te mandaron.",
+        "Si tu organización usa Safe Links de Microsoft, un clic en Teams puede pasar antes por una página de comprobación, y tu navegador recibe la dirección de esa página y no la que te mandaron.",
       ],
-      toolTitle: "Elegir enlace a enlace",
+      toolTitle: "Solo Teams en un navegador, el resto en otro",
       tool: [
-        "TaBear se pone como navegador predeterminado y entonces te pregunta, o aplica la regla que dejaste puesta.",
+        "Deja Teams en navegador predeterminado y pon TaBear como navegador predeterminado del equipo. Desde ahí te pregunta adónde va cada enlace, o aplica la regla que dejaste puesta.",
         "Una regla puede ir por la aplicación de la que viene el enlace, así que todo lo que abre Teams va a un navegador mientras el resto va a otro.",
         "Los SafeLinks se desenvuelven antes de comparar ninguna regla, así que la regla ve la dirección real, y tú también.",
-        "Es gratuito y de código abierto, para Windows, macOS y Linux (beta), sin cuenta y sin telemetría.",
+        "Es gratuito y de código abierto, para Windows, macOS y Linux (beta), sin cuenta ni anuncios.",
       ],
+      also: { line: "Descárgalo para Windows, macOS o Linux (beta):", url: "https://www.tabear.app/es/#download" },
       faq: [
         {
           q: "¿Por qué Teams abre Edge si mi navegador predeterminado es Chrome?",
-          a: "Teams tiene su propia preferencia sobre dónde abrir los enlaces, y viene puesta en Edge. Cambiarla en Configuración, Archivos y enlaces hace que respete el predeterminado del sistema. Aun así, algunos enlaces se saltan ese ajuste por un canal al que solo responde Edge.",
+          a: "En Windows, Teams tiene su propia preferencia sobre dónde abrir los enlaces, y Microsoft la trae puesta en Edge. Cambiarla en Configuración, Archivos y vínculos hace que respete el predeterminado del sistema. Aun así, algunos enlaces se saltan ese ajuste por un canal al que solo responde Edge.",
         },
         {
           q: "¿Puedo mandar solo los enlaces de Teams a un navegador y dejar el resto en otro?",
@@ -105,7 +115,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "¿Qué es un SafeLink?",
-          a: "Microsoft reescribe los enlaces de Teams y Outlook para que pasen antes por su propio servicio de comprobación. La dirección que recibe tu navegador es ese redirector y no la original, y por eso fallan tantas veces las reglas basadas en el sitio.",
+          a: "Es la comprobación de enlaces de Microsoft, para organizaciones con Defender para Office 365 y para buzones de Outlook.com con Microsoft 365 Personal o Familia. En Outlook suele reescribir los enlaces dentro del correo. En Teams el mensaje conserva el enlace original y la comprobación ocurre al pulsarlo. En los dos casos tu navegador puede recibir antes una dirección de Microsoft, y por eso fallan a veces las reglas basadas en el sitio.",
         },
       ],
     },
@@ -114,22 +124,22 @@ const TABEAR_GUIDES: Guide[] = [
     id: "outlook-links",
     product: "tabear",
     published: "2026-09-24",
-    updated: "2026-12-21",
+    updated: "2026-12-24",
     en: {
       slug: "guides/open-outlook-links-in-chrome-or-firefox",
       title: "Open Outlook links in Chrome or Firefox instead of Edge",
       description:
         "How to change link handling in classic Outlook and the new Outlook on Windows 11, and how to route work emails to the right browser or profile.",
-      lede: "Outlook on Windows keeps its own link behaviour, separate from your system default. Whether you use classic Outlook or the new Outlook on Windows 11, start with the built-in setting first.",
+      lede: "Outlook for Windows opens web links in Edge even if your default browser is another one. In the new Outlook the setting is under Settings, General, Files and links; in classic Outlook, under File, Options, Advanced. Teams shares the same choice.",
       nativeTitle: "First, the settings Outlook already has",
       nativeSteps: [
         {
           title: "In classic Outlook: File, Options, Advanced",
-          body: "Scroll to Link Handling and change «Open hyperlinks from Outlook in» from Microsoft Edge to Default Browser.",
+          body: "Under File and browser preferences, set «Open hyperlinks from Outlook in» to your default browser.",
         },
         {
-          title: "In the new Outlook on Windows 11: Settings, General",
-          body: "Open the gear icon, check General for link preferences when offered by your build, and confirm your Windows default apps under Settings, Apps, Default apps for HTTP and HTTPS.",
+          title: "In the new Outlook: Settings, General, Files and links",
+          body: "Set «Open hyperlinks from Outlook in» to your default browser. The same choice also applies to Teams. If the option is missing or you cannot change it, your organisation may have fixed the browser with a policy. Then check in Windows, under Settings, Apps, Default apps, that your default browser is the one you want.",
         },
         {
           title: "Test a link outside Microsoft 365",
@@ -145,17 +155,18 @@ const TABEAR_GUIDES: Guide[] = [
       toolTitle: "Deciding per link",
       tool: [
         "TaBear can ask every time, or route by the site, by the profile, or by the application the link came from.",
-        "A rule can point at a particular Chrome or Edge profile, not just at the browser.",
-        "Free and open source, Windows, macOS and Linux (beta), no account and no telemetry.",
+        "A rule can point at a particular Chrome, Edge or Firefox profile, not just at the browser.",
+        "Free and open source, Windows, macOS and Linux (beta), no account and no ads.",
       ],
+      also: { line: "Download it for Windows, macOS or Linux (beta):", url: "https://www.tabear.app/#download" },
       faq: [
         {
           q: "Why do Outlook links ignore my default browser?",
-          a: "Classic Outlook carries its own preference under File, Options, Advanced. Until it is set to the default browser, it overrides what Windows says.",
+          a: "Outlook for Windows carries its own preference, and Microsoft ships it set to Edge. Until you set it to the default browser, it overrides what Windows says.",
         },
         {
           q: "How does the new Outlook on Windows 11 handle links?",
-          a: "The new Outlook follows Windows default HTTP/HTTPS handlers for regular links unless your build exposes a link preference under Settings, General, though Microsoft still routes some internal side-pane links directly to Edge.",
+          a: "It has its own setting: Settings, General, Files and links, «Open hyperlinks from Outlook in». What you choose there also applies to Teams.",
         },
       ],
     },
@@ -164,16 +175,16 @@ const TABEAR_GUIDES: Guide[] = [
       title: "Abrir enlaces de Outlook en Chrome o Firefox en vez de Edge",
       description:
         "Cómo cambiar dónde abre los enlaces el Outlook clásico y el nuevo Outlook de Windows 11, y cómo mandar cada correo al navegador o perfil correcto.",
-      lede: "Outlook en Windows maneja los enlaces con sus propias reglas, aparte del navegador predeterminado. Tanto en el Outlook clásico como en el nuevo Outlook de Windows 11, conviene empezar por el ajuste integrado.",
+      lede: "Outlook para Windows abre los enlaces en Edge aunque tu navegador predeterminado sea otro. En el nuevo Outlook el ajuste está en Configuración, General, Archivos y vínculos; en el clásico, en Archivo, Opciones, Avanzado. Teams comparte la misma elección.",
       nativeTitle: "Primero, los ajustes que Outlook ya tiene",
       nativeSteps: [
         {
           title: "En el Outlook clásico: Archivo, Opciones, Avanzado",
-          body: "Baja hasta la sección de hipervínculos y cambia «Abrir hipervínculos de Outlook en» de Microsoft Edge a Navegador predeterminado.",
+          body: "En las preferencias de archivos y navegador, busca la opción que dice dónde se abren los hipervínculos de Outlook y pon tu navegador predeterminado.",
         },
         {
-          title: "En el nuevo Outlook de Windows 11: Configuración, General",
-          body: "Pulsa el ícono del engranaje, revisa en General si tu compilación muestra la preferencia de vínculos y verifica en Windows (Configuración, Aplicaciones, Aplicaciones predeterminadas) el navegador asignado a HTTP y HTTPS.",
+          title: "En el nuevo Outlook: Configuración, General, Archivos y vínculos",
+          body: "Busca la opción que dice dónde se abren los hipervínculos de Outlook y pon tu navegador predeterminado. La misma elección vale también para Teams. Si la opción no aparece o no puedes cambiarla, puede que tu organización haya fijado el navegador con una directiva. Después revisa en Windows, en Configuración, Aplicaciones, Aplicaciones predeterminadas, que tu navegador predeterminado sea el que quieres.",
         },
         {
           title: "Prueba con un enlace corriente",
@@ -189,17 +200,18 @@ const TABEAR_GUIDES: Guide[] = [
       toolTitle: "Decidir enlace a enlace",
       tool: [
         "TaBear puede preguntar cada vez, o decidir por el sitio, por el perfil, o por la aplicación de la que viene el enlace.",
-        "Una regla puede apuntar a un perfil concreto de Chrome o de Edge, no solo al navegador.",
-        "Gratuito y de código abierto, Windows, macOS y Linux (beta), sin cuenta y sin telemetría.",
+        "Una regla puede apuntar a un perfil concreto de Chrome, Edge o Firefox, no solo al navegador.",
+        "Gratuito y de código abierto, Windows, macOS y Linux (beta), sin cuenta ni anuncios.",
       ],
+      also: { line: "Descárgalo para Windows, macOS o Linux (beta):", url: "https://www.tabear.app/es/#download" },
       faq: [
         {
           q: "¿Por qué los enlaces de Outlook ignoran mi navegador predeterminado?",
-          a: "El Outlook clásico tiene su propia preferencia en Archivo, Opciones, Avanzado. Mientras no esté puesta en el navegador predeterminado, manda sobre lo que diga Windows.",
+          a: "Outlook para Windows tiene su propia preferencia, y Microsoft la trae puesta en Edge. Mientras no la pongas en el navegador predeterminado, manda sobre lo que diga Windows.",
         },
         {
           q: "¿Cómo maneja los enlaces el nuevo Outlook en Windows 11?",
-          a: "El nuevo Outlook usa el navegador predeterminado de Windows para HTTP/HTTPS salvo cuando tu versión muestra una preferencia propia en Configuración, General, aunque Microsoft sigue abriendo algunos paneles internos directamente en Edge.",
+          a: "Tiene su propio ajuste en Configuración, General, Archivos y vínculos: ahí eliges dónde se abren los hipervínculos de Outlook. Lo que elijas vale también para Teams.",
         },
       ],
     },
@@ -294,18 +306,20 @@ const TABEAR_GUIDES: Guide[] = [
     id: "browserosaurus",
     product: "tabear",
     published: "2026-09-24",
-    updated: "2026-12-21",
+    updated: "2026-12-24",
     en: {
       slug: "guides/browserosaurus-alternative",
       title: "A Browserosaurus alternative that is still maintained",
       description:
-        "Browserosaurus is no longer maintained and its own readme points elsewhere. What the alternatives are, on macOS and on Windows.",
-      lede: "Browserosaurus was the browser picker a lot of people on macOS settled on. Its author has stopped maintaining it and the readme now sends readers to other projects. If you are looking for where to go next, this is the landscape.",
+        "Browserosaurus is no longer maintained, and its author recommends other projects. What the alternatives are, on macOS and on Windows.",
+      seoDescription:
+        "TaBear is a free, open source alternative to Browserosaurus that is still maintained, on macOS and Windows. The others: Browserino, Burly, Velja and more.",
+      lede: "Browserosaurus was the browser picker a lot of people on macOS settled on. Its author has stopped maintaining it and recommends other projects in a farewell post. If you are looking for where to go next, this is the landscape.",
       nativeTitle: "What happened to Browserosaurus",
       nativeSteps: [
         {
           title: "It is no longer maintained",
-          body: "The repository says so at the top, and points its readers at Browserino.",
+          body: "The repository says so at the top and links to a farewell post that recommends Browserino and Velja.",
         },
         {
           title: "It still works, for now",
@@ -314,9 +328,10 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       gapTitle: "What the alternatives are",
       gap: [
-        "Browserino, macOS only, GPL-3.0. The one Browserosaurus itself recommends.",
+        "Browserino, macOS only, GPL-3.0. The closest to the original, according to the author of Browserosaurus.",
+        "Burly, macOS only, free, closed source; an optional one-time $1.99 removes the promotions its picker sometimes shows. It sends each link to a browser profile, Safari profiles included.",
         "Finicky, macOS only, MIT. Configured by writing a file rather than by clicking.",
-        "Velja, macOS only, free but closed source.",
+        "Velja, closed source. macOS 26 or later, $10 once with a free trial; its older versions for macOS 12 to 15 are free.",
         "Choosy, macOS only, paid.",
         "TaBear, Windows, macOS and Linux (beta), GPL-3.0.",
       ],
@@ -325,16 +340,16 @@ const TABEAR_GUIDES: Guide[] = [
         "Most pickers exist for one platform only, which means learning two tools and keeping two sets of rules.",
         "TaBear is one application for both, and for Linux in beta, with the same rules and the same window.",
         "It matches on the site, on the browser profile, or on the application a link came from, and unwraps Microsoft SafeLinks.",
-        "Free and open source, no account and no telemetry.",
+        "Free and open source, no account and no ads.",
       ],
       faq: [
         {
           q: "Is Browserosaurus dead?",
-          a: "It is not maintained any more. The repository is still there and the application still runs, but no new releases are coming, and the readme points readers at Browserino.",
+          a: "It is not maintained any more. The repository is still there and the application still runs, but no new releases are coming. Its author recommends Browserino, as a near identical replacement, and Velja.",
         },
         {
           q: "Which browser picker works on Windows and macOS?",
-          a: "Most are built for one platform. Browserino, Finicky, Velja and Choosy are macOS only; BrowserPicker is Windows only, and Browser Tamer runs on Windows and Linux. TaBear and Switchbar cover both, and of those only TaBear is open source.",
+          a: "Most are built for one platform. Browserino, Burly, Finicky, Velja and Choosy are macOS only; BrowserPicker is Windows only, and Browser Tamer runs on Windows and Linux. TaBear and Switchbar cover both, and of those only TaBear is open source.",
         },
       ],
     },
@@ -342,13 +357,15 @@ const TABEAR_GUIDES: Guide[] = [
       slug: "guias/alternativa-a-browserosaurus",
       title: "Una alternativa a Browserosaurus que siga mantenida",
       description:
-        "Browserosaurus ya no se mantiene y su propio readme remite a otros proyectos. Cuáles son las alternativas, en macOS y en Windows.",
-      lede: "Browserosaurus fue el selector de navegador en el que mucha gente de macOS se quedó. Su autor dejó de mantenerlo y el readme manda ahora a sus lectores a otros proyectos. Si buscas adónde ir, este es el panorama.",
+        "Browserosaurus ya no se mantiene y su autor recomienda otros proyectos. Cuáles son las alternativas, en macOS y en Windows.",
+      seoDescription:
+        "TaBear es una alternativa a Browserosaurus gratis, de código abierto y mantenida, para macOS y Windows. Cuáles son las otras: Browserino, Burly, Velja y más.",
+      lede: "Browserosaurus fue el selector de navegador en el que mucha gente de macOS se quedó. Su autor dejó de mantenerlo y en su despedida recomienda otros proyectos. Si buscas adónde ir, este es el panorama.",
       nativeTitle: "Qué pasó con Browserosaurus",
       nativeSteps: [
         {
           title: "Ya no se mantiene",
-          body: "El repositorio lo dice arriba del todo y remite a sus lectores a Browserino.",
+          body: "El repositorio lo dice arriba del todo y enlaza una despedida que recomienda Browserino y Velja.",
         },
         {
           title: "Sigue funcionando, por ahora",
@@ -357,9 +374,10 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       gapTitle: "Cuáles son las alternativas",
       gap: [
-        "Browserino, solo macOS, GPL-3.0. Es la que el propio Browserosaurus recomienda.",
+        "Browserino, solo macOS, GPL-3.0. La más parecida a la original, según el autor de Browserosaurus.",
+        "Burly, solo macOS, gratis, código cerrado; un pago único y opcional de 1,99 dólares quita las promociones que a veces muestra su selector. Manda cada enlace a un perfil de navegador, también a los de Safari.",
         "Finicky, solo macOS, MIT. Se configura escribiendo un archivo en vez de pulsando.",
-        "Velja, solo macOS, gratuito pero de código cerrado.",
+        "Velja, código cerrado. macOS 26 o posterior, 10 dólares una sola vez y con prueba gratis; sus versiones anteriores para macOS 12 a 15 son gratis.",
         "Choosy, solo macOS, de pago.",
         "TaBear, Windows, macOS y Linux (beta), GPL-3.0.",
       ],
@@ -368,16 +386,16 @@ const TABEAR_GUIDES: Guide[] = [
         "Casi todos los selectores existen para una sola plataforma, lo que obliga a aprender dos herramientas y mantener dos juegos de reglas.",
         "TaBear es una sola aplicación para las dos, y para Linux en beta, con las mismas reglas y la misma ventana.",
         "Decide por el sitio, por el perfil del navegador o por la aplicación de la que viene el enlace, y desenvuelve los SafeLinks de Microsoft.",
-        "Gratuito y de código abierto, sin cuenta y sin telemetría.",
+        "Gratuito y de código abierto, sin cuenta ni anuncios.",
       ],
       faq: [
         {
           q: "¿Browserosaurus está muerto?",
-          a: "Ya no se mantiene. El repositorio sigue ahí y la aplicación todavía funciona, pero no vendrán versiones nuevas, y el readme remite a Browserino.",
+          a: "Ya no se mantiene. El repositorio sigue ahí y la aplicación todavía funciona, pero no vendrán versiones nuevas. Su autor recomienda Browserino, como reemplazo casi idéntico, y Velja.",
         },
         {
           q: "¿Qué selector de navegador funciona en Windows y en macOS?",
-          a: "Casi todos están hechos para una sola plataforma. Browserino, Finicky, Velja y Choosy son solo de macOS; BrowserPicker es solo de Windows, y Browser Tamer funciona en Windows y Linux. TaBear y Switchbar cubren las dos, y de esos solo TaBear es de código abierto.",
+          a: "Casi todos están hechos para una sola plataforma. Browserino, Burly, Finicky, Velja y Choosy son solo de macOS; BrowserPicker es solo de Windows, y Browser Tamer funciona en Windows y Linux. TaBear y Switchbar cubren las dos, y de esos solo TaBear es de código abierto.",
         },
       ],
     },
@@ -386,13 +404,13 @@ const TABEAR_GUIDES: Guide[] = [
     id: "unwrap-safelinks",
     product: "tabear",
     published: "2026-11-26",
-    updated: "2026-12-21",
+    updated: "2026-12-24",
     en: {
       slug: "guides/unwrap-microsoft-safelinks-before-opening-browser",
       title: "Unwrap Microsoft SafeLinks before opening your browser",
       description:
-        "Outlook and Teams wrap links in safelinks.protection.outlook.com redirects that break browser routing rules. How they work and how to unwrap them locally.",
-      lede: "Microsoft Defender SafeLinks rewrites every URL inside work emails and Teams chats into a long redirect under safelinks.protection.outlook.com. That breaks domain rules, clutters shared links and hides where a click really goes.",
+        "Outlook rewrites work links as safelinks.protection.outlook.com and Teams checks them on click, which breaks browser rules. How to get the real address back.",
+      lede: "In organisations with Defender for Office 365, and in Outlook.com mailboxes with Microsoft 365 Personal or Family, Safe Links rewrites the links inside emails as long redirects under safelinks.protection.outlook.com. In Teams the message keeps the original link, but the click can pass through a Microsoft page. Either way, your browser rules see Microsoft's address instead of the real one.",
       nativeTitle: "What you can check first",
       nativeSteps: [
         {
@@ -407,15 +425,16 @@ const TABEAR_GUIDES: Guide[] = [
       gapTitle: "Why browser extensions arrive too late",
       gap: [
         "By the time a browser extension decodes a SafeLink, Windows or macOS has already opened the wrong browser or wrong work profile.",
-        "Domain routing rules fail because the host they see is always safelinks.protection.outlook.com instead of github.com, jira or figma.com.",
-        "Disabling SafeLinks globally requires an Exchange administrator policy and is usually blocked on corporate tenants.",
+        "Domain routing rules fail because the address they see is Microsoft's, such as safelinks.protection.outlook.com, instead of github.com, jira or figma.com.",
+        "In an organisation, only an administrator can turn SafeLinks off, and it is usually not up to you. With a personal Outlook.com mailbox you can, at outlook.live.com under Settings, Subscription, Security, but only for messages that arrive afterwards.",
       ],
       toolTitle: "Unwrapping before any rule runs",
       tool: [
         "TaBear sits between Outlook or Teams and your browsers, unwrapping Microsoft SafeLinks locally on your machine before matching any rule.",
         "Both the rule engine and the picker beside your cursor see the real destination address immediately.",
         "Your work Jira, GitHub and Figma links land in the exact Chrome, Edge or Firefox profile they belong to.",
-        "Free and open source under GPL-3.0 for Windows, macOS and Linux (beta), with no account and no telemetry.",
+        "The browser then opens the real address directly, so it skips the check Microsoft's page makes when you click. If your organisation requires that check, ask before using TaBear.",
+        "Free and open source under GPL-3.0 for Windows, macOS and Linux (beta), with no account and no ads.",
       ],
       faq: [
         {
@@ -424,7 +443,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "Why do browser-picker rules fail on Outlook and Teams links?",
-          a: "Because the incoming URL starts with *.safelinks.protection.outlook.com instead of the actual destination domain. Unwrapping it first lets domain rules match reliably.",
+          a: "Because the address that arrives is Microsoft's, such as *.safelinks.protection.outlook.com, and not the real destination. Unwrapping it first lets domain rules match.",
         },
       ],
     },
@@ -433,8 +452,8 @@ const TABEAR_GUIDES: Guide[] = [
       title: "Desenvolver SafeLinks de Outlook y Teams antes de abrir el navegador",
       seoTitle: "Desenvolver SafeLinks de Outlook y Teams antes del navegador",
       description:
-        "Outlook y Teams envuelven los enlaces en safelinks.protection.outlook.com y rompen tus reglas de navegador. Cómo funcionan y cómo desenvolverlos en local.",
-      lede: "Microsoft Defender SafeLinks reescribe cada URL en correos de trabajo y chats de Teams en un redirector largo bajo safelinks.protection.outlook.com. Eso rompe las reglas por dominio, ensucia los enlaces al copiarlos y oculta el destino real.",
+        "Outlook reescribe los enlaces como safelinks.protection.outlook.com y Teams los comprueba al pulsarlos: eso rompe tus reglas. Cómo recuperar la dirección real.",
+      lede: "En organizaciones con Defender para Office 365, y en buzones de Outlook.com con Microsoft 365 Personal o Familia, Safe Links reescribe los enlaces de los correos como redirectores largos bajo safelinks.protection.outlook.com. En Teams el mensaje conserva el enlace original, pero el clic puede pasar por una página de Microsoft. En los dos casos, tus reglas ven la dirección de Microsoft y no la real.",
       nativeTitle: "Qué puedes comprobar primero",
       nativeSteps: [
         {
@@ -449,15 +468,16 @@ const TABEAR_GUIDES: Guide[] = [
       gapTitle: "Por qué las extensiones del navegador llegan tarde",
       gap: [
         "Cuando una extensión decodifica el SafeLink, Windows o macOS ya abrieron el navegador equivocado o el perfil personal en vez del perfil de trabajo.",
-        "Las reglas por dominio fallan porque el host que reciben siempre es safelinks.protection.outlook.com en lugar de github.com, jira o figma.com.",
-        "Desactivar SafeLinks requiere permisos de administrador de Microsoft 365 y casi nunca está disponible para el usuario.",
+        "Las reglas por dominio fallan porque la dirección que reciben es de Microsoft, por ejemplo safelinks.protection.outlook.com, en lugar de github.com, jira o figma.com.",
+        "En una organización, solo un administrador puede desactivar SafeLinks, y casi nunca depende de ti. En un buzón personal de Outlook.com sí puedes, en outlook.live.com, en Configuración, Suscripción, Seguridad, pero solo para los mensajes que lleguen después.",
       ],
       toolTitle: "Desenvolver antes de evaluar ninguna regla",
       tool: [
         "TaBear se sitúa entre Outlook o Teams y tus navegadores, desenvolviendo los SafeLinks de Microsoft localmente antes de evaluar cualquier regla.",
         "Tanto el motor de reglas como el selector junto al cursor ven la dirección real al instante.",
         "Tus enlaces de Jira, GitHub o Figma aterrizan en el perfil exacto de Chrome, Edge o Firefox que corresponde.",
-        "Gratuito y de código abierto bajo GPL-3.0 para Windows, macOS y Linux (beta), sin cuenta y sin telemetría.",
+        "El navegador abre entonces la dirección real directamente, así que se salta la comprobación que hace la página de Microsoft al pulsar. Si tu organización exige esa comprobación, pregunta antes de usar TaBear.",
+        "Gratuito y de código abierto bajo GPL-3.0 para Windows, macOS y Linux (beta), sin cuenta ni anuncios.",
       ],
       faq: [
         {
@@ -466,7 +486,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "¿Por qué fallan las reglas por sitio en enlaces de Outlook y Teams?",
-          a: "Porque la URL entrante empieza por *.safelinks.protection.outlook.com en lugar del dominio real. Al desenvolverlo antes, las reglas por dominio vuelven a coincidir.",
+          a: "Porque la dirección que llega es de Microsoft, por ejemplo *.safelinks.protection.outlook.com, y no la del destino real. Al desenvolverla antes, las reglas por dominio vuelven a coincidir.",
         },
       ],
     },
