@@ -196,6 +196,12 @@ const EN: Words = {
       },
     ],
   },
+  faq: {
+    title: "Questions about the clipboard on a Mac",
+    items: [
+      { q: "Doesn't macOS already have a clipboard history?", a: "Yes, since macOS 26, inside Spotlight: Command-Space, then Command-4. It keeps up to 7 days, and for many people that is enough. CoPanda keeps the history for as long as you choose, works from macOS 13.3, and is the same app on Windows." },
+    ],
+  },
   sources: "Sources",
   back: "Download CoPanda",
 };
@@ -327,6 +333,12 @@ const ES: Words = {
           { name: "CoPanda", text: "No tiene versión para Linux ni app para el teléfono, no se programa con scripts y no sincroniza entre computadores: el historial se mueve con un archivo de respaldo." },
         ],
       },
+    ],
+  },
+  faq: {
+    title: "Preguntas sobre el portapapeles en Mac",
+    items: [
+      { q: "¿macOS no tiene ya un historial del portapapeles?", a: "Sí, desde macOS 26, dentro de Spotlight: Comando + barra espaciadora y luego Comando + 4. Guarda hasta 7 días, y a mucha gente le basta. CoPanda guarda el historial por el tiempo que elijas, funciona desde macOS 13.3 y es la misma app en Windows." },
     ],
   },
   sources: "Fuentes",
