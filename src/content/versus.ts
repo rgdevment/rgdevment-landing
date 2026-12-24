@@ -280,14 +280,14 @@ export const VERSUS: Versus[] = [
       heading: "CoPanda vs Maccy",
       short: "CoPanda vs Maccy",
       meta: "Side-by-side comparison of CoPanda and Maccy: Windows and macOS 13.3+ support, kind filters, Paste as… formats, .cpbackup export, OCR and privacy.",
-      lede: "Both are free, open source clipboard managers that search text inside images, paste as plain text, ignore password manager secrets and stay local without cloud sync. Maccy is a small, keyboard-first native app for macOS 14+ under MIT, while CoPanda runs on Windows 10/11 and macOS 13.3+ (GPL-3.0-only) and adds fifteen kind filters, Paste as… format conversions, .cpbackup file export and zero telemetry.",
+      lede: "Both are free, open source clipboard managers that search text inside images, paste as plain text, ignore password manager secrets and stay local without cloud sync. Maccy is a small, keyboard-first native app for macOS 14+ under MIT, while CoPanda runs on Windows 10/11 and macOS 13.3+ (GPL-3.0-only) and adds fifteen kind filters, Paste as… format conversions and .cpbackup file export.",
       chooseOwn: {
         title: "Choose CoPanda if…",
         points: [
           "You work on Windows 10/11, run macOS 13 (13.3+), or switch between a Windows PC and a Mac and want one clipboard history tool.",
           "You want to filter clips by fifteen kinds (such as #image) or paste the same clip as Markdown, formatted JSON or another colour notation.",
-          "You want to export and import your full history, images and settings as a .cpbackup file, or set retention by days (7, 30 or 90 days) as well as forever.",
-          "You want zero telemetry with no error reports — CoPanda only checks whether a new version is out, sending nothing.",
+          "You want to export and import your full history, images included, as a .cpbackup file, with a password if you like, or set retention by days (7, 30 or 90 days) as well as forever.",
+          "You want no usage reports and no error reports: CoPanda only checks whether a new version is out, saying which one you run.",
         ],
       },
       chooseRival: {
@@ -309,7 +309,7 @@ export const VERSUS: Versus[] = [
         },
         {
           q: "Can you export your clipboard history from Maccy or CoPanda?",
-          a: "Maccy does not offer history export and import as a file. CoPanda exports and imports your history, images and settings in a single .cpbackup file so you can move it between machines.",
+          a: "Maccy does not offer history export and import as a file. CoPanda exports and imports your history, images included, in a single .cpbackup file so you can move it between machines. Settings are not in it.",
         },
       ],
     },
@@ -317,15 +317,15 @@ export const VERSUS: Versus[] = [
       title: "CoPanda vs Maccy: gestor de portapapeles en Mac y Windows",
       heading: "CoPanda frente a Maccy",
       short: "CoPanda vs Maccy",
-      meta: "Comparativa directa entre CoPanda y Maccy: soporte en Windows y macOS 13.3+, filtros por tipo, Pegar como…, respaldo .cpbackup, OCR y telemetría.",
-      lede: "Ambos son gestores de portapapeles gratis y de código abierto que buscan texto dentro de imágenes, pegan sin formato, ignoran secretos de gestores de contraseñas y funcionan sin sincronización en la nube. Maccy es pequeño, rápido y nativo para macOS 14+ bajo licencia MIT, mientras que CoPanda corre en Windows 10/11 y macOS 13.3+ (GPL-3.0-only) y suma quince filtros por tipo, conversiones al pegar, respaldo .cpbackup y cero telemetría.",
+      meta: "Comparativa directa entre CoPanda y Maccy: soporte en Windows y macOS 13.3+, filtros por tipo, Pegar como…, respaldo .cpbackup, OCR y privacidad.",
+      lede: "Ambos son gestores de portapapeles gratis y de código abierto que buscan texto dentro de imágenes, pegan sin formato, ignoran secretos de gestores de contraseñas y funcionan sin sincronización en la nube. Maccy es pequeño, rápido y nativo para macOS 14+ bajo licencia MIT, mientras que CoPanda corre en Windows 10/11 y macOS 13.3+ (GPL-3.0-only) y suma quince filtros por tipo, conversiones al pegar y respaldo .cpbackup.",
       chooseOwn: {
         title: "Elige CoPanda si…",
         points: [
           "Trabajas en Windows 10/11, usas macOS 13 (13.3+) o alternas entre Windows y Mac y quieres la misma herramienta en ambos.",
           "Necesitas filtrar el historial por quince tipos (con #imagen o un clic) o pegar un mismo recorte como Markdown, JSON formateado o un color en otra notación.",
-          "Quieres exportar e importar el historial completo con imágenes y ajustes en un archivo .cpbackup, o elegir retención por días (7, 30 o 90 días) además de para siempre.",
-          "Prefieres cero telemetría sin informes de errores: CoPanda solo revisa si hay una versión nueva, sin enviar nada.",
+          "Quieres exportar e importar el historial completo, con sus imágenes, en un archivo .cpbackup, con contraseña si quieres, o elegir retención por días (7, 30 o 90 días) además de para siempre.",
+          "Prefieres que no salgan informes de uso ni de errores: CoPanda solo revisa si hay una versión nueva y dice cuál tienes.",
         ],
       },
       chooseRival: {
@@ -347,7 +347,7 @@ export const VERSUS: Versus[] = [
         },
         {
           q: "¿Se puede exportar el historial en Maccy o en CoPanda?",
-          a: "Maccy no incluye exportación ni importación del historial como archivo. CoPanda guarda tu historial, imágenes y ajustes en un archivo .cpbackup para respaldarlo o moverlo a otro equipo.",
+          a: "Maccy no incluye exportación ni importación del historial como archivo. CoPanda guarda tu historial, con sus imágenes, en un archivo .cpbackup para respaldarlo o moverlo a otro equipo. Los ajustes no van en él.",
         },
       ],
     },
@@ -367,8 +367,8 @@ export const VERSUS: Versus[] = [
         title: "Choose CoPanda if…",
         points: [
           "You want search to read and index text inside copied images in your history automatically via offline system OCR.",
-          "You want fifteen kind filters (such as #image), plain-text paste shortcuts (Shift+Enter or Alt+Shift+V) and Paste as… conversions for Markdown, formatted JSON and colours ready out of the box.",
-          "You prefer time-based history retention (7, 30 or 90 days, or forever) and a single .cpbackup export containing history, images and settings.",
+          "You want fifteen kind filters (such as #image), plain-text paste shortcuts (Shift+Enter, or Alt+Shift+V on Windows and ⌃⇧V on a Mac) and Paste as… conversions for Markdown, formatted JSON and colours ready out of the box.",
+          "You prefer time-based history retention (7, 30 or 90 days, or forever) and a single .cpbackup export with the history and its images.",
           "You use Windows 10/11 or macOS 13.3+ and do not want to maintain custom commands or scripts.",
         ],
       },
@@ -391,7 +391,7 @@ export const VERSUS: Versus[] = [
         },
         {
           q: "Do I need to add commands in CoPanda to paste as plain text or format JSON?",
-          a: "No. Plain-text paste (Shift+Enter or Alt+Shift+V) and Paste as… formats such as Markdown, formatted JSON or colour notations are built into CoPanda. In CopyQ, plain-text paste and custom transformations are set up through commands.",
+          a: "No. Plain-text paste (Shift+Enter, or Alt+Shift+V on Windows and ⌃⇧V on a Mac) and Paste as… formats such as Markdown, formatted JSON or colour notations are built into CoPanda. In CopyQ, plain-text paste and custom transformations are set up through commands.",
         },
       ],
     },
@@ -405,8 +405,8 @@ export const VERSUS: Versus[] = [
         title: "Elige CoPanda si…",
         points: [
           "Quieres buscar texto dentro de las imágenes guardadas en tu historial de forma automática con el OCR local del sistema.",
-          "Prefieres tener listos de serie quince filtros por tipo (con #imagen o un clic), pegado sin formato (Shift+Enter o Alt+Shift+V) y conversiones a Markdown, JSON formateado o colores.",
-          "Quieres retención por días (7, 30 o 90 días, o para siempre) y exportar historial, imágenes y ajustes en un único archivo .cpbackup.",
+          "Prefieres tener listos de serie quince filtros por tipo (con #imagen o un clic), pegado sin formato (Shift+Enter, o Alt+Shift+V en Windows y ⌃⇧V en Mac) y conversiones a Markdown, JSON formateado o colores.",
+          "Quieres retención por días (7, 30 o 90 días, o para siempre) y exportar el historial y sus imágenes en un único archivo .cpbackup.",
           "Trabajas en Windows 10/11 o macOS 13.3+ y no necesitas escribir scripts ni mantener comandos propios.",
         ],
       },
@@ -429,7 +429,7 @@ export const VERSUS: Versus[] = [
         },
         {
           q: "¿Hay que agregar comandos en CoPanda para pegar sin formato o en JSON?",
-          a: "No. En CoPanda el pegado sin formato (Shift+Enter o Alt+Shift+V) y las opciones de Pegar como… para Markdown, JSON formateado o colores vienen integrados. En CopyQ se configuran mediante comandos.",
+          a: "No. En CoPanda el pegado sin formato (Shift+Enter, o Alt+Shift+V en Windows y ⌃⇧V en Mac) y las opciones de Pegar como… para Markdown, JSON formateado o colores vienen integrados. En CopyQ se configuran mediante comandos.",
         },
       ],
     },

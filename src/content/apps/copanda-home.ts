@@ -157,8 +157,8 @@ export const HOME_EN: CopandaHome = {
       from: "1Password",
       verdict: "Marked secret · never kept",
     },
-    backup: { title: "Yours to take along", body: "Export the history, images and settings as a backup file, and import it on another computer.", file: "Backup file", out: "Export", in: "Import" },
-    banner: { title: "Your history stays on this computer.", line: "No cloud, no sync, no tracking.", go: "What stays on your disk" },
+    backup: { title: "Yours to take along", body: "Export the history and its images as a backup file, and import it on another computer.", file: "Backup file", out: "Export", in: "Import" },
+    banner: { title: "Your history stays on this computer.", line: "No cloud and no sync.", go: "What stays on your disk" },
   },
   pasteAs: {
     eyebrow: "Paste as…",
@@ -295,8 +295,8 @@ export const HOME_ES: CopandaHome = {
       from: "1Password",
       verdict: "Marcado como secreto · nunca se guarda",
     },
-    backup: { title: "Tuyo para llevarlo", body: "Exporta el historial, las imágenes y los ajustes como copia de seguridad, e impórtalos en otro equipo.", file: "Copia de seguridad", out: "Exportar", in: "Importar" },
-    banner: { title: "Tu historial se queda en este equipo.", line: "Sin nube, sin sincronización y sin rastreo.", go: "Qué se queda en tu disco" },
+    backup: { title: "Tuyo para llevarlo", body: "Exporta el historial y sus imágenes como copia de seguridad, e impórtala en otro equipo.", file: "Copia de seguridad", out: "Exportar", in: "Importar" },
+    banner: { title: "Tu historial se queda en este equipo.", line: "Sin nube y sin sincronización.", go: "Qué se queda en tu disco" },
   },
   pasteAs: {
     eyebrow: "Pegar como…",

@@ -38,7 +38,7 @@ export const COPANDA_GUIDES: Guide[] = [
       tool: [
         "CoPanda keeps a history that survives restarts and that you can search.",
         "What a password manager marks as secret is ignored, so the passwords it hands over never reach the history.",
-        "History, images and settings can be exported and imported as a backup file.",
+        "Your history and its images can be exported and imported as a backup file.",
         "Free and open source under the GPL-3.0, for Windows and macOS.",
       ],
       faq: [
@@ -88,7 +88,7 @@ export const COPANDA_GUIDES: Guide[] = [
       tool: [
         "CoPanda guarda un historial que sobrevive a los reinicios y en el que puedes buscar.",
         "Lo que un gestor de contraseñas marca como secreto se ignora, así que las contraseñas que entrega nunca entran en el historial.",
-        "El historial, las imágenes y los ajustes se pueden exportar e importar como copia de seguridad.",
+        "El historial y sus imágenes se pueden exportar e importar como copia de seguridad.",
         "Gratuito y de código abierto bajo la GPL-3.0, para Windows y macOS.",
       ],
       faq: [

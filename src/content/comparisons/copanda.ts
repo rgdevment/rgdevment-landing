@@ -131,7 +131,7 @@ const EN: Words = {
     },
     {
       label: "Paste as plain text",
-      cells: [yes("Shift+Enter, or Alt+Shift+V without opening it"), no("Not in Win+V"), yes(), yes("A command you add"), yes(), yes(), yes()],
+      cells: [yes("Shift+Enter in the panel; Alt+Shift+V, or ⌃⇧V on a Mac, without opening it"), no("Not in Win+V"), yes(), yes("A command you add"), yes(), yes(), yes()],
     },
     {
       label: "Leaves out what password managers mark as secret",
@@ -139,7 +139,7 @@ const EN: Words = {
     },
     {
       label: "Export and import the history as a file",
-      cells: [yes("A .cpbackup with images and settings"), no(), yes(), yes(), no(), no("Only through Time Machine or iCloud"), yes("In an encrypted export file")],
+      cells: [yes("A .cpbackup with images and pins; a password is optional"), no(), yes(), yes(), no(), no("Only through Time Machine or iCloud"), yes("In an encrypted export file")],
     },
     {
       label: "Free, with no paid tier",
@@ -270,7 +270,7 @@ const ES: Words = {
     },
     {
       label: "Pegar como texto sin formato",
-      cells: [yes("Shift+Enter, o Alt+Shift+V sin abrirlo"), no("No en Win+V"), yes(), yes("Un comando que agregas"), yes(), yes(), yes()],
+      cells: [yes("Shift+Enter en el panel; Alt+Shift+V, o ⌃⇧V en Mac, sin abrirlo"), no("No en Win+V"), yes(), yes("Un comando que agregas"), yes(), yes(), yes()],
     },
     {
       label: "Deja fuera lo que los gestores de contraseñas marcan como secreto",
@@ -278,7 +278,7 @@ const ES: Words = {
     },
     {
       label: "Exportar e importar el historial como archivo",
-      cells: [yes("Un .cpbackup con imágenes y ajustes"), no(), yes(), yes(), no(), no("Solo con Time Machine o iCloud"), yes("En un archivo de exportación cifrado")],
+      cells: [yes("Un .cpbackup con imágenes y lo anclado; la contraseña es opcional"), no(), yes(), yes(), no(), no("Solo con Time Machine o iCloud"), yes("En un archivo de exportación cifrado")],
     },
     {
       label: "Gratis, sin versión de pago",
@@ -345,4 +345,4 @@ const ES: Words = {
   back: "Descargar CoPanda",
 };
 
-export const COPANDA: Comparison = { updated: "2026-11-10", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
+export const COPANDA: Comparison = { updated: "2026-12-24", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
