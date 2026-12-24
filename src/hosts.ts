@@ -53,7 +53,7 @@ export function renamed(more: Record<string, string> = {}): string {
 /// A repository rename is fixed by editing the line of that product, and nothing else.
 export const REPOS: Record<string, string> = { tisty: "Tisty", tabear: "LinkUnbound", copanda: "CopyPaste" };
 
-const FEEDS = "https://raw.githubusercontent.com/rgdevment";
+const FEEDS = "https://raw.githubusercontent.com/rgment-dev";
 
 /// Where a product's update files really live.
 export function feedOf(product: string): string {
