@@ -34,6 +34,7 @@ const mac = kit.macArm?.url;
         {home.getMac}
       </a>
     </div>
+    {kit.macIntel && <p class="soft mt-3 text-[13.5px]"><a class="underline underline-offset-4" href={kit.macIntel.url}>{app.locale === "es" ? "Mac con Intel" : "Mac with Intel"}</a></p>}
     <a class="moon mt-6 inline-flex items-center gap-2 text-sm font-semibold hover:underline" href={product.repo} rel="noopener">
       <Icon name="github" class="h-4 w-4" />
       {home.repo}
