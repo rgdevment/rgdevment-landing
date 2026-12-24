@@ -78,9 +78,9 @@ export const TABEAR: Product = {
       {
         image: "/tabear-screen-en-picker",
         label: "The picker",
-        title: "A list or tiles",
+        title: "Six looks, the same keys",
         text: "Press 1, 2 or 3 to choose and hold Shift to open privately. Remember it for this time, for the site or for the app.",
-        alt: "TaBear's picker in its two looks, a list and tiles, beside a github.com link that came from Slack, with Google Chrome, Mozilla Firefox and Vivaldi on keys 1, 2 and 3",
+        alt: "Two of the six looks of TaBear's picker, a list and tiles, beside a github.com link that came from Slack, with Google Chrome, Mozilla Firefox and Vivaldi on keys 1, 2 and 3",
       },
       {
         image: "/tabear-screen-en-rules",
@@ -184,9 +184,9 @@ export const TABEAR: Product = {
       {
         image: "/tabear-screen-es-picker",
         label: "El selector",
-        title: "En lista o en mosaicos",
+        title: "Seis aspectos, las mismas teclas",
         text: "Pulsa 1, 2 o 3 para elegir y mantén Mayús para abrir en privado. Recuérdalo para esta vez, para el sitio o para la app.",
-        alt: "El selector de TaBear en sus dos formas, lista y mosaicos, junto a un enlace de github.com que viene de Slack, con Google Chrome, Mozilla Firefox y Vivaldi en las teclas 1, 2 y 3",
+        alt: "Dos de los seis aspectos del selector de TaBear, lista y mosaicos, junto a un enlace de github.com que viene de Slack, con Google Chrome, Mozilla Firefox y Vivaldi en las teclas 1, 2 y 3",
       },
       {
         image: "/tabear-screen-es-rules",
