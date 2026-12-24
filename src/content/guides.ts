@@ -19,7 +19,7 @@ const TABEAR_GUIDES: Guide[] = [
         "On Windows, Microsoft Teams opens web links in Edge. Change the setting Teams already carries, and then decide what to do about the links that ignore it.",
       seoDescription:
         "Changed the Teams setting and links still open in Edge? What the setting fixes, what it does not, and how to send only Teams links to another browser.",
-      lede: "On Windows, Teams opens web links in Edge even if your default browser is another one. To change it, go to Settings, Files and links, Link open preference, and pick your default browser. On a Mac, Teams already follows the system default unless that setting was changed.",
+      lede: "On Windows, Teams opens web links in Edge even if your default browser is another one. To change it, go to Settings, Files and links, Link open preference, and pick your default browser. Microsoft made this change only on Windows 10 and 11, so a Mac is not affected.",
       nativeTitle: "First, the setting Teams already has",
       nativeSteps: [
         {
@@ -73,7 +73,7 @@ const TABEAR_GUIDES: Guide[] = [
         "En Windows, Microsoft Teams abre los enlaces en Edge. Cambia el ajuste que Teams ya trae y decide después qué hacer con los enlaces que no lo respetan.",
       seoDescription:
         "¿Cambiaste el ajuste de Teams y los enlaces siguen abriéndose en Edge? Qué arregla, qué no, y cómo mandar solo los de Teams a otro navegador.",
-      lede: "En Windows, Teams abre los enlaces en Edge aunque tu navegador predeterminado sea otro. Para cambiarlo, entra en Configuración, Archivos y vínculos, busca la preferencia de apertura de vínculos y elige el navegador predeterminado. En Mac, Teams ya usa el predeterminado del sistema, salvo que alguien haya cambiado ese ajuste.",
+      lede: "En Windows, Teams abre los enlaces en Edge aunque tu navegador predeterminado sea otro. Para cambiarlo, entra en Configuración, Archivos y vínculos, busca la preferencia de apertura de vínculos y elige el navegador predeterminado. Microsoft hizo este cambio solo en Windows 10 y 11, así que un Mac no se ve afectado.",
       nativeTitle: "Primero, el ajuste que Teams ya tiene",
       nativeSteps: [
         {
