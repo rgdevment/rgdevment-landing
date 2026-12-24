@@ -141,7 +141,7 @@ export const COPANDA_GUIDES: Guide[] = [
       ],
       toolTitle: "When seven days are not enough",
       tool: [
-        "CoPanda keeps a searchable history on your own disk for 7, 30 or 90 days, or forever, and what you pin never expires. It runs on macOS 13.3 or later.",
+        "CoPanda keeps a searchable history on your own disk: 30 days and up to 5 GB by default, and in Settings you choose another time, even forever, and another size, or no limit. What you pin never expires. It runs on macOS 13.3 or later.",
         "It ignores what a password manager marks as secret, so the passwords it hands over stay out of it.",
         "The same application on Windows and macOS.",
         "Free and open source under the GPL-3.0.",
@@ -186,7 +186,7 @@ export const COPANDA_GUIDES: Guide[] = [
       ],
       toolTitle: "Cuando siete días no alcanzan",
       tool: [
-        "CoPanda guarda en tu propio disco un historial con buscador durante 7, 30 o 90 días, o para siempre, y lo que anclas no caduca. Funciona desde macOS 13.3.",
+        "CoPanda guarda en tu propio disco un historial con buscador: 30 días y hasta 5 GB de forma predeterminada, y en los ajustes eliges otro plazo, incluso para siempre, y otro tamaño, o sin límite. Lo que anclas no caduca. Funciona desde macOS 13.3.",
         "Ignora lo que un gestor de contraseñas marca como secreto, así que las contraseñas que entrega se quedan fuera.",
         "La misma aplicación en Windows y en macOS.",
         "Gratuito y de código abierto bajo la GPL-3.0.",
