@@ -16,10 +16,10 @@ jobs:
       actions: write
       contents: read
       pull-requests: write
-    uses: rgdevment/cla-signatures/.github/workflows/cla.yml@2ad85e0103728b4c3137824761e2df67b997e182 # v1.1.0
+    uses: rgment-dev/cla-signatures/.github/workflows/cla.yml@f9536b8bc9834ac22ed56c27d3f4f993e415a217
     with:
       project: rgdevment-landing
-      document-url: https://github.com/rgdevment/rgdevment-landing/blob/main/CLA.md
+      document-url: https://github.com/rgment-dev/rgdevment-landing/blob/main/CLA.md
       not-signed-message: >-
         Thanks for the pull request. rgdevment-landing (rgment.dev) is released under the AGPL-3.0
         and requires a CLA signature from whoever opened the pull request and every author and
