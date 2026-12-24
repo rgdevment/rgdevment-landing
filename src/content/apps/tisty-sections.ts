@@ -280,7 +280,7 @@ Peso: ==11,4 kg=={green} ::heart red::`,
 export const ASSISTANT_EN: Assistant = {
   title: "Connect your agent",
   lede: "Tisty has no AI inside: it keeps your memory, and the agent you already use reads and adds to it. GitHub Copilot, Claude Code, Codex, Cursor or Gemini CLI connect over MCP, on this machine only, with no port, no account and no key. Your agent picks up where it left off, files its work as tasks with steps, ticks them as it goes and keeps what it learns in documents, all where you can follow and audit it.",
-  settings: "Or open Settings › Agents: it finds the agents installed on this computer and connects them with one click.",
+  settings: "Or open Settings › Agents: it finds the agents installed on this computer and connects almost all of them with one click.",
   other: "Any other client, such as VS Code or Cursor",
   can: {
     title: "It can",
@@ -324,7 +324,7 @@ export const ASSISTANT_EN: Assistant = {
 export const ASSISTANT_ES: Assistant = {
   title: "Conecta tu agente",
   lede: "Tisty no tiene IA dentro: guarda tu memoria, y el agente que ya usas la lee y la amplía. GitHub Copilot, Claude Code, Codex, Cursor o Gemini CLI se conectan por MCP, solo en este equipo, sin puerto, sin cuenta y sin clave. Tu agente retoma donde quedó, anota su trabajo como tareas con pasos, los marca a medida que avanza y guarda lo que aprende en documentos, todo donde puedes seguirlo y revisarlo.",
-  settings: "O abre Configuración › Agentes: encuentra los agentes instalados en este equipo y los conecta con un clic.",
+  settings: "O abre Configuración › Agentes: encuentra los agentes instalados en este equipo y conecta casi todos con un clic.",
   other: "Cualquier otro cliente, como VS Code o Cursor",
   can: {
     title: "Puede",

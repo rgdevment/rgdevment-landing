@@ -78,7 +78,7 @@ export const TISTY: Product = {
       steps: [
         { title: "Download it", body: "For Windows or macOS. Free, with no account." },
         { title: "Write your first task or note", body: "Type «call the bank at 3» and it is a task with its hour. The welcome guide shows the rest from inside." },
-        { title: "Connect your agent, if you use one", body: "One click in Settings › Agents connects the ones on this computer, of the more than 30 Tisty knows, from Claude Code and GitHub Copilot to Gemini CLI and Zed. They pick up where they left off." },
+        { title: "Connect your agent, if you use one", body: "One click in Settings › Agents connects almost any agent on this computer. Tisty knows more than 30, from Claude Code and GitHub Copilot to Gemini CLI and Zed. They pick up where they left off." },
       ],
     },
     mascot: {
@@ -261,7 +261,7 @@ export const TISTY: Product = {
       steps: [
         { title: "Descárgalo", body: "Para Windows o macOS. Gratis y sin cuenta." },
         { title: "Escribe tu primera tarea o nota", body: "Escribe «llamar al banco a las 3» y es una tarea con su hora. La guía de bienvenida te muestra el resto desde dentro." },
-        { title: "Conecta tu agente, si usas uno", body: "Un clic en Configuración › Agentes conecta los que hay en este equipo, de los más de 30 que Tisty conoce, de Claude Code y GitHub Copilot a Gemini CLI y Zed. Retoman donde quedaron." },
+        { title: "Conecta tu agente, si usas uno", body: "Un clic en Configuración › Agentes conecta casi cualquier agente que tengas en este equipo. Tisty conoce más de 30, de Claude Code y GitHub Copilot a Gemini CLI y Zed. Retoman donde quedaron." },
       ],
     },
     mascot: {
