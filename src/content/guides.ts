@@ -433,6 +433,7 @@ const TABEAR_GUIDES: Guide[] = [
         "TaBear sits between Outlook or Teams and your browsers, unwrapping Microsoft SafeLinks locally on your machine before matching any rule.",
         "Both the rule engine and the picker beside your cursor see the real destination address immediately.",
         "Your work Jira, GitHub and Figma links land in the exact Chrome, Edge or Firefox profile they belong to.",
+        "The browser then opens the real address directly, so it skips the check Microsoft's page makes when you click. If your organisation requires that check, ask before using TaBear.",
         "Free and open source under GPL-3.0 for Windows, macOS and Linux (beta), with no account and no ads.",
       ],
       faq: [
@@ -475,6 +476,7 @@ const TABEAR_GUIDES: Guide[] = [
         "TaBear se sitúa entre Outlook o Teams y tus navegadores, desenvolviendo los SafeLinks de Microsoft localmente antes de evaluar cualquier regla.",
         "Tanto el motor de reglas como el selector junto al cursor ven la dirección real al instante.",
         "Tus enlaces de Jira, GitHub o Figma aterrizan en el perfil exacto de Chrome, Edge o Firefox que corresponde.",
+        "El navegador abre entonces la dirección real directamente, así que se salta la comprobación que hace la página de Microsoft al pulsar. Si tu organización exige esa comprobación, pregunta antes de usar TaBear.",
         "Gratuito y de código abierto bajo GPL-3.0 para Windows, macOS y Linux (beta), sin cuenta ni anuncios.",
       ],
       faq: [
