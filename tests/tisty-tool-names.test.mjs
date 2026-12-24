@@ -11,7 +11,10 @@ const sources = fs
   .filter((file) => file.endsWith(".ts"))
   .map((file) => path.join("src/content", file));
 
-it("names only the MCP tools Tisty's released help lists", { skip: !fs.existsSync(HELP) && "run npm run wikis first" }, () => {
+it("names only the MCP tools Tisty's released help lists", {
+  skip: !fs.existsSync(HELP) && "run npm run wikis first",
+  todo: process.env.GITHUB_EVENT_NAME === "schedule" && "a new Tisty release renamed a tool: update the text",
+}, () => {
   const listed = new Set([...fs.readFileSync(HELP, "utf8").matchAll(/^\| `([a-z_]+)` \|/gm)].map(([, name]) => name));
   assert.ok(listed.size > 0, `${HELP} lists no tool`);
 
