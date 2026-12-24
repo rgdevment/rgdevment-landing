@@ -61,7 +61,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "What is a SafeLink?",
-          a: "It is Microsoft's link check, for organisations with Defender for Office 365. In Outlook it usually rewrites the links inside the email. In Teams the message keeps the original link and the check happens when you click. Either way, your browser may receive a Microsoft address first, which is why rules based on the site can fail.",
+          a: "It is Microsoft's link check, for organisations with Defender for Office 365 and for Outlook.com mailboxes with Microsoft 365 Personal or Family. In Outlook it usually rewrites the links inside the email. In Teams the message keeps the original link and the check happens when you click. Either way, your browser may receive a Microsoft address first, which is why rules based on the site can fail.",
         },
       ],
     },
@@ -115,7 +115,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "¿Qué es un SafeLink?",
-          a: "Es la comprobación de enlaces de Microsoft, para organizaciones con Defender para Office 365. En Outlook suele reescribir los enlaces dentro del correo. En Teams el mensaje conserva el enlace original y la comprobación ocurre al pulsarlo. En los dos casos tu navegador puede recibir antes una dirección de Microsoft, y por eso fallan a veces las reglas basadas en el sitio.",
+          a: "Es la comprobación de enlaces de Microsoft, para organizaciones con Defender para Office 365 y para buzones de Outlook.com con Microsoft 365 Personal o Familia. En Outlook suele reescribir los enlaces dentro del correo. En Teams el mensaje conserva el enlace original y la comprobación ocurre al pulsarlo. En los dos casos tu navegador puede recibir antes una dirección de Microsoft, y por eso fallan a veces las reglas basadas en el sitio.",
         },
       ],
     },
@@ -410,7 +410,7 @@ const TABEAR_GUIDES: Guide[] = [
       title: "Unwrap Microsoft SafeLinks before opening your browser",
       description:
         "Outlook rewrites work links as safelinks.protection.outlook.com and Teams checks them on click, which breaks browser rules. How to get the real address back.",
-      lede: "In organisations with Defender for Office 365, Safe Links rewrites the links inside work emails as long redirects under safelinks.protection.outlook.com. In Teams the message keeps the original link, but the click can pass through a Microsoft page. Either way, your browser rules see Microsoft's address instead of the real one.",
+      lede: "In organisations with Defender for Office 365, and in Outlook.com mailboxes with Microsoft 365 Personal or Family, Safe Links rewrites the links inside emails as long redirects under safelinks.protection.outlook.com. In Teams the message keeps the original link, but the click can pass through a Microsoft page. Either way, your browser rules see Microsoft's address instead of the real one.",
       nativeTitle: "What you can check first",
       nativeSteps: [
         {
@@ -426,7 +426,7 @@ const TABEAR_GUIDES: Guide[] = [
       gap: [
         "By the time a browser extension decodes a SafeLink, Windows or macOS has already opened the wrong browser or wrong work profile.",
         "Domain routing rules fail because the address they see is Microsoft's, such as safelinks.protection.outlook.com, instead of github.com, jira or figma.com.",
-        "Disabling SafeLinks globally requires an Exchange administrator policy and is usually blocked on corporate tenants.",
+        "In an organisation, only an administrator can turn SafeLinks off, and it is usually not up to you. With a personal Outlook.com mailbox you can, at outlook.live.com under Settings, Subscription, Security, but only for messages that arrive afterwards.",
       ],
       toolTitle: "Unwrapping before any rule runs",
       tool: [
@@ -452,7 +452,7 @@ const TABEAR_GUIDES: Guide[] = [
       seoTitle: "Desenvolver SafeLinks de Outlook y Teams antes del navegador",
       description:
         "Outlook reescribe los enlaces como safelinks.protection.outlook.com y Teams los comprueba al pulsarlos: eso rompe tus reglas. Cómo recuperar la dirección real.",
-      lede: "En organizaciones con Defender para Office 365, Safe Links reescribe los enlaces de los correos de trabajo como redirectores largos bajo safelinks.protection.outlook.com. En Teams el mensaje conserva el enlace original, pero el clic puede pasar por una página de Microsoft. En los dos casos, tus reglas ven la dirección de Microsoft y no la real.",
+      lede: "En organizaciones con Defender para Office 365, y en buzones de Outlook.com con Microsoft 365 Personal o Familia, Safe Links reescribe los enlaces de los correos como redirectores largos bajo safelinks.protection.outlook.com. En Teams el mensaje conserva el enlace original, pero el clic puede pasar por una página de Microsoft. En los dos casos, tus reglas ven la dirección de Microsoft y no la real.",
       nativeTitle: "Qué puedes comprobar primero",
       nativeSteps: [
         {
@@ -468,7 +468,7 @@ const TABEAR_GUIDES: Guide[] = [
       gap: [
         "Cuando una extensión decodifica el SafeLink, Windows o macOS ya abrieron el navegador equivocado o el perfil personal en vez del perfil de trabajo.",
         "Las reglas por dominio fallan porque la dirección que reciben es de Microsoft, por ejemplo safelinks.protection.outlook.com, en lugar de github.com, jira o figma.com.",
-        "Desactivar SafeLinks requiere permisos de administrador de Microsoft 365 y casi nunca está disponible para el usuario.",
+        "En una organización, solo un administrador puede desactivar SafeLinks, y casi nunca depende de ti. En un buzón personal de Outlook.com sí puedes, en outlook.live.com, en Configuración, Suscripción, Seguridad, pero solo para los mensajes que lleguen después.",
       ],
       toolTitle: "Desenvolver antes de evaluar ninguna regla",
       tool: [
