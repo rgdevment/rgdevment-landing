@@ -329,9 +329,9 @@ const TABEAR_GUIDES: Guide[] = [
       gapTitle: "What the alternatives are",
       gap: [
         "Browserino, macOS only, GPL-3.0. The closest to the original, according to the author of Browserosaurus.",
-        "Burly, macOS only, free with a paid upgrade. It sends each link to a browser profile, Safari profiles included.",
+        "Burly, macOS only, free, closed source; an optional one-time $1.99 removes the promotions its picker sometimes shows. It sends each link to a browser profile, Safari profiles included.",
         "Finicky, macOS only, MIT. Configured by writing a file rather than by clicking.",
-        "Velja, macOS 26 or later, $10 once with a free trial, closed source.",
+        "Velja, closed source. macOS 26 or later, $10 once with a free trial; its older versions for macOS 12 to 15 are free.",
         "Choosy, macOS only, paid.",
         "TaBear, Windows, macOS and Linux (beta), GPL-3.0.",
       ],
@@ -375,9 +375,9 @@ const TABEAR_GUIDES: Guide[] = [
       gapTitle: "Cuáles son las alternativas",
       gap: [
         "Browserino, solo macOS, GPL-3.0. La más parecida a la original, según el autor de Browserosaurus.",
-        "Burly, solo macOS, gratis con una mejora de pago. Manda cada enlace a un perfil de navegador, también a los de Safari.",
+        "Burly, solo macOS, gratis, código cerrado; un pago único y opcional de 1,99 dólares quita las promociones que a veces muestra su selector. Manda cada enlace a un perfil de navegador, también a los de Safari.",
         "Finicky, solo macOS, MIT. Se configura escribiendo un archivo en vez de pulsando.",
-        "Velja, macOS 26 o posterior, 10 dólares una sola vez y con prueba gratis, código cerrado.",
+        "Velja, código cerrado. macOS 26 o posterior, 10 dólares una sola vez y con prueba gratis; sus versiones anteriores para macOS 12 a 15 son gratis.",
         "Choosy, solo macOS, de pago.",
         "TaBear, Windows, macOS y Linux (beta), GPL-3.0.",
       ],
