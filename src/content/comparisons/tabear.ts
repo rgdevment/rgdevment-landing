@@ -35,7 +35,10 @@ const SOURCES: [string, string[]][] = [
     [
       "https://github.com/mortenn/BrowserPicker",
       "https://github.com/mortenn/BrowserPicker/releases",
-      "https://github.com/mortenn/BrowserPicker/releases/tag/v3.2.3",
+      "https://github.com/mortenn/BrowserPicker/releases/tag/v3.2.6",
+      "https://mortenn.github.io/BrowserPicker/rules.html",
+      "https://mortenn.github.io/BrowserPicker/security.html",
+      "https://mortenn.github.io/BrowserPicker/browsers.html",
     ],
   ],
   [
@@ -49,6 +52,7 @@ const SOURCES: [string, string[]][] = [
     "OpenWith",
     [
       "https://openwith.io/",
+      "https://openwith.io/privacy",
     ],
   ],
   [
@@ -86,7 +90,7 @@ const EN: Words = {
   meta: "Free, open source browser picker for Windows, macOS and Linux vs Browserosaurus, OpenWith, Finicky, Velja, Choosy, Switchbar, Browser Tamer and BrowserPicker.",
   lede: "One app for Windows, macOS and Linux (in beta) that asks which browser and profile should open each link, or remembers it for you. A rule matches the site, the profile or the app the link came from, and you set it from the settings, with no file to write. Free, open source, with no account and no telemetry. Here is what it does that other browser pickers do not, and where they are stronger.",
   only: "Yes in {own} of these {total}; the closest of the others, in {best}",
-  checked: "Checked on 26 November 2026 against each project's own pages, listed at the foot. Browser Tamer's repository has since gone: its licence, telemetry and updates are as it told them that day, and the rest is on its author's page. A no means its own pages do not offer it. These change, so go and look.",
+  checked: "Checked on 26 November 2026 against each project's own pages, listed at the foot. Browser Tamer's repository has since gone: its licence, telemetry and updates are as it told them that day, and the rest is on its author's page. BrowserPicker (3.2.6) and OpenWith's privacy policy were checked again on 23 December 2026. A no means its own pages do not offer it. These change, so go and look.",
   marks: { yes: "Yes", part: "Partly", no: "No", soon: "Soon" },
   rows: [
     {
@@ -109,7 +113,7 @@ const EN: Words = {
         yes("Everything from Slack in Brave, ahead of every address rule"),
         no("Rules by address only"),
         yes("By process and window title"),
-        no("Rules by address only"),
+        yes("By the app's process name"),
         no("Picker only; no rule engine"),
         no("URL pattern rules only"),
         yes("In its JavaScript config"),
@@ -123,7 +127,7 @@ const EN: Words = {
         yes("Chromium browsers and Firefox"),
         yes(),
         yes("Chromium and Firefox, containers included"),
-        yes("Chromium only"),
+        yes("Chromium and Firefox, containers included"),
         no("Browsers only"),
         yes(),
         part("Named in its config file"),
@@ -151,7 +155,7 @@ const EN: Words = {
         yes("The rule and the picker see the real address"),
         part("Expands short links; SafeLinks not named"),
         yes("With an un-shortener too"),
-        part("Optional redirect probing; SafeLinks not named"),
+        yes("Locally, before its rules"),
         no(),
         part("URL rewriting in Pro; SafeLinks not named"),
         part("Only rewrites you write yourself"),
@@ -203,12 +207,12 @@ const EN: Words = {
     {
       label: "No telemetry",
       cells: [
-        yes("It only checks for a new version, sending nothing"),
+        yes("It only checks for a new version, saying which one you run"),
         no("Usage data and error reports, per WebCatalog's policy"),
         yes("Removed in version 6"),
-        part("Its pages do not say"),
+        part("Its pages list its network lookups; telemetry is not named"),
         yes("Local Electron app"),
-        part("License SDK activation"),
+        yes("It checks for a new version; Pro also checks its licence"),
         part("Its pages do not say"),
         part("Anonymous crash reports"),
         yes(),
@@ -249,7 +253,7 @@ const ES: Words = {
   meta: "Selector de navegador gratis y libre para Windows, macOS y Linux vs Browserosaurus, OpenWith, Finicky, Velja, Choosy, Switchbar, Browser Tamer y BrowserPicker.",
   lede: "Una sola app para Windows, macOS y Linux (en beta) que te pregunta qué navegador y qué perfil abren cada enlace, o lo recuerda por ti. Una regla se fija en el sitio, en el perfil o en la app de la que vino el enlace, y la armas desde la configuración, sin escribir ningún archivo. Gratis, de código abierto, sin cuenta y sin telemetría. Aquí está lo que hace y que otros selectores de navegador no, y dónde ellos son más fuertes.",
   only: "Sí en {own} de estas {total}; el más cercano de los otros, en {best}",
-  checked: "Revisado el 26 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie. El repositorio de Browser Tamer ya no está: su licencia, telemetría y actualizaciones quedan como las contaba ese día, y el resto está en la página de su autor. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
+  checked: "Revisado el 26 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie. El repositorio de Browser Tamer ya no está: su licencia, telemetría y actualizaciones quedan como las contaba ese día, y el resto está en la página de su autor. BrowserPicker (3.2.6) y la política de privacidad de OpenWith se revisaron otra vez el 23 de diciembre de 2026. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
   marks: { yes: "Sí", part: "En parte", no: "No", soon: "Pronto" },
   rows: [
     {
@@ -272,7 +276,7 @@ const ES: Words = {
         yes("Todo lo de Slack en Brave, antes que cualquier regla por dirección"),
         no("Reglas solo por dirección"),
         yes("Por proceso y título de ventana"),
-        no("Reglas solo por dirección"),
+        yes("Por el nombre del proceso"),
         no("Solo selector; sin motor de reglas"),
         no("Solo reglas por patrón de URL"),
         yes("En su configuración en JavaScript"),
@@ -286,7 +290,7 @@ const ES: Words = {
         yes("Navegadores Chromium y Firefox"),
         yes(),
         yes("Chromium y Firefox, contenedores incluidos"),
-        yes("Solo Chromium"),
+        yes("Chromium y Firefox, contenedores incluidos"),
         no("Solo navegadores"),
         yes(),
         part("Se nombran en su archivo de configuración"),
@@ -314,7 +318,7 @@ const ES: Words = {
         yes("La regla y el selector ven la dirección real"),
         part("Expande enlaces cortos; no nombra SafeLinks"),
         yes("Y además expande enlaces cortos"),
-        part("Sondeo de redirecciones opcional; no nombra SafeLinks"),
+        yes("En el equipo, antes de sus reglas"),
         no(),
         part("Reescritura de URLs en Pro; no nombra SafeLinks"),
         part("Solo las reescrituras que escribas tú"),
@@ -366,12 +370,12 @@ const ES: Words = {
     {
       label: "Sin telemetría",
       cells: [
-        yes("Solo revisa si hay versión nueva, sin enviar nada"),
+        yes("Solo revisa si hay versión nueva y dice cuál tienes"),
         no("Datos de uso e informes de errores, según la política de WebCatalog"),
         yes("La quitó en la versión 6"),
-        part("Sus páginas no lo dicen"),
+        part("Sus páginas listan sus consultas de red; no nombran telemetría"),
         yes("App local en Electron"),
-        part("Activación por SDK de licencia"),
+        yes("Revisa si hay versión nueva; Pro también valida su licencia"),
         part("Sus páginas no lo dicen"),
         part("Informes de fallos anónimos"),
         yes(),
@@ -405,4 +409,4 @@ const ES: Words = {
   back: "Descargar TaBear",
 };
 
-export const TABEAR: Comparison = { updated: "2026-12-21", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
+export const TABEAR: Comparison = { updated: "2026-12-24", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
