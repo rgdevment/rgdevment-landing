@@ -57,7 +57,7 @@ Options that make no sense for a link stay greyed out. And the picker never sugg
 
 ## Browsers from the Microsoft Store show up on their own
 
-If you installed Firefox from the Microsoft Store, TaBear used to miss it. Getting it into the picker meant digging up a long path inside a hidden Windows folder, adding it by hand and then choosing its icon yourself. Someone [asked about it](https://github.com/rgdevment/LinkUnbound/issues/176), and fair enough: nobody should have to know that folder exists.
+If you installed Firefox from the Microsoft Store, TaBear used to miss it. Getting it into the picker meant digging up a long path inside a hidden Windows folder, adding it by hand and then choosing its icon yourself. Someone [asked about it](https://github.com/rgment-dev/LinkUnbound/issues/176), and fair enough: nobody should have to know that folder exists.
 
 Now browsers installed from the Store appear among the detected ones, with their own icon and their private window. If you had already added one by hand, it does not show up twice: TaBear recognises it and keeps your entry.
 

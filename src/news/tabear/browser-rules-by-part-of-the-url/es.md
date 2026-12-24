@@ -58,7 +58,7 @@ Las opciones que no tienen sentido para un enlace quedan en gris. Y el selector 
 
 ## Los navegadores de la Microsoft Store aparecen solos
 
-Si instalaste Firefox desde la Microsoft Store, TaBear no lo veía. Para tenerlo en el selector había que buscar una ruta larga dentro de una carpeta oculta de Windows, agregarlo a mano y después elegir su ícono tú mismo. Alguien [lo preguntó](https://github.com/rgdevment/LinkUnbound/issues/176), y con razón: nadie debería tener que saber que esa carpeta existe.
+Si instalaste Firefox desde la Microsoft Store, TaBear no lo veía. Para tenerlo en el selector había que buscar una ruta larga dentro de una carpeta oculta de Windows, agregarlo a mano y después elegir su ícono tú mismo. Alguien [lo preguntó](https://github.com/rgment-dev/LinkUnbound/issues/176), y con razón: nadie debería tener que saber que esa carpeta existe.
 
 Ahora los navegadores instalados desde la Store aparecen entre los detectados, con su propio ícono y su ventana privada. Si ya habías agregado uno a mano, no sale dos veces: TaBear lo reconoce y conserva tu entrada.
 
