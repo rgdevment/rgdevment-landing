@@ -9,9 +9,10 @@ wiki, as the [README](README.md#where-the-content-lives) explains.
 
 ## The CLA
 
-Merging code requires signing the [Contributor License Agreement](CLA.md).
+Merging any change requires signing the [Contributor License Agreement](CLA.md).
 You keep the copyright on your work. A bot asks for the signature on your
-first pull request; you sign once.
+first pull request; you sign once, unless a later version of the CLA needs a
+new signature.
 
 ## Before a pull request
 
