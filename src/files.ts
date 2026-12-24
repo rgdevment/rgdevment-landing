@@ -112,6 +112,21 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
       });
     } else {
       routes.push({
+        params: { card: `home-${locale}` },
+        props: {
+          kind: "generated",
+          eyebrow: es ? "rgment · Portafolio" : "rgment · Portfolio",
+          title: es ? "Mario Hidalgo, desarrollador Fullstack en Chile" : "Mario Hidalgo, full-stack developer in Chile",
+          subtitle: es
+            ? "Hago software por convicción, no por suscripción. Gratis y de código abierto."
+            : "I make software out of conviction, not subscription. Free and open source.",
+          domain: host,
+          footerNote: "Tisty · TaBear · CoPanda",
+          accent: "#f97c3d",
+          iconPath: "./public/icon-192.png",
+        },
+      });
+      routes.push({
         params: { card: pricingCardSlug(locale) },
         props: {
           kind: "generated",

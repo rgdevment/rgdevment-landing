@@ -59,7 +59,7 @@ const terms = owner && (await getCollection("terms")).find((one) => one.id === o
 const ogLocale = contentLang === "es" ? "es_ES" : "en_US";
 const ogAlternate = contentLang === "es" ? "en_US" : "es_ES";
 const compared = comparisonOf(owner?.slug ?? null);
-const card = image ?? ownCard ?? { src: es ? "/social-es.png" : "/social.png", width: 1200, height: 630 };
+const card = image ?? ownCard ?? { src: `/og/home-${es ? "es" : "en"}.png`, width: 1200, height: 630 };
 const socialAlt = imageAlt ?? title;
 const cardExtension = new URL(card.src, DOMAIN).pathname.split(".").pop()!.toLowerCase();
 const cardType = ({ jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp" } as Record<string, string>)[cardExtension] ?? "image/png";
