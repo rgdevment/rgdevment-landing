@@ -59,7 +59,7 @@ const terms = owner && (await getCollection("terms")).find((one) => one.id === o
 const ogLocale = contentLang === "es" ? "es_ES" : "en_US";
 const ogAlternate = contentLang === "es" ? "en_US" : "es_ES";
 const compared = comparisonOf(owner?.slug ?? null);
-const card = image ?? ownCard ?? { src: es ? "/social-es.png" : "/social.png", width: 1200, height: 630 };
+const card = image ?? ownCard ?? { src: `/og/home-${es ? "es" : "en"}.png`, width: 1200, height: 630 };
 const socialAlt = imageAlt ?? title;
 const cardExtension = new URL(card.src, DOMAIN).pathname.split(".").pop()!.toLowerCase();
 const cardType = ({ jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp" } as Record<string, string>)[cardExtension] ?? "image/png";
@@ -108,7 +108,7 @@ const say = es
   ? {
       skip: "Ir al contenido",
       motto: "Software por convicción, no por suscripción.",
-      promise: "Gratis, de código abierto, sin cuentas y sin telemetría. Lo que guardan se queda en tu equipo.",
+      promise: "Gratis, de código abierto, sin cuentas ni anuncios. Lo que guardan se queda en tu equipo, salvo lo que en Tisty sincronices, compartas o dejes leer a un agente.",
       apps: "Aplicaciones",
       site: "Sitio",
       guides: "Guías",
@@ -125,7 +125,7 @@ const say = es
   : {
       skip: "Skip to content",
       motto: "Software out of conviction, not subscription.",
-      promise: "Free, open source, no accounts and no telemetry. What they keep stays on your machine.",
+      promise: "Free, open source, no accounts and no ads. What they keep stays on your machine, unless you sync it, share it or let an agent read it in Tisty.",
       apps: "Apps",
       site: "Site",
       guides: "Guides",

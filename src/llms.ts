@@ -339,7 +339,7 @@ function pricingSection(product: Product): string {
     "",
     `Source: ${canonical("en", "pricing")}`,
     "",
-    `${product.name} is free in full for ${platformsText(product, "en")}: no paid tier, no limited trial, no paywalled features, no ads, no telemetry and no account.`,
+    `${product.name} is free in full for ${platformsText(product, "en")}: no paid tier, no limited trial, no paywalled features, no ads and no account.`,
     "",
     `- Licence: ${product.licence}`,
     `- [Source code](${product.repo})`,

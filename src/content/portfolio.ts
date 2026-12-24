@@ -87,7 +87,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     place: "Chile",
     hello: "Hola, soy Mario.",
     motto: "Hago software por convicción, no por suscripción.",
-    roles: ["Desarrollador Full Stack Senior", "Arquitecto de Software Cloud", "Desarrollador OpenSource Independiente", "Desarrollador Fullstack", "Arquitecto de software"],
+    roles: ["Desarrollador Full Stack Senior", "Arquitecto de Software Cloud", "Desarrollador OpenSource", "Desarrollador Fullstack", "Arquitecto de software"],
     lede: "Del backend de comercio electrónico y pagos a las apps de escritorio gratis y de código abierto que hoy construyo para Windows y macOS.",
     seeProjects: "Ver proyectos",
     terminal: {
@@ -201,7 +201,7 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     place: "Chile",
     hello: "Hi, I'm Mario.",
     motto: "I make software out of conviction, not subscription.",
-    roles: ["Senior Full Stack Developer", "Cloud Software Architect", "Independent Open Source Developer", "Full-stack Developer", "Software Architect"],
+    roles: ["Senior Full Stack Developer", "Cloud Software Architect", "Open Source Developer", "Full-stack Developer", "Software Architect"],
     lede: "From e-commerce and payments backends to the free, open source desktop apps I build today for Windows and macOS.",
     seeProjects: "See projects",
     terminal: {

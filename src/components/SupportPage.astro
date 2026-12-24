@@ -3,6 +3,7 @@ import Crumbs from "./Crumbs.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { PRODUCTS, storeUrl } from "../content/products";
+import { supportCard } from "../og";
 import { crumbs, type Locale } from "../site";
 
 interface Props {
@@ -19,10 +20,10 @@ const COFFEE = "https://buymeacoffee.com/rgdevment";
 const say = es
   ? {
       title: "Cómo colaborar",
-      seo: "Cómo colaborar con software libre, gratis y sin telemetría",
+      seo: "Cómo colaborar con software libre, gratis y sin anuncios",
       description:
         "Formas de ayudar a que estas herramientas sigan existiendo y sigan siendo gratis: las que no cuestan dinero y las que ayudan a cubrir lo que sí cuesta.",
-      lede: "Sin telemetría no sé cuánta gente usa esto, y sin publicidad nadie lo encuentra por su cuenta, así que lo que más ayuda es que alguien diga que existe. Mantenerlo también cuesta dinero, y aportar ayuda a que siga siendo gratis para todos. Nada de esto se pide: aquí está cómo, por si quieres.",
+      lede: "No sé cuánta gente usa esto, y sin publicidad nadie lo encuentra por su cuenta, así que lo que más ayuda es que alguien diga que existe. Mantenerlo también cuesta dinero, y aportar ayuda a que siga siendo gratis para todos. Nada de esto se pide: aquí está cómo, por si quieres.",
       freeTitle: "Lo que más ayuda, y es gratis",
       free: [
         ["Una estrella en GitHub", "Es la señal que miran las listas, los agregadores y quien duda si un proyecto está vivo. Cuesta un clic."],
@@ -43,10 +44,10 @@ const say = es
     }
   : {
       title: "How to support",
-      seo: "How to support free, open source apps with no telemetry",
+      seo: "How to support free, open source apps with no ads",
       description:
         "Ways to help these tools keep existing and stay free: the ones that cost nothing, and the ones that help cover what does cost.",
-      lede: "With no telemetry I do not know how many people use these, and with no advertising nobody finds them on their own, so what helps most is somebody saying they exist. Keeping them going costs money too, and contributing helps keep them free for everyone. None of this is asked of you: here is how, in case you want to.",
+      lede: "I do not know how many people use these, and with no advertising nobody finds them on their own, so what helps most is somebody saying they exist. Keeping them going costs money too, and contributing helps keep them free for everyone. None of this is asked of you: here is how, in case you want to.",
       freeTitle: "What helps most, and is free",
       free: [
         ["A star on GitHub", "It is the signal that lists, aggregators and anyone wondering whether a project is alive all look at. One click."],
@@ -73,6 +74,7 @@ const icons = ["star", "store", "heart", "code"] as const;
 <Layout
   title={say.seo}
   description={say.description}
+  image={supportCard(locale)}
   locale={locale}
   path={paths[locale]}
   paths={paths}

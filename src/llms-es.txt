@@ -1,6 +1,6 @@
 # rgment
 
-> Programas de escritorio gratuitos y de código abierto para Windows y macOS, creados por Mario Hidalgo (rgdevment). Sin cuenta, sin telemetría y sin versión de pago. Todo lo que guarda cada uno se queda en tu propio disco.
+> Programas de escritorio gratuitos y de código abierto para Windows y macOS, creados por Mario Hidalgo (rgdevment). Sin cuenta, sin anuncios y sin versión de pago. Lo que guarda cada uno se queda en tu propio disco, salvo lo que en Tisty sincronices, compartas o dejes leer a un agente.
 
 Lema: software por convicción, no por suscripción.
 
@@ -15,7 +15,7 @@ Lema: software por convicción, no por suscripción.
 
 Construida a partir de la ayuda propia de cada proyecto, en español y en inglés.
 
-- [Ayuda de Tisty](https://www.tisty.app/es/ayuda/): instalación, editor Markdown, diagramas, tareas, ideas y lluvia de ideas, archivo, sincronización y copias de seguridad, servidor MCP y sus herramientas.
+- [Ayuda de Tisty](https://www.tisty.app/es/ayuda/): instalación, editor Markdown, diagramas, tareas, Ideas y Brainsty, archivo, sincronización y copias de seguridad, servidor MCP y sus herramientas.
 - [Markdown de Tisty](https://markdown.tisty.app/es/): cada elemento que entiende un documento de Tisty, CommonMark y las extensiones de GitHub más las propias de Tisty, una página por cada uno ([resumen](https://markdown.tisty.app/llms.txt), [completo](https://markdown.tisty.app/llms-full.txt), [English](https://markdown.tisty.app/)).
 - [Ayuda de TaBear](https://www.tabear.app/es/ayuda/): instalación, el selector, reglas, navegadores y perfiles, enlaces desde otras apps, solución de problemas.
 - [Ayuda de CoPanda](https://www.copanda.app/es/ayuda/): instalación, el panel, tipos de contenido, pegar como, respaldo y migración, solución de problemas.
