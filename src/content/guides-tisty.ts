@@ -487,13 +487,14 @@ export const TISTY_GUIDES: Guide[] = [
     id: "connect-mcp-memory-clients",
     product: "tisty",
     published: "2026-11-26",
+    updated: "2026-12-24",
     en: {
       slug: "guides/connect-local-mcp-memory-claude-code-cursor-vscode",
       title: "Connect local MCP memory in Claude Code, Cursor and VS Code",
       description:
         "How to connect a local Model Context Protocol memory server to Claude Code, Cursor, GitHub Copilot in VS Code or Gemini CLI without cloud accounts or API keys.",
       lede: "Most MCP memory servers ask you to run a separate background daemon, manage a vector database or create a cloud API key. If you only want your coding agents to share readable tasks and Markdown notes on your own machine, setup should take two minutes.",
-      nativeTitle: "Connecting by hand over standard MCP",
+      nativeTitle: "How to connect it",
       nativeSteps: [
         {
           title: "Install Tisty on Windows or macOS",
@@ -514,10 +515,10 @@ export const TISTY_GUIDES: Guide[] = [
         "Does it force the agent to reread giant Markdown logs every session, burning tokens?",
         "Can you read and audit everything the agent wrote in a clean desktop view and plain files on disk?",
       ],
-      toolTitle: "Clear boundaries built into Tisty's MCP tools",
+      toolTitle: "What your agent can and cannot do",
       tool: [
         "Your agent reads outlines first and only the section it needs, avoiding full-file rereads across sessions.",
-        "An agent can propose tasks, tick its own steps and add dated journal entries, while closing tasks, deleting documents and changing your due dates stay strictly yours.",
+        "It files tasks, ticks its own steps and adds dated journal entries, and never changes your dates on its own. Closing a task or deleting a document stays yours.",
         "Closing the MCP door takes one click in Settings › Agents, immediately refusing every agent request.",
         "Listed in the official GitHub MCP Registry as io.github.rgdevment/tisty, free and open source under AGPL-3.0.",
       ],
@@ -538,7 +539,7 @@ export const TISTY_GUIDES: Guide[] = [
       description:
         "Cómo conectar un servidor local de memoria MCP en Claude Code, Cursor, GitHub Copilot en VS Code o Gemini CLI sin cuentas en la nube ni claves API.",
       lede: "Casi todos los servidores MCP de memoria te piden levantar un servicio aparte, mantener una base vectorial o sacar una clave en la nube. Si solo quieres que tus agentes compartan tareas y notas en Markdown legibles en tu equipo, conectarlo debería tomar dos minutos.",
-      nativeTitle: "Conectar en dos minutos por MCP estándar",
+      nativeTitle: "Cómo conectarlo",
       nativeSteps: [
         {
           title: "Instala Tisty en Windows o macOS",
@@ -559,10 +560,10 @@ export const TISTY_GUIDES: Guide[] = [
         "¿Obliga al agente a releer archivos Markdown gigantes en cada sesión desperdiciando contexto?",
         "¿Puedes ver y auditar fácilmente todo lo que anotó en una interfaz limpia y en archivos reales en tu disco?",
       ],
-      toolTitle: "Límites claros integrados en el MCP de Tisty",
+      toolTitle: "Lo que tu agente puede y no puede hacer",
       tool: [
         "Tu agente lee primero el índice y después solo la sección que necesita, evitando releer archivos enteros entre sesiones.",
-        "Puede proponer tareas, marcar sus propios pasos y anotar en la bitácora con fecha, mientras cerrar tareas, borrar documentos o cambiar tus fechas sigue siendo solo tuyo.",
+        "Crea tareas, marca sus propios pasos y anota en la bitácora con fecha, y nunca cambia tus fechas por su cuenta. Cerrar una tarea o borrar un documento sigue siendo tuyo.",
         "Cerrar la puerta MCP toma un clic en Configuración › Agentes y rechaza al instante cualquier intento.",
         "Publicado en el Registro oficial de MCP en GitHub como io.github.rgdevment/tisty, gratis y de código abierto bajo AGPL-3.0.",
       ],

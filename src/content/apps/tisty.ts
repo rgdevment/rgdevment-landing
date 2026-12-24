@@ -78,7 +78,7 @@ export const TISTY: Product = {
       steps: [
         { title: "Download it", body: "For Windows or macOS. Free, with no account." },
         { title: "Write your first task or note", body: "Type «call the bank at 3» and it is a task with its hour. The welcome guide shows the rest from inside." },
-        { title: "Connect your agent, if you use one", body: "One click in Settings › Agents, and GitHub Copilot, Claude Code, Codex or Cursor pick up where they left off." },
+        { title: "Connect your agent, if you use one", body: "One click in Settings › Agents connects the ones on this computer, of the more than 30 Tisty knows, from Claude Code and GitHub Copilot to Gemini CLI and Zed. They pick up where they left off." },
       ],
     },
     mascot: {
@@ -155,7 +155,7 @@ export const TISTY: Product = {
         points: [
           "GitHub Copilot, Claude Code, Codex or Cursor connect over MCP and pick up where they left off.",
           "An outline first, then one section: a fraction of what rereading your Markdown files costs.",
-          "It works your tasks as it works a document and sorts your ideas with you; ticking your steps, closing and the day stay yours.",
+          "It works your tasks as it works a document and sorts your ideas with you; ticking your steps and closing stay yours, and it never changes your dates on its own.",
           "The Agents folder keeps your agents' rules, skills and memory as documents, synced with their files if you want; an agent only proposes a change, and you approve it.",
         ],
       },
@@ -261,7 +261,7 @@ export const TISTY: Product = {
       steps: [
         { title: "Descárgalo", body: "Para Windows o macOS. Gratis y sin cuenta." },
         { title: "Escribe tu primera tarea o nota", body: "Escribe «llamar al banco a las 3» y es una tarea con su hora. La guía de bienvenida te muestra el resto desde dentro." },
-        { title: "Conecta tu agente, si usas uno", body: "Un clic en Configuración › Agentes, y GitHub Copilot, Claude Code, Codex o Cursor retoman donde quedaron." },
+        { title: "Conecta tu agente, si usas uno", body: "Un clic en Configuración › Agentes conecta los que hay en este equipo, de los más de 30 que Tisty conoce, de Claude Code y GitHub Copilot a Gemini CLI y Zed. Retoman donde quedaron." },
       ],
     },
     mascot: {
@@ -338,7 +338,7 @@ export const TISTY: Product = {
         points: [
           "GitHub Copilot, Claude Code, Codex o Cursor se conectan por MCP y retoman donde quedaron.",
           "Primero el índice, después una sección: una fracción de lo que cuesta releer tus archivos Markdown.",
-          "Trabaja tus tareas como un documento y ordena tus ideas contigo; marcar tus pasos, cerrar y el día siguen siendo tuyos.",
+          "Trabaja tus tareas como un documento y ordena tus ideas contigo; marcar tus pasos y cerrar siguen siendo tuyos, y nunca cambia tus fechas por su cuenta.",
           "La carpeta Agentes guarda las reglas, skills y memoria de tus agentes como documentos, sincronizados con sus archivos si quieres; un agente solo propone un cambio, y tú lo apruebas.",
         ],
       },
