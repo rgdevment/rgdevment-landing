@@ -104,7 +104,7 @@ export const TABEAR: Product = {
       },
       {
         q: "Why do Teams and Outlook still open Edge?",
-        a: "Both carry a setting of their own that hands links to your default browser, and that is the first thing to change: in Teams under Settings, Files and links; in classic Outlook under File, Options, Advanced. After that their links reach TaBear like anybody else's. What is left is a channel of Microsoft's own that hands some links straight to Edge, which Windows 11 does not let another application stand in the middle of.",
+        a: "Both carry a setting of their own that hands links to your default browser, and that is the first thing to change: in Teams under Settings, Files and links; in the new Outlook under Settings, General, Files and links; in classic Outlook under File, Options, Advanced. After that their links reach TaBear like anybody else's. What is left is a channel of Microsoft's own that hands some links straight to Edge, which Windows 11 does not let another application stand in the middle of.",
       },
       {
         q: "Does it work with browser profiles?",
@@ -210,7 +210,7 @@ export const TABEAR: Product = {
       },
       {
         q: "¿Por qué Teams y Outlook siguen abriendo Edge?",
-        a: "Los dos tienen un ajuste propio que entrega los enlaces a tu navegador predeterminado, y es lo primero que conviene cambiar: en Teams, en Configuración, Archivos y enlaces; en el Outlook clásico, en Archivo, Opciones, Avanzado. Con eso hecho, sus enlaces llegan a TaBear como los de cualquier otra aplicación. Lo que queda es un canal propio de Microsoft que entrega algunos enlaces directamente a Edge, y Windows 11 no deja que otra aplicación se ponga en medio.",
+        a: "Los dos tienen un ajuste propio que entrega los enlaces a tu navegador predeterminado, y es lo primero que conviene cambiar: en Teams, en Configuración, Archivos y vínculos; en el nuevo Outlook, en Configuración, General, Archivos y vínculos; en el Outlook clásico, en Archivo, Opciones, Avanzado. Con eso hecho, sus enlaces llegan a TaBear como los de cualquier otra aplicación. Lo que queda es un canal propio de Microsoft que entrega algunos enlaces directamente a Edge, y Windows 11 no deja que otra aplicación se ponga en medio.",
       },
       {
         q: "¿Funciona con los perfiles del navegador?",

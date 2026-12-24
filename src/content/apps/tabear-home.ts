@@ -188,7 +188,7 @@ export const HOME_EN: TabearHome = {
     verdict: "It opens in Vivaldi · Work. The rest of github.com follows its own rule.",
     edge: {
       title: "Do Teams and Outlook still open Edge?",
-      body: "Both carry a setting of their own: in Teams, Settings › Files and links; in classic Outlook, File › Options › Advanced. After that, their links reach TaBear like any other app's.",
+      body: "Both carry a setting of their own: in Teams, Settings › Files and links; in the new Outlook, Settings › General › Files and links; in classic Outlook, File › Options › Advanced. After that, their links reach TaBear like any other app's.",
     },
   },
   essence: { mascot: "TaBear's mascot: a deep blue bear with a steady, calm look" },
@@ -315,7 +315,7 @@ export const HOME_ES: TabearHome = {
     verdict: "Se abre en Vivaldi · Trabajo. El resto de github.com sigue su propia regla.",
     edge: {
       title: "¿Teams y Outlook siguen abriendo Edge?",
-      body: "Los dos tienen un ajuste propio: en Teams, Configuración › Archivos y enlaces; en el Outlook clásico, Archivo › Opciones › Avanzado. Con eso, sus enlaces llegan a TaBear como los de cualquier otra app.",
+      body: "Los dos tienen un ajuste propio: en Teams, Configuración › Archivos y vínculos; en el nuevo Outlook, Configuración › General › Archivos y vínculos; en el Outlook clásico, Archivo › Opciones › Avanzado. Con eso, sus enlaces llegan a TaBear como los de cualquier otra app.",
     },
   },
   essence: { mascot: "La mascota de TaBear: un oso azul profundo de mirada firme y calmada" },
