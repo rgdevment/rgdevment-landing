@@ -180,7 +180,7 @@ const EN: Words = {
   meta: "Local notes, tasks and AI agent memory vs Notion, Obsidian, Todoist, Logseq, Joplin, Basic Memory, claude-mem, ai-memory, Beads and Backlog.md, with sources.",
   lede: "A finished task is kept, not ticked off. Tisty keeps tasks and documents in one store and one search on your own disk, and a finished task goes to the archive whole, with everything it gathered. Private and secure from the start: no account, no ads, and what leaves your disk can go end-to-end encrypted. And it is the working memory you share with your AI agent, over a local MCP server: you see the whole, your agent every detail. Here is what it does that the apps you may already know do not, and where they are stronger.",
   only: "{only} of these {total} only Tisty does in full",
-  checked: "Checked on 8 November 2026 against each project's own pages, listed at the foot, Obsidian's price on 23 December 2026 and Tisty as of its 1.60.0 release on 24 December 2026. A no means its own pages do not offer it. These change, so go and look.",
+  checked: "Checked on 8 November 2026 against each project's own pages, listed at the foot; Obsidian's price, checked on 23 December 2026, and Tisty as of 1.60.0, checked on 24 December 2026. A no means its own pages do not offer it. These change, so go and look.",
   marks: { yes: "Yes", part: "Partly", no: "No", soon: "Soon" },
   rows: [
     {
@@ -336,7 +336,7 @@ const EN: Words = {
       },
       {
         label: "Several agents claim work without taking the same task",
-        cells: [part("One session leads each task; taking it over is announced, and the others note on their step"), no(), no(), part("A handoff from one agent to the next is claimed exactly once"), yes("An atomic claim with a lease: the first one wins"), part("It warns before one takes over an assigned task")],
+        cells: [part("One session leads each task; taking it over is told, and the others note on their step"), no(), no(), part("A handoff from one agent to the next is claimed exactly once"), yes("An atomic claim with a lease: the first one wins"), part("It warns before one takes over an assigned task")],
       },
       {
         label: "Tasks and documents in one place",
@@ -474,7 +474,7 @@ const ES: Words = {
   meta: "Notas, tareas y memoria local para tu agente de IA, frente a Notion, Obsidian, Todoist, Logseq, Joplin, Basic Memory, claude-mem, ai-memory, Beads y Backlog.md.",
   lede: "Una tarea terminada se guarda, no se tacha. Tisty guarda tareas y documentos en un mismo lugar y una misma búsqueda, en tu propio disco, y una tarea terminada pasa entera al archivo, con todo lo que reunió. Privado y seguro desde el principio: sin cuenta, sin anuncios, y lo que sale de tu disco puede ir cifrado de extremo a extremo. Y es la memoria de trabajo que compartes con tu agente de IA, por un servidor MCP local: tú ves el conjunto, tu agente cada detalle. Aquí está lo que hace y que las apps que quizá ya conoces no hacen, y dónde ellas son más fuertes.",
   only: "{only} de estas {total} solo Tisty las hace por completo",
-  checked: "Revisado el 8 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie, el precio de Obsidian el 23 de diciembre de 2026 y Tisty según su versión 1.60.0 el 24 de diciembre de 2026. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
+  checked: "Revisado el 8 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie; el precio de Obsidian, revisado el 23 de diciembre de 2026, y Tisty según la 1.60.0, revisada el 24 de diciembre de 2026. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
   marks: { yes: "Sí", part: "En parte", no: "No", soon: "Pronto" },
   rows: [
     {

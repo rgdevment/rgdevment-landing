@@ -227,7 +227,7 @@ export const TISTY: Product = {
       },
       {
         q: "Which languages does Tisty come in?",
-        a: "Tisty comes in English, Spanish and French, and anyone can add a language. You choose yours the first time it opens, and change it whenever you like in Settings.",
+        a: "Tisty comes in English, Spanish and French, and anyone can add a language.",
       },
     ],
     proof: PROOF_EN,
@@ -410,7 +410,7 @@ export const TISTY: Product = {
       },
       {
         q: "¿En qué idiomas viene Tisty?",
-        a: "Tisty viene en inglés, español y francés, y cualquiera puede agregar un idioma. Eliges el tuyo al abrirlo por primera vez, y lo cambias cuando quieras en Configuración.",
+        a: "Tisty viene en inglés, español y francés, y cualquiera puede agregar un idioma.",
       },
     ],
     proof: PROOF_ES,
