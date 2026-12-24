@@ -35,7 +35,7 @@ export type TistyHome = {
   repo: string;
   free: string;
   noAccount: string;
-  noTelemetry: string;
+  noAds: string;
   capture: { label: string; typed: string; task: string; when: string };
   agent: { label: string; task: string; lines: string[] };
   connects: { lead: string; tail: string; agents: string[] };
@@ -89,7 +89,7 @@ export const HOME_EN: TistyHome = {
   repo: "Source code on GitHub",
   free: "Free and open source",
   noAccount: "No Tisty account",
-  noTelemetry: "No telemetry",
+  noAds: "No ads",
   capture: { label: "Quick capture", typed: "call the bank at 3", task: "Call the bank", when: "today · 3:00 PM" },
   agent: {
     label: "Your agent picks up",
@@ -231,7 +231,7 @@ export const HOME_EN: TistyHome = {
   },
   closing: {
     title: { lead: "You see the whole.", lift: "Your agent, every detail." },
-    line: "Free and open source, for Windows and macOS. No account and no telemetry.",
+    line: "Free and open source, for Windows and macOS. No account and no ads.",
   },
 };
 
@@ -248,7 +248,7 @@ export const HOME_ES: TistyHome = {
   repo: "Código fuente en GitHub",
   free: "Gratis y de código abierto",
   noAccount: "Sin cuenta de Tisty",
-  noTelemetry: "Sin telemetría",
+  noAds: "Sin anuncios",
   capture: { label: "Captura rápida", typed: "llamar al banco a las 3", task: "Llamar al banco", when: "hoy · 15:00" },
   agent: {
     label: "Tu agente retoma",
@@ -390,6 +390,6 @@ export const HOME_ES: TistyHome = {
   },
   closing: {
     title: { lead: "Tú ves el conjunto.", lift: "Tu agente, cada detalle." },
-    line: "Gratis y de código abierto, para Windows y macOS. Sin cuenta y sin telemetría.",
+    line: "Gratis y de código abierto, para Windows y macOS. Sin cuenta ni anuncios.",
   },
 };

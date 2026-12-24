@@ -392,7 +392,7 @@ export const SHARING_EN: Sharing = {
       body: "Anyone with the link can report what should not be there, from the same page where they read it.",
     },
   ],
-  caveat: "The app has no server and collects nothing; Folio does run one. It keeps the encrypted copy until it expires and counts reads without keeping who read. After a serious report or an order, a document stops being served and may be kept for up to 180 days, or as long as the order asks.",
+  caveat: "The app has no server; Folio does run one. It keeps the encrypted copy until it expires and counts reads without keeping who read. After a serious report or an order, a document stops being served and may be kept for up to 180 days, or as long as the order asks.",
   home: "Folio runs on its own short domain (tisty.cl, from Chile) to keep shared document links concise and isolated from the main app:",
   site: "https://tisty.cl",
   papers: [
@@ -430,7 +430,7 @@ export const SHARING_ES: Sharing = {
       body: "Cualquiera con el enlace puede denunciar lo que no debería estar ahí, desde la misma página donde lo lee.",
     },
   ],
-  caveat: "La aplicación no tiene servidor ni recoge nada; Folio sí tiene uno. Guarda la copia cifrada hasta que caduca y cuenta las lecturas sin guardar quién leyó. Con una denuncia seria o una orden, un documento deja de servirse y puede guardarse hasta 180 días, o lo que la orden pida.",
+  caveat: "La aplicación no tiene servidor; Folio sí tiene uno. Guarda la copia cifrada hasta que caduca y cuenta las lecturas sin guardar quién leyó. Con una denuncia seria o una orden, un documento deja de servirse y puede guardarse hasta 180 días, o lo que la orden pida.",
   home: "Folio vive en su propio dominio corto (tisty.cl, desde Chile) para mantener los enlaces compartidos breves y separados de la app principal:",
   site: "https://tisty.cl/es/",
   papers: [

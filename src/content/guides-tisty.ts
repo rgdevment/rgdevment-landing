@@ -37,7 +37,7 @@ export const TISTY_GUIDES: Guide[] = [
       tool: [
         "Tisty keeps your documents as Markdown files and your tasks as a log of JSON lines, on your own disk. There is nothing to export, because the files are the notes.",
         "Any editor opens them, with Tisty running or not, installed or not.",
-        "No accounts, no subscription, no telemetry. You choose how your data travels: your own cloud, your NAS or just this computer. Free and open source.",
+        "No accounts, no subscription, no ads. You choose how your data travels: your own cloud, your NAS or just this computer. Free and open source.",
         "Free and open source under the AGPL-3.0, for Windows and macOS.",
       ],
       faq: [
@@ -82,7 +82,7 @@ export const TISTY_GUIDES: Guide[] = [
       tool: [
         "Tisty guarda tus documentos como archivos Markdown y tus tareas como un registro de líneas JSON, en tu propio disco. No hay nada que exportar, porque los archivos son las notas.",
         "Los abre cualquier editor, con Tisty abierto o cerrado, instalado o no.",
-        "Sin cuentas, sin suscripción y sin telemetría. Tú eliges cómo viajan tus datos: tu nube, tu NAS o solo este equipo. Gratis y de código abierto.",
+        "Sin cuentas, sin suscripción y sin anuncios. Tú eliges cómo viajan tus datos: tu nube, tu NAS o solo este equipo. Gratis y de código abierto.",
         "Gratuito y de código abierto bajo la AGPL-3.0, para Windows y macOS.",
       ],
       faq: [
