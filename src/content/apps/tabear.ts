@@ -64,13 +64,13 @@ export const TABEAR: Product = {
       "Microsoft SafeLinks are unwrapped before any rule is matched, so a rule sees the real address instead of the redirect.",
     ],
     privacy:
-      "No account, no ads, no telemetry, no server that receives your data. Your rules and the links you open never leave the machine.",
+      "No server receives your data. Your rules and the links you open never leave the machine.",
     data: {
       line: "Your rules and your links stay on this computer.",
       checks: [
         "Rules and settings stay on this computer",
         "The links you open are never sent anywhere",
-        "No telemetry, no ads",
+        "No ads, no subscription",
         "No account to create",
       ],
     },
@@ -170,13 +170,13 @@ export const TABEAR: Product = {
       "Los SafeLinks de Microsoft se desenvuelven antes de comparar ninguna regla, así que la regla ve la dirección real y no el redirector.",
     ],
     privacy:
-      "Sin cuenta, sin publicidad, sin telemetría y sin un servidor que reciba tus datos. Tus reglas y los enlaces que abres no salen de este equipo.",
+      "Ningún servidor recibe tus datos. Tus reglas y los enlaces que abres no salen de este equipo.",
     data: {
       line: "Tus reglas y tus enlaces se quedan en este equipo.",
       checks: [
         "Las reglas y los ajustes se quedan en este equipo",
         "Los enlaces que abres no se envían a ninguna parte",
-        "Sin telemetría ni anuncios",
+        "Sin anuncios ni suscripción",
         "Sin cuenta que crear",
       ],
     },
