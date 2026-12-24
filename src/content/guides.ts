@@ -124,22 +124,22 @@ const TABEAR_GUIDES: Guide[] = [
     id: "outlook-links",
     product: "tabear",
     published: "2026-09-24",
-    updated: "2026-12-21",
+    updated: "2026-12-24",
     en: {
       slug: "guides/open-outlook-links-in-chrome-or-firefox",
       title: "Open Outlook links in Chrome or Firefox instead of Edge",
       description:
         "How to change link handling in classic Outlook and the new Outlook on Windows 11, and how to route work emails to the right browser or profile.",
-      lede: "Outlook on Windows keeps its own link behaviour, separate from your system default. Whether you use classic Outlook or the new Outlook on Windows 11, start with the built-in setting first.",
+      lede: "Outlook for Windows opens web links in Edge even if your default browser is another one. In the new Outlook the setting is under Settings, General, Files and links; in classic Outlook, under File, Options, Advanced. Teams shares the same choice.",
       nativeTitle: "First, the settings Outlook already has",
       nativeSteps: [
         {
           title: "In classic Outlook: File, Options, Advanced",
-          body: "Scroll to Link Handling and change «Open hyperlinks from Outlook in» from Microsoft Edge to Default Browser.",
+          body: "Under File and browser preferences, set «Open hyperlinks from Outlook in» to your default browser.",
         },
         {
-          title: "In the new Outlook on Windows 11: Settings, General",
-          body: "Open the gear icon, check General for link preferences when offered by your build, and confirm your Windows default apps under Settings, Apps, Default apps for HTTP and HTTPS.",
+          title: "In the new Outlook: Settings, General, Files and links",
+          body: "Set «Open hyperlinks from Outlook in» to your default browser. The same choice also applies to Teams. If the option is missing or you cannot change it, your organisation may have fixed the browser with a policy. Then check in Windows, under Settings, Apps, Default apps, that your default browser is the one you want.",
         },
         {
           title: "Test a link outside Microsoft 365",
@@ -155,17 +155,18 @@ const TABEAR_GUIDES: Guide[] = [
       toolTitle: "Deciding per link",
       tool: [
         "TaBear can ask every time, or route by the site, by the profile, or by the application the link came from.",
-        "A rule can point at a particular Chrome or Edge profile, not just at the browser.",
-        "Free and open source, Windows, macOS and Linux (beta), no account and no telemetry.",
+        "A rule can point at a particular Chrome, Edge or Firefox profile, not just at the browser.",
+        "Free and open source, Windows, macOS and Linux (beta), no account and no ads.",
       ],
+      also: { line: "Download it for Windows, macOS or Linux (beta):", url: "https://www.tabear.app/#download" },
       faq: [
         {
           q: "Why do Outlook links ignore my default browser?",
-          a: "Classic Outlook carries its own preference under File, Options, Advanced. Until it is set to the default browser, it overrides what Windows says.",
+          a: "Outlook for Windows carries its own preference, and Microsoft ships it set to Edge. Until you set it to the default browser, it overrides what Windows says.",
         },
         {
           q: "How does the new Outlook on Windows 11 handle links?",
-          a: "The new Outlook follows Windows default HTTP/HTTPS handlers for regular links unless your build exposes a link preference under Settings, General, though Microsoft still routes some internal side-pane links directly to Edge.",
+          a: "It has its own setting: Settings, General, Files and links, «Open hyperlinks from Outlook in». What you choose there also applies to Teams.",
         },
       ],
     },
@@ -174,16 +175,16 @@ const TABEAR_GUIDES: Guide[] = [
       title: "Abrir enlaces de Outlook en Chrome o Firefox en vez de Edge",
       description:
         "Cómo cambiar dónde abre los enlaces el Outlook clásico y el nuevo Outlook de Windows 11, y cómo mandar cada correo al navegador o perfil correcto.",
-      lede: "Outlook en Windows maneja los enlaces con sus propias reglas, aparte del navegador predeterminado. Tanto en el Outlook clásico como en el nuevo Outlook de Windows 11, conviene empezar por el ajuste integrado.",
+      lede: "Outlook para Windows abre los enlaces en Edge aunque tu navegador predeterminado sea otro. En el nuevo Outlook el ajuste está en Configuración, General, Archivos y vínculos; en el clásico, en Archivo, Opciones, Avanzado. Teams comparte la misma elección.",
       nativeTitle: "Primero, los ajustes que Outlook ya tiene",
       nativeSteps: [
         {
           title: "En el Outlook clásico: Archivo, Opciones, Avanzado",
-          body: "Baja hasta la sección de hipervínculos y cambia «Abrir hipervínculos de Outlook en» de Microsoft Edge a Navegador predeterminado.",
+          body: "En las preferencias de archivos y navegador, busca la opción que dice dónde se abren los hipervínculos de Outlook y pon tu navegador predeterminado.",
         },
         {
-          title: "En el nuevo Outlook de Windows 11: Configuración, General",
-          body: "Pulsa el ícono del engranaje, revisa en General si tu compilación muestra la preferencia de vínculos y verifica en Windows (Configuración, Aplicaciones, Aplicaciones predeterminadas) el navegador asignado a HTTP y HTTPS.",
+          title: "En el nuevo Outlook: Configuración, General, Archivos y vínculos",
+          body: "Busca la opción que dice dónde se abren los hipervínculos de Outlook y pon tu navegador predeterminado. La misma elección vale también para Teams. Si la opción no aparece o no puedes cambiarla, puede que tu organización haya fijado el navegador con una directiva. Después revisa en Windows, en Configuración, Aplicaciones, Aplicaciones predeterminadas, que tu navegador predeterminado sea el que quieres.",
         },
         {
           title: "Prueba con un enlace corriente",
@@ -199,17 +200,18 @@ const TABEAR_GUIDES: Guide[] = [
       toolTitle: "Decidir enlace a enlace",
       tool: [
         "TaBear puede preguntar cada vez, o decidir por el sitio, por el perfil, o por la aplicación de la que viene el enlace.",
-        "Una regla puede apuntar a un perfil concreto de Chrome o de Edge, no solo al navegador.",
-        "Gratuito y de código abierto, Windows, macOS y Linux (beta), sin cuenta y sin telemetría.",
+        "Una regla puede apuntar a un perfil concreto de Chrome, Edge o Firefox, no solo al navegador.",
+        "Gratuito y de código abierto, Windows, macOS y Linux (beta), sin cuenta ni anuncios.",
       ],
+      also: { line: "Descárgalo para Windows, macOS o Linux (beta):", url: "https://www.tabear.app/es/#download" },
       faq: [
         {
           q: "¿Por qué los enlaces de Outlook ignoran mi navegador predeterminado?",
-          a: "El Outlook clásico tiene su propia preferencia en Archivo, Opciones, Avanzado. Mientras no esté puesta en el navegador predeterminado, manda sobre lo que diga Windows.",
+          a: "Outlook para Windows tiene su propia preferencia, y Microsoft la trae puesta en Edge. Mientras no la pongas en el navegador predeterminado, manda sobre lo que diga Windows.",
         },
         {
           q: "¿Cómo maneja los enlaces el nuevo Outlook en Windows 11?",
-          a: "El nuevo Outlook usa el navegador predeterminado de Windows para HTTP/HTTPS salvo cuando tu versión muestra una preferencia propia en Configuración, General, aunque Microsoft sigue abriendo algunos paneles internos directamente en Edge.",
+          a: "Tiene su propio ajuste en Configuración, General, Archivos y vínculos: ahí eliges dónde se abren los hipervínculos de Outlook. Lo que elijas vale también para Teams.",
         },
       ],
     },
