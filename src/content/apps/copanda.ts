@@ -12,7 +12,7 @@ export const COPANDA: Product = {
   storeId: "9NBJRZF3K856",
   systemRequirements: { windows: "Windows 10 (1809)", macos: "macOS 13.3" },
   signals: {
-    alternativeto: "https://alternativeto.net/software/copanda/about/",
+    alternativeto: "https://alternativeto.net/software/copypaste/about/",
   },
   cask: "copanda",
   winget: "copanda",
