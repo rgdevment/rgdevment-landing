@@ -32,7 +32,7 @@ const say = {
   docs: es ? "Ayuda" : "Documentation",
   free: es ? "Gratis y de código abierto" : "Free and open source",
   noAccount: es ? `Sin cuenta de ${product.name}` : `No ${product.name} account`,
-  noTelemetry: es ? "Sin telemetría" : "No telemetry",
+  noAds: es ? "Sin anuncios" : "No ads",
 };
 ---
 
@@ -193,7 +193,7 @@ const say = {
           ))
         }
         <li class="chip"><Icon name="lock" class="h-3.5 w-3.5" />{say.noAccount}</li>
-        <li class="chip"><Icon name="eye" class="h-3.5 w-3.5" />{say.noTelemetry}</li>
+        <li class="chip"><Icon name="eye" class="h-3.5 w-3.5" />{say.noAds}</li>
         <li>
           <a class="chip transition hover:border-fg/25 hover:text-fg" href={licence} rel="noopener">
             <Icon name="licence" class="h-3.5 w-3.5" />{product.licence}
