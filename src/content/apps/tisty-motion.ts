@@ -168,7 +168,7 @@ export const MOTION_EN: TistyMotion = {
   agent: {
     bar: "your agent · MCP",
     calls: [
-      ["workspace_catch_up", "1 task underway: Move payments to v2"],
+      ["workspace_resume", "1 task underway: Move payments to v2"],
       ["workspace_read", "2 of 3 steps · Done when"],
       ["workspace_search", "«webhook signatures» · 1 in the archive"],
       ["task_edit_steps", "tick · Accept old signatures"],
@@ -276,7 +276,7 @@ export const MOTION_ES: TistyMotion = {
   agent: {
     bar: "tu agente · MCP",
     calls: [
-      ["workspace_catch_up", "1 tarea en curso: Migrar pagos a v2"],
+      ["workspace_resume", "1 tarea en curso: Migrar pagos a v2"],
       ["workspace_read", "2 de 3 pasos · Para estar lista"],
       ["workspace_search", "«firmas webhook» · 1 en el archivo"],
       ["task_edit_steps", "tick · Aceptar firmas viejas"],
