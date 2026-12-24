@@ -12,7 +12,7 @@ export const COPANDA: Product = {
   storeId: "9NBJRZF3K856",
   systemRequirements: { windows: "Windows 10 (1809)", macos: "macOS 13.3" },
   signals: {
-    alternativeto: "https://alternativeto.net/software/copanda/about/",
+    alternativeto: "https://alternativeto.net/software/copypaste/about/",
   },
   cask: "copanda",
   winget: "copanda",
@@ -54,17 +54,17 @@ export const COPANDA: Product = {
       "It keeps a searchable local history of text, links, code and images on your disk across restarts, with no 25-item cap.",
       "Passwords marked as secret by desktop password managers such as 1Password or Bitwarden are ignored automatically.",
       "Offline OCR reads and indexes text inside copied screenshots locally, and Paste as… formats or minifies JSON, converts HEX/RGB/HSL colors, changes case or strips styling on the fly.",
-      "History, images and settings stay on your computer and can be exported and imported as a backup file whenever you want.",
+      "History, images and settings stay on your computer, and the history and its images can be exported and imported as a backup file whenever you want.",
     ],
     privacy:
-      "Everything is stored locally under your user profile. No cloud, no sync, no tracking.",
+      "Everything is stored locally under your user profile. No cloud and no sync.",
     data: {
       line: "Your history stays on this computer.",
       checks: [
         "History, images and settings stay on this computer",
         "What comes from a password manager is never kept",
-        "No telemetry, no ads",
-        "Export everything as a backup file",
+        "No account, no ads",
+        "Export your history as a backup file",
       ],
     },
     faq: [
@@ -130,17 +130,17 @@ export const COPANDA: Product = {
       "Guarda en tu disco un historial con búsqueda de textos, enlaces, código e imágenes que sobrevive a los reinicios y sin límite de 25 entradas.",
       "Las contraseñas que tu gestor de escritorio (como 1Password o Bitwarden) marca como secretas se ignoran automáticamente.",
       "Extrae y busca texto dentro de capturas con OCR 100 % local, y transforma al pegar con Pegar como…: formatea o minifica JSON, convierte colores HEX, RGB y HSL, cambia mayúsculas o pega sin formato.",
-      "El historial, las imágenes y los ajustes se quedan en tu equipo y se exportan o importan como copia de seguridad cuando quieras.",
+      "El historial, las imágenes y los ajustes se quedan en tu equipo, y el historial con sus imágenes se exporta o importa como copia de seguridad cuando quieras.",
     ],
     privacy:
-      "Todo se guarda localmente en tu perfil de usuario. Sin nube, sin sincronización y sin rastreo.",
+      "Todo se guarda localmente en tu perfil de usuario. Sin nube y sin sincronización.",
     data: {
       line: "Tu historial se queda en este equipo.",
       checks: [
         "El historial, las imágenes y los ajustes se quedan en este equipo",
         "Lo que viene de un gestor de contraseñas nunca se guarda",
-        "Sin telemetría ni anuncios",
-        "Exportas todo como copia de seguridad",
+        "Sin cuenta ni anuncios",
+        "Exportas tu historial como copia de seguridad",
       ],
     },
     faq: [

@@ -60,6 +60,9 @@ const HEAD = "flex items-center gap-2.5 text-lg font-semibold text-fg";
               <Icon name="copy" class="h-4 w-4" />
             </button>
           </div>
+          {kit.macArm && <a class="text-[13px] text-muted underline decoration-muted underline-offset-4 transition hover:text-fg" href={kit.macArm.url}>Apple Silicon · .dmg · {megabytes(kit.macArm, locale)}</a>}
+          {kit.macIntel && <a class="text-[13px] text-muted underline decoration-muted underline-offset-4 transition hover:text-fg" href={kit.macIntel.url}>Intel · .dmg · {megabytes(kit.macIntel, locale)}</a>}
+          {product.systemRequirements && <p class="text-[13px] text-muted">{product.systemRequirements.macos} {locale === "es" ? "o posterior" : "or later"}</p>}
         </div>
       )
     }

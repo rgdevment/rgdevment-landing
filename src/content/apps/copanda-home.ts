@@ -25,7 +25,8 @@ export type CopandaHome = {
   repo: string;
   free: string;
   noAccount: string;
-  noTelemetry: string;
+  noAds: string;
+  review: { lead: string; title: string; url: string };
   story: {
     label: string;
     file: string;
@@ -110,7 +111,8 @@ export const HOME_EN: CopandaHome = {
   repo: "Source code on GitHub",
   free: "Free and open source",
   noAccount: "No CoPanda account",
-  noTelemetry: "No telemetry",
+  noAds: "No ads",
+  review: { lead: "Reviewed by MakeUseOf:", title: "Windows clipboard history forgets too much, so I replaced it", url: "https://www.makeuseof.com/windows-clipboard-history-forgets-too-much-so-i-replaced-it/" },
   story: {
     label: "CoPanda at work: Ctrl+Alt+V opens the panel, #color finds #1E90FF, and Paste as… pastes it as rgb(30, 144, 255) in a stylesheet",
     file: "styles.css",
@@ -155,8 +157,8 @@ export const HOME_EN: CopandaHome = {
       from: "1Password",
       verdict: "Marked secret · never kept",
     },
-    backup: { title: "Yours to take along", body: "Export the history, images and settings as a backup file, and import it on another computer.", file: "Backup file", out: "Export", in: "Import" },
-    banner: { title: "Your history stays on this computer.", line: "No cloud, no sync, no tracking.", go: "What stays on your disk" },
+    backup: { title: "Yours to take along", body: "Export the history and its images as a backup file, and import it on another computer.", file: "Backup file", out: "Export", in: "Import" },
+    banner: { title: "Your history stays on this computer.", line: "No cloud and no sync.", go: "What stays on your disk" },
   },
   pasteAs: {
     eyebrow: "Paste as…",
@@ -232,7 +234,7 @@ export const HOME_EN: CopandaHome = {
     copied: "Copied",
   },
   manual: { eyebrow: "Documentation", title: "Everything CoPanda does, step by step.", all: "All the docs" },
-  closing: { title: { lead: "Everything you copied,", lift: "still there." }, line: "Free and open source, for Windows and macOS. No account and no telemetry." },
+  closing: { title: { lead: "Everything you copied,", lift: "still there." }, line: "Free and open source, for Windows and macOS. No account and no ads." },
 };
 
 export const HOME_ES: CopandaHome = {
@@ -247,7 +249,8 @@ export const HOME_ES: CopandaHome = {
   repo: "Código fuente en GitHub",
   free: "Gratis y de código abierto",
   noAccount: "Sin cuenta de CoPanda",
-  noTelemetry: "Sin telemetría",
+  noAds: "Sin anuncios",
+  review: { lead: "Reseña de MakeUseOf:", title: "Windows clipboard history forgets too much, so I replaced it", url: "https://www.makeuseof.com/windows-clipboard-history-forgets-too-much-so-i-replaced-it/" },
   story: {
     label: "CoPanda en acción: Ctrl+Alt+V abre el panel, #color encuentra #1E90FF y Pegar como… lo pega como rgb(30, 144, 255) en una hoja de estilos",
     file: "estilos.css",
@@ -292,8 +295,8 @@ export const HOME_ES: CopandaHome = {
       from: "1Password",
       verdict: "Marcado como secreto · nunca se guarda",
     },
-    backup: { title: "Tuyo para llevarlo", body: "Exporta el historial, las imágenes y los ajustes como copia de seguridad, e impórtalos en otro equipo.", file: "Copia de seguridad", out: "Exportar", in: "Importar" },
-    banner: { title: "Tu historial se queda en este equipo.", line: "Sin nube, sin sincronización y sin rastreo.", go: "Qué se queda en tu disco" },
+    backup: { title: "Tuyo para llevarlo", body: "Exporta el historial y sus imágenes como copia de seguridad, e impórtala en otro equipo.", file: "Copia de seguridad", out: "Exportar", in: "Importar" },
+    banner: { title: "Tu historial se queda en este equipo.", line: "Sin nube y sin sincronización.", go: "Qué se queda en tu disco" },
   },
   pasteAs: {
     eyebrow: "Pegar como…",
@@ -369,5 +372,5 @@ export const HOME_ES: CopandaHome = {
     copied: "Copiado",
   },
   manual: { eyebrow: "Documentación", title: "Todo lo que hace CoPanda, paso a paso.", all: "Toda la documentación" },
-  closing: { title: { lead: "Todo lo que copiaste,", lift: "sigue ahí." }, line: "Gratis y de código abierto, para Windows y macOS. Sin cuenta y sin telemetría." },
+  closing: { title: { lead: "Todo lo que copiaste,", lift: "sigue ahí." }, line: "Gratis y de código abierto, para Windows y macOS. Sin cuenta ni anuncios." },
 };

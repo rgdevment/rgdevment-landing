@@ -38,7 +38,7 @@ export const COPANDA_GUIDES: Guide[] = [
       tool: [
         "CoPanda keeps a history that survives restarts and that you can search.",
         "What a password manager marks as secret is ignored, so the passwords it hands over never reach the history.",
-        "History, images and settings can be exported and imported as a backup file.",
+        "Your history and its images can be exported and imported as a backup file.",
         "Free and open source under the GPL-3.0, for Windows and macOS.",
       ],
       faq: [
@@ -88,7 +88,7 @@ export const COPANDA_GUIDES: Guide[] = [
       tool: [
         "CoPanda guarda un historial que sobrevive a los reinicios y en el que puedes buscar.",
         "Lo que un gestor de contraseñas marca como secreto se ignora, así que las contraseñas que entrega nunca entran en el historial.",
-        "El historial, las imágenes y los ajustes se pueden exportar e importar como copia de seguridad.",
+        "El historial y sus imágenes se pueden exportar e importar como copia de seguridad.",
         "Gratuito y de código abierto bajo la GPL-3.0, para Windows y macOS.",
       ],
       faq: [
@@ -111,86 +111,94 @@ export const COPANDA_GUIDES: Guide[] = [
     id: "mac-clipboard-history",
     product: "copanda",
     published: "2026-09-24",
-    updated: "2026-11-08",
+    updated: "2026-12-24",
     en: {
       slug: "guides/clipboard-history-on-mac",
-      title: "Mac clipboard history: why macOS has none and how to get one",
+      title: "Mac clipboard history: where it is and what it lacks",
       description:
-        "macOS remembers exactly one thing you copied. What the Finder can show you, and what you need if you want more than the last item.",
-      lede: "Unlike Windows, macOS has no clipboard history at all. It holds the last thing you copied and that is the whole feature, which is why every Mac ends up with a third-party manager sooner or later.",
-      nativeTitle: "What macOS itself offers",
+        "Since macOS 26, Spotlight keeps a clipboard history: press Command-Space, then Command-4. How long it lasts, how to clear it, and what older Macs can do.",
+      lede: "Since macOS 26, your Mac keeps a clipboard history inside Spotlight. Press Command-Space, then Command-4, and you will see what you copied. On macOS 15 or earlier there is none: the system holds only the last thing you copied.",
+      nativeTitle: "First, the history macOS already has",
       nativeSteps: [
         {
-          title: "See what is on the clipboard",
-          body: "In the Finder, open the Edit menu and choose Show Clipboard. A window appears with the current contents.",
+          title: "Open it from Spotlight",
+          body: "Press Command-Space and then Command-4. The first time, macOS may ask you to allow it: accept.",
         },
         {
-          title: "That is all of it",
-          body: "There is no list, no previous item and nothing to scroll. Copy again and the previous one is gone for good.",
+          title: "Choose how long it keeps things",
+          body: "Since macOS 26.1 you can pick 30 minutes, 8 hours or 7 days in System Settings, Spotlight. macOS 26.0 does not offer that choice and keeps up to 8 hours; update to get it. To empty the history, click the More button (three dots) to the right of the search field and choose Clear History.",
+        },
+        {
+          title: "On macOS 15 or earlier",
+          body: "In the Finder, Edit, Show Clipboard shows the last item you copied. There is no list of earlier ones.",
         },
       ],
-      gapTitle: "What that leaves you without",
+      gapTitle: "What that does not cover",
       gap: [
-        "No history: what you copied ten minutes ago cannot be recovered by any means.",
-        "No search, because there is nothing to search.",
-        "Nothing survives a restart, and nothing can be pinned.",
+        "Seven days is the most it keeps. What you copied last month is gone.",
+        "It needs macOS 26 or later. Older Macs keep only the last item.",
+        "It lives on the Mac. If you also work on Windows, that is another history with other limits.",
       ],
-      toolTitle: "Giving the Mac the history it never had",
+      toolTitle: "When seven days are not enough",
       tool: [
-        "CoPanda keeps a searchable history of what you copy, on your own disk.",
+        "CoPanda keeps a searchable history on your own disk: 30 days and up to 5 GB by default, and in Settings you choose another time, even forever, and another size, or no limit. What you pin never expires. It runs on macOS 13.3 or later.",
         "It ignores what a password manager marks as secret, so the passwords it hands over stay out of it.",
-        "The same application and the same history on Windows and macOS.",
+        "The same application on Windows and macOS.",
         "Free and open source under the GPL-3.0.",
       ],
       faq: [
         {
           q: "Does macOS have a clipboard history like Windows?",
-          a: "No. macOS keeps only the last item copied. The Finder can show it under Edit, Show Clipboard, but there is no list of previous items.",
+          a: "Yes, since macOS 26. It is inside Spotlight: Command-Space, then Command-4. Earlier versions keep only the last item copied, which the Finder shows under Edit, Show Clipboard.",
         },
         {
           q: "Can I recover something I copied and then replaced?",
-          a: "Not with macOS alone: the previous contents are gone. Only a clipboard manager running at the time would have kept it.",
+          a: "On macOS 26 or later, yes, if Spotlight's clipboard results were allowed and the item is newer than the time Spotlight keeps: up to 8 hours on macOS 26.0, and the time you chose since 26.1. On earlier versions, only if a clipboard manager was running at that moment.",
         },
       ],
     },
     es: {
       slug: "guias/historial-del-portapapeles-en-mac",
-      title: "Portapapeles en Mac: por qué no hay historial y cómo tenerlo",
+      title: "Historial del portapapeles en Mac: cómo verlo y sus límites",
       description:
-        "macOS recuerda exactamente una cosa de las que copiaste. Qué puede enseñarte el Finder y qué necesitas si quieres algo más que el último elemento.",
-      lede: "A diferencia de Windows, macOS no tiene historial del portapapeles. Guarda lo último que copiaste y esa es toda la función, y por eso cada Mac acaba tarde o temprano con un gestor de terceros.",
-      nativeTitle: "Lo que ofrece el propio macOS",
+        "Desde macOS 26, Spotlight guarda un historial del portapapeles: Comando + espacio y luego Comando + 4. Cuánto dura, cómo borrarlo y qué hacer en Mac anteriores.",
+      lede: "Desde macOS 26, tu Mac guarda un historial del portapapeles dentro de Spotlight. Pulsa Comando + espacio y luego Comando + 4, y verás lo que copiaste. En macOS 15 o anterior no existe: el sistema guarda solo lo último que copiaste.",
+      nativeTitle: "Primero, el historial que macOS ya tiene",
       nativeSteps: [
         {
-          title: "Ver qué hay en el portapapeles",
-          body: "En el Finder, abre el menú Edición y elige Mostrar portapapeles. Aparece una ventana con el contenido actual.",
+          title: "Ábrelo desde Spotlight",
+          body: "Pulsa Comando + espacio y luego Comando + 4. La primera vez, macOS puede pedirte permiso: acéptalo.",
         },
         {
-          title: "Y eso es todo",
-          body: "No hay lista, ni elemento anterior, ni nada por lo que bajar. Copias otra cosa y lo anterior desaparece para siempre.",
+          title: "Elige cuánto tiempo guarda",
+          body: "Desde macOS 26.1 puedes elegir 30 minutos, 8 horas o 7 días en Ajustes del Sistema, Spotlight. macOS 26.0 no ofrece esa opción y guarda hasta 8 horas; actualiza para tenerla. Para vaciar el historial, haz clic en el botón Más (tres puntos), a la derecha del campo de búsqueda, y elige Borrar historial.",
+        },
+        {
+          title: "En macOS 15 o anterior",
+          body: "En el Finder, Edición, Mostrar portapapeles enseña lo último que copiaste. No hay lista de lo anterior.",
         },
       ],
-      gapTitle: "Lo que eso te deja sin",
+      gapTitle: "Lo que eso no cubre",
       gap: [
-        "Sin historial: lo que copiaste hace diez minutos no se recupera de ninguna manera.",
-        "Sin búsqueda, porque no hay nada donde buscar.",
-        "Nada sobrevive a un reinicio, y nada se puede anclar.",
+        "Siete días es lo máximo que guarda. Lo que copiaste el mes pasado ya no está.",
+        "Necesita macOS 26 o posterior. Un Mac anterior conserva solo el último elemento.",
+        "Vive en el Mac. Si también trabajas en Windows, ese es otro historial con otros límites.",
       ],
-      toolTitle: "Darle al Mac el historial que nunca tuvo",
+      toolTitle: "Cuando siete días no alcanzan",
       tool: [
-        "CoPanda guarda en tu propio disco un historial de lo que copias, y puedes buscar dentro.",
+        "CoPanda guarda en tu propio disco un historial con buscador: 30 días y hasta 5 GB de forma predeterminada, y en los ajustes eliges otro plazo, incluso para siempre, y otro tamaño, o sin límite. Lo que anclas no caduca. Funciona desde macOS 13.3.",
         "Ignora lo que un gestor de contraseñas marca como secreto, así que las contraseñas que entrega se quedan fuera.",
-        "La misma aplicación y el mismo historial en Windows y en macOS.",
+        "La misma aplicación en Windows y en macOS.",
         "Gratuito y de código abierto bajo la GPL-3.0.",
       ],
       faq: [
         {
           q: "¿macOS tiene historial del portapapeles como Windows?",
-          a: "No. macOS guarda solo el último elemento copiado. El Finder puede enseñártelo en Edición, Mostrar portapapeles, pero no hay lista de elementos anteriores.",
+          a: "Sí, desde macOS 26. Está dentro de Spotlight: Comando + espacio y luego Comando + 4. Las versiones anteriores guardan solo el último elemento, que el Finder muestra en Edición, Mostrar portapapeles.",
         },
         {
           q: "¿Puedo recuperar algo que copié y luego reemplacé?",
-          a: "Con macOS a secas no: el contenido anterior ya no está. Solo lo habría conservado un gestor de portapapeles que estuviera funcionando en ese momento.",
+          a: "En macOS 26 o posterior, sí, si habías permitido los resultados del portapapeles en Spotlight y no pasó el tiempo que Spotlight guarda: hasta 8 horas en macOS 26.0, y el que elegiste desde la 26.1. En versiones anteriores, solo si había un gestor de portapapeles funcionando en ese momento.",
         },
       ],
     },
@@ -227,7 +235,7 @@ export const COPANDA_GUIDES: Guide[] = [
         "CoPanda runs offline OCR locally on screenshots you copy, so typing a word from an image finds that screenshot in your history immediately.",
         "Extract and paste the recognized text as plain text in one step, without uploading screenshots to any cloud service.",
         "Pair it with Paste as… to format or minify JSON, convert HEX/RGB/HSL colors or change text case on the fly.",
-        "Free and open source under GPL-3.0 for Windows and macOS, with no account and no telemetry.",
+        "Free and open source under GPL-3.0 for Windows and macOS, with no account and no ads.",
       ],
       faq: [
         {
@@ -270,7 +278,7 @@ export const COPANDA_GUIDES: Guide[] = [
         "CoPanda ejecuta OCR 100 % local sobre las capturas que copias, así que escribir una palabra de la imagen encuentra esa captura en tu historial al instante.",
         "Extrae y pega el texto reconocido como texto plano en un paso, sin subir tus imágenes a ninguna nube.",
         "Combínalo con Pegar como… para formatear o minificar JSON, convertir colores HEX/RGB/HSL o cambiar mayúsculas al pegar.",
-        "Gratuito y de código abierto bajo GPL-3.0 para Windows y macOS, sin cuenta y sin telemetría.",
+        "Gratuito y de código abierto bajo GPL-3.0 para Windows y macOS, sin cuenta ni anuncios.",
       ],
       faq: [
         {
@@ -316,7 +324,7 @@ export const COPANDA_GUIDES: Guide[] = [
         "CoPanda runs natively on both Windows and macOS under GPL-3.0 with the same search, filters and portable backup file.",
         "It automatically ignores secrets marked by 1Password, Bitwarden and other desktop password managers.",
         "Includes offline OCR for screenshots and Paste as… transforms for developers and designers.",
-        "Free, open source, local-first, with no account and no telemetry.",
+        "Free, open source, local-first, with no account and no ads.",
       ],
       faq: [
         {
@@ -357,7 +365,7 @@ export const COPANDA_GUIDES: Guide[] = [
         "CoPanda corre en Windows y macOS bajo licencia GPL-3.0 con la misma búsqueda, los mismos filtros y copias de seguridad portables.",
         "Ignora automáticamente lo que 1Password, Bitwarden y otros gestores de escritorio marcan como secreto.",
         "Incluye OCR offline sobre capturas y Pegar como… para desarrollo y diseño.",
-        "Gratis, de código abierto, 100 % local, sin cuenta y sin telemetría.",
+        "Gratis, de código abierto, 100 % local, sin cuenta ni anuncios.",
       ],
       faq: [
         {

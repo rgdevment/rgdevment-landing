@@ -72,7 +72,7 @@ const EN: Words = {
   heading: "How CoPanda differs from Win+V, Ditto, CopyQ, Maccy, Paste and Raycast",
   short: "How CoPanda differs",
   meta: "Free, open source clipboard manager for Windows and macOS, compared with Win+V, Ditto, CopyQ, Maccy, Paste and Raycast, cell by cell and with sources.",
-  lede: "One clipboard history for Windows and macOS, kept on your own disk for as long as you choose. It finds the text inside your screenshots, filters by kind and pastes the same item in another form. Free, open source, with no account and no telemetry. Here is what it does that the clipboard managers you may already know do not, and where they are stronger.",
+  lede: "One clipboard history for Windows and macOS, kept on your own disk for as long as you choose. It finds the text inside your screenshots, filters by kind and pastes the same item in another form. Free, open source, with no account and no ads. Here is what it does that the clipboard managers you may already know do not, and where they are stronger.",
   only: "Yes in {own} of these {total}; the closest of the others, in {best}",
   checked: "Checked on 10 November 2026 against each project's own pages, listed at the foot. A no means its own pages do not offer it. These change, so go and look.",
   marks: { yes: "Yes", part: "Partly", no: "No", soon: "Soon" },
@@ -131,7 +131,7 @@ const EN: Words = {
     },
     {
       label: "Paste as plain text",
-      cells: [yes("Shift+Enter, or Alt+Shift+V without opening it"), no("Not in Win+V"), yes(), yes("A command you add"), yes(), yes(), yes()],
+      cells: [yes("Shift+Enter in the panel; Alt+Shift+V, or ⌃⇧V on a Mac, without opening it"), no("Not in Win+V"), yes(), yes("A command you add"), yes(), yes(), yes()],
     },
     {
       label: "Leaves out what password managers mark as secret",
@@ -139,7 +139,7 @@ const EN: Words = {
     },
     {
       label: "Export and import the history as a file",
-      cells: [yes("A .cpbackup with images and settings"), no(), yes(), yes(), no(), no("Only through Time Machine or iCloud"), yes("In an encrypted export file")],
+      cells: [yes("A .cpbackup with images and pins; a password is optional"), no(), yes(), yes(), no(), no("Only through Time Machine or iCloud"), yes("In an encrypted export file")],
     },
     {
       label: "Free, with no paid tier",
@@ -153,7 +153,7 @@ const EN: Words = {
     {
       label: "No telemetry",
       cells: [
-        yes("It only checks for a new version, sending nothing"),
+        yes("It only checks for a new version, saying which one you run"),
         no("Windows diagnostic data"),
         yes(),
         yes(),
@@ -196,6 +196,12 @@ const EN: Words = {
       },
     ],
   },
+  faq: {
+    title: "Questions about the clipboard on a Mac",
+    items: [
+      { q: "Doesn't macOS already have a clipboard history?", a: "Yes, since macOS 26, inside Spotlight: Command-Space, then Command-4. It keeps up to 7 days, and for many people that is enough. CoPanda keeps the history for as long as you choose, works from macOS 13.3, and is the same app on Windows." },
+    ],
+  },
   sources: "Sources",
   back: "Download CoPanda",
 };
@@ -205,7 +211,7 @@ const ES: Words = {
   heading: "En qué se diferencia CoPanda de Win+V, Ditto, CopyQ, Maccy, Paste y Raycast",
   short: "En qué se diferencia CoPanda",
   meta: "Gestor de portapapeles gratis y libre para Windows y macOS, comparado con Win+V, Ditto, CopyQ, Maccy, Paste y Raycast, con fuentes.",
-  lede: "Un solo historial del portapapeles para Windows y macOS, guardado en tu propio disco por el tiempo que elijas. Encuentra el texto dentro de tus capturas, filtra por tipo y pega lo mismo en otra forma. Gratis, de código abierto, sin cuenta y sin telemetría. Aquí está lo que hace y que los gestores del portapapeles que quizá ya conoces no, y dónde ellos son más fuertes.",
+  lede: "Un solo historial del portapapeles para Windows y macOS, guardado en tu propio disco por el tiempo que elijas. Encuentra el texto dentro de tus capturas, filtra por tipo y pega lo mismo en otra forma. Gratis, de código abierto, sin cuenta ni anuncios. Aquí está lo que hace y que los gestores del portapapeles que quizá ya conoces no, y dónde ellos son más fuertes.",
   only: "Sí en {own} de estas {total}; el más cercano de los otros, en {best}",
   checked: "Revisado el 10 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
   marks: { yes: "Sí", part: "En parte", no: "No", soon: "Pronto" },
@@ -264,7 +270,7 @@ const ES: Words = {
     },
     {
       label: "Pegar como texto sin formato",
-      cells: [yes("Shift+Enter, o Alt+Shift+V sin abrirlo"), no("No en Win+V"), yes(), yes("Un comando que agregas"), yes(), yes(), yes()],
+      cells: [yes("Shift+Enter en el panel; Alt+Shift+V, o ⌃⇧V en Mac, sin abrirlo"), no("No en Win+V"), yes(), yes("Un comando que agregas"), yes(), yes(), yes()],
     },
     {
       label: "Deja fuera lo que los gestores de contraseñas marcan como secreto",
@@ -272,7 +278,7 @@ const ES: Words = {
     },
     {
       label: "Exportar e importar el historial como archivo",
-      cells: [yes("Un .cpbackup con imágenes y ajustes"), no(), yes(), yes(), no(), no("Solo con Time Machine o iCloud"), yes("En un archivo de exportación cifrado")],
+      cells: [yes("Un .cpbackup con imágenes y lo anclado; la contraseña es opcional"), no(), yes(), yes(), no(), no("Solo con Time Machine o iCloud"), yes("En un archivo de exportación cifrado")],
     },
     {
       label: "Gratis, sin versión de pago",
@@ -286,7 +292,7 @@ const ES: Words = {
     {
       label: "Sin telemetría",
       cells: [
-        yes("Solo revisa si hay versión nueva, sin enviar nada"),
+        yes("Solo revisa si hay versión nueva y dice cuál tienes"),
         no("Datos de diagnóstico de Windows"),
         yes(),
         yes(),
@@ -329,8 +335,14 @@ const ES: Words = {
       },
     ],
   },
+  faq: {
+    title: "Preguntas sobre el portapapeles en Mac",
+    items: [
+      { q: "¿macOS no tiene ya un historial del portapapeles?", a: "Sí, desde macOS 26, dentro de Spotlight: Comando + barra espaciadora y luego Comando + 4. Guarda hasta 7 días, y a mucha gente le basta. CoPanda guarda el historial por el tiempo que elijas, funciona desde macOS 13.3 y es la misma app en Windows." },
+    ],
+  },
   sources: "Fuentes",
   back: "Descargar CoPanda",
 };
 
-export const COPANDA: Comparison = { updated: "2026-11-10", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
+export const COPANDA: Comparison = { updated: "2026-12-24", rivals: RIVALS, sources: SOURCES, en: EN, es: ES };
