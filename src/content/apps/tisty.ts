@@ -78,7 +78,7 @@ export const TISTY: Product = {
       steps: [
         { title: "Download it", body: "For Windows or macOS. Free, with no account." },
         { title: "Write your first task or note", body: "Type «call the bank at 3» and it is a task with its hour. The welcome guide shows the rest from inside." },
-        { title: "Connect your agent, if you use one", body: "One click in Settings › Agents, and GitHub Copilot, Claude Code, Codex or Cursor pick up where they left off." },
+        { title: "Connect your agent, if you use one", body: "One click in Settings › Agents connects almost any agent on this computer. Tisty knows more than 30, from Claude Code and GitHub Copilot to Gemini CLI and Zed. They pick up where they left off." },
       ],
     },
     mascot: {
@@ -155,7 +155,7 @@ export const TISTY: Product = {
         points: [
           "GitHub Copilot, Claude Code, Codex or Cursor connect over MCP and pick up where they left off.",
           "An outline first, then one section: a fraction of what rereading your Markdown files costs.",
-          "It works your tasks as it works a document and sorts your ideas with you; ticking your steps, closing and the day stay yours.",
+          "It works your tasks as it works a document and sorts your ideas with you; ticking your steps and closing stay yours, and it never changes your dates on its own.",
           "The Agents folder keeps your agents' rules, skills and memory as documents, synced with their files if you want; an agent only proposes a change, and you approve it.",
         ],
       },
@@ -183,7 +183,7 @@ export const TISTY: Product = {
         points: [
           "Documents in Markdown and tasks in a log you can read, on your own disk.",
           "Synced through your Google Drive, OneDrive or WebDAV server, encrypted with a phrase only you know if you want, or through a folder you already sync.",
-          "No account, no subscription, no telemetry. Free and open source.",
+          "No account, no subscription, no ads. Free and open source.",
         ],
       },
     ],
@@ -195,7 +195,7 @@ export const TISTY: Product = {
         "Stays on this computer",
         "Syncs through your Google Drive, your OneDrive, your WebDAV server or a folder you choose",
         "Your cloud encrypted, if you want, with a phrase only you know",
-        "No telemetry, no ads",
+        "No account, no ads",
         "Export everything whenever you want",
       ],
     },
@@ -223,7 +223,11 @@ export const TISTY: Product = {
       },
       {
         q: "Do I need an AI agent to use Tisty?",
-        a: "No. The agent is one way to use it, not the condition: the quick capture, Today, your ideas, the archive, the diary and Brainsty all work for you alone, and the first run asks only your language and where your copies go. You connect an agent only if you want one.",
+        a: "No. The agent is one way to use it, not the condition: the quick capture, Today, your ideas, the archive, the diary and Brainsty all work for you alone, and when the first run asks about agents, «No, thanks» is an answer. You connect an agent only if you want one.",
+      },
+      {
+        q: "Which languages does Tisty come in?",
+        a: "Tisty comes in English, Spanish and French, and anyone can add a language.",
       },
     ],
     proof: PROOF_EN,
@@ -237,7 +241,7 @@ export const TISTY: Product = {
     keywords: ["AI agent memory", "persistent memory for AI coding assistants", "MCP server", "context engineering", "Markdown notes", "brainstorm", "sticky notes", "Eisenhower matrix", "task manager", "local-first", "GitHub Copilot", "Claude Code", "Cursor", "Codex", "Obsidian alternative", "Notion alternative", "knowledge graph", "document version history", "CLAUDE.md and AGENTS.md sync"],
     firstRun: {
       title: "The first time you open Tisty",
-      body: "It asks two things: your language, and where your copies should go, a folder to sync through or nowhere beyond this computer. Then it sets up your starting lists and writes you a guide, an ordinary document of yours to read, edit or throw away, that shows from the inside what a document can hold.",
+      body: "It asks up to four things: your language, where your copies go, a name to sign with if you want one, and whether you use AI agents. Then it sets up your starting lists and writes you a guide, an ordinary document of yours to read, edit or throw away, that shows from the inside what a document can hold.",
       link: "Start here, in the docs",
       anchor: "start-here",
     },
@@ -257,7 +261,7 @@ export const TISTY: Product = {
       steps: [
         { title: "Descárgalo", body: "Para Windows o macOS. Gratis y sin cuenta." },
         { title: "Escribe tu primera tarea o nota", body: "Escribe «llamar al banco a las 3» y es una tarea con su hora. La guía de bienvenida te muestra el resto desde dentro." },
-        { title: "Conecta tu agente, si usas uno", body: "Un clic en Configuración › Agentes, y GitHub Copilot, Claude Code, Codex o Cursor retoman donde quedaron." },
+        { title: "Conecta tu agente, si usas uno", body: "Un clic en Configuración › Agentes conecta casi cualquier agente que tengas en este equipo. Tisty conoce más de 30, de Claude Code y GitHub Copilot a Gemini CLI y Zed. Retoman donde quedaron." },
       ],
     },
     mascot: {
@@ -334,7 +338,7 @@ export const TISTY: Product = {
         points: [
           "GitHub Copilot, Claude Code, Codex o Cursor se conectan por MCP y retoman donde quedaron.",
           "Primero el índice, después una sección: una fracción de lo que cuesta releer tus archivos Markdown.",
-          "Trabaja tus tareas como un documento y ordena tus ideas contigo; marcar tus pasos, cerrar y el día siguen siendo tuyos.",
+          "Trabaja tus tareas como un documento y ordena tus ideas contigo; marcar tus pasos y cerrar siguen siendo tuyos, y nunca cambia tus fechas por su cuenta.",
           "La carpeta Agentes guarda las reglas, skills y memoria de tus agentes como documentos, sincronizados con sus archivos si quieres; un agente solo propone un cambio, y tú lo apruebas.",
         ],
       },
@@ -362,7 +366,7 @@ export const TISTY: Product = {
         points: [
           "Documentos en Markdown y tareas en un registro legible, en tu propio disco.",
           "Se sincronizan por tu Google Drive, OneDrive o servidor WebDAV, cifrados si quieres con una frase que solo tú conoces, o por una carpeta que ya sincronizas.",
-          "Sin cuenta, sin suscripción y sin telemetría. Gratis y de código abierto.",
+          "Sin cuenta, sin suscripción y sin anuncios. Gratis y de código abierto.",
         ],
       },
     ],
@@ -374,7 +378,7 @@ export const TISTY: Product = {
         "Se quedan en este equipo",
         "Se sincronizan por tu Google Drive, tu OneDrive, tu servidor WebDAV o una carpeta que eliges",
         "Tu nube cifrada, si quieres, con una frase que solo tú conoces",
-        "Sin telemetría ni anuncios",
+        "Sin cuenta ni anuncios",
         "Exportas todo cuando quieras",
       ],
     },
@@ -402,7 +406,11 @@ export const TISTY: Product = {
       },
       {
         q: "¿Necesito un agente de IA para usar Tisty?",
-        a: "No. El agente es una forma de usarlo, no la condición: la captura rápida, Hoy, tus ideas, el archivo, el diario y Brainsty funcionan solo para ti, y al abrirlo por primera vez solo te pregunta tu idioma y adónde van tus copias. Conectas un agente solo si quieres.",
+        a: "No. El agente es una forma de usarlo, no la condición: la captura rápida, Hoy, tus ideas, el archivo, el diario y Brainsty funcionan solo para ti, y cuando al abrirlo por primera vez te pregunta por los agentes, «No, gracias» es una respuesta. Conectas un agente solo si quieres.",
+      },
+      {
+        q: "¿En qué idiomas viene Tisty?",
+        a: "Tisty viene en inglés, español y francés, y cualquiera puede agregar un idioma.",
       },
     ],
     proof: PROOF_ES,
@@ -416,7 +424,7 @@ export const TISTY: Product = {
     keywords: ["memoria para agentes de IA", "memoria persistente para asistentes de IA", "servidor MCP", "contexto para IA", "notas en Markdown", "lluvia de ideas", "notas adhesivas", "matriz de Eisenhower", "gestor de tareas", "local", "GitHub Copilot", "Claude Code", "Cursor", "Codex", "alternativa a Obsidian", "alternativa a Notion", "grafo de conocimiento", "historial de versiones de documentos", "sincronizar CLAUDE.md y AGENTS.md"],
     firstRun: {
       title: "Al abrir Tisty por primera vez",
-      body: "Te pregunta dos cosas: tu idioma y adónde van tus copias, a una carpeta para sincronizar o a ninguna parte fuera de este equipo. Luego crea tus listas iniciales y te escribe una guía, un documento tuyo como cualquier otro, para leer, editar o tirar, que muestra desde dentro todo lo que cabe en un documento.",
+      body: "Te pregunta hasta cuatro cosas: tu idioma, adónde van tus copias, un alias para firmar si quieres y si usas agentes de IA. Luego crea tus listas iniciales y te escribe una guía, un documento tuyo como cualquier otro, para leer, editar o tirar, que muestra desde dentro todo lo que cabe en un documento.",
       link: "Empieza aquí, en la ayuda",
       anchor: "para-empezar",
     },

@@ -165,10 +165,10 @@ const SOURCES: [string, string[]][] = [
   [
     "Backlog.md",
     [
-      "https://github.com/MrLesk/Backlog.md/blob/v1.57.4/README.md",
-      "https://github.com/MrLesk/Backlog.md/blob/v1.57.4/CLI-INSTRUCTIONS.md",
-      "https://github.com/MrLesk/Backlog.md/blob/v1.57.4/ADVANCED-CONFIG.md",
-      "https://github.com/MrLesk/Backlog.md/blob/v1.57.4/LICENSE",
+      "https://github.com/MrLesk/Backlog.md/blob/v2.0.6/README.md",
+      "https://github.com/MrLesk/Backlog.md/blob/v2.0.6/CLI-INSTRUCTIONS.md",
+      "https://github.com/MrLesk/Backlog.md/blob/v2.0.6/ADVANCED-CONFIG.md",
+      "https://github.com/MrLesk/Backlog.md/blob/v2.0.6/LICENSE",
     ],
   ],
 ];
@@ -178,9 +178,9 @@ const EN: Words = {
   heading: "How Tisty differs from Notion, Craft, Todoist, Logseq, Obsidian and Joplin",
   short: "How Tisty differs",
   meta: "Local notes, tasks and AI agent memory vs Notion, Obsidian, Todoist, Logseq, Joplin, Basic Memory, claude-mem, ai-memory, Beads and Backlog.md, with sources.",
-  lede: "A finished task is kept, not ticked off. Tisty keeps tasks and documents in one store and one search on your own disk, and a finished task goes to the archive whole, with everything it gathered. Private and secure from the start: no account, no telemetry, and what leaves your disk can go end-to-end encrypted. And it is the working memory you share with your AI agent, over a local MCP server: you see the whole, your agent every detail. Here is what it does that the apps you may already know do not, and where they are stronger.",
+  lede: "A finished task is kept, not ticked off. Tisty keeps tasks and documents in one store and one search on your own disk, and a finished task goes to the archive whole, with everything it gathered. Private and secure from the start: no account, no ads, and what leaves your disk can go end-to-end encrypted. And it is the working memory you share with your AI agent, over a local MCP server: you see the whole, your agent every detail. Here is what it does that the apps you may already know do not, and where they are stronger.",
   only: "{only} of these {total} only Tisty does in full",
-  checked: "Checked on 8 November 2026 against each project's own pages, listed at the foot. A no means its own pages do not offer it. These change, so go and look.",
+  checked: "Checked on 8 November 2026 against each project's own pages, listed at the foot; Obsidian's price, checked on 23 December 2026, and Tisty as of 1.60.0, checked on 24 December 2026. A no means its own pages do not offer it. These change, so go and look.",
   marks: { yes: "Yes", part: "Partly", no: "No", soon: "Soon" },
   rows: [
     {
@@ -279,7 +279,7 @@ const EN: Words = {
     {
       label: "No telemetry",
       cells: [
-        yes("It only checks for a new version, sending nothing"),
+        yes("It only checks for a new version, saying which one you run"),
         no(),
         no(),
         no("Google Analytics among others"),
@@ -304,7 +304,7 @@ const EN: Words = {
   memory: {
     title: "Memory for your agent: Basic Memory, claude-mem, ai-memory, Beads and Backlog.md",
     lede: "Look for memory for your AI agent and these are the tools you find. Each answers a different need: Basic Memory is a Markdown knowledge base your agent writes, claude-mem records each session on its own, ai-memory is a server you run where one agent hands its work to the next, and Beads and Backlog.md track tasks inside a code repository. Tisty is the desktop app where you and your agent keep tasks and documents together.",
-    checked: "Checked on 10 December 2026 against each project's own pages, listed at the foot; ai-memory as of its 3.7.4 release and Backlog.md as of 1.57.4. A no means its own pages do not offer it.",
+    checked: "Checked on 10 December 2026 against each project's own pages, listed at the foot; ai-memory as of its 3.7.4 release, Backlog.md as of 2.0.6, checked on 23 December 2026, and Tisty as of 1.60.0, checked on 24 December 2026. A no means its own pages do not offer it.",
     rows: [
       {
         label: "On your machine, with no account",
@@ -318,7 +318,7 @@ const EN: Words = {
       },
       {
         label: "Serves your agent over MCP",
-        cells: [yes("Built in, with no network"), yes(), yes("Search tools; it captures through hooks"), yes("Plus hooks, in more than twenty agents"), yes("With beads-mcp; its bd command comes first"), yes("Optional; its CLI comes first")],
+        cells: [yes("Built in, with no network"), yes(), yes("Search tools; it captures through hooks"), yes("Plus hooks, in more than twenty agents"), yes("With beads-mcp; its bd command comes first"), no("Removed in 2.0; agents use its command line")],
       },
       {
         label: "Searches by meaning, not only by words",
@@ -331,12 +331,12 @@ const EN: Words = {
           part("Its Claude Code plugin saves a checkpoint before compaction"),
           yes("Hooks capture each tool call; a model condenses them"), yes("Hooks capture prompts and tool calls, with no model by default"),
           no("Its hooks bring context; the agent files issues"),
-          no(),
+          no("It logs status changes and ticked boxes, not who made them; the agent writes the rest"),
         ],
       },
       {
         label: "Several agents claim work without taking the same task",
-        cells: [no(), no(), no(), part("A handoff from one agent to the next is claimed exactly once"), yes("An atomic claim with a lease: the first one wins"), part("Assignees, and task state across branches")],
+        cells: [part("One session leads each task; taking it over is announced, and the others note on their step"), no(), no(), part("A handoff from one agent to the next is claimed exactly once"), yes("An atomic claim with a lease: the first one wins"), part("It stops and asks to confirm before one takes over an assigned task")],
       },
       {
         label: "Tasks and documents in one place",
@@ -387,7 +387,7 @@ const EN: Words = {
       {
         label: "No telemetry",
         cells: [
-          yes("It only checks for a new version, sending nothing"),
+          yes("It only checks for a new version, saying which one you run"),
           no("Anonymous Cloud events, which can be turned off"),
           no("Anonymous, on by default, and can be turned off"), yes("Its pages name none, and its plugins say so"),
           no("Anonymous command counts, on by default, and can be turned off"),
@@ -408,9 +408,9 @@ const EN: Words = {
         title: "Free, on your disk",
         label: "What it does better than Tisty",
         items: [
-          { name: "Logseq", facts: ["Open source · AGPL-3.0", "Free", "On your disk", "Windows, macOS, Linux, iOS"], text: "An outliner built on linking blocks, and it runs on Linux and on phones." },
-          { name: "Joplin", facts: ["Open source · AGPL-3.0", "Free", "On your disk", "Windows, macOS, Linux, Android, iOS"], text: "On every system, Linux, phones and the terminal included, with end-to-end encrypted sync to a cloud you choose." },
-          { name: "Obsidian", facts: ["Closed source", "Free for personal use", "On your disk", "Windows, macOS, Linux, iOS, Android"], text: "A notebook with thousands of community plugins, and apps for Linux, iOS and Android. If plugins are how you work, it is hard to beat." },
+          { name: "Logseq", facts: ["Open source · AGPL-3.0", "Free; Sync is paid", "On your disk", "Windows, macOS, Linux, iOS"], text: "An outliner built on linking blocks, and it runs on Linux and on phones." },
+          { name: "Joplin", facts: ["Open source · AGPL-3.0", "Free; Joplin Cloud is paid", "On your disk", "Windows, macOS, Linux, Android, iOS"], text: "On every system, Linux, phones and the terminal included, with end-to-end encrypted sync to a cloud you choose." },
+          { name: "Obsidian", facts: ["Closed source", "Free; Sync and Publish are paid", "On your disk", "Windows, macOS, Linux, iOS, Android"], text: "A notebook with thousands of community plugins, and apps for Linux, iOS and Android. If plugins are how you work, it is hard to beat." },
         ],
       },
       {
@@ -472,9 +472,9 @@ const ES: Words = {
   heading: "En qué se diferencia Tisty de Notion, Craft, Todoist, Logseq, Obsidian y Joplin",
   short: "En qué se diferencia Tisty",
   meta: "Notas, tareas y memoria local para tu agente de IA, frente a Notion, Obsidian, Todoist, Logseq, Joplin, Basic Memory, claude-mem, ai-memory, Beads y Backlog.md.",
-  lede: "Una tarea terminada se guarda, no se tacha. Tisty guarda tareas y documentos en un mismo lugar y una misma búsqueda, en tu propio disco, y una tarea terminada pasa entera al archivo, con todo lo que reunió. Privado y seguro desde el principio: sin cuenta, sin telemetría, y lo que sale de tu disco puede ir cifrado de extremo a extremo. Y es la memoria de trabajo que compartes con tu agente de IA, por un servidor MCP local: tú ves el conjunto, tu agente cada detalle. Aquí está lo que hace y que las apps que quizá ya conoces no hacen, y dónde ellas son más fuertes.",
+  lede: "Una tarea terminada se guarda, no se tacha. Tisty guarda tareas y documentos en un mismo lugar y una misma búsqueda, en tu propio disco, y una tarea terminada pasa entera al archivo, con todo lo que reunió. Privado y seguro desde el principio: sin cuenta, sin anuncios, y lo que sale de tu disco puede ir cifrado de extremo a extremo. Y es la memoria de trabajo que compartes con tu agente de IA, por un servidor MCP local: tú ves el conjunto, tu agente cada detalle. Aquí está lo que hace y que las apps que quizá ya conoces no hacen, y dónde ellas son más fuertes.",
   only: "{only} de estas {total} solo Tisty las hace por completo",
-  checked: "Revisado el 8 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
+  checked: "Revisado el 8 de noviembre de 2026 en las páginas de cada proyecto, enlazadas al pie; el precio de Obsidian, revisado el 23 de diciembre de 2026, y Tisty según la 1.60.0, revisada el 24 de diciembre de 2026. Un no quiere decir que sus propias páginas no lo ofrecen. Esto cambia, así que conviene ir a mirar.",
   marks: { yes: "Sí", part: "En parte", no: "No", soon: "Pronto" },
   rows: [
     {
@@ -573,7 +573,7 @@ const ES: Words = {
     {
       label: "Sin telemetría",
       cells: [
-        yes("Solo busca si hay versión nueva, sin enviar nada"),
+        yes("Solo busca si hay versión nueva y dice cuál tienes"),
         no(),
         no(),
         no("Google Analytics, entre otros"),
@@ -598,7 +598,7 @@ const ES: Words = {
   memory: {
     title: "Memoria para tu agente: Basic Memory, claude-mem, ai-memory, Beads y Backlog.md",
     lede: "Si buscas memoria para tu agente de IA, estas son las herramientas que encuentras. Cada una responde a otra necesidad: Basic Memory es una base de conocimiento en Markdown que tu agente escribe, claude-mem anota cada sesión por sí solo, ai-memory es un servidor que tú corres donde un agente le pasa su trabajo al siguiente, y Beads y Backlog.md llevan las tareas dentro de un repositorio de código. Tisty es la app de escritorio donde tú y tu agente guardan tareas y documentos juntos.",
-    checked: "Revisado el 10 de diciembre de 2026 en las páginas de cada proyecto, enlazadas al pie; ai-memory según su versión 3.7.4 y Backlog.md según la 1.57.4. Un no quiere decir que sus propias páginas no lo ofrecen.",
+    checked: "Revisado el 10 de diciembre de 2026 en las páginas de cada proyecto, enlazadas al pie; ai-memory según su versión 3.7.4, Backlog.md según la 2.0.6, revisada el 23 de diciembre de 2026, y Tisty según la 1.60.0, revisada el 24 de diciembre de 2026. Un no quiere decir que sus propias páginas no lo ofrecen.",
     rows: [
       {
         label: "En tu equipo, sin cuenta",
@@ -612,7 +612,7 @@ const ES: Words = {
       },
       {
         label: "Atiende a tu agente por MCP",
-        cells: [yes("Incluido y sin red"), yes(), yes("Herramientas de búsqueda; captura por hooks"), yes("Además de hooks, en más de veinte agentes"), yes("Con beads-mcp; su comando bd va primero"), yes("Opcional; su CLI va primero")],
+        cells: [yes("Incluido y sin red"), yes(), yes("Herramientas de búsqueda; captura por hooks"), yes("Además de hooks, en más de veinte agentes"), yes("Con beads-mcp; su comando bd va primero"), no("Se quitó en la 2.0; los agentes usan su línea de comandos")],
       },
       {
         label: "Busca por significado, no solo por palabras",
@@ -625,12 +625,12 @@ const ES: Words = {
           part("Su plugin para Claude Code guarda un punto de control antes de compactar"),
           yes("Los hooks capturan cada llamada a una herramienta; un modelo las resume"), yes("Los hooks capturan prompts y llamadas a herramientas, sin modelo por defecto"),
           no("Sus hooks traen contexto; el agente crea los issues"),
-          no(),
+          no("Registra los cambios de estado y las casillas marcadas, no quién los hizo; el resto lo escribe el agente"),
         ],
       },
       {
         label: "Varios agentes toman trabajo sin quedarse con la misma tarea",
-        cells: [no(), no(), no(), part("Un relevo de un agente al siguiente se toma una sola vez"), yes("Tomar una tarea es atómico y tiene plazo: gana el primero"), part("Responsables, y el estado de las tareas entre ramas")],
+        cells: [part("Una sesión lleva cada tarea; tomarla se avisa, y las demás anotan en su paso"), no(), no(), part("Un relevo de un agente al siguiente se toma una sola vez"), yes("Tomar una tarea es atómico y tiene plazo: gana el primero"), part("Se detiene y pide confirmar antes de tomar una tarea ya asignada")],
       },
       {
         label: "Tareas y documentos en un mismo lugar",
@@ -681,7 +681,7 @@ const ES: Words = {
       {
         label: "Sin telemetría",
         cells: [
-          yes("Solo busca si hay versión nueva, sin enviar nada"),
+          yes("Solo busca si hay versión nueva y dice cuál tienes"),
           no("Eventos anónimos de Cloud, que se pueden apagar"),
           no("Anónima, activa por defecto, y se puede apagar"), yes("Sus páginas no nombran ninguna, y sus plugins lo dicen"),
           no("Conteos anónimos de comandos, activos por defecto, y se pueden apagar"),
@@ -702,9 +702,9 @@ const ES: Words = {
         title: "Gratis y en tu disco",
         label: "Lo que hace mejor que Tisty",
         items: [
-          { name: "Logseq", facts: ["Código abierto · AGPL-3.0", "Gratis", "En tu disco", "Windows, macOS, Linux, iOS"], text: "Un esquematizador hecho para enlazar bloques, y funciona en Linux y en el teléfono." },
-          { name: "Joplin", facts: ["Código abierto · AGPL-3.0", "Gratis", "En tu disco", "Windows, macOS, Linux, Android, iOS"], text: "En todos los sistemas, Linux, el teléfono y la terminal incluidos, con sincronización cifrada de extremo a extremo a la nube que elijas." },
-          { name: "Obsidian", facts: ["Código cerrado", "Gratis para uso personal", "En tu disco", "Windows, macOS, Linux, iOS, Android"], text: "Un cuaderno con miles de plugins de la comunidad y apps para Linux, iOS y Android. Si trabajas a punta de plugins, cuesta superarlo." },
+          { name: "Logseq", facts: ["Código abierto · AGPL-3.0", "Gratis; Sync se paga", "En tu disco", "Windows, macOS, Linux, iOS"], text: "Un esquematizador hecho para enlazar bloques, y funciona en Linux y en el teléfono." },
+          { name: "Joplin", facts: ["Código abierto · AGPL-3.0", "Gratis; Joplin Cloud se paga", "En tu disco", "Windows, macOS, Linux, Android, iOS"], text: "En todos los sistemas, Linux, el teléfono y la terminal incluidos, con sincronización cifrada de extremo a extremo a la nube que elijas." },
+          { name: "Obsidian", facts: ["Código cerrado", "Gratis; Sync y Publish se pagan", "En tu disco", "Windows, macOS, Linux, iOS, Android"], text: "Un cuaderno con miles de plugins de la comunidad y apps para Linux, iOS y Android. Si trabajas a punta de plugins, cuesta superarlo." },
         ],
       },
       {
@@ -762,10 +762,10 @@ const ES: Words = {
 };
 
 export const TISTY: Comparison = {
-  updated: "2026-11-08",
+  updated: "2026-12-24",
   rivals: RIVALS,
   sources: SOURCES,
-  memory: { updated: "2026-12-10", rivals: MEMORY_RIVALS },
+  memory: { updated: "2026-12-24", rivals: MEMORY_RIVALS },
   en: EN,
   es: ES,
 };

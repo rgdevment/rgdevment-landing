@@ -29,6 +29,7 @@ const shown = (kind: string) => later?.shows.find(([one]) => one === kind)?.[1];
 const notes = release && (hasChangelog(product.slug) ? changelogUrl(product, locale, release.version) : release.url);
 const ways = [
   product.winget && ["winget", "#install"],
+  kit.macIntel && [locale === "es" ? "Mac con Intel" : "Mac with Intel", kit.macIntel.url],
   product.cask && ["Homebrew", "#install"],
   store && ["Microsoft Store", store],
 ].filter((one): one is [string, string] => Boolean(one));
@@ -96,7 +97,7 @@ const SMALL = "underline decoration-muted/60 underline-offset-[3px] transition h
     <ul class="mt-6 flex flex-wrap justify-center gap-2">
       <li class="chip"><Icon name="free" class={`h-3.5 w-3.5 ${LIFT}`} />{home.free}</li>
       <li class="chip"><Icon name="lock" class={`h-3.5 w-3.5 ${LIFT}`} />{home.noAccount}</li>
-      <li class="chip"><Icon name="eye" class={`h-3.5 w-3.5 ${LIFT}`} />{home.noTelemetry}</li>
+      <li class="chip"><Icon name="eye" class={`h-3.5 w-3.5 ${LIFT}`} />{home.noAds}</li>
     </ul>
 
     <div class="stage relative mt-14 w-full max-w-[1060px] pb-10 text-left sm:mt-16">

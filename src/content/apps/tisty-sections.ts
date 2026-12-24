@@ -13,7 +13,7 @@ export const FIXES_EN: Fixes = {
     {
       who: "Developer",
       problem: "Your NOTES.md grew to 256 KB and the agent rereads it every time.",
-      fix: "It lives as documents split by subject, in pages. The agent reads the outline and the one section it needs, about 97% less than the whole file.",
+      fix: "It lives as documents split by subject, in pages. The agent reads the outline and the one section it needs, between 88% and 97% less than the whole file.",
     },
     {
       who: "Anyone",
@@ -61,7 +61,7 @@ export const FIXES_ES: Fixes = {
     {
       who: "Desarrollo",
       problem: "Tu NOTES.md llegó a 256 KB y el agente lo relee cada vez.",
-      fix: "Vive como documentos separados por tema, en páginas. El agente lee el índice y la única sección que necesita, cerca de un 97 % menos que el archivo entero.",
+      fix: "Vive como documentos separados por tema, en páginas. El agente lee el índice y la única sección que necesita, entre un 88 y un 97 % menos que el archivo entero.",
     },
     {
       who: "Cualquiera",
@@ -106,7 +106,7 @@ export const DAY_EN: Day = {
     { title: "It reads by the outline", body: "then only the section it needs, and keeps to the decisions and to what is out of scope." },
     { title: "It ticks each step and notes what it ruled out", body: "so the next session, or another agent, does not repeat the failed attempt." },
     { title: "It compacts the agents' notes", body: "into one dated digest when a task's page grows long. The journal stays whole, and asking it to put the notes back brings them as they were, even after later ticks." },
-    { title: "It says what it did and how it knows", body: "when the work is done. You review it and close it." },
+    { title: "It says what it did and how it knows", body: "when the work is done, opening with what is not published yet, such as a branch with no pull request. You review it and close it." },
     { title: "It leaves a summary", body: "after reading a long document, for the next agent to choose by. A change to the document marks it stale." },
   ],
   close: "Your tasks tell your agent what is left and how far it may go; your documents tell it what was already decided. What it learns stays written down for next time.",
@@ -122,7 +122,7 @@ export const DAY_ES: Day = {
     { title: "Lee por el índice", body: "y después solo la sección que necesita, respetando las decisiones y lo que está fuera de alcance." },
     { title: "Marca cada paso y anota lo que descartó", body: "así la próxima sesión, u otro agente, no repite el intento fallido." },
     { title: "Compacta las notas de los agentes", body: "en un resumen fechado cuando la página de una tarea crece. La bitácora queda entera, y si le pides devolver las notas, vuelven como estaban, aunque después hayas marcado pasos." },
-    { title: "Dice qué hizo y cómo lo sabe", body: "cuando termina. Tú lo revisas y la cierras." },
+    { title: "Dice qué hizo y cómo lo sabe", body: "cuando termina, empezando por lo que aún no está publicado, como una rama sin PR. Tú lo revisas y la cierras." },
     { title: "Deja un resumen", body: "después de leer un documento largo, para que el próximo agente elija con él. Si el documento cambia, queda marcado como desactualizado." },
   ],
   close: "Tus tareas le dicen a tu agente qué falta y hasta dónde puede llegar; tus documentos, qué ya se decidió. Lo que aprende queda escrito para la próxima vez.",
@@ -147,7 +147,7 @@ export const COST_EN: Cost = {
     "Picking up again brings only what moved, and what is finished costs nothing until it is searched.",
     "A search brings ten tasks and ten documents at a time, each with the line that says it cut to 120 characters around the word.",
   ],
-  caveat: "Connecting costs something too: the description of Tisty's tools weighs about a tenth of that log, more than a third less than before, and a test keeps it from growing. An agent that loads tools only as it uses them does not pay it whole; one that loads every tool each session saves 77–88%, and below some 35 KB of notes a plain file is cheaper. Counted in characters, with the JSON each answer carries included.",
+  caveat: "Connecting costs something too: the description of Tisty's tools weighs about 35 KB, some 14% of that log. No test caps it: it is measured, so that each change can say what it adds. An agent that loads tools only as it uses them does not pay it whole; one that loads every tool each session saves 74–85%, and below some 43 KB of notes a plain file is cheaper. Counted in characters, with the JSON each answer carries included.",
 };
 
 export const COST_ES: Cost = {
@@ -169,14 +169,14 @@ export const COST_ES: Cost = {
     "Retomar trae solo lo que cambió, y lo terminado no cuesta nada hasta que alguien lo busca.",
     "Una búsqueda trae diez tareas y diez documentos por vez, cada uno con la línea que lo dice recortada a 120 caracteres alrededor de la palabra.",
   ],
-  caveat: "Conectarse también cuesta: la descripción de las herramientas de Tisty pesa cerca de una décima parte de esa bitácora, más de un tercio menos que antes, y un test impide que vuelva a crecer. Un agente que carga las herramientas solo a medida que las usa no la paga entera; uno que las carga todas en cada sesión ahorra entre un 77 y un 88 %, y con menos de unos 35 KB de notas un archivo plano sale más barato. Contado en caracteres, incluido el JSON que acompaña cada respuesta.",
+  caveat: "Conectarse también cuesta: la descripción de las herramientas de Tisty pesa unos 35 KB, cerca de un 14 % de esa bitácora. Ningún test le pone tope: se mide, para que cada cambio pueda decir cuánto le suma. Un agente que carga las herramientas solo a medida que las usa no la paga entera; uno que las carga todas en cada sesión ahorra entre un 74 y un 85 %, y con menos de unos 43 KB de notas un archivo plano sale más barato. Contado en caracteres, incluido el JSON que acompaña cada respuesta.",
 };
 
 const LOG = (title: string, entry: string) =>
   [
-    `{"v":18,"ts":"2026-03-02T14:05:11Z","op":"task.add","id":"01KJ…","d":{"title":"${title}",…}}`,
-    `{"v":18,"ts":"2026-03-12T09:40:27Z","op":"task.log","id":"01KJ…","d":{"body":"${entry}",…}}`,
-    `{"v":18,"ts":"2026-03-14T18:02:55Z","op":"task.done","id":"01KJ…"}`,
+    `{"v":20,"ts":"2026-03-02T14:05:11Z","op":"task.add","id":"01KJ…","d":{"title":"${title}",…}}`,
+    `{"v":20,"ts":"2026-03-12T09:40:27Z","op":"task.log","id":"01KJ…","d":{"body":"${entry}",…}}`,
+    `{"v":20,"ts":"2026-03-14T18:02:55Z","op":"task.done","id":"01KJ…"}`,
   ].join("\n");
 
 export const PROOF_EN: Proof = {
@@ -280,7 +280,7 @@ Peso: ==11,4 kg=={green} ::heart red::`,
 export const ASSISTANT_EN: Assistant = {
   title: "Connect your agent",
   lede: "Tisty has no AI inside: it keeps your memory, and the agent you already use reads and adds to it. GitHub Copilot, Claude Code, Codex, Cursor or Gemini CLI connect over MCP, on this machine only, with no port, no account and no key. Your agent picks up where it left off, files its work as tasks with steps, ticks them as it goes and keeps what it learns in documents, all where you can follow and audit it.",
-  settings: "Or open Settings › Agents: it finds the agents installed on this computer and connects them with one click.",
+  settings: "Or open Settings › Agents: it finds the agents installed on this computer and connects almost all of them with one click.",
   other: "Any other client, such as VS Code or Cursor",
   can: {
     title: "It can",
@@ -294,12 +294,12 @@ export const ASSISTANT_EN: Assistant = {
       "List a document's earlier versions, read one and go back to it",
       "Propose a change to your agents' rules, which reaches their files only once you approve it",
       "Compact a long document, which you undo or keep with one click",
-      "Mark a document that had its day, for you to delete, put away or keep",
-      "File a task with its steps, date and list",
-      "Add to a task's journal",
-      "Write documents, correct a passage and file them in folders",
+      "Mark a document that had its day, for you to delete, put away or keep, and take its mark off",
+      "File a task with its date, list and steps, put the steps in order and add to its journal; a new list or a routine only when you ask",
+      "Hand you a task with its reason, or ask you for one of yours",
+      "Write documents, correct a passage and file them in folders it can make, rename or move",
       "Read and search everything, the archive included",
-      "Say a task is done, or should not be done, yours too, for you to confirm",
+      "Say a task is done, or should not be done, yours too, for you to confirm, and take its own word back while you have not",
     ],
   },
   never: {
@@ -307,11 +307,11 @@ export const ASSISTANT_EN: Assistant = {
     items: [
       "Closes or deletes a task",
       "Ticks a step of yours or finishes a task of yours",
-      "Moves a day you set",
-      "Deletes a document, or renames or empties a folder",
+      "Changes your dates, priority or tags on its own",
+      "Deletes a document or a folder",
       "Takes an idea off Ideas except by filing it or turning it into a task",
       "Writes your agents' rules or skills on its own",
-      "Reaches a task you hid or dropped, or your diary until you open it",
+      "Reaches a task you hid, anything of a dropped one beyond its title, day and reason, or your diary until you open it",
       "Empties a document's history",
     ],
   },
@@ -324,7 +324,7 @@ export const ASSISTANT_EN: Assistant = {
 export const ASSISTANT_ES: Assistant = {
   title: "Conecta tu agente",
   lede: "Tisty no tiene IA dentro: guarda tu memoria, y el agente que ya usas la lee y la amplía. GitHub Copilot, Claude Code, Codex, Cursor o Gemini CLI se conectan por MCP, solo en este equipo, sin puerto, sin cuenta y sin clave. Tu agente retoma donde quedó, anota su trabajo como tareas con pasos, los marca a medida que avanza y guarda lo que aprende en documentos, todo donde puedes seguirlo y revisarlo.",
-  settings: "O abre Configuración › Agentes: encuentra los agentes instalados en este equipo y los conecta con un clic.",
+  settings: "O abre Configuración › Agentes: encuentra los agentes instalados en este equipo y conecta casi todos con un clic.",
   other: "Cualquier otro cliente, como VS Code o Cursor",
   can: {
     title: "Puede",
@@ -338,12 +338,12 @@ export const ASSISTANT_ES: Assistant = {
       "Listar las versiones anteriores de un documento, leer una y volver a ella",
       "Proponer un cambio a las reglas de tus agentes, que llega a sus archivos solo cuando lo apruebas",
       "Compactar un documento largo, que tú deshaces o conservas con un clic",
-      "Marcar un documento que ya cumplió su vida, para que tú lo borres, lo archives o lo conserves",
-      "Anotar una tarea con sus pasos, fecha y lista",
-      "Agregar a la bitácora de una tarea",
-      "Escribir documentos, corregir un pasaje y ordenarlos en carpetas",
+      "Marcar un documento que ya cumplió su vida, para que tú lo borres, lo archives o lo conserves, y quitar su marca",
+      "Anotar una tarea con su fecha, lista y pasos, ordenar los pasos y agregar a su bitácora; una lista nueva o una rutina, solo si se lo pides",
+      "Pasarte una tarea con su motivo, o pedirte una tuya",
+      "Escribir documentos, corregir un pasaje y ordenarlos en carpetas que puede crear, renombrar o mover",
       "Leer y buscar en todo, también en el archivo",
-      "Decir que una tarea está hecha, o que no debería hacerse, también las tuyas, para que tú lo confirmes",
+      "Decir que una tarea está hecha, o que no debería hacerse, también las tuyas, para que tú lo confirmes, y retirar su palabra mientras no la confirmes",
     ],
   },
   never: {
@@ -351,11 +351,11 @@ export const ASSISTANT_ES: Assistant = {
     items: [
       "Cierra ni borra una tarea",
       "Marca un paso tuyo ni termina una tarea tuya",
-      "Mueve un día que pusiste tú",
-      "Borra un documento, ni renombra ni vacía una carpeta",
+      "Cambia por su cuenta tus fechas, tu prioridad o tus etiquetas",
+      "Borra un documento ni una carpeta",
       "Saca una idea de Ideas salvo anexándola a un documento o convirtiéndola en tarea",
       "Escribe por su cuenta las reglas o las skills de tus agentes",
-      "Alcanza una tarea que ocultaste o descartaste, ni tu diario mientras no lo abras",
+      "Alcanza una tarea que ocultaste, ni de una descartada más que su título, día y motivo, ni tu diario mientras no lo abras",
       "Vacía el historial de un documento",
     ],
   },
@@ -392,7 +392,7 @@ export const SHARING_EN: Sharing = {
       body: "Anyone with the link can report what should not be there, from the same page where they read it.",
     },
   ],
-  caveat: "The app has no server and collects nothing; Folio does run one. It keeps the encrypted copy until it expires and counts reads without keeping who read. After a serious report or an order, a document stops being served and may be kept for up to 180 days, or as long as the order asks.",
+  caveat: "The app has no server; Folio does run one. It keeps the encrypted copy until it expires and counts reads without keeping who read. After a serious report or an order, a document stops being served and may be kept for up to 180 days, or as long as the order asks.",
   home: "Folio runs on its own short domain (tisty.cl, from Chile) to keep shared document links concise and isolated from the main app:",
   site: "https://tisty.cl",
   papers: [
@@ -430,7 +430,7 @@ export const SHARING_ES: Sharing = {
       body: "Cualquiera con el enlace puede denunciar lo que no debería estar ahí, desde la misma página donde lo lee.",
     },
   ],
-  caveat: "La aplicación no tiene servidor ni recoge nada; Folio sí tiene uno. Guarda la copia cifrada hasta que caduca y cuenta las lecturas sin guardar quién leyó. Con una denuncia seria o una orden, un documento deja de servirse y puede guardarse hasta 180 días, o lo que la orden pida.",
+  caveat: "La aplicación no tiene servidor; Folio sí tiene uno. Guarda la copia cifrada hasta que caduca y cuenta las lecturas sin guardar quién leyó. Con una denuncia seria o una orden, un documento deja de servirse y puede guardarse hasta 180 días, o lo que la orden pida.",
   home: "Folio vive en su propio dominio corto (tisty.cl, desde Chile) para mantener los enlaces compartidos breves y separados de la app principal:",
   site: "https://tisty.cl/es/",
   papers: [
@@ -506,7 +506,7 @@ export const SCREENS_EN: Screen[] = [
     image: "/tisty-screen-en-11-weekly-review",
     label: "Weekly review",
     title: "Leave the week in order",
-    text: "Three stops: what is left to decide, what you marked as past, and the documents you have not opened in a while, to archive with one click.",
+    text: "Three stops: what is left to decide, what an agent marked as past, and the documents you have not opened in a while, to archive with one click.",
     alt: "Tisty's Weekly review: To decide with 38 ideas waiting, Marked as past with nothing left, and 14 documents not opened in a while, each with its Archive button",
   },
   {
@@ -565,7 +565,7 @@ export const SCREENS_ES: Screen[] = [
     image: "/tisty-screen-es-11-revision-semanal",
     label: "Revisión semanal",
     title: "Deja la semana en orden",
-    text: "Tres paradas: lo que falta por decidir, lo que marcaste como pasado y los documentos que hace tiempo no abres, para archivarlos con un clic.",
+    text: "Tres paradas: lo que falta por decidir, lo que un agente marcó como pasado y los documentos que hace tiempo no abres, para archivarlos con un clic.",
     alt: "La Revisión semanal de Tisty: Por decidir con 38 ideas por ordenar, Marcados como pasados sin nada pendiente y 17 documentos que hace tiempo no abres, cada uno con su botón Archivar",
   },
   {
