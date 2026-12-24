@@ -311,15 +311,15 @@ const TABEAR_GUIDES: Guide[] = [
       slug: "guides/browserosaurus-alternative",
       title: "A Browserosaurus alternative that is still maintained",
       description:
-        "Browserosaurus is no longer maintained and its own readme points elsewhere. What the alternatives are, on macOS and on Windows.",
+        "Browserosaurus is no longer maintained, and its author recommends other projects. What the alternatives are, on macOS and on Windows.",
       seoDescription:
         "TaBear is a free, open source alternative to Browserosaurus that is still maintained, on macOS and Windows. The others: Browserino, Burly, Velja and more.",
-      lede: "Browserosaurus was the browser picker a lot of people on macOS settled on. Its author has stopped maintaining it and the readme now sends readers to other projects. If you are looking for where to go next, this is the landscape.",
+      lede: "Browserosaurus was the browser picker a lot of people on macOS settled on. Its author has stopped maintaining it and recommends other projects in a farewell post. If you are looking for where to go next, this is the landscape.",
       nativeTitle: "What happened to Browserosaurus",
       nativeSteps: [
         {
           title: "It is no longer maintained",
-          body: "The repository says so at the top, and points its readers at Browserino.",
+          body: "The repository says so at the top and links to a farewell post that recommends Browserino and Velja.",
         },
         {
           title: "It still works, for now",
@@ -345,7 +345,7 @@ const TABEAR_GUIDES: Guide[] = [
       faq: [
         {
           q: "Is Browserosaurus dead?",
-          a: "It is not maintained any more. The repository is still there and the application still runs, but no new releases are coming, and the readme points readers at Browserino.",
+          a: "It is not maintained any more. The repository is still there and the application still runs, but no new releases are coming. Its author recommends Browserino, as a near identical replacement, and Velja.",
         },
         {
           q: "Which browser picker works on Windows and macOS?",
@@ -357,15 +357,15 @@ const TABEAR_GUIDES: Guide[] = [
       slug: "guias/alternativa-a-browserosaurus",
       title: "Una alternativa a Browserosaurus que siga mantenida",
       description:
-        "Browserosaurus ya no se mantiene y su propio readme remite a otros proyectos. Cuáles son las alternativas, en macOS y en Windows.",
+        "Browserosaurus ya no se mantiene y su autor recomienda otros proyectos. Cuáles son las alternativas, en macOS y en Windows.",
       seoDescription:
         "TaBear es una alternativa a Browserosaurus gratis, de código abierto y mantenida, para macOS y Windows. Cuáles son las otras: Browserino, Burly, Velja y más.",
-      lede: "Browserosaurus fue el selector de navegador en el que mucha gente de macOS se quedó. Su autor dejó de mantenerlo y el readme manda ahora a sus lectores a otros proyectos. Si buscas adónde ir, este es el panorama.",
+      lede: "Browserosaurus fue el selector de navegador en el que mucha gente de macOS se quedó. Su autor dejó de mantenerlo y en su despedida recomienda otros proyectos. Si buscas adónde ir, este es el panorama.",
       nativeTitle: "Qué pasó con Browserosaurus",
       nativeSteps: [
         {
           title: "Ya no se mantiene",
-          body: "El repositorio lo dice arriba del todo y remite a sus lectores a Browserino.",
+          body: "El repositorio lo dice arriba del todo y enlaza una despedida que recomienda Browserino y Velja.",
         },
         {
           title: "Sigue funcionando, por ahora",
@@ -391,7 +391,7 @@ const TABEAR_GUIDES: Guide[] = [
       faq: [
         {
           q: "¿Browserosaurus está muerto?",
-          a: "Ya no se mantiene. El repositorio sigue ahí y la aplicación todavía funciona, pero no vendrán versiones nuevas, y el readme remite a Browserino.",
+          a: "Ya no se mantiene. El repositorio sigue ahí y la aplicación todavía funciona, pero no vendrán versiones nuevas. Su autor recomienda Browserino, como reemplazo casi idéntico, y Velja.",
         },
         {
           q: "¿Qué selector de navegador funciona en Windows y en macOS?",
