@@ -126,7 +126,7 @@ export const COPANDA_GUIDES: Guide[] = [
         },
         {
           title: "Choose how long it keeps things",
-          body: "In recent versions of macOS you can pick 30 minutes, 8 hours or 7 days in System Settings, Spotlight. If you do not see that choice, update macOS. To empty the history, choose Clear History next to the search field.",
+          body: "Since macOS 26.1 you can pick 30 minutes, 8 hours or 7 days in System Settings, Spotlight. macOS 26.0 does not offer that choice and keeps up to 8 hours; update to get it. To empty the history, click the More button (three dots) to the right of the search field and choose Clear History.",
         },
         {
           title: "On macOS 15 or earlier",
@@ -153,7 +153,7 @@ export const COPANDA_GUIDES: Guide[] = [
         },
         {
           q: "Can I recover something I copied and then replaced?",
-          a: "On macOS 26 or later, yes, if Spotlight's clipboard results were allowed and the item is newer than the time you chose. On earlier versions, only if a clipboard manager was running at that moment.",
+          a: "On macOS 26 or later, yes, if Spotlight's clipboard results were allowed and the item is newer than the time Spotlight keeps: up to 8 hours on macOS 26.0, and the time you chose since 26.1. On earlier versions, only if a clipboard manager was running at that moment.",
         },
       ],
     },
@@ -171,7 +171,7 @@ export const COPANDA_GUIDES: Guide[] = [
         },
         {
           title: "Elige cuánto tiempo guarda",
-          body: "En las versiones recientes de macOS puedes elegir 30 minutos, 8 horas o 7 días en Ajustes del Sistema, Spotlight. Si no ves esa opción, actualiza macOS. Para vaciar el historial, elige Borrar historial junto al campo de búsqueda.",
+          body: "Desde macOS 26.1 puedes elegir 30 minutos, 8 horas o 7 días en Ajustes del Sistema, Spotlight. macOS 26.0 no ofrece esa opción y guarda hasta 8 horas; actualiza para tenerla. Para vaciar el historial, haz clic en el botón Más (tres puntos), a la derecha del campo de búsqueda, y elige Borrar historial.",
         },
         {
           title: "En macOS 15 o anterior",
@@ -198,7 +198,7 @@ export const COPANDA_GUIDES: Guide[] = [
         },
         {
           q: "¿Puedo recuperar algo que copié y luego reemplacé?",
-          a: "En macOS 26 o posterior, sí, si habías permitido los resultados del portapapeles en Spotlight y no pasó el tiempo que elegiste. En versiones anteriores, solo si había un gestor de portapapeles funcionando en ese momento.",
+          a: "En macOS 26 o posterior, sí, si habías permitido los resultados del portapapeles en Spotlight y no pasó el tiempo que Spotlight guarda: hasta 8 horas en macOS 26.0, y el que elegiste desde la 26.1. En versiones anteriores, solo si había un gestor de portapapeles funcionando en ese momento.",
         },
       ],
     },
