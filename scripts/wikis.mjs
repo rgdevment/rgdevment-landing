@@ -130,7 +130,7 @@ function rewriteLinks(text, product, pages) {
 const smallerOf = (file) => file.replace(/\.webp$/, "-720.webp");
 
 async function localiseImages(text, product) {
-  const found = text.match(/https:\/\/raw\.githubusercontent\.com\/rgdevment\/[^\s)"']+\.(?:png|gif|jpe?g|webp|svg)/g) ?? [];
+  const found = text.match(/https:\/\/raw\.githubusercontent\.com\/(?:rgment-dev|rgdevment)\/[^\s)"']+\.(?:png|gif|jpe?g|webp|svg)/g) ?? [];
   for (const url of new Set(found)) {
     const hash = createHash("sha1").update(url).digest("hex").slice(0, 8);
     const shot = /\.(?:png|jpe?g)$/.test(url);
@@ -263,7 +263,7 @@ async function syncWiki(wiki) {
 // A policy that failed to arrive stops the deploy: the page Google points people at must never go missing.
 function syncPolicy({ repo, product }, { file, dir, fallback, route }) {
   const blob = `https://github.com/rgdevment/${repo}/blob/main/`;
-  const raw = execFileSync("curl", ["-fsSL", `https://raw.githubusercontent.com/rgdevment/${repo}/main/${file}`], {
+  const raw = execFileSync("curl", ["-fsSL", `https://raw.githubusercontent.com/rgment-dev/${repo}/main/${file}`], {
     encoding: "utf8",
   });
   const body = raw

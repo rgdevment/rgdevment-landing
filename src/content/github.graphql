@@ -1,6 +1,6 @@
 # Everything the portfolio shows from GitHub, asked once per build.
 query Portfolio {
-  user(login: "rgdevment") {
+  user(login: "rgment-dev") {
     createdAt
     isHireable
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, orderBy: { field: PUSHED_AT, direction: DESC }) {

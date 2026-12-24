@@ -24,7 +24,7 @@ describe("llms-helpers", () => {
       "See [Install](/docs/installation/).",
       "Read (see [Documents](/docs/documents/)).",
       'With title [Guide](/docs/guide/ "The Guide").',
-      "External [GitHub](https://github.com/rgdevment).",
+      "External [GitHub](https://github.com/rgment-dev).",
       '![Shot](/docs-assets/shot.webp "Caption")',
       "```md",
       "[Stay relative](/docs/in-code/)",

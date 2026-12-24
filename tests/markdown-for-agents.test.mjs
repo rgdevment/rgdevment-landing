@@ -226,7 +226,7 @@ describe("markdown-for-agents: htmlToMarkdown", () => {
             <li>
               Install with Homebrew:
               <code class="grid">
-                <span>brew tap rgdevment/tap</span>
+                <span>brew tap rgment-dev/tap</span>
                 <span>brew install --cask tisty</span>
               </code>
             </li>
@@ -254,7 +254,7 @@ describe("markdown-for-agents: htmlToMarkdown", () => {
     assert.ok(md);
     assert.ok(
       md.includes(
-        "1. Install with Homebrew:\n  ```\n  brew tap rgdevment/tap\n  brew install --cask tisty\n  ```",
+        "1. Install with Homebrew:\n  ```\n  brew tap rgment-dev/tap\n  brew install --cask tisty\n  ```",
       ),
     );
     assert.ok(md.includes('2. Check config:\n  ```json\n  {"local": true}\n  ```'));

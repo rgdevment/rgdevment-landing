@@ -46,7 +46,7 @@ export function releasesUrl(product: Product): string {
   return `${product.repo}/releases`;
 }
 
-const TAP = "rgdevment/tap";
+const TAP = "rgment-dev/tap";
 
 /// Homebrew loads a tap that is not its own only once it is trusted, and the trust is the tap's, so every cask in it needs it.
 export function brewSteps(product: Product): string[] {
