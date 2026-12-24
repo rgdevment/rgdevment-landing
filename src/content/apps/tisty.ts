@@ -223,7 +223,11 @@ export const TISTY: Product = {
       },
       {
         q: "Do I need an AI agent to use Tisty?",
-        a: "No. The agent is one way to use it, not the condition: the quick capture, Today, your ideas, the archive, the diary and Brainsty all work for you alone, and the first run asks only your language and where your copies go. You connect an agent only if you want one.",
+        a: "No. The agent is one way to use it, not the condition: the quick capture, Today, your ideas, the archive, the diary and Brainsty all work for you alone, and when the first run asks about agents, «No, thanks» is an answer. You connect an agent only if you want one.",
+      },
+      {
+        q: "Which languages does Tisty come in?",
+        a: "Tisty comes in English, Spanish and French, and anyone can add a language. You choose yours the first time it opens, and change it whenever you like in Settings.",
       },
     ],
     proof: PROOF_EN,
@@ -237,7 +241,7 @@ export const TISTY: Product = {
     keywords: ["AI agent memory", "persistent memory for AI coding assistants", "MCP server", "context engineering", "Markdown notes", "brainstorm", "sticky notes", "Eisenhower matrix", "task manager", "local-first", "GitHub Copilot", "Claude Code", "Cursor", "Codex", "Obsidian alternative", "Notion alternative", "knowledge graph", "document version history", "CLAUDE.md and AGENTS.md sync"],
     firstRun: {
       title: "The first time you open Tisty",
-      body: "It asks two things: your language, and where your copies should go, a folder to sync through or nowhere beyond this computer. Then it sets up your starting lists and writes you a guide, an ordinary document of yours to read, edit or throw away, that shows from the inside what a document can hold.",
+      body: "It asks up to four things: your language, where your copies go, a name to sign with if you want one, and whether you use AI agents. Then it sets up your starting lists and writes you a guide, an ordinary document of yours to read, edit or throw away, that shows from the inside what a document can hold.",
       link: "Start here, in the docs",
       anchor: "start-here",
     },
@@ -402,7 +406,11 @@ export const TISTY: Product = {
       },
       {
         q: "¿Necesito un agente de IA para usar Tisty?",
-        a: "No. El agente es una forma de usarlo, no la condición: la captura rápida, Hoy, tus ideas, el archivo, el diario y Brainsty funcionan solo para ti, y al abrirlo por primera vez solo te pregunta tu idioma y adónde van tus copias. Conectas un agente solo si quieres.",
+        a: "No. El agente es una forma de usarlo, no la condición: la captura rápida, Hoy, tus ideas, el archivo, el diario y Brainsty funcionan solo para ti, y cuando al abrirlo por primera vez te pregunta por los agentes, «No, gracias» es una respuesta. Conectas un agente solo si quieres.",
+      },
+      {
+        q: "¿En qué idiomas viene Tisty?",
+        a: "Tisty viene en inglés, español y francés, y cualquiera puede agregar un idioma. Eliges el tuyo al abrirlo por primera vez, y lo cambias cuando quieras en Configuración.",
       },
     ],
     proof: PROOF_ES,
@@ -416,7 +424,7 @@ export const TISTY: Product = {
     keywords: ["memoria para agentes de IA", "memoria persistente para asistentes de IA", "servidor MCP", "contexto para IA", "notas en Markdown", "lluvia de ideas", "notas adhesivas", "matriz de Eisenhower", "gestor de tareas", "local", "GitHub Copilot", "Claude Code", "Cursor", "Codex", "alternativa a Obsidian", "alternativa a Notion", "grafo de conocimiento", "historial de versiones de documentos", "sincronizar CLAUDE.md y AGENTS.md"],
     firstRun: {
       title: "Al abrir Tisty por primera vez",
-      body: "Te pregunta dos cosas: tu idioma y adónde van tus copias, a una carpeta para sincronizar o a ninguna parte fuera de este equipo. Luego crea tus listas iniciales y te escribe una guía, un documento tuyo como cualquier otro, para leer, editar o tirar, que muestra desde dentro todo lo que cabe en un documento.",
+      body: "Te pregunta hasta cuatro cosas: tu idioma, adónde van tus copias, un alias para firmar si quieres y si usas agentes de IA. Luego crea tus listas iniciales y te escribe una guía, un documento tuyo como cualquier otro, para leer, editar o tirar, que muestra desde dentro todo lo que cabe en un documento.",
       link: "Empieza aquí, en la ayuda",
       anchor: "para-empezar",
     },
