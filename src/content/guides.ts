@@ -10,45 +10,50 @@ const TABEAR_GUIDES: Guide[] = [
     id: "teams-links",
     product: "tabear",
     published: "2026-09-24",
-    updated: "2026-12-21",
+    updated: "2026-12-24",
     en: {
       slug: "guides/open-teams-links-in-another-browser",
       title: "Open Teams links in a different browser (Windows and macOS)",
+      seoTitle: "Open Teams links in Chrome or Firefox instead of Edge",
       description:
-        "Microsoft Teams sends every link to Edge. Change the setting Teams already carries, and then decide what to do about the links that ignore it.",
-      lede: "Teams hands links to Edge whatever your default browser is. There is a setting for that, and it is the first thing to try — it costs nothing and solves it for most people.",
+        "On Windows, Microsoft Teams opens web links in Edge. Change the setting Teams already carries, and then decide what to do about the links that ignore it.",
+      seoDescription:
+        "Changed the Teams setting and links still open in Edge? What the setting fixes, what it does not, and how to send only Teams links to another browser.",
+      lede: "On Windows, Teams opens web links in Edge even if your default browser is another one. To change it, go to Settings, Files and links, Link open preference, and pick your default browser. On a Mac, Teams already follows the system default unless that setting was changed.",
       nativeTitle: "First, the setting Teams already has",
       nativeSteps: [
         {
           title: "Open the Teams settings",
-          body: "Click your picture at the top right, then Settings.",
+          body: "Click Settings and more, next to your profile picture, then Settings.",
         },
         {
           title: "Go to Files and links",
-          body: "Older builds call this section Files. Microsoft moves it around, so if the name does not match, look for the entry mentioning links.",
+          body: "It is in the list on the left. If you cannot find it, type «links» in the search box of the settings.",
         },
         {
           title: "Set links to open in your default browser",
-          body: "The option is usually called Link open preference, with Microsoft Edge and Default browser as the choices. Pick the default browser.",
+          body: "Under Link open preference, change Microsoft Edge to Default browser. Outlook for Windows shares this choice: change it in one and it changes in the other.",
         },
       ],
       gapTitle: "What that does not fix",
       gap: [
+        "If you cannot change the option, your organisation may have fixed the browser with a policy. Only its administrator can change that, and while it is fixed to Edge no browser picker receives those links.",
         "Some links still go straight to Edge down a channel of Microsoft's own that skips the default browser. Windows 11 does not allow another application to stand in the middle of it, so no tool can intercept those.",
         "Your default browser is still one browser. If you want work links in one and everything else in another, the setting does not help: it hands everything to the same place.",
-        "Links from Teams arrive wrapped in SafeLinks, so what your browser receives is a Microsoft redirect rather than the address you were sent.",
+        "If your organisation uses Microsoft's Safe Links, a click in Teams can go through a Microsoft checking page first, so your browser receives that page's address and not the one you were sent.",
       ],
-      toolTitle: "Choosing per link instead",
+      toolTitle: "Only Teams in one browser, the rest in another",
       tool: [
-        "TaBear makes itself the default browser and then asks you, or applies a rule you set earlier.",
+        "Leave Teams on Default browser and make TaBear the default browser of your computer. From then on it asks you where each link goes, or applies a rule you set earlier.",
         "A rule can match the application a link came from, so everything Teams opens goes to one browser while the rest of your links go to another.",
         "SafeLinks are unwrapped before any rule is matched, so the rule sees the real destination and so do you.",
-        "It is free and open source, for Windows, macOS and Linux (beta), with no account and no telemetry.",
+        "It is free and open source, for Windows, macOS and Linux (beta), with no account and no ads.",
       ],
+      also: { line: "Download it for Windows, macOS or Linux (beta):", url: "https://www.tabear.app/#download" },
       faq: [
         {
           q: "Why does Teams open Edge even though Chrome is my default browser?",
-          a: "Teams carries its own preference for where links open, and it ships set to Edge. Changing it under Settings, Files and links makes it respect the system default. Some links still bypass it through a channel only Edge answers to.",
+          a: "On Windows, Teams has its own preference for where links open, and Microsoft ships it set to Edge. Changing it under Settings, Files and links makes it follow the system default. Some links still bypass it through a channel only Edge answers to.",
         },
         {
           q: "Can I send only Teams links to one browser and keep the rest in another?",
@@ -56,48 +61,53 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "What is a SafeLink?",
-          a: "Microsoft rewrites links in Teams and Outlook so they pass through its own checking service first. The address your browser receives is that redirect, not the original, which is why rules based on the site often fail to match.",
+          a: "It is Microsoft's link check, for organisations with Defender for Office 365. In Outlook it usually rewrites the links inside the email. In Teams the message keeps the original link and the check happens when you click. Either way, your browser may receive a Microsoft address first, which is why rules based on the site can fail.",
         },
       ],
     },
     es: {
       slug: "guias/abrir-enlaces-de-teams-en-otro-navegador",
       title: "Abrir enlaces de Teams en otro navegador (Windows y macOS)",
+      seoTitle: "Abrir enlaces de Teams en Chrome o Firefox, no en Edge",
       description:
-        "Microsoft Teams manda todos los enlaces a Edge. Cambia el ajuste que Teams ya trae y decide después qué hacer con los enlaces que no lo respetan.",
-      lede: "Teams entrega los enlaces a Edge sea cual sea tu navegador predeterminado. Hay un ajuste para eso, y es lo primero que conviene probar: no cuesta nada y a la mayoría le basta.",
+        "En Windows, Microsoft Teams abre los enlaces en Edge. Cambia el ajuste que Teams ya trae y decide después qué hacer con los enlaces que no lo respetan.",
+      seoDescription:
+        "¿Cambiaste el ajuste de Teams y los enlaces siguen abriéndose en Edge? Qué arregla, qué no, y cómo mandar solo los de Teams a otro navegador.",
+      lede: "En Windows, Teams abre los enlaces en Edge aunque tu navegador predeterminado sea otro. Para cambiarlo, entra en Configuración, Archivos y vínculos, busca la preferencia de apertura de vínculos y elige el navegador predeterminado. En Mac, Teams ya usa el predeterminado del sistema, salvo que alguien haya cambiado ese ajuste.",
       nativeTitle: "Primero, el ajuste que Teams ya tiene",
       nativeSteps: [
         {
           title: "Abre la configuración de Teams",
-          body: "Pulsa tu foto arriba a la derecha y entra en Configuración.",
+          body: "Pulsa Configuración y más, junto a tu foto de perfil, y luego Configuración.",
         },
         {
-          title: "Entra en Archivos y enlaces",
-          body: "En versiones anteriores la sección se llama solo Archivos. Microsoft la cambia de sitio, así que si el nombre no coincide busca la entrada que hable de enlaces.",
+          title: "Entra en Archivos y vínculos",
+          body: "Está en la lista de la izquierda. Si no la encuentras, escribe «vínculos» en el buscador de la configuración.",
         },
         {
           title: "Elige que los enlaces se abran en tu navegador predeterminado",
-          body: "La opción suele llamarse Preferencia de apertura de enlaces, con Microsoft Edge y Navegador predeterminado como alternativas. Elige la segunda.",
+          body: "En la preferencia de apertura de vínculos, cambia Microsoft Edge por el navegador predeterminado (puede decir «explorador»). Outlook para Windows comparte esta elección: si la cambias en uno, cambia en el otro.",
         },
       ],
       gapTitle: "Lo que eso no arregla",
       gap: [
+        "Si no puedes cambiar la opción, puede que tu organización haya fijado el navegador con una directiva. Solo su administrador puede cambiarla, y mientras esté fijada en Edge ningún selector de navegador recibe esos enlaces.",
         "Algunos enlaces siguen yendo directos a Edge por un canal propio de Microsoft que se salta el navegador predeterminado. Windows 11 no deja que otra aplicación se ponga en medio, así que ninguna herramienta puede interceptarlos.",
         "Tu navegador predeterminado sigue siendo uno solo. Si quieres lo del trabajo en uno y lo demás en otro, el ajuste no ayuda: lo manda todo al mismo sitio.",
-        "Los enlaces de Teams llegan envueltos en SafeLinks, así que lo que recibe tu navegador es un redirector de Microsoft y no la dirección que te mandaron.",
+        "Si tu organización usa Safe Links de Microsoft, un clic en Teams puede pasar antes por una página de comprobación, y tu navegador recibe la dirección de esa página y no la que te mandaron.",
       ],
-      toolTitle: "Elegir enlace a enlace",
+      toolTitle: "Solo Teams en un navegador, el resto en otro",
       tool: [
-        "TaBear se pone como navegador predeterminado y entonces te pregunta, o aplica la regla que dejaste puesta.",
+        "Deja Teams en navegador predeterminado y pon TaBear como navegador predeterminado del equipo. Desde ahí te pregunta adónde va cada enlace, o aplica la regla que dejaste puesta.",
         "Una regla puede ir por la aplicación de la que viene el enlace, así que todo lo que abre Teams va a un navegador mientras el resto va a otro.",
         "Los SafeLinks se desenvuelven antes de comparar ninguna regla, así que la regla ve la dirección real, y tú también.",
-        "Es gratuito y de código abierto, para Windows, macOS y Linux (beta), sin cuenta y sin telemetría.",
+        "Es gratuito y de código abierto, para Windows, macOS y Linux (beta), sin cuenta ni anuncios.",
       ],
+      also: { line: "Descárgalo para Windows, macOS o Linux (beta):", url: "https://www.tabear.app/es/#download" },
       faq: [
         {
           q: "¿Por qué Teams abre Edge si mi navegador predeterminado es Chrome?",
-          a: "Teams tiene su propia preferencia sobre dónde abrir los enlaces, y viene puesta en Edge. Cambiarla en Configuración, Archivos y enlaces hace que respete el predeterminado del sistema. Aun así, algunos enlaces se saltan ese ajuste por un canal al que solo responde Edge.",
+          a: "En Windows, Teams tiene su propia preferencia sobre dónde abrir los enlaces, y Microsoft la trae puesta en Edge. Cambiarla en Configuración, Archivos y vínculos hace que respete el predeterminado del sistema. Aun así, algunos enlaces se saltan ese ajuste por un canal al que solo responde Edge.",
         },
         {
           q: "¿Puedo mandar solo los enlaces de Teams a un navegador y dejar el resto en otro?",
@@ -105,7 +115,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "¿Qué es un SafeLink?",
-          a: "Microsoft reescribe los enlaces de Teams y Outlook para que pasen antes por su propio servicio de comprobación. La dirección que recibe tu navegador es ese redirector y no la original, y por eso fallan tantas veces las reglas basadas en el sitio.",
+          a: "Es la comprobación de enlaces de Microsoft, para organizaciones con Defender para Office 365. En Outlook suele reescribir los enlaces dentro del correo. En Teams el mensaje conserva el enlace original y la comprobación ocurre al pulsarlo. En los dos casos tu navegador puede recibir antes una dirección de Microsoft, y por eso fallan a veces las reglas basadas en el sitio.",
         },
       ],
     },
