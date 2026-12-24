@@ -306,12 +306,14 @@ const TABEAR_GUIDES: Guide[] = [
     id: "browserosaurus",
     product: "tabear",
     published: "2026-09-24",
-    updated: "2026-12-21",
+    updated: "2026-12-24",
     en: {
       slug: "guides/browserosaurus-alternative",
       title: "A Browserosaurus alternative that is still maintained",
       description:
         "Browserosaurus is no longer maintained and its own readme points elsewhere. What the alternatives are, on macOS and on Windows.",
+      seoDescription:
+        "TaBear is a free, open source alternative to Browserosaurus that is still maintained, on macOS and Windows. The others: Browserino, Burly, Velja and more.",
       lede: "Browserosaurus was the browser picker a lot of people on macOS settled on. Its author has stopped maintaining it and the readme now sends readers to other projects. If you are looking for where to go next, this is the landscape.",
       nativeTitle: "What happened to Browserosaurus",
       nativeSteps: [
@@ -326,9 +328,10 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       gapTitle: "What the alternatives are",
       gap: [
-        "Browserino, macOS only, GPL-3.0. The one Browserosaurus itself recommends.",
+        "Browserino, macOS only, GPL-3.0. The closest to the original, according to the author of Browserosaurus.",
+        "Burly, macOS only, free with a paid upgrade. It sends each link to a browser profile, Safari profiles included.",
         "Finicky, macOS only, MIT. Configured by writing a file rather than by clicking.",
-        "Velja, macOS only, free but closed source.",
+        "Velja, macOS 26 or later, $10 once with a free trial, closed source.",
         "Choosy, macOS only, paid.",
         "TaBear, Windows, macOS and Linux (beta), GPL-3.0.",
       ],
@@ -337,7 +340,7 @@ const TABEAR_GUIDES: Guide[] = [
         "Most pickers exist for one platform only, which means learning two tools and keeping two sets of rules.",
         "TaBear is one application for both, and for Linux in beta, with the same rules and the same window.",
         "It matches on the site, on the browser profile, or on the application a link came from, and unwraps Microsoft SafeLinks.",
-        "Free and open source, no account and no telemetry.",
+        "Free and open source, no account and no ads.",
       ],
       faq: [
         {
@@ -346,7 +349,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "Which browser picker works on Windows and macOS?",
-          a: "Most are built for one platform. Browserino, Finicky, Velja and Choosy are macOS only; BrowserPicker is Windows only, and Browser Tamer runs on Windows and Linux. TaBear and Switchbar cover both, and of those only TaBear is open source.",
+          a: "Most are built for one platform. Browserino, Burly, Finicky, Velja and Choosy are macOS only; BrowserPicker is Windows only, and Browser Tamer runs on Windows and Linux. TaBear and Switchbar cover both, and of those only TaBear is open source.",
         },
       ],
     },
@@ -355,6 +358,8 @@ const TABEAR_GUIDES: Guide[] = [
       title: "Una alternativa a Browserosaurus que siga mantenida",
       description:
         "Browserosaurus ya no se mantiene y su propio readme remite a otros proyectos. Cuáles son las alternativas, en macOS y en Windows.",
+      seoDescription:
+        "TaBear es una alternativa a Browserosaurus gratis, de código abierto y mantenida, para macOS y Windows. Cuáles son las otras: Browserino, Burly, Velja y más.",
       lede: "Browserosaurus fue el selector de navegador en el que mucha gente de macOS se quedó. Su autor dejó de mantenerlo y el readme manda ahora a sus lectores a otros proyectos. Si buscas adónde ir, este es el panorama.",
       nativeTitle: "Qué pasó con Browserosaurus",
       nativeSteps: [
@@ -369,9 +374,10 @@ const TABEAR_GUIDES: Guide[] = [
       ],
       gapTitle: "Cuáles son las alternativas",
       gap: [
-        "Browserino, solo macOS, GPL-3.0. Es la que el propio Browserosaurus recomienda.",
+        "Browserino, solo macOS, GPL-3.0. La más parecida a la original, según el autor de Browserosaurus.",
+        "Burly, solo macOS, gratis con una mejora de pago. Manda cada enlace a un perfil de navegador, también a los de Safari.",
         "Finicky, solo macOS, MIT. Se configura escribiendo un archivo en vez de pulsando.",
-        "Velja, solo macOS, gratuito pero de código cerrado.",
+        "Velja, macOS 26 o posterior, 10 dólares una sola vez y con prueba gratis, código cerrado.",
         "Choosy, solo macOS, de pago.",
         "TaBear, Windows, macOS y Linux (beta), GPL-3.0.",
       ],
@@ -380,7 +386,7 @@ const TABEAR_GUIDES: Guide[] = [
         "Casi todos los selectores existen para una sola plataforma, lo que obliga a aprender dos herramientas y mantener dos juegos de reglas.",
         "TaBear es una sola aplicación para las dos, y para Linux en beta, con las mismas reglas y la misma ventana.",
         "Decide por el sitio, por el perfil del navegador o por la aplicación de la que viene el enlace, y desenvuelve los SafeLinks de Microsoft.",
-        "Gratuito y de código abierto, sin cuenta y sin telemetría.",
+        "Gratuito y de código abierto, sin cuenta ni anuncios.",
       ],
       faq: [
         {
@@ -389,7 +395,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "¿Qué selector de navegador funciona en Windows y en macOS?",
-          a: "Casi todos están hechos para una sola plataforma. Browserino, Finicky, Velja y Choosy son solo de macOS; BrowserPicker es solo de Windows, y Browser Tamer funciona en Windows y Linux. TaBear y Switchbar cubren las dos, y de esos solo TaBear es de código abierto.",
+          a: "Casi todos están hechos para una sola plataforma. Browserino, Burly, Finicky, Velja y Choosy son solo de macOS; BrowserPicker es solo de Windows, y Browser Tamer funciona en Windows y Linux. TaBear y Switchbar cubren las dos, y de esos solo TaBear es de código abierto.",
         },
       ],
     },
