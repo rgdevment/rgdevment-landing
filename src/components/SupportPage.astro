@@ -3,6 +3,7 @@ import Crumbs from "./Crumbs.astro";
 import Icon from "./Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { PRODUCTS, storeUrl } from "../content/products";
+import { supportCard } from "../og";
 import { crumbs, type Locale } from "../site";
 
 interface Props {
@@ -73,6 +74,7 @@ const icons = ["star", "store", "heart", "code"] as const;
 <Layout
   title={say.seo}
   description={say.description}
+  image={supportCard(locale)}
   locale={locale}
   path={paths[locale]}
   paths={paths}

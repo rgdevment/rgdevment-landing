@@ -7,7 +7,7 @@ import { GUIDES, written } from "./content/guides";
 import { PRODUCTS, type Product, platformsText, shotSrc } from "./content/products";
 import { versusOf } from "./content/versus";
 import { homeOf } from "./hosts";
-import { compareCardSlug, docCardSlug, guideCardSlug, guidesIndexCardSlug, pricingCardSlug, versusCardSlug } from "./og";
+import { compareCardSlug, docCardSlug, guideCardSlug, guidesIndexCardSlug, pricingCardSlug, supportCardSlug, versusCardSlug } from "./og";
 import { DOMAIN, HOME_PRODUCT, LOCALES, type Locale } from "./site";
 
 const AI_SEARCH_BOTS = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "PerplexityBot", "Applebot"];
@@ -135,6 +135,21 @@ export async function cardRoutes(): Promise<{ params: { card: string }; props: C
           subtitle: es
             ? "Todas las aplicaciones son gratuitas: sin versión de pago, sin prueba limitada y sin funciones guardadas detrás de un muro."
             : "Every application here is free: no paid tier, no limited trial, and nothing kept behind a wall.",
+          domain: host,
+          footerNote: footerNote(locale),
+          accent: "#f97c3d",
+          iconPath: "./public/icon-192.png",
+        },
+      });
+      routes.push({
+        params: { card: supportCardSlug(locale) },
+        props: {
+          kind: "generated",
+          eyebrow: `rgment · ${es ? "Colaborar" : "Support"}`,
+          title: es ? "Cómo colaborar" : "How to support",
+          subtitle: es
+            ? "Formas de ayudar a que estas herramientas sigan existiendo y sigan siendo gratis: las que no cuestan dinero y las que ayudan a cubrir lo que sí cuesta."
+            : "Ways to help these tools keep existing and stay free: the ones that cost nothing, and the ones that help cover what does cost.",
           domain: host,
           footerNote: footerNote(locale),
           accent: "#f97c3d",

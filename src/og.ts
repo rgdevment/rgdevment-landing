@@ -37,6 +37,14 @@ export function pricingCard(locale: Locale): OgImage {
   return ogImage(pricingCardSlug(locale));
 }
 
+export function supportCardSlug(locale: Locale): string {
+  return `support-${locale}`;
+}
+
+export function supportCard(locale: Locale): OgImage {
+  return ogImage(supportCardSlug(locale));
+}
+
 export function guidesIndexCardSlug(locale: Locale): string {
   return `guides-${locale}`;
 }
