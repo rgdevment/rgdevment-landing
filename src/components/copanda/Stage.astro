@@ -17,11 +17,11 @@ interface Props {
 const { app, home } = Astro.props;
 const { product, locale, t, store, release, kit, docs, docIndex } = app;
 const words = home.story;
-// Like the shared hero: a direct .dmg only for apps that state their macOS minimum; the rest go to the install routes.
-const mac = product.requires ? kit.macArm?.url : undefined;
+const mac = kit.macArm?.url;
 const notes = release && (hasChangelog(product.slug) ? changelogUrl(product, locale, release.version) : release.url);
 const ways = [
   product.winget && ["winget", "#install"],
+  kit.macIntel && [locale === "es" ? "Mac con Intel" : "Mac with Intel", kit.macIntel.url],
   product.cask && ["Homebrew", "#install"],
   store && ["Microsoft Store", store],
 ].filter((one): one is [string, string] => Boolean(one));

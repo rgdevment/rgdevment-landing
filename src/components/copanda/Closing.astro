@@ -12,7 +12,7 @@ interface Props {
 const { app, home } = Astro.props;
 const { product, store, kit } = app;
 const words = home.closing;
-const mac = product.requires ? kit.macArm?.url : undefined;
+const mac = kit.macArm?.url;
 ---
 
 <section class={`cp-closing ${BLOCK}`}>
