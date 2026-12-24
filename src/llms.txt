@@ -15,7 +15,7 @@ Motto: software out of conviction, not subscription.
 
 Built from each project's own help pages, in English and Spanish.
 
-- [Tisty docs](https://www.tisty.app/docs/): installation, the Markdown editor, diagrams, tasks, ideas and Brainstorm, the archive, sync and backup, the MCP server and its tools.
+- [Tisty docs](https://www.tisty.app/docs/): installation, the Markdown editor, diagrams, tasks, Ideas and Brainsty, the archive, sync and backup, the MCP server and its tools.
 - [Tisty Markdown](https://markdown.tisty.app/): every word a Tisty document understands, CommonMark and GitHub's additions plus Tisty's own, one page each ([summary](https://markdown.tisty.app/llms.txt), [full](https://markdown.tisty.app/llms-full.txt), [español](https://markdown.tisty.app/es/)).
 - [TaBear docs](https://www.tabear.app/docs/): installation, the picker, rules, browsers and profiles, links from other apps, troubleshooting.
 - [CoPanda docs](https://www.copanda.app/docs/): installation, the panel, content kinds, paste as, backup and migration, troubleshooting.
