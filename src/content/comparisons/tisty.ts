@@ -318,7 +318,7 @@ const EN: Words = {
       },
       {
         label: "Serves your agent over MCP",
-        cells: [yes("Built in, with no network"), yes(), yes("Search tools; it captures through hooks"), yes("Plus hooks, in more than twenty agents"), yes("With beads-mcp; its bd command comes first"), yes("Optional; its CLI comes first")],
+        cells: [yes("Built in, with no network"), yes(), yes("Search tools; it captures through hooks"), yes("Plus hooks, in more than twenty agents"), yes("With beads-mcp; its bd command comes first"), no("Removed in 2.0; agents use its command line")],
       },
       {
         label: "Searches by meaning, not only by words",
@@ -612,7 +612,7 @@ const ES: Words = {
       },
       {
         label: "Atiende a tu agente por MCP",
-        cells: [yes("Incluido y sin red"), yes(), yes("Herramientas de búsqueda; captura por hooks"), yes("Además de hooks, en más de veinte agentes"), yes("Con beads-mcp; su comando bd va primero"), yes("Opcional; su CLI va primero")],
+        cells: [yes("Incluido y sin red"), yes(), yes("Herramientas de búsqueda; captura por hooks"), yes("Además de hooks, en más de veinte agentes"), yes("Con beads-mcp; su comando bd va primero"), no("Se quitó en la 2.0; los agentes usan su línea de comandos")],
       },
       {
         label: "Busca por significado, no solo por palabras",
