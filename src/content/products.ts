@@ -49,8 +49,9 @@ export function releasesUrl(product: Product): string {
 const TAP = "rgment-dev/tap";
 
 /// Homebrew loads a tap that is not its own only once it is trusted, and the trust is the tap's, so every cask in it needs it.
+/// The cask goes by its full name: Homebrew refuses the short one while the tap is also there under the account's old name.
 export function brewSteps(product: Product): string[] {
-  return product.cask ? [`brew tap ${TAP}`, `brew trust ${TAP}`, `brew install --cask ${product.cask}`] : [];
+  return product.cask ? [`brew tap ${TAP}`, `brew trust ${TAP}`, `brew install --cask ${TAP}/${product.cask}`] : [];
 }
 
 /// The command a person types: the short name, which winget resolves to the one package.
