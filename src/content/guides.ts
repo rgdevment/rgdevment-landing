@@ -398,13 +398,13 @@ const TABEAR_GUIDES: Guide[] = [
     id: "unwrap-safelinks",
     product: "tabear",
     published: "2026-11-26",
-    updated: "2026-12-21",
+    updated: "2026-12-24",
     en: {
       slug: "guides/unwrap-microsoft-safelinks-before-opening-browser",
       title: "Unwrap Microsoft SafeLinks before opening your browser",
       description:
-        "Outlook and Teams wrap links in safelinks.protection.outlook.com redirects that break browser routing rules. How they work and how to unwrap them locally.",
-      lede: "Microsoft Defender SafeLinks rewrites every URL inside work emails and Teams chats into a long redirect under safelinks.protection.outlook.com. That breaks domain rules, clutters shared links and hides where a click really goes.",
+        "Outlook rewrites work links as safelinks.protection.outlook.com and Teams checks them on click, which breaks browser rules. How to get the real address back.",
+      lede: "In organisations with Defender for Office 365, Safe Links rewrites the links inside work emails as long redirects under safelinks.protection.outlook.com. In Teams the message keeps the original link, but the click can pass through a Microsoft page. Either way, your browser rules see Microsoft's address instead of the real one.",
       nativeTitle: "What you can check first",
       nativeSteps: [
         {
@@ -419,7 +419,7 @@ const TABEAR_GUIDES: Guide[] = [
       gapTitle: "Why browser extensions arrive too late",
       gap: [
         "By the time a browser extension decodes a SafeLink, Windows or macOS has already opened the wrong browser or wrong work profile.",
-        "Domain routing rules fail because the host they see is always safelinks.protection.outlook.com instead of github.com, jira or figma.com.",
+        "Domain routing rules fail because the address they see is Microsoft's, such as safelinks.protection.outlook.com, instead of github.com, jira or figma.com.",
         "Disabling SafeLinks globally requires an Exchange administrator policy and is usually blocked on corporate tenants.",
       ],
       toolTitle: "Unwrapping before any rule runs",
@@ -427,7 +427,7 @@ const TABEAR_GUIDES: Guide[] = [
         "TaBear sits between Outlook or Teams and your browsers, unwrapping Microsoft SafeLinks locally on your machine before matching any rule.",
         "Both the rule engine and the picker beside your cursor see the real destination address immediately.",
         "Your work Jira, GitHub and Figma links land in the exact Chrome, Edge or Firefox profile they belong to.",
-        "Free and open source under GPL-3.0 for Windows, macOS and Linux (beta), with no account and no telemetry.",
+        "Free and open source under GPL-3.0 for Windows, macOS and Linux (beta), with no account and no ads.",
       ],
       faq: [
         {
@@ -436,7 +436,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "Why do browser-picker rules fail on Outlook and Teams links?",
-          a: "Because the incoming URL starts with *.safelinks.protection.outlook.com instead of the actual destination domain. Unwrapping it first lets domain rules match reliably.",
+          a: "Because the address that arrives is Microsoft's, such as *.safelinks.protection.outlook.com, and not the real destination. Unwrapping it first lets domain rules match.",
         },
       ],
     },
@@ -445,8 +445,8 @@ const TABEAR_GUIDES: Guide[] = [
       title: "Desenvolver SafeLinks de Outlook y Teams antes de abrir el navegador",
       seoTitle: "Desenvolver SafeLinks de Outlook y Teams antes del navegador",
       description:
-        "Outlook y Teams envuelven los enlaces en safelinks.protection.outlook.com y rompen tus reglas de navegador. Cómo funcionan y cómo desenvolverlos en local.",
-      lede: "Microsoft Defender SafeLinks reescribe cada URL en correos de trabajo y chats de Teams en un redirector largo bajo safelinks.protection.outlook.com. Eso rompe las reglas por dominio, ensucia los enlaces al copiarlos y oculta el destino real.",
+        "Outlook reescribe los enlaces como safelinks.protection.outlook.com y Teams los comprueba al pulsarlos: eso rompe tus reglas. Cómo recuperar la dirección real.",
+      lede: "En organizaciones con Defender para Office 365, Safe Links reescribe los enlaces de los correos de trabajo como redirectores largos bajo safelinks.protection.outlook.com. En Teams el mensaje conserva el enlace original, pero el clic puede pasar por una página de Microsoft. En los dos casos, tus reglas ven la dirección de Microsoft y no la real.",
       nativeTitle: "Qué puedes comprobar primero",
       nativeSteps: [
         {
@@ -461,7 +461,7 @@ const TABEAR_GUIDES: Guide[] = [
       gapTitle: "Por qué las extensiones del navegador llegan tarde",
       gap: [
         "Cuando una extensión decodifica el SafeLink, Windows o macOS ya abrieron el navegador equivocado o el perfil personal en vez del perfil de trabajo.",
-        "Las reglas por dominio fallan porque el host que reciben siempre es safelinks.protection.outlook.com en lugar de github.com, jira o figma.com.",
+        "Las reglas por dominio fallan porque la dirección que reciben es de Microsoft, por ejemplo safelinks.protection.outlook.com, en lugar de github.com, jira o figma.com.",
         "Desactivar SafeLinks requiere permisos de administrador de Microsoft 365 y casi nunca está disponible para el usuario.",
       ],
       toolTitle: "Desenvolver antes de evaluar ninguna regla",
@@ -469,7 +469,7 @@ const TABEAR_GUIDES: Guide[] = [
         "TaBear se sitúa entre Outlook o Teams y tus navegadores, desenvolviendo los SafeLinks de Microsoft localmente antes de evaluar cualquier regla.",
         "Tanto el motor de reglas como el selector junto al cursor ven la dirección real al instante.",
         "Tus enlaces de Jira, GitHub o Figma aterrizan en el perfil exacto de Chrome, Edge o Firefox que corresponde.",
-        "Gratuito y de código abierto bajo GPL-3.0 para Windows, macOS y Linux (beta), sin cuenta y sin telemetría.",
+        "Gratuito y de código abierto bajo GPL-3.0 para Windows, macOS y Linux (beta), sin cuenta ni anuncios.",
       ],
       faq: [
         {
@@ -478,7 +478,7 @@ const TABEAR_GUIDES: Guide[] = [
         },
         {
           q: "¿Por qué fallan las reglas por sitio en enlaces de Outlook y Teams?",
-          a: "Porque la URL entrante empieza por *.safelinks.protection.outlook.com en lugar del dominio real. Al desenvolverlo antes, las reglas por dominio vuelven a coincidir.",
+          a: "Porque la dirección que llega es de Microsoft, por ejemplo *.safelinks.protection.outlook.com, y no la del destino real. Al desenvolverla antes, las reglas por dominio vuelven a coincidir.",
         },
       ],
     },
