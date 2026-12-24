@@ -7,7 +7,7 @@ import { APPS, github, level, ownLanguages, type App } from "../content/github";
 import { IN_TODAYS_APPS, LANGUAGES_ALSO, LANGUAGES_I_WORK_IN, PORTFOLIO } from "../content/portfolio";
 import { PRODUCTS, words } from "../content/products";
 import { homeOf } from "../hosts";
-import { AUTHOR, PERSON_ID, WEBSITE_ID, canonical, href, type Locale } from "../site";
+import { AUTHOR, GITHUB_LOGIN, PERSON_ID, WEBSITE_ID, canonical, href, type Locale } from "../site";
 
 interface Props {
   locale: Locale;
@@ -354,7 +354,7 @@ const schema = {
           <h2 class="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{say.activity.title}</h2>
           <p class="mt-2 max-w-lg text-muted">{say.activity.lede}</p>
         </div>
-        <a class="chip transition-colors hover:border-fg/30 hover:text-fg" href={AUTHOR.github} rel="noopener">github.com/{AUTHOR.handle} ↗</a>
+        <a class="chip transition-colors hover:border-fg/30 hover:text-fg" href={AUTHOR.github} rel="noopener">github.com/{GITHUB_LOGIN} ↗</a>
       </div>
 
       <div class="pf-cal-scroll relative mt-8 pb-2" data-cal>
@@ -430,7 +430,7 @@ const schema = {
         <ul class="space-y-2.5">
           <li>
             <a class="flex items-center gap-3 rounded-2xl border border-night-line bg-night-soft px-4 py-3.5 transition-colors hover:border-stone-600" href={AUTHOR.github} rel="noopener">
-              <span class="flex-1 text-white">GitHub</span><span class="text-sm text-stone-400">@{AUTHOR.github.split("/").pop()}</span>
+              <span class="flex-1 text-white">GitHub</span><span class="text-sm text-stone-400">@{GITHUB_LOGIN}</span>
             </a>
           </li>
           <li>

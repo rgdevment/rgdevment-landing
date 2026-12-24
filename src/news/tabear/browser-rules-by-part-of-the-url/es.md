@@ -9,7 +9,7 @@ shows: "Pantalla de reglas de TaBear con reglas para Teams, Slack y varios sitio
 
 Trabajas con dos empresas y las dos guardan su código en GitHub. Los enlaces a github.com/acme-corp van en tu navegador de trabajo. Los de github.com/contoso van en Firefox, donde tienes abierta la cuenta de ese cliente. Para TaBear, hasta hoy, los dos eran lo mismo: github.com.
 
-Así que el selector preguntaba cada vez, y de vez en cuando elegías el que no era. Alguien describió justo esto [en GitHub](https://github.com/rgdevment/LinkUnbound/issues/178), y fue el empujón que necesitaba para TaBear 2.16.
+Así que el selector preguntaba cada vez, y de vez en cuando elegías el que no era. Alguien describió justo esto [en GitHub](https://github.com/rgment-dev/LinkUnbound/issues/178), y fue el empujón que necesitaba para TaBear 2.16.
 
 **Lo esencial:**
 

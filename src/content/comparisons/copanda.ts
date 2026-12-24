@@ -1,7 +1,7 @@
 import { type Comparison, type Words, no, part, yes } from "./marks";
 
 const RIVALS = [
-  { name: "CoPanda", url: "https://github.com/rgdevment/CopyPaste" },
+  { name: "CoPanda", url: "https://github.com/rgment-dev/CopyPaste" },
   { name: "Win+V", url: "https://support.microsoft.com/en-us/windows/apps/using-the-clipboard" },
   { name: "Ditto", url: "https://github.com/sabrogden/Ditto" },
   { name: "CopyQ", url: "https://hluk.github.io/CopyQ/" },

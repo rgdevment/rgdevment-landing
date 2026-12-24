@@ -48,7 +48,7 @@ const sameAs = [
   ...new Set([
     product.repo,
     ...(store ? [store] : []),
-    ...(product.cask ? [`https://github.com/rgdevment/homebrew-tap/blob/main/Casks/${product.cask}.rb`] : []),
+    ...(product.cask ? [`https://github.com/rgment-dev/homebrew-tap/blob/main/Casks/${product.cask}.rb`] : []),
     ...[wingetManifestUrl(product)].filter((url): url is string => Boolean(url)),
     ...(product.signals?.producthunt ? [product.signals.producthunt.url] : []),
     ...(product.signals?.alternativeto ? [product.signals.alternativeto] : []),

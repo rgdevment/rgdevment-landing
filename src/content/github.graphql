@@ -31,7 +31,7 @@ query Portfolio {
       }
     }
   }
-  tisty: repository(owner: "rgdevment", name: "Tisty") {
+  tisty: repository(owner: "rgment-dev", name: "Tisty") {
     releases {
       totalCount
     }
@@ -40,7 +40,7 @@ query Portfolio {
       publishedAt
     }
   }
-  tabear: repository(owner: "rgdevment", name: "LinkUnbound") {
+  tabear: repository(owner: "rgment-dev", name: "LinkUnbound") {
     releases {
       totalCount
     }
@@ -49,7 +49,7 @@ query Portfolio {
       publishedAt
     }
   }
-  copanda: repository(owner: "rgdevment", name: "CopyPaste") {
+  copanda: repository(owner: "rgment-dev", name: "CopyPaste") {
     releases {
       totalCount
     }

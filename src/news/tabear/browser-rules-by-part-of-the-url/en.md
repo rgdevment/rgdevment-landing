@@ -8,7 +8,7 @@ shows: "TaBear rules screen with rules for Teams, Slack and several sites, each 
 
 You work with two companies, and both keep their code on GitHub. Links to github.com/acme-corp belong in your work browser. Links to github.com/contoso belong in Firefox, where that client's account is signed in. To TaBear, until today, both were the same thing: github.com.
 
-So the picker asked every time, and every so often you picked the wrong one. Someone described exactly this [on GitHub](https://github.com/rgdevment/LinkUnbound/issues/178), and it was the push I needed for TaBear 2.16.
+So the picker asked every time, and every so often you picked the wrong one. Someone described exactly this [on GitHub](https://github.com/rgment-dev/LinkUnbound/issues/178), and it was the push I needed for TaBear 2.16.
 
 **In short:**
 

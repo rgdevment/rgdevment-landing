@@ -32,7 +32,7 @@ function carries(dir, tag, help) {
 function fetchHelp({ repo, product, help }) {
   const dir = join(CACHE, `${product}-repo`);
   if (!existsSync(dir)) {
-    execFileSync("git", ["clone", "-q", "--filter=blob:none", "--sparse", "--no-checkout", `https://github.com/rgdevment/${repo}.git`, dir], { stdio: "inherit" });
+    execFileSync("git", ["clone", "-q", "--filter=blob:none", "--sparse", "--no-checkout", `https://github.com/rgment-dev/${repo}.git`, dir], { stdio: "inherit" });
     execFileSync("git", ["-C", dir, "sparse-checkout", "set", help], { stdio: "inherit" });
   } else execFileSync("git", ["-C", dir, "fetch", "-q", "--tags", "origin"], { stdio: "inherit" });
   const tags = execFileSync("git", ["-C", dir, "tag", "--list", "v*", "--sort=-v:refname"], { encoding: "utf8" });
@@ -44,7 +44,7 @@ function fetchHelp({ repo, product, help }) {
 
 function fetchWiki({ repo, product }) {
   const dir = join(CACHE, product);
-  if (!existsSync(dir)) execFileSync("git", ["clone", "-q", `https://github.com/rgdevment/${repo}.wiki.git`, dir], { stdio: "inherit" });
+  if (!existsSync(dir)) execFileSync("git", ["clone", "-q", `https://github.com/rgment-dev/${repo}.wiki.git`, dir], { stdio: "inherit" });
   else if (existsSync(join(dir, ".git", "shallow"))) execFileSync("git", ["-C", dir, "pull", "--ff-only", "-q", "--unshallow"], { stdio: "inherit" });
   else execFileSync("git", ["-C", dir, "pull", "--ff-only", "-q"], { stdio: "inherit" });
   return dir;
@@ -218,8 +218,8 @@ async function syncWiki(wiki) {
   const dir = released ? released.dir : fetchWiki(wiki);
   const sourceOf = (page) =>
     released
-      ? `https://github.com/rgdevment/${wiki.repo}/blob/main/${wiki.help}/${encodeURIComponent(page)}.md`
-      : `https://github.com/rgdevment/${wiki.repo}/wiki/${page}`;
+      ? `https://github.com/rgment-dev/${wiki.repo}/blob/main/${wiki.help}/${encodeURIComponent(page)}.md`
+      : `https://github.com/rgment-dev/${wiki.repo}/wiki/${page}`;
   const sidebar = readSidebar(readFileSync(join(dir, "_Sidebar.md"), "utf8"));
   const pages = buildIndex(sidebar);
 
@@ -262,7 +262,7 @@ async function syncWiki(wiki) {
 
 // A policy that failed to arrive stops the deploy: the page Google points people at must never go missing.
 function syncPolicy({ repo, product }, { file, dir, fallback, route }) {
-  const blob = `https://github.com/rgdevment/${repo}/blob/main/`;
+  const blob = `https://github.com/rgment-dev/${repo}/blob/main/`;
   const raw = execFileSync("curl", ["-fsSL", `https://raw.githubusercontent.com/rgment-dev/${repo}/main/${file}`], {
     encoding: "utf8",
   });
