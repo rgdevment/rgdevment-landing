@@ -29,6 +29,7 @@ const picture = await pictureOf(screen.image, screen.alt);
 const notes = release && (hasChangelog(product.slug) ? changelogUrl(product, locale, release.version) : release.url);
 const ways = [
   product.winget && ["winget", "#install"],
+  kit.macIntel && [locale === "es" ? "Mac con Intel" : "Mac with Intel", kit.macIntel.url],
   product.cask && ["Homebrew", "#install"],
   store && ["Microsoft Store", store],
   kit.linux.length > 0 && [home.getLinux, "#install-linux"],
