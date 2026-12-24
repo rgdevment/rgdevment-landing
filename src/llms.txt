@@ -1,6 +1,6 @@
 # rgment
 
-> Free, open source desktop programs for Windows and macOS, built by Mario Hidalgo (rgdevment). No account, no ads, no paid tier. What each one keeps stays on the user's own disk, unless they sync or share it from Tisty.
+> Free, open source desktop programs for Windows and macOS, built by Mario Hidalgo (rgdevment). No account, no ads, no paid tier. What each one keeps stays on the user's own disk, unless they sync it, share it or let an agent read it in Tisty.
 
 Motto: software out of conviction, not subscription.
 

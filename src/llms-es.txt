@@ -1,6 +1,6 @@
 # rgment
 
-> Programas de escritorio gratuitos y de código abierto para Windows y macOS, creados por Mario Hidalgo (rgdevment). Sin cuenta, sin anuncios y sin versión de pago. Lo que guarda cada uno se queda en tu propio disco, salvo lo que sincronices o compartas desde Tisty.
+> Programas de escritorio gratuitos y de código abierto para Windows y macOS, creados por Mario Hidalgo (rgdevment). Sin cuenta, sin anuncios y sin versión de pago. Lo que guarda cada uno se queda en tu propio disco, salvo lo que en Tisty sincronices, compartas o dejes leer a un agente.
 
 Lema: software por convicción, no por suscripción.
 
