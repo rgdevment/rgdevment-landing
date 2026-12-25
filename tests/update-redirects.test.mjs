@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { ART_REDIRECTS, ART_RELEASE, ART_REPO, REPOS, feedOf, redirects, updates } from "../src/hosts.ts";
 import { parseRedirectSources } from "../scripts/seo-checks.mjs";
 
-const RAW = "https://raw.githubusercontent.com/rgdevment";
+const RAW = "https://raw.githubusercontent.com/rgment-dev";
 
 describe("update redirects", () => {
   it("sends a product's own site to its manifest branch with a 302", () => {
