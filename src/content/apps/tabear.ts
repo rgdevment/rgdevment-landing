@@ -5,7 +5,7 @@ export const TABEAR: Product = {
   name: "TaBear",
   subCategory: "Browser Picker & Link Router",
   formerName: "LinkUnbound",
-  repo: "https://github.com/rgment-dev/TaBear",
+  repo: "https://github.com/rgment-dev/Tabear",
   licence: "GPL-3.0-only",
   platforms: ["Windows", "macOS", "Linux"],
   languages: ["en", "es"],
