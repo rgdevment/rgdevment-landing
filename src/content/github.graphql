@@ -40,7 +40,7 @@ query Portfolio {
       publishedAt
     }
   }
-  tabear: repository(owner: "rgment-dev", name: "LinkUnbound") {
+  tabear: repository(owner: "rgment-dev", name: "TaBear") {
     releases {
       totalCount
     }

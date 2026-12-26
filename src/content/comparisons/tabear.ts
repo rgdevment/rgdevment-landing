@@ -1,7 +1,7 @@
 import { type Comparison, type Words, no, part, yes } from "./marks";
 
 const RIVALS = [
-  { name: "TaBear", url: "https://github.com/rgment-dev/LinkUnbound" },
+  { name: "TaBear", url: "https://github.com/rgment-dev/TaBear" },
   { name: "Switchbar", url: "https://webcatalog.io/en/switchbar" },
   { name: "Browser Tamer", url: "https://www.aloneguid.uk/projects/bt/" },
   { name: "BrowserPicker", url: "https://github.com/mortenn/BrowserPicker" },

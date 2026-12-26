@@ -8,14 +8,14 @@ const RAW = "https://raw.githubusercontent.com/rgment-dev";
 describe("update redirects", () => {
   it("sends a product's own site to its manifest branch with a 302", () => {
     assert.equal(updates("tisty"), `/update/* ${RAW}/Tisty/manifest/:splat 302\n`);
-    assert.equal(updates("tabear"), `/update/* ${RAW}/LinkUnbound/manifest/:splat 302\n`);
+    assert.equal(updates("tabear"), `/update/* ${RAW}/TaBear/manifest/:splat 302\n`);
     assert.equal(updates("copanda"), `/update/* ${RAW}/CopyPaste/manifest/:splat 302\n`);
   });
 
   it("gives the main site one rule per product, straight to GitHub", () => {
     assert.deepEqual(updates(null).trim().split("\n"), [
       `/update/tisty/* ${RAW}/Tisty/manifest/:splat 302`,
-      `/update/tabear/* ${RAW}/LinkUnbound/manifest/:splat 302`,
+      `/update/tabear/* ${RAW}/TaBear/manifest/:splat 302`,
       `/update/copanda/* ${RAW}/CopyPaste/manifest/:splat 302`,
     ]);
   });
