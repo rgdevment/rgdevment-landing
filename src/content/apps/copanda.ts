@@ -5,7 +5,7 @@ export const COPANDA: Product = {
   name: "CoPanda",
   subCategory: "Clipboard History Manager",
   formerName: "CopyPaste",
-  repo: "https://github.com/rgment-dev/CopyPaste",
+  repo: "https://github.com/rgment-dev/CoPanda",
   licence: "GPL-3.0-only",
   platforms: ["Windows", "macOS"],
   languages: ["en", "es", "zh-Hans", "zh-Hant"],

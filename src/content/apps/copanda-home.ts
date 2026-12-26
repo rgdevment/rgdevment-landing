@@ -93,7 +93,7 @@ const JSON_MIN = '{"name":"CoPanda","free":true,"platforms":["Windows","macOS"]}
 const JSON_PRETTY = '{\n  "name": "CoPanda",\n  "free": true,\n  "platforms": ["Windows", "macOS"]\n}';
 const TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjb3BhbmRhIiwibmFtZSI6IkNvUGFuZGEiLCJmcmVlIjp0cnVlfQ";
 const TOKEN_CONTENTS = '{\n  "sub": "copanda",\n  "name": "CoPanda",\n  "free": true\n}';
-const LINK = "https://github.com/rgment-dev/CopyPaste";
+const LINK = "https://github.com/rgment-dev/CoPanda";
 const CODE = "        if (copied) {\n          keep(item);\n        }";
 const CODE_FLAT = "if (copied) {\n  keep(item);\n}";
 

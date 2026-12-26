@@ -49,7 +49,7 @@ query Portfolio {
       publishedAt
     }
   }
-  copanda: repository(owner: "rgment-dev", name: "CopyPaste") {
+  copanda: repository(owner: "rgment-dev", name: "CoPanda") {
     releases {
       totalCount
     }
