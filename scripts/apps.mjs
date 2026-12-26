@@ -14,7 +14,7 @@ export const APPS = [
   },
   {
     product: "tabear",
-    repo: "LinkUnbound",
+    repo: "TaBear",
     help: "docs/help",
     assets: {
       "tabear-social.png": "resources/assets/store/screenshots/en/01-picker.png",

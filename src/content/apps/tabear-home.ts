@@ -161,7 +161,7 @@ export const HOME_EN: TabearHome = {
     rules: {
       title: "Rules by site, by app or by profile",
       body: "Everything Teams opens can go to one browser while the rest goes to another, and a rule can send the link to one profile, not just the browser.",
-      links: ["Any link from Slack", "github.com/rgment-dev/LinkUnbound", "mail.proton.me/inbox"],
+      links: ["Any link from Slack", "github.com/rgment-dev/TaBear", "mail.proton.me/inbox"],
     },
     parts: { title: "By part of the URL", body: "Two companies on one site, two browsers: a rule can look at how a link starts, how it ends or what it contains.", new: "New in 2.16" },
     browsers: {
@@ -288,7 +288,7 @@ export const HOME_ES: TabearHome = {
     rules: {
       title: "Reglas por sitio, por app o por perfil",
       body: "Todo lo que abre Teams puede ir a un navegador mientras el resto va a otro, y una regla puede mandar el enlace a un perfil concreto, no solo al navegador.",
-      links: ["Cualquier enlace desde Slack", "github.com/rgment-dev/LinkUnbound", "mail.proton.me/inbox"],
+      links: ["Cualquier enlace desde Slack", "github.com/rgment-dev/TaBear", "mail.proton.me/inbox"],
     },
     parts: { title: "Por parte de la URL", body: "Dos empresas en el mismo sitio, dos navegadores: una regla mira cómo empieza, cómo termina o qué contiene el enlace.", new: "Nuevo en 2.16" },
     browsers: {
