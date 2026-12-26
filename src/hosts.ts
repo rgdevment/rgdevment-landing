@@ -51,7 +51,7 @@ export function renamed(more: Record<string, string> = {}): string {
 
 /// The GitHub repository that holds each product's signed update feed on its `manifest` branch.
 /// A repository rename is fixed by editing the line of that product, and nothing else.
-export const REPOS: Record<string, string> = { tisty: "Tisty", tabear: "Tabear", copanda: "CopyPaste" };
+export const REPOS: Record<string, string> = { tisty: "Tisty", tabear: "Tabear", copanda: "CoPanda" };
 
 const FEEDS = "https://raw.githubusercontent.com/rgment-dev";
 

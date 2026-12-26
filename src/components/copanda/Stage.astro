@@ -120,7 +120,7 @@ const note = locale === "es" ? "El despliegue del jueves es a las 10:00. Revisa 
           <p class="lp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></svg><span class="lp-q" data-q>#color</span><span class="lp-ph">{words.search}</span></p>
           <p class="lp-pills" aria-hidden="true">{PILLS.map(([name, color], at) => <span class:list={[{ "lp-color": at === 3 }]}><i style={`background:${color}`}></i>{name}</span>)}</p>
           <ul class="lp-list">
-            <li class="lp-card" data-k="link"><p class="lp-meta"><b style="color:#79b3ff">{kinds.link}</b> · firefox</p><p>https://github.com/rgment-dev/CopyPaste</p></li>
+            <li class="lp-card" data-k="link"><p class="lp-meta"><b style="color:#79b3ff">{kinds.link}</b> · firefox</p><p>https://github.com/rgment-dev/CoPanda</p></li>
             <li class="lp-card" data-k="color"><p class="lp-meta"><b style="color:#ff9ad5">{kinds.color}</b> · firefox</p><p class="lp-swatch"><i aria-hidden="true"></i>#1E90FF</p></li>
             <li class="lp-card" data-k="text"><p class="lp-meta"><b style="color:#a5a1ff">{kinds.text}</b> · Notas</p><p>{note}</p></li>
             <li class="lp-card" data-k="code"><p class="lp-meta"><b style="color:#7fe3ff">{kinds.code}</b> · Terminal</p><p class="lp-mono">git commit -m "listo"</p></li>

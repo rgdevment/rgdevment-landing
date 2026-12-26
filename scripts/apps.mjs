@@ -26,7 +26,7 @@ export const APPS = [
   },
   {
     product: "copanda",
-    repo: "CopyPaste",
+    repo: "CoPanda",
     help: "docs/help",
     assets: {
       "copanda-social.png": "resources/screens/3.2/en-1-hero.png",
